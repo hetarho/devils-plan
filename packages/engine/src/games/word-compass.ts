@@ -56,7 +56,8 @@ export type { WordData, WordTable } from './word-compass/words.ts';
 // without an edition field is still a version-4 game and plays on the original 500-answer table.
 // 6: new games deal from `expanded-2012-v2`, whose display scale rises evenly above 94% instead of in one wide step, so
 // more close words reach 95% (972 dealable answers instead of 691): other scores, envelopes and bot choices.
-export const ENGINE_VERSION = 6;
+// 7: a shared practice precedes the envelope pick and replaces the private envelope probe (GAMES-29).
+export const ENGINE_VERSION = 7;
 
 export type {
   WordCompassAction,
@@ -71,12 +72,13 @@ const STAGE_LIMIT = 3;
 const HINT_TIME = 15 * 60000;
 const GUESS_TIME = 5 * 60000;
 const FIRST_PRIZE = 4;
-// Before round one the players had 30 minutes with a similarity terminal; that is the cap for choosing the first word.
+const PRACTICE_TIME = 5 * 60000;
+// Players have 30 minutes to choose their first hidden word.
 const PREP_TIME = 30 * 60000;
 // The rule card gives no limit for picking an envelope or the second word; the site caps both.
 const SELECTION_TIME = 45000;
 const REVEAL_TIME = 6500;
-const PROBE_LIMIT = 60;
+const PRACTICE_LIMIT = 60;
 // Hard already points straight at the word from the first hint, so expert keeps that rule.
 const OPENING_HINTS = levelTable({ beginner: 3, easy: 2, normal: 1, hard: 0, expert: 0 });
 // Closest-fitting candidates a guessing bot picks among; hard already takes the best fit, so expert keeps it.
@@ -104,6 +106,17 @@ function draw<T>(game: WordCompassState, values: readonly T[]): T | undefined {
 }
 
 // ---- the match ----------------------------------------------------------------------------------------------------
+
+const practiceComplete = (game: WordCompassState): boolean =>
+  activeSeats(game).every((seat) => seat.bot || seat.practiced);
+
+function startEnvelopes(game: WordCompassState, now: Millis): void {
+  for (const seat of game.seats) {
+    delete seat.practice;
+    delete seat.practiced;
+  }
+  step(game, 'envelopes', now, SELECTION_TIME, botDelay(game));
+}
 
 function prepareRound(game: WordCompassState, round: number, now: Millis): void {
   game.round = round;
@@ -180,18 +193,6 @@ function nextSpeaker(game: WordCompassState, now: Millis): void {
   startHintStage(game, now);
 }
 
-// The prep terminal: a private look at how close any noun is to each word in the seat's own envelope.
-function probeWord(game: WordCompassState, seat: WordSeat, word: string): boolean {
-  if (!KOREAN_WORD.test(word)) return false;
-  const known = data(game).wordIndex.has(word);
-  const own = required(game.envelopes[required(seat.envelope, 'envelope')], 'envelope words');
-  const scores = known ? own.map((answer) => similarity(game, answer, word)) : null;
-  seat.probes = [...(seat.probes ?? []).filter((row) => row.word !== word), { word, scores }].slice(
-    -PROBE_LIMIT,
-  );
-  return true;
-}
-
 function chooseWord(game: WordCompassState, seat: WordSeat, word: string, now: Millis): boolean {
   if (seat.word || !wordChoices(game, seat).includes(word)) return false;
   seat.word = word;
@@ -262,13 +263,39 @@ function startGuessing(game: WordCompassState, now: Millis, revealClosest = fals
   step(game, 'guesses', now, GUESS_TIME, botDelay(game));
 }
 
-function hintError(game: WordCompassState, word: string): string | undefined {
+function hintWordError(
+  game: WordCompassState,
+  word: string,
+  secret: string | null,
+): string | undefined {
   if (!KOREAN_WORD.test(word)) return '한글 단어 하나를 입력해 주세요.';
-  if (word === game.secret) return '비밀 단어와 다른 단어를 입력해 주세요.';
-  if (game.hints.some((hint) => hint.word === word)) return '이미 공개한 힌트예요.';
+  if (word === secret) return '비밀 단어와 다른 단어를 입력해 주세요.';
   if (!data(game).wordIndex.has(word))
     return '이 단어의 유사도 데이터가 없어요. 다른 단어를 입력해 주세요.';
   return undefined;
+}
+
+function hintError(game: WordCompassState, word: string): string | undefined {
+  return (
+    hintWordError(game, word, game.secret) ??
+    (game.hints.some((hint) => hint.word === word) ? '이미 공개한 힌트예요.' : undefined)
+  );
+}
+
+function practiceScore(
+  game: WordCompassState,
+  seat: WordSeat,
+  answer: string,
+  hint: string,
+): true | string {
+  if (!data(game).answerColumns.has(answer))
+    return '이 게임의 정답 목록에 있는 단어를 테스트할 정답으로 입력해 주세요.';
+  const reason = hintWordError(game, hint, answer);
+  if (reason) return reason;
+  const earlier = (seat.practice ?? []).filter((row) => row.answer !== answer || row.hint !== hint);
+  const score = similarity(game, answer, hint);
+  seat.practice = [...earlier, { answer, hint, score }].slice(-PRACTICE_LIMIT);
+  return true;
 }
 
 function submitHint(game: WordCompassState, word: string, now: Millis): boolean {
@@ -449,7 +476,8 @@ function create(
     game.rng,
     game.seats.map((seat) => seat.id),
   );
-  step(game, 'envelopes', now, SELECTION_TIME, botDelay(game));
+  if (practiceComplete(game)) startEnvelopes(game, now);
+  else step(game, 'practice', now, PRACTICE_TIME);
   return game;
 }
 
@@ -461,6 +489,15 @@ function act(
 ): true | string | false {
   const own = seatFor(game, id);
   if (!own || !move || now >= (game.dueAt ?? Infinity)) return false;
+  if (game.phase === 'practice') {
+    if (own.bot || own.practiced) return false;
+    if (move.type === 'practice')
+      return practiceScore(game, own, noun(move.answer), noun(move.hint));
+    if (move.type !== 'practice-done') return false;
+    own.practiced = true;
+    if (practiceComplete(game)) startEnvelopes(game, now);
+    return true;
+  }
   if (game.phase === 'envelopes' && move.type === 'envelope') {
     return (
       chooseEnvelope(game, own, move.index, now) || '아직 아무도 가져가지 않은 봉투를 골라 주세요.'
@@ -470,11 +507,6 @@ function act(
     return (
       chooseWord(game, own, noun(move.value), now) ||
       '이번 라운드에 쓸 수 있는 단어를 내 봉투에서 골라 주세요.'
-    );
-  }
-  if (game.phase === 'choose' && game.round === 1 && move.type === 'probe') {
-    return (
-      probeWord(game, own, noun(move.value)) || '유사도를 확인할 한글 단어를 하나 입력해 주세요.'
     );
   }
   if (game.phase === 'hints' && id === game.speaker && move.type === 'hint') {
@@ -490,7 +522,9 @@ function advance(game: WordCompassState, now: Millis): void {
   if (phase === 'finished') return;
   const expired = now >= (game.dueAt ?? Infinity);
   const ready = (seat: WordSeat): boolean => expired || (seat.bot && now >= dueOf(game, seat));
-  if (phase === 'envelopes' || phase === 'choose') {
+  if (phase === 'practice') {
+    if (expired) startEnvelopes(game, now);
+  } else if (phase === 'envelopes' || phase === 'choose') {
     for (const seat of activeSeats(game)) {
       if (game.phase !== phase) break;
       if (!ready(seat)) continue;
@@ -533,6 +567,7 @@ function leave(game: WordCompassState, id: string, now: Millis): void {
   const seat = seatFor(game, id);
   if (!seat || game.phase === 'finished') return;
   seat.left = true;
+  delete seat.practice;
   game.exits = (game.exits ?? 0) + 1;
   seat.leftAt = game.exits;
   const remaining = activeSeats(game);
@@ -542,6 +577,8 @@ function leave(game: WordCompassState, id: string, now: Millis): void {
       remaining.map((player) => player.id),
       () => 1,
     );
+  } else if (game.phase === 'practice') {
+    if (practiceComplete(game)) startEnvelopes(game, now);
   } else if (id === game.speaker) nextSpeaker(game, now);
   else if (
     game.phase === 'envelopes' &&
@@ -556,6 +593,7 @@ function leave(game: WordCompassState, id: string, now: Millis): void {
 /** When `advance` must run next: the phase's deadline or a computer seat's wake. */
 function stepOf(game: WordCompassState, now: Millis): Step<WordCompassState> {
   if (game.phase === 'finished') return { state: game, deadline: null };
+  if (game.phase === 'practice') return { state: game, deadline: game.dueAt ?? null };
   const wakes = activeSeats(game)
     .filter((seat) => seat.bot)
     .map((seat) => botDueAt(game, seat));

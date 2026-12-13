@@ -298,28 +298,18 @@ describe('Hidden Word with registered data', () => {
       { name: '나', bot: false },
     ];
     const start = engine.create({}, 7, seats, 0);
-    let state = start.state as { envelopes: string[][]; phase: string };
-    for (const seat of [0, 1]) {
-      const taken = engine.act(state, seat, { type: 'envelope', index: seat }, 1);
-      if (isRejection(taken)) throw new Error(taken.reason);
-      state = taken.state as typeof state;
-    }
-    expect(state.phase).toBe('choose');
-    const own = state.envelopes[0] ?? [];
+    expect(start.state).toMatchObject({ phase: 'practice' });
+    const answer = answerWords[0] ?? '';
     const hint = words[150] ?? '';
-    const probed = engine.act(state, 0, { type: 'probe', value: hint }, 2);
-    if (isRejection(probed)) throw new Error(probed.reason);
+    const lookup = engine.act(start.state, 0, { type: 'practice', answer, hint }, 2);
+    if (isRejection(lookup)) throw new Error(lookup.reason);
 
     const texts = (value: unknown): string[] =>
-      JSON.stringify(value).match(/"text":"[0-9.]+%"/g) ?? [];
-    const expected = own.map((answer) => {
-      const column = answerWords.indexOf(answer);
-      return `"text":"${(score(150, column) / 2).toFixed(1)}%"`;
-    });
-    const live = texts(engine.view(probed.state, 0));
-    expect(live).toEqual(expect.arrayContaining(expected));
+      JSON.stringify(value).match(/"detail":"[0-9.]+%"/g) ?? [];
+    const live = texts(engine.view(lookup.state, 0));
+    expect(live).toEqual([`"detail":"${(score(150, 0) / 2).toFixed(1)}%"`]);
 
-    const restored = JSON.parse(JSON.stringify(probed.state)) as unknown;
+    const restored = JSON.parse(JSON.stringify(lookup.state)) as unknown;
     expect(texts(engine.view(restored, 0))).toEqual(live);
     reader.close();
   });

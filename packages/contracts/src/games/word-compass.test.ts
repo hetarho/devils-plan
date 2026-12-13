@@ -4,7 +4,7 @@ import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { isRejection, loadEngine } from '@archive/engine';
 import { registerWordEdition } from '@archive/engine/word-data';
-import { type ControlGroup as ViewGroup, matchViewSchema } from '../match-view.ts';
+import { type ControlGroup as ViewGroup, entrySchema, matchViewSchema } from '../match-view.ts';
 import * as wordCompass from './word-compass.ts';
 
 // The views of the engine's golden records (every phase, every viewer) are the evidence of what the engine sends.
@@ -31,6 +31,7 @@ describe('word-compass views', () => {
       'finished',
       'guesses',
       'hints',
+      'practice',
       'scored',
     ]);
   });
@@ -54,6 +55,12 @@ describe('word-compass views', () => {
       return step;
     };
     let step = engine.create({ difficulty: 'normal', pieces: [1, 1] }, 11, seats, now);
+    expect(entrySchema.parse(viewOf(step.state, 0).entry).fields).toMatchObject([
+      { field: 'answer', label: '테스트할 정답' },
+      { field: 'hint', label: '테스트할 문제' },
+    ]);
+    step = play(step.state, 0, { type: 'practice-done' });
+    step = play(step.state, 1, { type: 'practice-done' });
     step = play(step.state, 0, { type: 'envelope', index: 0 });
     step = play(step.state, 1, { type: 'envelope', index: 1 });
     for (const seat of [0, 1]) {
@@ -76,6 +83,11 @@ describe('word-compass views', () => {
     expect(wordCompass.action.safeParse({ type: 'envelope', index: 2 }).success).toBe(true);
     expect(wordCompass.action.safeParse({ type: 'hint', value: '나무' }).success).toBe(true);
     expect(wordCompass.action.safeParse({ type: 'use-piece' }).success).toBe(true);
+    expect(wordCompass.action.safeParse({ type: 'practice-done' }).success).toBe(true);
+    expect(
+      wordCompass.action.safeParse({ type: 'practice', answer: '나무', hint: '숲' }).success,
+    ).toBe(true);
+    expect(wordCompass.action.safeParse({ type: 'probe', value: '숲' }).success).toBe(false);
     expect(wordCompass.action.safeParse({ type: 'envelope' }).success).toBe(false);
     expect(wordCompass.action.safeParse({ type: 'other' }).success).toBe(false);
   });

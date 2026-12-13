@@ -12,7 +12,7 @@ import { asRecorded } from './replay.ts';
 
 // Records packages/engine/test/golden/word-compass.json.gz from the current engine and data (T235). The shapes are
 // those of the earlier fixture: one round, step 3, seed 20261207, two and three seats with easy or hard computers.
-// Seat 0 asks for a probe (refused), takes envelope 0, chooses a word, and answers each stage through public
+// Seat 0 tries two practice lookups, marks done, takes envelope 0, chooses a word, and plays through public
 // actions only: a presenter hint and a guess that are not words (refused) before the computers go on at their own
 // pace.
 // T272: the fixture holds both editions, the four shapes on the original table first (unchanged since T235, so a game
@@ -23,9 +23,10 @@ import { asRecorded } from './replay.ts';
 const id = 'word-compass';
 const seed = 20261207;
 
+let original: WordData;
 let current: WordData;
 beforeAll(() => {
-  registerWordEdition();
+  original = registerWordEdition().data;
   current = registerWordEdition(CURRENT_WORD_EDITION).data;
 });
 
@@ -49,11 +50,17 @@ const table = (bots: number, botDifficulty: 'easy' | 'hard'): SeatInfo[] => [
 const WORDS = ['냄비', '고등어'];
 
 function script(real: boolean) {
+  const data = real ? current : original;
+  const answer = Object.keys(data.answers)[0];
+  const hint = data.words.find((word) => word !== answer);
   let acted = false;
   let chosen = 0;
   return (state: unknown, index: number): GoldenScriptInput | null => {
     if (index === 0) return { kind: 'create' };
-    if (index === 1) return { kind: 'act', seat: 0, action: { type: 'golden-probe' } };
+    if (index === 1)
+      return { kind: 'act', seat: 0, action: { type: 'practice', answer, hint: answer } };
+    if (index === 2) return { kind: 'act', seat: 0, action: { type: 'practice', answer, hint } };
+    if (index === 3) return { kind: 'act', seat: 0, action: { type: 'practice-done' } };
     const game = state as WordCompassState;
     if (game.phase === 'finished') return null;
     // Every other step is an advance, so the computers keep their pace.

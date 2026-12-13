@@ -71,6 +71,12 @@ export const entrySchema = z.looseObject({
   label: z.string(),
   action: gameActionSchema,
   field: z.string().optional(),
+  fields: z
+    .array(
+      z.object({ field: z.string(), label: z.string(), maxLength: z.int().positive().optional() }),
+    )
+    .nonempty()
+    .optional(),
   submitLabel: z.string().optional(),
   min: z.number().optional(),
   max: z.number().optional(),

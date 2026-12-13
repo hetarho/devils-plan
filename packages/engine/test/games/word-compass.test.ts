@@ -34,6 +34,113 @@ const named = records.map(
 );
 type State = Parameters<typeof engine.act>[0];
 
+describe('word-compass practice', () => {
+  const seats = [
+    { name: 'first', bot: false },
+    { name: 'second', bot: false },
+    { name: 'computer', bot: true },
+  ];
+  const created = () => engine.create({}, 7, seats, 100);
+  const done = { type: 'practice-done' };
+  const lookup = { type: 'practice', answer: '냄비', hint: '주전자' };
+  const play = (
+    state: State,
+    seat: number,
+    action: Parameters<typeof engine.act>[2],
+    now: number,
+  ) => {
+    const next = engine.act(state, seat, action, now);
+    if (isRejection(next)) throw new Error(next.reason);
+    return next;
+  };
+
+  it('gives one shared five-minute deadline before any envelopes are available', () => {
+    const { state, deadline } = created();
+    expect(state.phase).toBe('practice');
+    expect(deadline).toBe(300100);
+    expect(engine.view(state, 0)).toMatchObject({ dueAt: deadline });
+    expect(engine.view(state, 0).groups?.flatMap((group) => group.controls)).toEqual([
+      expect.objectContaining({ action: done }),
+    ]);
+    expect(engine.act(state, 0, { type: 'envelope', index: 0 }, 101)).toEqual({
+      reason: UNAVAILABLE,
+    });
+    expect(engine.advance(state, 300099)).toMatchObject({ state: { phase: 'practice' }, deadline });
+    expect(engine.act(state, 0, lookup, 300100)).toEqual({ reason: UNAVAILABLE });
+    const next = engine.advance(state, 300100);
+    expect(next.state).toMatchObject({ phase: 'envelopes', dueAt: 345100 });
+    expect(next.deadline).toBeGreaterThan(300100);
+    expect(next.deadline).toBeLessThan(345100);
+  });
+
+  it('keeps a completion through restore, then starts when the last human is done or leaves', () => {
+    const { state, deadline } = created();
+    const first = play(state, 0, lookup, 101);
+    const marked = play(first.state, 0, done, 102);
+    const restored = JSON.parse(JSON.stringify(marked.state)) as State;
+    expect(restored.dueAt).toBe(deadline);
+    expect(engine.view(restored, 0).entry).toBeUndefined();
+    expect(engine.view(restored, 1).boards[0]?.cells[0]).toMatchObject({ caption: '연습 완료' });
+    expect(engine.act(restored, 0, lookup, 103)).toEqual({ reason: UNAVAILABLE });
+    expect(engine.act(restored, 0, done, 103)).toEqual({ reason: UNAVAILABLE });
+    expect(engine.act(restored, 2, lookup, 103)).toEqual({ reason: UNAVAILABLE });
+    expect(engine.leave(restored, 1, 103).state.phase).toBe('envelopes');
+    const envelopePick = play(restored, 1, done, 104);
+    expect(envelopePick.state.phase).toBe('envelopes');
+    expect(envelopePick.state.dueAt).toBe(45104);
+    expect(envelopePick.state.seats.every((seat) => !seat.practice)).toBe(true);
+    expect(engine.act(envelopePick.state, 0, lookup, 105)).toEqual({ reason: UNAVAILABLE });
+    let step = envelopePick;
+    for (const seat of [0, 1, 2])
+      step = play(step.state, seat, { type: 'envelope', index: seat }, 106);
+    expect(step.state.phase).toBe('choose');
+    expect(step.state.dueAt).toBe(1800106);
+    for (const action of [lookup, { type: 'probe', value: '주전자' }]) {
+      expect(engine.view(step.state, 0).entry).toBeUndefined();
+      expect(engine.act(step.state, 0, action, 107)).toEqual({ reason: UNAVAILABLE });
+    }
+    for (const seat of [0, 1, 2])
+      step = play(
+        step.state,
+        seat,
+        { type: 'choose', value: step.state.envelopes[seat]?.[0] },
+        108,
+      );
+    expect(step.state.phase).toBe('hints');
+    expect(engine.act(step.state, 0, lookup, 109)).toEqual({ reason: UNAVAILABLE });
+    for (let count = 0; count < 100 && step.state.round === 1; count++) {
+      step = engine.advance(step.state, defined(step.deadline));
+    }
+    expect(step.state).toMatchObject({ round: 2, phase: 'choose' });
+    expect(engine.view(step.state, 0).entry).toBeUndefined();
+    expect(engine.act(step.state, 0, lookup, (step.state.dueAt ?? 0) - 1)).toEqual({
+      reason: UNAVAILABLE,
+    });
+  });
+
+  it('validates both inputs without checking whether the answer was dealt', () => {
+    const { state } = created();
+    const dealt = state.envelopes.flat();
+    const undealt = dealableAnswers(LEGACY_WORD_EDITION).find((answer) => !dealt.includes(answer));
+    for (const answer of [dealt[0], undealt]) {
+      const hint = answer === '주전자' ? '냄비' : '주전자';
+      const checked = play(state, 0, { type: 'practice', answer, hint }, 101);
+      expect(checked.state.seats[0]?.practice).toEqual([
+        { answer, hint, score: expect.any(Number) },
+      ]);
+    }
+    for (const [action, message] of [
+      [{ ...lookup, answer: 'A' }, '정답 목록'],
+      [{ ...lookup, hint: 'B' }, '한글 단어'],
+      [{ ...lookup, hint: lookup.answer }, '다른 단어'],
+      [{ ...lookup, hint: '가가가가가가' }, '유사도 데이터'],
+    ] as const) {
+      const step = engine.act(state, 0, action, 101);
+      expect(isRejection(step) && step.reason).toContain(message);
+    }
+  });
+});
+
 describe('word-compass golden records', () => {
   it.each(named)('reproduces %s', (_name, record) => {
     expectGolden(asRecorded(engine), record);

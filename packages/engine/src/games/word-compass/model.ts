@@ -7,10 +7,10 @@ import { required } from '../shared/required.ts';
 // Broadcast values: 95% ends the hints, 10 hints in 15 minutes, 5 minutes to answer, 3 stages, first place takes 4 pieces.
 export const HINT_LIMIT = 10;
 
-/** One checked word of the prep terminal: its similarity to each word of the seat's envelope, or null without data. */
-export interface Probe {
-  word: string;
-  scores: number[] | null;
+export interface PracticeRow {
+  answer: string;
+  hint: string;
+  score: number;
 }
 
 export interface WordSeat extends PrivateSeat {
@@ -18,7 +18,8 @@ export interface WordSeat extends PrivateSeat {
   /** The word hidden in round one; round two draws from the envelope's other words. */
   firstWord?: string;
   word?: string | null;
-  probes?: Probe[];
+  practice?: PracticeRow[];
+  practiced?: boolean;
   /** The order of leaving (1 = first to leave). */
   leftAt?: number;
 }
@@ -85,6 +86,8 @@ export interface WordCompassAction {
   type: string;
   index?: unknown;
   value?: unknown;
+  answer?: unknown;
+  hint?: unknown;
 }
 
 export interface WordCompassOptions {
