@@ -5641,7 +5641,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 23626
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "cf263e86a7803d0f65b802bf64b37e691f7fc4a4",
     "cohort": [
@@ -5824,17 +5824,24 @@
           "Check that 봉투 고르기 starts at once and no lookup field appears while choosing the word"
         ],
         "expected": "Both fields, the submit button, 연습 완료, the countdown and the newest rows are visible and reachable by touch, with no clipping or horizontal scroll. The envelope pick starts when both are done, and no lookup appears afterwards.",
-        "observed": "Not run: planning unit; nothing is implemented yet.",
+        "observed": "Chrome on the fixed candidate rendered two live human seats at 390×664 and 844×390 in default and terminal themes. Both labelled inputs and both action buttons were visible and at least 44 CSS pixels high, with their bounds within the viewport and no horizontal overflow. Touch input submitted 냄비 and 주전자, showing 94.0% only to the submitter. The clock, waiting text and completion stamp were visible, then the final touch opened the envelopes on both seats. Both lookup fields and the score history were absent during secret-word selection.",
         "evidence": [
-          "spec/tasks/T414.word-practice-screen.md acceptance item 3"
+          "/var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/hwprac-accept.fquLolKK3X/default-score-390.png",
+          "/var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/hwprac-accept.fquLolKK3X/default-inputs-844.png",
+          "/var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/hwprac-accept.fquLolKK3X/default-waiting-390.png",
+          "/var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/hwprac-accept.fquLolKK3X/default-choose-390.png",
+          "/var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/hwprac-accept.fquLolKK3X/terminal-score-844.png",
+          "/var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/hwprac-accept.fquLolKK3X/terminal-inputs-390.png",
+          "/var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/hwprac-accept.fquLolKK3X/terminal-waiting-844.png",
+          "/var/folders/cd/rj398yyj6bx9vxv_0jw5qnl40000gn/T/hwprac-accept.fquLolKK3X/terminal-choose-844.png"
         ],
-        "status": "not-run",
-        "reason": "Planned in T414. It runs on the shared integration candidate after T413 and T414 are implemented.",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "8a4cf6024c729e437b22e44939e7cff00bf04e73",
         "duplicationReason": ""
       }
     ],
