@@ -53,7 +53,7 @@ python3 -m pilot.train --score judgements.json --scores-out trained.json --save 
 
 It prints, after each epoch, Spearman's rank correlation with the teachers' mean on a fifteenth of the training targets and on the unseen targets of `test`. `--score` takes a TSV with `hint` and `target` columns, or a judgements file (below), and writes a score by row number.
 
-**Labelling again** costs money, about $0.38 for all pairs and two teachers. The key comes from the environment and is never written anywhere:
+**Labelling again** costs money, about $0.38 for all pairs and two teachers. `label.py` and `live.py` are run by hand only: the library's scoring code, its checks and CI never run them, and the pilot's own checks talk to a local stand-in server. The key comes from the environment and is never written anywhere:
 
 ```sh
 OPENROUTER_API_KEY=... python3 -m pilot.label pairs-to-label.tsv gemma.json --model google/gemma-4-31b-it --cap 0.20
