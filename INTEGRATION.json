@@ -5660,7 +5660,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 16001
     },
-    "phase": "checking",
+    "phase": "verified",
     "land": "main",
     "base": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
     "cohort": [
@@ -5782,14 +5782,167 @@
     "at": "2026-12-13T13:55:18.981Z",
     "deadline": "2026-12-13T14:55:06.147Z",
     "candidate": "339f42384b0de4b78acc791d488143f12d3e2d41",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 147713,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
+        "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5eed0f7e-3dd1-43ee-9061-a74f5cbf7119.log",
+        "tail": [
+          "(Use `node --trace-warnings ...` to show where the warning was created)",
+          "(node:35442) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+          "(Use `node --trace-warnings ...` to show where the warning was created)",
+          "",
+          " Test Files  133 passed | 16 skipped (149)",
+          "      Tests  1591 passed | 20 skipped (1611)",
+          "   Start at  22:56:26",
+          "   Duration  94.23s (tests 84%, import 14%, transform 2%)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      },
+      {
+        "command": "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 43711,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
+        "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-36e1118c-06c5-4a0c-b755-95c36dd6535c.log",
+        "tail": [
+          "",
+          " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
+          "",
+          "",
+          " Test Files  3 passed (3)",
+          "      Tests  28 passed (28)",
+          "   Start at  22:58:02",
+          "   Duration  42.92s (tests 98%, transform 2%, import 1%)"
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "339f42384b0de4b78acc791d488143f12d3e2d41",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 147713,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
+            "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-5eed0f7e-3dd1-43ee-9061-a74f5cbf7119.log",
+            "tail": [
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "(node:35442) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "",
+              " Test Files  133 passed | 16 skipped (149)",
+              "      Tests  1591 passed | 20 skipped (1611)",
+              "   Start at  22:56:26",
+              "   Duration  94.23s (tests 84%, import 14%, transform 2%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          },
+          {
+            "command": "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 43711,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "d4a5f93d3ee84c66a6b507d390ce0c86c0418f28",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "339f42384b0de4b78acc791d488143f12d3e2d41",
+            "tree": "cc8c0b02896fa5dcb746ed0f33f97a5559852883",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-36e1118c-06c5-4a0c-b755-95c36dd6535c.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
+              "",
+              "",
+              " Test Files  3 passed (3)",
+              "      Tests  28 passed (28)",
+              "   Start at  22:58:02",
+              "   Duration  42.92s (tests 98%, transform 2%, import 1%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-13T13:58:47.107Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
     "branch": "integration/c9242633-8ca9-44d9-9dc4-7f7bd02baa55",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
