@@ -5600,8 +5600,8 @@
       "branch": "gusta-session-start-hwprac-cb81fd5d",
       "head": "297563d5e9e9a574fedc4a9f8a98a80469a45c5e",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-13T09:18:58.632Z",
+      "status": "paused",
+      "at": "2026-12-13T09:19:01.121Z",
       "agentChecks": [
         {
           "id": "T414-practice-layout",
