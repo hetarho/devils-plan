@@ -5641,7 +5641,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 23626
     },
-    "phase": "checking",
+    "phase": "waiting-agent",
     "land": "main",
     "base": "cf263e86a7803d0f65b802bf64b37e691f7fc4a4",
     "cohort": [
@@ -5779,39 +5779,33 @@
       {
         "command": "pnpm test",
         "schemaVersion": 1,
-        "ok": false,
-        "exitCode": 1,
+        "ok": true,
+        "exitCode": 0,
         "cached": false,
         "timedOut": false,
         "cancelled": false,
         "stale": false,
-        "ms": 90656,
+        "ms": 83862,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "cf263e86a7803d0f65b802bf64b37e691f7fc4a4",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "a28105eeeeec2939e132bc3f0a612457a0981264",
-        "tree": "ee3de446614f811e4ed31fb702eb4c064875b07f",
-        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-f3d6be9a-421f-474c-8822-dbdcf42bb573.log",
+        "commit": "8a4cf6024c729e437b22e44939e7cff00bf04e73",
+        "tree": "bedfe45e489fbc21b1b7079ecbc21209df766293",
+        "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2c91fb86-d88a-4d63-88f4-537029406491.log",
         "tail": [
+          "(Use `node --trace-warnings ...` to show where the warning was created)",
+          "(node:25728) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+          "(Use `node --trace-warnings ...` to show where the warning was created)",
           "",
-          " Test Files  1 failed | 132 passed | 16 skipped (149)",
-          "      Tests  2 failed | 1589 passed | 20 skipped (1611)",
-          "   Start at  17:54:30",
-          "   Duration  52.34s (tests 83%, import 14%, transform 3%)",
-          "",
-          " ELIFECYCLE  Command failed with exit code 1.",
-          " ELIFECYCLE  Test failed. See above for more details."
+          " Test Files  133 passed | 16 skipped (149)",
+          "      Tests  1591 passed | 20 skipped (1611)",
+          "   Start at  17:57:24",
+          "   Duration  54.88s (tests 84%, import 14%, transform 3%)"
         ],
-        "failedTests": [
-          "× plays a new two-seat game through prep, the 95% transition, the guess and the scoring 4ms",
-          "× restores a game after the prep and continues to the same scores as the uninterrupted game 17734ms",
-          "FAIL  |server| apps/server/src/modes/word-release.test.ts > the shipped expanded edition is the default for new Hidden Word games (GAMES-16, GAMES-22) > plays a new two-seat game through prep, the 95% transition, the guess and the scoring",
-          "FAIL  |server| apps/server/src/modes/word-release.test.ts > the shipped expanded edition is the default for new Hidden Word games (GAMES-16, GAMES-22) > restores a game after the prep and continues to the same scores as the uninterrupted game"
-        ],
-        "failure": "assertion",
+        "failedTests": [],
         "cleanup": {
           "scope": "process-group",
           "signalled": false,
@@ -5819,7 +5813,31 @@
         }
       }
     ],
-    "agentChecks": [],
+    "agentChecks": [
+      {
+        "id": "T414-practice-layout",
+        "scenario": "Hidden Word practice on phone sizes: in a two-seat room, both fields, the scored rows, the done mark and waiting, then the envelope pick with no lookup left",
+        "steps": [
+          "Open a two-seat Hidden Word room on the shared candidate at 390x664 and 844x390, in the default and terminal themes",
+          "Score one 테스트할 정답 / 테스트할 문제 pair on the host and check that 내 연습 기록 shows it only to the host",
+          "Mark 연습 완료 on the host and check the waiting help and the stamp; then mark it on the guest",
+          "Check that 봉투 고르기 starts at once and no lookup field appears while choosing the word"
+        ],
+        "expected": "Both fields, the submit button, 연습 완료, the countdown and the newest rows are visible and reachable by touch, with no clipping or horizontal scroll. The envelope pick starts when both are done, and no lookup appears afterwards.",
+        "observed": "Not run: planning unit; nothing is implemented yet.",
+        "evidence": [
+          "spec/tasks/T414.word-practice-screen.md acceptance item 3"
+        ],
+        "status": "not-run",
+        "reason": "Planned in T414. It runs on the shared integration candidate after T413 and T414 are implemented.",
+        "replaces": [],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": ""
+      }
+    ],
     "rounds": [
       {
         "candidate": "f443a4d76307a5fae1480b4cab266cde4a71af70",
@@ -5932,6 +5950,48 @@
             "duplicationReason": ""
           }
         ]
+      },
+      {
+        "candidate": "8a4cf6024c729e437b22e44939e7cff00bf04e73",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 83862,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "cf263e86a7803d0f65b802bf64b37e691f7fc4a4",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "8a4cf6024c729e437b22e44939e7cff00bf04e73",
+            "tree": "bedfe45e489fbc21b1b7079ecbc21209df766293",
+            "log": "/Users/ihaelam/project/devils-plan/.git/gusta/v1/logs/check-2c91fb86-d88a-4d63-88f4-537029406491.log",
+            "tail": [
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "(node:25728) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.",
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "",
+              " Test Files  133 passed | 16 skipped (149)",
+              "      Tests  1591 passed | 20 skipped (1611)",
+              "   Start at  17:57:24",
+              "   Duration  54.88s (tests 84%, import 14%, transform 3%)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-13T08:58:20.097Z"
       }
     ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/devils-plan-ee4ddfed/integration-bfe3e957-5c13-4b59-bae4-11d89348c07e",
