@@ -209,6 +209,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261213 GAMES r51 GAMES-29+ Hidden Word practice; gusta-create-task GAMES -> T413 T414 (9 decided)
 - 261213 slots13: owner-approved slot UX rework, T405-T412 started
 - 261213 gusta-update-ssot GAMES start (Hidden Word practice before envelopes)
 - 261212 31개 게임 확인, 13개 게임의 주요 물체 그림 적용, 모바일과 키보드 보완. 독립 승인 12건, 운영 362782c6, 전체 1588 통과 20 건너뜀 및 Chromium 39건 WebKit 39건 통과. 보고서 spec/reports/261212-walltone.md.
@@ -228,4 +229,3 @@
 - 261212 gusta-create-task review/first-drag-261212 start. Chromium first-press trace confirmed. Investigate reduced-motion width and flex transitions, preserve full drag and privacy checks.
 - 261212 249ecb0d passed the batch and deployed. Chromium CI 48969273735 failed tests/e2e/games/card-program.spec.ts:48, a first private drag. /root/trace and /root/cards assigned read-only follow-up. Keep the live workflow and test coverage.
 - 261212 The picture-props F9 choice is no longer needed. T397 uses visible action and board fields with a neutral stone texture on ambiguous results. HIT, STAY already uses the public per-card model for masked or shown cards. No Korean label parsing or protocol change.
-- 261212 T397 af68edb7 reviewed by /root/artreview 15166dc0, integrated 4709c4c2. All 6 tasks reviewed. Final fixed fixture and visual sweep started.
