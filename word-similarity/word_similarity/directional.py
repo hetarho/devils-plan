@@ -1,10 +1,7 @@
-"""Score how strongly a hint evokes a target, from a coefficient profile.
+"""Read five channels that depend on the direction of a pair: the hint is the cue and the target the response.
 
-A profile (`profile.json`) is data: weights, transform tables and one non-decreasing curve. A target's column holds
-the base similarity of the nine meaning signals plus five directional channels, read with the hint as the cue and
-the target as the response, and then the curve. Every pair goes through the same path, so there is no rule for a
-single word. Nothing here calls a model per hint: the channels come from prepared sentence postings, dictionary and
-link graphs and a masked-word table.
+Nothing here calls a model per hint. The channels come from prepared sentence postings, dictionary and link graphs
+and a masked-word table; the model is needed only for a target that the table lacks.
 """
 
 import json
@@ -15,11 +12,7 @@ import zlib
 import numpy as np
 from scipy import sparse
 
-from .closest_sense import DEPTHS, combine, scaled
-from .sources import sha256
-
-# The profile that ships with the library. Any other file of the same form works.
-PROFILE = Path(__file__).resolve().parents[1] / "profile.json"
+CHANNELS = ("in-cond0.5k5", "in-walk2", "in-wikilinks", "in-linkwalk", "cloze-0.5")
 GRAPHS = ("basic", "standard", "wiktionary", "wikilinks")
 CLOZE_TEMPLATE = ("", "라는 단어에서 연상되는 단어는", "이다.")
 NEUTRAL_CUE = "어떤"
@@ -28,84 +21,27 @@ NEUTRAL_SHARE = 0.5
 UNSCORED = -25.0
 
 
-# --- the profile and its curve ----------------------------------------------------------------
-
-
-def load_model(path=PROFILE):
-    model = json.loads(Path(path).read_text(encoding="utf-8"))
-    weights = [*model["base_weights"], *model["channel_weights"].values()]
-    if not np.isclose(sum(weights), 1) or min([*weights, *model["steps"]]) < -1e-7:
-        raise ValueError("directional model needs non-negative weights that total one and a non-decreasing curve")
-    if model["curve"] != "interpolated-display" or model["frequency_gain"] != 0:
-        raise ValueError("unsupported curve")
-    bounds = np.asarray(model["display_boundaries"])
-    if len(bounds) + 1 != len(model["display_levels"]) or np.any(np.diff(bounds) < 0):
-        raise ValueError("display levels do not match their boundaries")
-    if np.any(np.diff(model["display_levels"]) < 0):
-        raise ValueError("display levels must not decrease")
-    return model
-
-
-def verify_inputs(model, inputs, cloze_cache=None):
-    """Reject a changed graph or masked-word table before any column is scored."""
-    pins = model["inputs"]
-    wanted = [(Path(inputs) / "graphs" / f"{name}.npz", digest) for name, digest in pins["graphs"].items()]
-    if cloze_cache:
-        wanted += [(Path(cloze_cache) / name, digest) for name, digest in pins["cloze"].items()]
-    for path, digest in wanted:
-        if not path.is_file() or sha256(path) != digest:
-            raise SystemExit(f"입력 지문 불일치: {path.name}")
-
-
-def encode(model, similarity):
-    """Half-point bytes (0..199) for a similarity array: the fitted curve and the display levels, mixed by
-    `broadcast_fraction` (25:75 in the shipped profile) and rounded to the half point."""
-    points = np.r_[0, np.cumsum(model["steps"])]
-    curve = np.floor(2 * np.interp(similarity, model["knots"], points) + 0.5).clip(0, 199).astype(np.uint8)
-    levels = (2 * np.asarray(model["display_levels"])).astype(np.uint8)
-    low = levels[np.searchsorted(np.asarray(model["display_boundaries"]),
-                                 np.asarray(similarity, dtype=np.float32), side="right")]
-    mix = model["broadcast_fraction"]
-    return np.floor((1 - mix) * low + mix * curve + 0.5).astype(np.uint8)
-
-
-def similarity(model, base, channels):
-    """Base similarity of the nine signals plus the weighted directional channels."""
-    sim = np.array(base, copy=True)
-    for name, weight in model["channel_weights"].items():
-        sim += weight * np.interp(channels[name], model["channel_tables"][name], DEPTHS).astype(np.float32)
-    return sim
-
-
-def base_similarity(model, evidence):
-    """The nine base signals of one target's evidence, combined with the profile's tables and weights."""
-    return combine(*scaled(evidence, np.array(model["base_tables"])), np.asarray(model["base_weights"]))
-
-
-def column(model, base, channels, index):
-    """One target's column: bytes for every hint, and the similarity with the target itself at -inf, for ranking
-    the nearest hints."""
-    sim = similarity(model, base, channels)
-    encoded = encode(model, sim)
-    sim[index] = -np.inf
-    return encoded, sim
-
-
-# --- channels -------------------------------------------------------------------------------
+# --- sentences, dictionary links and Wikipedia links ------------------------------------------
 
 
 class Postings:
-    """Sentence membership of every word: a sorted array of sentence IDs per word."""
+    """Which sentences hold which words, readable from both sides.
+
+    `sentences[starts[w]:starts[w + 1]]` lists the sentences of word w, and `words[first[s]:first[s + 1]]` the words
+    of sentence s. The second list is the first one turned around."""
 
     def __init__(self, pieces):
-        self.pieces = [np.asarray(p, np.int64) for p in pieces]
-        counts = np.array([len(p) for p in self.pieces], np.int64)
+        counts = np.array([len(piece) for piece in pieces], np.int64)
         self.counts = counts.astype(np.float32)
-        self.offsets = np.r_[0, np.cumsum(counts)]
-        self.flat = np.concatenate(self.pieces).astype(np.int32)
-        self.sentences = int(self.flat.max()) + 1
+        self.starts = np.r_[0, np.cumsum(counts)]
+        self.sentences = np.concatenate([np.asarray(piece, np.int32) for piece in pieces])
+        # SciPy turns the list around in one pass. It needs a value per membership, so those take one byte each.
+        shape = len(counts), int(self.sentences.max(initial=-1)) + 1
+        members = np.ones(len(self.sentences), np.int8)
+        by_sentence = sparse.csr_matrix((members, self.sentences, self.starts), shape=shape).tocsc()
+        self.words, self.first = by_sentence.indices, by_sentence.indptr
         # The study's total counts the sentences that hold a supported noun.
-        self.total = int(len(np.unique(self.flat)))
+        self.total = int(np.count_nonzero(np.diff(self.first)))
 
     @classmethod
     def read(cls, inputs, size):
@@ -115,19 +51,21 @@ class Postings:
             path = Path(inputs) / f"evidence-{shard}.sqlite"
             with sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True) as db:
                 for ident, count, blob in db.execute("SELECT id,sentence_count,delta_docids_z FROM words"):
-                    docs = np.cumsum(np.frombuffer(zlib.decompress(blob), "<u4"), dtype=np.int64) if blob else np.zeros(0, np.int64)
+                    steps = np.frombuffer(zlib.decompress(blob) if blob else b"", "<u4")
+                    docs = np.cumsum(steps, dtype=np.int32)
                     if len(docs) != count:
                         raise ValueError(f"evidence shard {shard}: word {ident} lists {len(docs)} of {count} sentences")
                     pieces[ident] = docs
         return cls(pieces)
 
     def shared(self, index):
-        """For every word, the number of sentences it shares with word `index`."""
-        mask = np.zeros(self.sentences, bool)
-        mask[self.pieces[index]] = True
-        running = np.zeros(len(self.flat) + 1, np.int32)
-        np.cumsum(mask[self.flat], out=running[1:])
-        return running[self.offsets[1:]] - running[self.offsets[:-1]]
+        """For every word, the number of sentences it shares with word `index`. Reads that word's sentences only."""
+        own = self.sentences[self.starts[index]:self.starts[index + 1]]
+        first = self.first[own]
+        sizes = self.first[own + 1] - first
+        # The places of all words of those sentences: each sentence's first place, then 0, 1, 2… after it.
+        after = np.arange(sizes.sum()) - np.repeat(np.cumsum(sizes) - sizes, sizes)
+        return np.bincount(self.words[np.repeat(first, sizes) + after], minlength=len(self.counts))
 
     def condition(self, index, alpha=0.5, shrink=5.0):
         """For every hint: n / (sentences of the hint + 2) × (sentence rate of the target)^-alpha ×
@@ -273,5 +211,5 @@ class ClozeSource:
         if self.cache and target in self.cache.names:
             return self.cache.row(target)
         if self.model is None:
-            raise SystemExit(f"빈칸 예측 표에 {target}이(가) 없습니다. KLUE 모델 폴더를 지정하세요")
+            raise LookupError(f"빈칸 예측 표에 {target}이(가) 없습니다. KLUE 모델 폴더를 지정하세요")
         return self.model.row(target)

@@ -1,0 +1,129 @@
+"""Score word pairs, columns and tables. This is the part of the library that other programs call."""
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+from .articles import ArticleAssociations, article_terms
+from .closest_sense import DEPTHS, Evidence, SignalEvidence, combine, scaled
+from .directional import Channels
+from .glosses import GlossNeighbors, encode_glosses
+from .signals import AssociationSignals, count_sentences, read_dictionary
+
+
+@dataclass
+class Sources:
+    """Everything a score is computed from. Its vocabulary holds every hint and target that can be scored."""
+
+    signals: AssociationSignals
+    articles: ArticleAssociations
+    glosses: GlossNeighbors
+    definitions: dict
+    categories: dict
+    compounds: dict
+    channels: Channels | None = None
+    evidence: SignalEvidence = field(init=False)
+
+    def __post_init__(self):
+        self.evidence = SignalEvidence(self.signals, self.articles, self.glosses, self.definitions)
+
+    @property
+    def words(self):
+        """The vocabulary in order: row k of every column belongs to words[k]."""
+        return self.signals.words
+
+    @property
+    def targets(self):
+        """The words whose sentences were counted, so that they can be scored as a target."""
+        return list(self.signals.pairs)
+
+
+def read_sources(vectors, compounds, targets, dictionary, corpus, gloss_model, gloss_tokenizer, channels=None):
+    """Read the dictionary and the Wikipedia text for a vocabulary (`vocabulary.read_vocabulary`).
+
+    Only words in `targets` can be scored as a target, because sentences are counted for them alone. Any word of the
+    vocabulary can be a hint. This pass over the text takes minutes."""
+    counted = count_sentences(corpus, vectors, targets)
+    definitions, relations, categories = read_dictionary(dictionary, vectors)
+    signals = AssociationSignals(vectors, definitions, relations, compounds, counted)
+    articles = ArticleAssociations(article_terms(corpus, signals.words), signals, definitions)
+    glosses = GlossNeighbors(definitions, signals.indices, encode_glosses(definitions, gloss_model, gloss_tokenizer))
+    return Sources(signals, articles, glosses, definitions, categories, compounds, channels)
+
+
+def encode(profile, similarity):
+    """Half-point bytes (0..199) for a similarity array: the fitted curve and the display levels, mixed by
+    `broadcast_fraction` (25:75 in the shipped profile) and rounded to the half point."""
+    points = np.r_[0, np.cumsum(profile["steps"])]
+    curve = np.floor(2 * np.interp(similarity, profile["knots"], points) + 0.5).clip(0, 199).astype(np.uint8)
+    levels = (2 * np.asarray(profile["display_levels"])).astype(np.uint8)
+    low = levels[np.searchsorted(np.asarray(profile["display_boundaries"]),
+                                 np.asarray(similarity, dtype=np.float32), side="right")]
+    mix = profile["broadcast_fraction"]
+    return np.floor((1 - mix) * low + mix * curve + 0.5).astype(np.uint8)
+
+
+def total_similarity(profile, evidence, channels):
+    """The nine signals through their tables and weights, plus the weighted directional channels."""
+    tables, weights = np.array(profile["base_tables"]), np.asarray(profile["base_weights"])
+    similarity = np.array(combine(*scaled(evidence, tables), weights), copy=True)
+    for name, weight in profile["channel_weights"].items():
+        similarity += weight * np.interp(channels[name], profile["channel_tables"][name], DEPTHS).astype(np.float32)
+    return similarity
+
+
+@dataclass
+class Column:
+    """One target against every hint, in vocabulary order. The target's own row gets no special value."""
+
+    target: str
+    scores: np.ndarray  # half-point bytes: 187 is 93.5%
+    similarity: np.ndarray  # before the curve; ranks hints more finely than the scores
+    evidence: Evidence  # the nine signals behind it
+
+
+class Scorer:
+    """Scores with one profile (`load_profile`) over one set of sources."""
+
+    def __init__(self, profile, sources):
+        if sources.channels is None:
+            raise ValueError("the sources have no directional channels; set sources.channels first")
+        self.profile = profile
+        self.sources = sources
+        self.recent = None
+
+    def row(self, word):
+        """The word's place in every column."""
+        try:
+            return self.sources.signals.indices[word]
+        except KeyError:
+            raise LookupError(f"{word} is not among the {len(self.sources.words)} words of the vocabulary") from None
+
+    def column(self, target):
+        index = self.row(target)
+        evidence = self.sources.evidence.for_target(target)
+        similarity = total_similarity(self.profile, evidence, self.sources.channels.rows(target, index))
+        return Column(target, encode(self.profile, similarity), similarity, evidence)
+
+    def score(self, hint, target):
+        """The percentage of one pair. It needs the target's whole column, which is kept until another target is
+        asked for, so ask for the pairs of one target together."""
+        row = self.row(hint)
+        if self.recent is None or self.recent.target != target:
+            self.recent = self.column(target)
+        return float(self.recent.scores[row]) / 2
+
+
+def export_table(scorer, targets, out):
+    """Write the folder `out` with `scores.npy`, one row per vocabulary word and one column per target in half-point
+    bytes, and `table.json`, which names the rows (`words`) and the columns (`targets`)."""
+    scores = np.empty((len(scorer.sources.words), len(targets)), np.uint8)
+    for number, target in enumerate(targets):
+        scores[:, number] = scorer.column(target).scores
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    np.save(out / "scores.npy", scores)
+    names = {"words": scorer.sources.words, "targets": list(targets)}
+    (out / "table.json").write_text(json.dumps(names, ensure_ascii=False), encoding="utf-8")

@@ -1,40 +1,38 @@
-"""The profile's curve, the direction of the channels and the masked-word reader, on small made-up numbers."""
+"""The sentence index, the direction of the channels and the masked-word reader, on small made-up numbers."""
 
 import unittest
 
 import numpy as np
 
-from word_similarity.directional import (NEUTRAL_SHARE, UNSCORED, KlueCloze, Postings, cloze_value, encode,
-                                         load_model, similarity)
+from word_similarity.directional import NEUTRAL_SHARE, UNSCORED, KlueCloze, Postings, cloze_value
 
 
-class Curve(unittest.TestCase):
-    def setUp(self):
-        self.model = load_model()
-        # No evidence: no sentences, no links, and a response the template cannot score.
-        self.nothing = {name: np.full(8, UNSCORED if name.startswith("cloze") else 0, np.float32)
-                        for name in self.model["channel_weights"]}
-        self.base = np.linspace(0, 0.6, 8)
+def scan_shared(pieces, index):
+    """The method the sentence index replaced: mark the word's sentences, then walk the whole list of every word."""
+    marked = set(pieces[index])
+    return [sum(sentence in marked for sentence in piece) for piece in pieces]
 
-    def test_scores_rise_with_the_similarity_and_with_evidence(self):
-        plain = encode(self.model, similarity(self.model, self.base, self.nothing))
-        self.assertTrue(np.all(np.diff(plain.astype(int)) >= 0))
-        shared = dict(self.nothing, **{"in-cond0.5k5": np.full(8, 0.5, np.float32)})
-        boosted = encode(self.model, similarity(self.model, self.base, shared))
-        self.assertTrue(np.all(boosted >= plain) and np.any(boosted > plain))
 
-    def test_no_evidence_scores_the_floor(self):
-        self.assertLessEqual(encode(self.model, similarity(self.model, np.zeros(8), self.nothing)).max(), 2)
+class SentenceIndex(unittest.TestCase):
+    def test_counts_equal_a_scan_of_every_list(self):
+        for seed in range(20):
+            random = np.random.default_rng(seed)
+            words, sentences = random.integers(2, 60), random.integers(5, 400)
+            pieces = [np.flatnonzero(random.random(sentences) < random.random() ** 3) for _ in range(words)]
+            without, last = random.choice(words, 2, replace=False)
+            pieces[without] = pieces[without][:0]  # a word that no sentence holds
+            pieces[last] = np.union1d(pieces[last], [sentences - 1])  # the last sentence of the corpus
+            postings = Postings(pieces)
+            self.assertEqual(postings.total, len(set().union(*map(set, pieces))))
+            for index in range(words):
+                self.assertEqual(postings.shared(index).tolist(), scan_shared(pieces, index), (seed, index))
+            self.assertFalse(postings.shared(without).any())
+            self.assertGreater(postings.shared(last)[last], 0)
 
-    def test_the_whole_curve_never_falls_and_stays_below_100(self):
-        sweep = encode(self.model, np.linspace(-0.2, 3, 4001)).astype(int)
-        self.assertLessEqual(sweep.max(), 199)
-        self.assertTrue(np.all(np.diff(sweep) >= 0))
-
-    def test_half_points_round_up(self):
-        # 75% of the display level 190 plus 25% of the curve: x.5 half points round up, below x.5 down.
-        ties = dict(steps=[100], knots=[0, 1], display_boundaries=[0.5], display_levels=[0.0, 95.0], broadcast_fraction=0.25)
-        self.assertEqual(list(encode(ties, np.array([0.9, 0.92, 0.88, 0.89]))), [188, 189, 187, 187])
+    def test_the_last_sentence_counts_for_the_last_word_too(self):
+        postings = Postings([[0, 7], [], [3], [7]])
+        self.assertEqual(postings.shared(3).tolist(), [1, 0, 0, 1])
+        self.assertEqual(postings.shared(1).tolist(), [0, 0, 0, 0])
 
 
 class Direction(unittest.TestCase):

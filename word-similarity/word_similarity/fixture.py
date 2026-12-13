@@ -1,9 +1,10 @@
 """A made-up language of 384 words, small enough to score in a second and free of any download.
 
-`MadeUpSources(folder)` writes the language's source files to a folder in the formats the library reads: nouns,
-vectors, a dictionary, articles, sentence postings, link graphs and a masked-word table. It then reads them back as
-a real build does. The words mean nothing and their scores say nothing about Korean. They show how the library is
-used, and whether a code change moved a score.
+`made_up_sources(folder)` writes the language's source files to a folder in the formats the library reads: nouns,
+vectors, a dictionary, sentence postings, link graphs and a masked-word table. It then reads them back as a real
+build does. Only the two build-only packages are stood in for: the article texts and the sentence encoder's vectors
+are handed over directly. The words mean nothing and their scores say nothing about Korean. They show how the
+library is used, and whether a code change moved a score.
 """
 
 import csv
@@ -19,12 +20,10 @@ from zipfile import ZipFile
 import numpy as np
 from scipy import sparse
 
-from .articles import ArticleAssociations, article_terms
-from .closest_sense import SignalEvidence
+from . import scorer
 from .directional import GRAPHS, Channels, ClozeSource
-from .glosses import GlossNeighbors
-from .signals import DIRECT_RELATIONS, AssociationSignals, count_sentences, read_dictionary
-from .vocabulary import add_compound_vectors, read_nouns, read_vectors
+from .signals import DIRECT_RELATIONS
+from .vocabulary import read_vocabulary
 
 # With this seed no similarity lies within 3e-7 of a rounding boundary of the shipped profile, so another NumPy or
 # processor gives equal bytes.
@@ -76,7 +75,7 @@ class Language:
             for number, word in enumerate(self.compounds):
                 parts = f"{word[:2]}/NNG/*+{word[2:]}/NNG/*"
                 table.writerow([word, 0, 0, 0, "NNP" if number % 2 else "NNG", "*", "F", word, "Compound", "*", "*", parts])
-        return [str(path)]
+        return [path]
 
     def vectors(self):
         """fastText text format. The last plain words have no line of their own, so they take the vectors of their
@@ -89,7 +88,7 @@ class Language:
             for number, word in enumerate(named):
                 vector = centres[number % TOPICS] + self.random.uniform(0.3, 1.6) * self.random.standard_normal(24)
                 out.write(word + " " + " ".join(f"{value:.5f}" for value in vector) + "\n")
-        return str(path)
+        return path
 
     def dictionary(self):
         """Every other word has one to three senses with a definition, a category and typed relations."""
@@ -186,24 +185,18 @@ def fake_parquet(texts):
     return mock.patch.dict(sys.modules, {"pyarrow": pyarrow, "pyarrow.parquet": parquet})
 
 
-class MadeUpSources:
-    """Everything the scorer needs, read from the made-up files in the order a real build reads its files."""
-
-    def __init__(self, folder):
-        language = Language(folder)
-        nouns, self.compounds = read_nouns(language.nouns())
-        vectors = read_vectors(language.vectors(), nouns)
-        add_compound_vectors(vectors, nouns, self.compounds)
-        # Targets with a dictionary entry, without one, and compounds.
-        self.targets = [*language.words[:TARGETS - 6], *language.compounds[:6]]
-        with fake_parquet(language.articles()):
-            corpus = count_sentences(["wiki"], vectors, set(self.targets))
-            self.definitions, relations, self.categories = read_dictionary(language.dictionary(), vectors)
-            self.signals = AssociationSignals(vectors, self.definitions, relations, self.compounds, corpus)
-            pages = article_terms(["wiki"], self.signals.words)
-        self.articles = ArticleAssociations(pages, self.signals, self.definitions)
-        self.glosses = GlossNeighbors(self.definitions, self.signals.indices, language.gloss_vectors(self.definitions))
-        self.evidence = SignalEvidence(self.signals, self.articles, self.glosses, self.definitions)
-        prepared = language.prepared(self.signals.words)
-        cloze = ClozeSource(language.cloze(self.signals.words, self.targets))
-        self.channels = Channels(prepared, len(self.signals.words), cloze)
+def made_up_sources(folder):
+    """Write the made-up files to `folder` and read them in the order a real build reads its files. The folder has
+    to stay while the sources are in use, because the masked-word table is read from it on demand."""
+    language = Language(folder)
+    noun_files, vector_file = language.nouns(), language.vectors()
+    vectors, compounds = read_vocabulary(vector_file, noun_files)
+    # Targets with a dictionary entry, without one, and compounds.
+    targets = [*language.words[:TARGETS - 6], *language.compounds[:6]]
+    texts, dictionary = language.articles(), language.dictionary()
+    encode_glosses = lambda definitions, *_: language.gloss_vectors(definitions)
+    with fake_parquet(texts), mock.patch.object(scorer, "encode_glosses", encode_glosses):
+        sources = scorer.read_sources(vectors, compounds, targets, dictionary, ["articles"], None, None)
+    prepared = language.prepared(sources.words)
+    sources.channels = Channels(prepared, len(sources.words), ClozeSource(language.cloze(sources.words, targets)))
+    return sources

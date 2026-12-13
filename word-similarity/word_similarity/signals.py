@@ -206,6 +206,8 @@ class AssociationSignals:
                 self.compounds_of[self.indices[head]].append(self.indices[word])
 
     def for_target(self, target):
+        if target not in self.pairs:
+            raise LookupError(f"{target} was not among the targets whose sentences were counted")
         index = self.indices[target]
         size = len(self.words)
         cosine = self.vectors @ self.vectors[index]

@@ -15,13 +15,10 @@ import library  # noqa: F401  (finds word_similarity)
 from bot_clues import BotClues
 from calibration import (BASELINE_CURVE, BENCHMARK, R33_FIGURES, half_point_scores, read_benchmark, read_examples,
                          read_orderings, transitions)
-from word_similarity import directional, sources
-from word_similarity.articles import ArticleAssociations, article_terms
-from word_similarity.closest_sense import SIGNALS, SignalEvidence
+from word_similarity import PROFILE, Channels, ClozeSource, Scorer, load_profile, read_sources, read_vocabulary
+from word_similarity import profile as profiles, sources as source_files
+from word_similarity.closest_sense import SIGNALS
 from word_similarity.fitting import collect_samples, fit_with_holdout, global_scale
-from word_similarity.glosses import GlossNeighbors, encode_glosses
-from word_similarity.signals import AssociationSignals, count_sentences, read_dictionary
-from word_similarity.vocabulary import add_compound_vectors, read_nouns, read_vectors
 
 
 DATA_DIR = Path(__file__).parent
@@ -196,11 +193,17 @@ def score_answers(model, evidence, bot_clues, reviewed):
     return signals.words, answers, scores
 
 
-def build_broadcast_lookup(signals, articles, glosses, definitions, categories, compounds, examples, checks):
-    evidence = SignalEvidence(signals, articles, glosses, definitions)
-    bot_clues = BotClues(signals, articles, glosses, definitions, categories, compounds, ANSWER_GROUPS)
-    if len(set(ANSWERS)) != len(ANSWERS) or not set(ANSWERS).issubset(signals.indices):
+def presenters(sources):
+    """The presenters' hint ranking, once the answers are known to be unique words of the vocabulary."""
+    if len(set(ANSWERS)) != len(ANSWERS) or not set(ANSWERS).issubset(sources.signals.indices):
         raise ValueError("Envelope answers must be unique supported nouns")
+    return BotClues(sources.signals, sources.articles, sources.glosses, sources.definitions, sources.categories,
+                    sources.compounds, ANSWER_GROUPS)
+
+
+def build_broadcast_lookup(sources, examples, checks):
+    evidence = sources.evidence
+    bot_clues = presenters(sources)
     model = fit_similarity(evidence, examples)
     orderings, ordering_total, benchmark, benchmark_total = checks
     check_orderings(model, evidence, orderings, ordering_total)
@@ -209,7 +212,7 @@ def build_broadcast_lookup(signals, articles, glosses, definitions, categories, 
         check_benchmark(model, evidence, benchmark, benchmark_total)
     else:
         print("WS-353 Korean: no benchmark file given (--benchmark)")
-    return score_answers(model, evidence, bot_clues, read_reviewed_clues(signals.indices))
+    return score_answers(model, evidence, bot_clues, read_reviewed_clues(sources.signals.indices))
 
 
 def verify_cloze_cache(model, inputs, cache, words):
@@ -220,10 +223,10 @@ def verify_cloze_cache(model, inputs, cache, words):
         if not manifest_path.is_file():
             raise SystemExit("입력 지문 불일치: expanded cloze cache has no assembly manifest")
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        expected_answers = sources.sha256(DATA_DIR / "answers.txt")
+        expected_answers = source_files.sha256(DATA_DIR / "answers.txt")
         if (manifest.get("format") != "hidden-word-cloze-cache" or manifest.get("version") != 1
                 or manifest.get("answers") != expected_answers
-                or manifest.get("association") != sources.sha256(DATA_DIR / "association.json.gz")
+                or manifest.get("association") != source_files.sha256(DATA_DIR / "association.json.gz")
                 or manifest.get("model") != model["inputs"]["model"]
                 or manifest.get("graphs") != model["inputs"]["graphs"]
                 or manifest.get("study") != model["inputs"]["cloze"]):
@@ -232,12 +235,12 @@ def verify_cloze_cache(model, inputs, cache, words):
         if ([part.get("part") for part in partitions] != [f"{index}/13" for index in range(13)]
                 or any(len(part.get("sha256", "")) != 64 for part in partitions)):
             raise SystemExit("입력 지문 불일치: expanded cloze cache does not name all 13 partitions")
-        directional.verify_inputs(model, inputs, None)
+        profiles.verify_inputs(model, inputs, None)
         expected_names = json.loads((cache / "cloze-answers.json").read_text(encoding="utf-8"))
         files = manifest.get("files", {})
         for name in ("cloze-answers.json", "cloze-lp.npy", "cloze-neutral.npy"):
             path = cache / name
-            if not path.is_file() or files.get(name) != sources.sha256(path):
+            if not path.is_file() or files.get(name) != source_files.sha256(path):
                 raise SystemExit(f"입력 지문 불일치: expanded cloze cache {name} differs from its manifest")
         if expected_names != ANSWERS:
             raise SystemExit("입력 지문 불일치: expanded cloze answer order differs from answers.txt")
@@ -246,80 +249,72 @@ def verify_cloze_cache(model, inputs, cache, words):
         if table.shape != (len(ANSWERS), len(words)) or neutral.shape != (len(ANSWERS),):
             raise SystemExit("입력 지문 불일치: expanded cloze cache has the wrong shape")
         return
-    directional.verify_inputs(model, inputs, cache)
+    profiles.verify_inputs(model, inputs, cache)
 
 
-def build_columns(model, answers, indices, evidence_for, channels_for, bot_hints, nearest_count, progress=None,
-                  keep=None):
+def build_columns(scorer, answers, bot_hints, nearest_count, progress=None, keep=None):
     """Score every secret through the one path, whether it came from the original pool or was added.
 
-    `evidence_for(answer)` gives the nine base signals' evidence and `channels_for(answer, index)` the
-    five directional rows. `bot_hints(answer, encoded, evidence)` ranks the computer presenters' hints
-    from the finished scores. `keep(column, similarity)`, when given, receives each column's similarity before
-    encoding (the answer's own row at -inf), so a later change of the display scale can be measured without
-    scoring again. Returns the per-answer lookup and the hints × answers byte matrix."""
-    matrix = np.empty((len(indices), len(answers)), np.uint8)
+    The library gives each column's scores; the game sets the exact answer to 100% and picks the closest hints.
+    `bot_hints(column)` ranks the computer presenters' hints from the finished scores. `keep(number, similarity)`,
+    when given, receives each column's similarity before encoding (the answer's own row at -inf), so a later change
+    of the display scale can be measured without scoring again. Returns the per-answer lookup and the hints ×
+    answers byte matrix."""
+    matrix = np.empty((len(scorer.sources.words), len(answers)), np.uint8)
     lookup = {}
-    for column_number, answer in enumerate(answers):
-        index = indices[answer]
-        evidence = evidence_for(answer)
-        base = directional.base_similarity(model, evidence)
-        encoded, sim = directional.column(model, base, channels_for(answer, index), index)
+    for number, answer in enumerate(answers):
+        index, column = scorer.row(answer), scorer.column(answer)
+        column.similarity[index] = -np.inf
         if keep:
-            keep(column_number, sim)
-        near = np.argsort(-sim, kind="stable")[:nearest_count]
-        hints = bot_hints(answer, encoded, evidence)
-        if np.any(np.diff(sim[near]) > 0) or index in near or index in hints:
+            keep(number, column.similarity)
+        near = np.argsort(-column.similarity, kind="stable")[:nearest_count]
+        hints = bot_hints(column)
+        if np.any(np.diff(column.similarity[near]) > 0) or index in near or index in hints:
             raise ValueError(f"{answer}: nearest or presenter hints include the answer or are out of order")
-        encoded[index] = 200
         lookup[answer] = {"nearest": near.tolist(), "botHints": hints}
-        matrix[:, column_number] = encoded
-        if progress and column_number % 50 == 49:
-            progress(column_number + 1, len(answers))
+        matrix[:, number] = column.scores
+        matrix[index, number] = 200
+        if progress and number % 50 == 49:
+            progress(number + 1, len(answers))
     return lookup, matrix
 
 
-def build_directional_lookup(signals, articles, glosses, definitions, categories, compounds, args):
-    """Directional scores: the frozen profile, the five channels and the presenters' hints, one path per secret."""
-    evidence = SignalEvidence(signals, articles, glosses, definitions)
-    bot_clues = BotClues(signals, articles, glosses, definitions, categories, compounds, ANSWER_GROUPS)
-    if len(set(ANSWERS)) != len(ANSWERS) or not set(ANSWERS).issubset(signals.indices):
-        raise ValueError("Envelope answers must be unique supported nouns")
-    model = directional.load_model()
-    spec = sources.manifest()
-    if (DATA_DIR / "source-versions.json").read_bytes() != sources.MANIFEST.read_bytes():
+def build_directional_lookup(sources, args):
+    """Directional scores: the shipped profile, the five channels and the presenters' hints, one path per secret."""
+    bot_clues = presenters(sources)
+    words, profile, spec = sources.words, load_profile(PROFILE), source_files.manifest()
+    if (DATA_DIR / "source-versions.json").read_bytes() != source_files.MANIFEST.read_bytes():
         raise SystemExit("source-versions.json ships with the tables and must equal the library's: copy it before a build")
-    sources.verify_inputs(args.directional, spec)
-    if signals.words != sources.vocabulary(DATA_DIR / "association.json.gz", spec):
+    source_files.verify_inputs(args.directional, spec)
+    if words != source_files.vocabulary(DATA_DIR / "association.json.gz", spec):
         raise SystemExit("the directional graphs and evidence follow the reference vocabulary, which this build does not match")
-    verify_cloze_cache(model, args.directional, args.cloze_cache, signals.words)
-    channels = directional.Channels(args.directional, len(signals.words), directional.ClozeSource(
-        args.cloze_cache, args.cloze_model, signals.words))
-    reviewed = read_reviewed_clues(signals.indices)
-    _, nearest = rank_lookup(len(signals.words) - 1)
+    verify_cloze_cache(profile, args.directional, args.cloze_cache, words)
+    sources.channels = Channels(args.directional, len(words), ClozeSource(args.cloze_cache, args.cloze_model, words))
+    reviewed = read_reviewed_clues(sources.signals.indices)
+    _, nearest = rank_lookup(len(words) - 1)
     kept = None
     if args.similarity_out:
         kept = np.lib.format.open_memmap(args.similarity_out, mode="w+", dtype=np.float32,
-                                         shape=(len(signals.words), len(ANSWERS)))
+                                         shape=(len(words), len(ANSWERS)))
     answers, scores = build_columns(
-        model, ANSWERS, signals.indices, evidence.for_target, channels.rows,
-        lambda answer, encoded, own: bot_clues.for_answer(answer, encoded, own, reviewed.get(answer, [])),
+        Scorer(profile, sources), ANSWERS,
+        lambda column: bot_clues.for_answer(column.target, column.scores, column.evidence, reviewed.get(column.target, [])),
         len(nearest), progress=lambda done, total: print(f"Scored {done} of {total} answers", flush=True),
-        keep=None if kept is None else lambda column, sim: kept.__setitem__((slice(None), column), sim))
+        keep=None if kept is None else lambda number, similarity: kept.__setitem__((slice(None), number), similarity))
     if kept is not None:
         kept.flush()
     close = np.count_nonzero(scores >= 190, axis=0) - 1
     print(f"Hints at 95% or more per answer: least {close.min()}, median {int(np.median(close))}, "
           f"most {close.max()}, answers with none {int(np.sum(close == 0))}")
-    return signals.words, answers, scores
+    return words, answers, scores
 
 
 def merge_study_columns(words, answers, scores, study_scores_path, study_association_path):
     """Restore the 500 original score columns from the pinned study table by answer name."""
-    pins = directional.load_model()["inputs"]["referenceMatrix"]
+    pins = load_profile(PROFILE)["inputs"]["referenceMatrix"]
     paths = {"scores.bin": Path(study_scores_path), "association.json.gz": Path(study_association_path)}
     for name, path in paths.items():
-        if sources.sha256(path) != pins[name]:
+        if source_files.sha256(path) != pins[name]:
             raise SystemExit(f"입력 지문 불일치: pinned study {name}")
     with gzip.open(paths["association.json.gz"], "rt", encoding="utf-8") as stream:
         study = json.load(stream)
@@ -363,7 +358,7 @@ def cloze_partition(argv):
     rows.mkdir(parents=True, exist_ok=True)
     with gzip.open(DATA_DIR / "association.json.gz", "rt", encoding="utf-8") as stream:
         words = json.load(stream)["words"]
-    source = directional.ClozeSource(None, args.model, words)
+    source = ClozeSource(None, args.model, words)
     for index in range(args.first + k, len(ANSWERS), n):
         target = rows / f"{index:04d}.npy"
         if target.exists():
@@ -385,11 +380,11 @@ def cloze_assemble(argv):
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
     study = Path(args.study)
-    model = directional.load_model()
+    model = load_profile(PROFILE)
     study_pins = model["inputs"]["cloze"]
     for name, digest in study_pins.items():
         path = study / name
-        if not path.is_file() or sources.sha256(path) != digest:
+        if not path.is_file() or source_files.sha256(path) != digest:
             raise SystemExit(f"입력 지문 불일치: study {name}")
     source_answers = json.loads((study / "cloze-answers.json").read_text(encoding="utf-8"))
     names = {word: index for index, word in enumerate(source_answers)}
@@ -428,13 +423,13 @@ def cloze_assemble(argv):
         path = Path(args.rows) / f"partition-{part}-13.manifest.json"
         if not path.is_file():
             raise SystemExit(f"cloze partition {part}/13 has no checksum manifest")
-        partition_manifests.append({"part": f"{part}/13", "sha256": sources.sha256(path)})
-    output_files = {name: sources.sha256(out / name)
+        partition_manifests.append({"part": f"{part}/13", "sha256": source_files.sha256(path)})
+    output_files = {name: source_files.sha256(out / name)
                     for name in ("cloze-answers.json", "cloze-lp.npy", "cloze-neutral.npy")}
     manifest = {
         "format": "hidden-word-cloze-cache", "version": 1,
-        "answers": sources.sha256(DATA_DIR / "answers.txt"),
-        "association": sources.sha256(DATA_DIR / "association.json.gz"),
+        "answers": source_files.sha256(DATA_DIR / "answers.txt"),
+        "association": source_files.sha256(DATA_DIR / "association.json.gz"),
         "model": model["inputs"]["model"], "graphs": model["inputs"]["graphs"],
         "study": study_pins, "partitions": partition_manifests, "files": output_files,
     }
@@ -469,9 +464,7 @@ def main(argv=None):
         parser.error("--dictionary, --corpus, --gloss-model and --gloss-tokenizer go together")
     if bool(args.study_scores) != bool(args.study_association):
         parser.error("--study-scores and --study-association go together")
-    nouns, compounds = read_nouns(args.nouns)
-    vectors = read_vectors(args.vectors, nouns)
-    add_compound_vectors(vectors, nouns, compounds)
+    vectors, compounds = read_vocabulary(args.vectors, args.nouns)
     if not args.dictionary:
         write_lookup(*build_lookup(vectors), args.out)
         return
@@ -482,24 +475,18 @@ def main(argv=None):
     benchmark, benchmark_total = read_benchmark(vectors, benchmark_path) if benchmark_path else ([], 0)
     reference_words = {answer for answer, _, _ in examples} | {answer for answer, _, _ in orderings}
     reference_words |= {word for first, second, _ in benchmark for word in (first, second)}
-    corpus = count_sentences(args.corpus, vectors, set(ANSWERS) | reference_words)
-    definitions, relations, categories = read_dictionary(args.dictionary, vectors)
-    signals = AssociationSignals(vectors, definitions, relations, compounds, corpus)
-    articles = ArticleAssociations(article_terms(args.corpus, signals.words), signals, definitions)
-    glosses = GlossNeighbors(definitions, signals.indices,
-                             encode_glosses(definitions, args.gloss_model, args.gloss_tokenizer))
+    sources = read_sources(vectors, compounds, set(ANSWERS) | reference_words, args.dictionary, args.corpus,
+                           args.gloss_model, args.gloss_tokenizer)
     if args.directional:
         # Without the pinned study table every answer, the original 500 included, is scored by this build through
         # the one path (owner 261210: a complete answer sheet on the current display scale).
-        words, answers, scores = build_directional_lookup(
-            signals, articles, glosses, definitions, categories, compounds, args)
+        words, answers, scores = build_directional_lookup(sources, args)
         if args.study_scores:
             merge_study_columns(words, answers, scores, args.study_scores, args.study_association)
         write_lookup(words, answers, scores, args.out)
         return
     checks = (orderings, ordering_total, benchmark, benchmark_total)
-    write_lookup(*build_broadcast_lookup(signals, articles, glosses, definitions, categories, compounds,
-                                         examples, checks), args.out)
+    write_lookup(*build_broadcast_lookup(sources, examples, checks), args.out)
 
 
 if __name__ == "__main__":

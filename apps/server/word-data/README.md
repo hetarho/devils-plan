@@ -35,7 +35,7 @@ Local development, the packaged server and the container share this layout: `pnp
 
 The broadcast describes meaning overlap, co-occurrence and relationships. Its exact model and coefficients are unverified. This implementation estimates them from published clues. [Broadcast scoring evidence](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-hidword.md)
 
-The library's README explains the signals, the channels, the closest sense and the curve. The game adds only this: the exact answer scores 100%, and a hint at 95% or more starts guessing.
+The library's README explains the signals, the channels, the closest sense and the curve. `build.py` takes each answer's column from the library's `Scorer`, with the profile that ships there. The game adds only this: the exact answer scores 100%, and a hint at 95% or more starts guessing.
 
 The rest of this section describes the original 500-answer table, made from the nine meaning signals alone. One non-decreasing curve turns the similarity S into the percentage. There is no transition gate, cap, penalty, per-clue correction or reviewed-clue floor, so the number of hints at 95% or more differs per answer (least 0, median 2, most 56; 59 of the 500 answers have none).
 

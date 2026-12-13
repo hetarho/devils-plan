@@ -64,3 +64,11 @@ def add_compound_vectors(vectors, nouns, compounds):
         vector = examples[0] if len(examples) == 1 else normalized(np.mean(examples, axis=0))
         if vector is not None:
             vectors[word] = vector
+
+
+def read_vocabulary(vectors_path, noun_paths):
+    """The vectors of every noun that can be scored, in vocabulary order, and the parts of each compound."""
+    nouns, compounds = read_nouns(noun_paths)
+    vectors = read_vectors(str(vectors_path), nouns)
+    add_compound_vectors(vectors, nouns, compounds)
+    return vectors, compounds

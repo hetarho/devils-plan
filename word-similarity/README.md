@@ -46,9 +46,73 @@ sentence lists, link graphs, masked-word table ─→ five directional channels 
 3. Each signal and channel goes through a table that turns its raw value into 0 to 1 by how rare that value is. The **similarity** is the weighted sum. No weight is negative, so more evidence never lowers a score.
 4. One non-decreasing **curve** turns the similarity into a half-point score.
 
+## Use it
+
+This example runs as it stands, on a made-up language of 384 words that ships with the library. One of the checks runs it and compares what it prints.
+
+```python
+import tempfile
+
+import numpy as np
+
+from word_similarity import PROFILE, Scorer, export_table, load_profile
+from word_similarity.fixture import made_up_sources
+
+with tempfile.TemporaryDirectory() as folder:
+    scorer = Scorer(load_profile(PROFILE), made_up_sources(folder))
+
+    # One pair, (hint, target), and the same two words the other way round.
+    print(scorer.score("가끠", "갸끠"), scorer.score("갸끠", "가끠"))
+
+    # One target against every hint. Scores are half-point bytes, so half of one is the percentage.
+    column = scorer.column("가끠")
+    for row in np.argsort(-column.similarity, kind="stable")[:4]:
+        print(scorer.sources.words[row], column.scores[row] / 2)
+
+    # A table for a list of targets: scores.npy, and table.json with the names of its rows and columns.
+    export_table(scorer, ["가끠", "갸끠"], f"{folder}/table")
+    print(np.load(f"{folder}/table/scores.npy").shape)
+
+    # Other coefficients over the same sources.
+    profile = load_profile(PROFILE)
+    profile["broadcast_fraction"] = 1
+    print(Scorer(profile, scorer.sources).score("가끠", "갸끠"))
+```
+
+It prints:
+
+```text
+70.0 84.0
+겨너 97.5
+교놰 97.5
+걔내 97.5
+개끼 97.0
+(384, 2)
+66.0
+```
+
+- `load_profile(path)` reads a profile and refuses a malformed one with a `ValueError` that names the broken rule.
+- `scorer.score(hint, target)` computes the target's whole column and keeps the last one, so ask for the pairs of one target together.
+- `scorer.column(target)` gives `scores` and `similarity`, one value per word in the order of `scorer.sources.words`. `similarity` is the value before the curve. Use it to rank hints, because many share a score.
+- A word outside the vocabulary gives a `LookupError`. So does a target that was not named when the sources were read.
+
+With real files, only the sources differ:
+
+```py
+from word_similarity import Channels, ClozeSource, read_sources, read_vocabulary
+
+vectors, compounds = read_vocabulary("cc.ko.300.vec.gz", noun_files)
+sources = read_sources(vectors, compounds, targets, "dictionary.zip", wikipedia_files, "model.onnx", "tokenizer.json")
+sources.channels = Channels("prepared", len(sources.words), ClozeSource("cloze"))
+```
+
+`targets` lists the words to score as a target, because the sentences of these alone are counted. Any word of the vocabulary can be a hint. `prepared` is the folder with the sentence lists and link graphs. They number the words, so the vocabulary has to be the one they were made for. `cloze` is the folder with the masked-word table. For a target that it lacks, `ClozeSource` can run the language model: pass it the model folder and `sources.words`.
+
+`Channels` keeps the sentence lists twice: the sentences of each word, and the words of each sentence. The second list lets a target read its own sentences only, instead of the whole text. At the size of the reference vocabulary (165,038 words and 79 million entries) it is built in about 2 seconds and both lists together take 0.7 GB, measured with made-up lists of that size.
+
 ## The profile
 
-All coefficients are in one data file, `profile.json`. To try other coefficients, copy it, change the copy and pass its path. No code has to change.
+All coefficients are in one data file, `profile.json`. To try other coefficients, copy it, change the copy and pass its path to `load_profile`. No code has to change.
 
 | field | meaning |
 | --- | --- |
@@ -72,7 +136,9 @@ All weights together must total 1, no weight or step may be negative, and bounda
 | `word_similarity/vocabulary.py` | reads the nouns and their vectors |
 | `word_similarity/signals.py`, `articles.py`, `glosses.py` | compute the meaning signals |
 | `word_similarity/closest_sense.py` | collects the nine signals of a target and combines them |
-| `word_similarity/directional.py` | the profile, the curve, the directional channels and the masked-word rows |
+| `word_similarity/directional.py` | the five directional channels: the sentence index, the link graphs and the masked-word rows |
+| `word_similarity/profile.py` | reads a profile and refuses a malformed one |
+| `word_similarity/scorer.py` | scores a pair, a column or a table; applies the curve |
 | `word_similarity/fitting.py` | derives signal tables, signal weights and a curve from pairs with known percentages |
 | `word_similarity/sources.py`, `evidence.py` | a searchable index of the dictionaries and links, to see why two words are close |
 | `word_similarity/fixture.py` | a made-up language of 384 words that needs no download |
