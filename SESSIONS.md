@@ -209,6 +209,7 @@
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 
 ## log
+- 261213 GAMES-29 landed as r52 (r51 taken by slots session); plan pushed cd726c6a
 - 261213 GAMES r51 GAMES-29+ Hidden Word practice; gusta-create-task GAMES -> T413 T414 (9 decided)
 - 261213 slots13: owner-approved slot UX rework, T405-T412 started
 - 261213 gusta-update-ssot GAMES start (Hidden Word practice before envelopes)
@@ -228,4 +229,3 @@
 - 261212 T399 approved from first-drag F1 on 249ecb0d for the 23:00 game UI request. Keep F2 existing private drag assertions and timing.
 - 261212 gusta-create-task review/first-drag-261212 start. Chromium first-press trace confirmed. Investigate reduced-motion width and flex transitions, preserve full drag and privacy checks.
 - 261212 249ecb0d passed the batch and deployed. Chromium CI 48969273735 failed tests/e2e/games/card-program.spec.ts:48, a first private drag. /root/trace and /root/cards assigned read-only follow-up. Keep the live workflow and test coverage.
-- 261212 The picture-props F9 choice is no longer needed. T397 uses visible action and board fields with a neutral stone texture on ambiguous results. HIT, STAY already uses the public per-card model for masked or shown cards. No Korean label parsing or protocol change.
