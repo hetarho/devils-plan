@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-13T13:52:05.472Z",
-  "sourceCommit": "ab6666c34979159298fa8609ce796ff7af686782",
+  "snapshotAt": "2026-12-13T13:53:32.778Z",
+  "sourceCommit": "5f5e8b564fd656bd3b4c9c04537df81d69697763",
   "group": {
     "id": "hwalgo",
     "branch": "gusta-session-self-improve-hwalgo-03a18cb5",
@@ -11,6 +11,25 @@
       "workers": 2,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "5f5e8b564fd656bd3b4c9c04537df81d69697763",
+      "at": "2026-12-13T13:53:26.303Z",
+      "verified": false,
+      "owner": {
+        "tag": "hwalgo",
+        "branch": "gusta-session-self-improve-hwalgo-03a18cb5"
+      },
+      "checks": [
+        "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -221,6 +240,8 @@
       "submittedBase": "ab6666c34979159298fa8609ce796ff7af686782",
       "submissionId": "262ab360-014b-44fa-b90b-80a218a9105e",
       "submittedAt": "2026-12-13T13:36:13.711Z",
+      "integratedCommit": "a39fd755187706df5e91bd7a2223eca25a142a8f",
+      "integratedAt": "2026-12-13T13:52:23.016Z",
       "risk": null,
       "review": {
         "id": "c3d73f4f-7dda-449c-b11f-22b478da70ef",
@@ -358,6 +379,13 @@
           "command": "pnpm run --if-present typecheck",
           "startedAt": "2026-12-13T13:36:12.044Z",
           "finishedAt": "2026-12-13T13:36:13.318Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-13T13:52:08.630Z",
+          "finishedAt": "2026-12-13T13:52:22.397Z"
         }
       ]
     }
@@ -1560,6 +1588,69 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1423,
+      "at": "2026-12-13T13:52:22.549Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-13T13:52:08.630Z",
+            "finishedAt": "2026-12-13T13:52:22.397Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1424,
+      "at": "2026-12-13T13:52:23.016Z",
+      "type": "attempt",
+      "group": "hwalgo",
+      "attemptId": "2c35c256-a78c-4780-b21d-15556a007df3",
+      "taskId": "T420",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "a39fd755187706df5e91bd7a2223eca25a142a8f",
+        "integratedAt": "2026-12-13T13:52:23.016Z"
+      }
+    },
+    {
+      "sequence": 1426,
+      "at": "2026-12-13T13:53:26.323Z",
+      "type": "group",
+      "group": "hwalgo",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "5f5e8b564fd656bd3b4c9c04537df81d69697763",
+          "at": "2026-12-13T13:53:26.303Z",
+          "verified": false,
+          "owner": {
+            "tag": "hwalgo",
+            "branch": "gusta-session-self-improve-hwalgo-03a18cb5"
+          },
+          "checks": [
+            "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
