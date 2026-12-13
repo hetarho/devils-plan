@@ -1,6 +1,6 @@
 """Fine-tune a Korean encoder to read a (hint, target) pair together and predict the teachers' mean score.
 
-    python3 -m pilot.train --epochs 3 --lr 2e-5 --save model-folder --score judgements.json --scores-out scores.json
+    python3 -m pilot.train --epochs 4 --lr 3e-5 --save model-folder --score judgements.json --scores-out scores.json
 
 Pairs whose target is in the `test` split never train the model: they measure how it does on targets it has not seen.
 A fifteenth of the other targets is held back to watch each epoch. Seeds are fixed, so a run repeats."""
@@ -40,8 +40,8 @@ def main():
     parser.add_argument("--model", default=common.ENCODER)
     parser.add_argument("--revision", default=common.ENCODER_REVISION, help="the commit of the model to load")
     parser.add_argument("--pairs", default=common.PAIRS)
-    parser.add_argument("--epochs", type=int, default=3)
-    parser.add_argument("--lr", type=float, default=2e-5)
+    parser.add_argument("--epochs", type=int, default=4)
+    parser.add_argument("--lr", type=float, default=3e-5)
     parser.add_argument("--batch", type=int, default=64)
     parser.add_argument("--fraction", type=float, default=1, help="use this share of the training pairs")
     parser.add_argument("--save", help="folder for the fine-tuned weights")

@@ -41,7 +41,7 @@ How the pairs were drawn: for each of the table's answers, pairs from four bands
 
 ## Repeat it
 
-**Training** reads only `pairs.tsv.gz` and downloads `klue/roberta-base` at the pinned revision `02f94ba5e3fcb7e2a58a390b8639b0fac974a8da`. Seeds, batch size (64), learning rate (2e-5), loss (Huber, delta 0.15) and 3 epochs are the defaults. It picks CUDA, then Apple's GPU, then the CPU.
+**Training** reads only `pairs.tsv.gz` and downloads `klue/roberta-base` at the pinned revision `02f94ba5e3fcb7e2a58a390b8639b0fac974a8da`. Seeds, batch size (64), learning rate (3e-5), loss (Huber, delta 0.15) and 4 epochs are the defaults. KLUE RoBERTa large was trained with other settings, 3 epochs at 2e-5, see below. It picks CUDA, then Apple's GPU, then the CPU.
 
 ```sh
 python3 -m pilot.train --score judgements.json --scores-out trained.json --save model-folder
@@ -81,44 +81,46 @@ python3 -m pilot.compare --repeat first-run.json second-run.json anthropic/claud
 
 Measured 2026-12-13. Pairs whose targets are in the human tests were kept out of training.
 
-| engine | WS-353, 134 pairs | broadcast, 38 pairs | unseen targets against the teachers, 3,901 pairs |
-| --- | ---: | ---: | ---: |
-| the library's statistics (the current table) | 0.734 | 0.705 | 0.796 |
-| live Gemma 4 31B, one call per pair | 0.841 | 0.763 | - |
-| live Claude Haiku 5.5 | 0.813 | 0.729 | - |
-| **trained**, KLUE RoBERTa base | **0.832** | **0.797** | **0.856** |
-| trained + the current table | 0.826 | 0.838 | - |
-| trained, KLUE RoBERTa large | 0.802 | 0.787 | 0.878 |
+| engine | setting | WS-353, 134 pairs | broadcast, 38 pairs | unseen targets against the teachers, 3,901 pairs |
+| --- | --- | ---: | ---: | ---: |
+| the library's statistics (the current table) | no training | 0.734 | 0.705 | 0.796 |
+| live Gemma 4 31B, one call per pair | no training, instruction alone | 0.841 | 0.763 | - |
+| live Claude Haiku 5.5 | no training, instruction alone | 0.813 | 0.729 | - |
+| **trained**, KLUE RoBERTa base | **first run: 4 epochs, 3e-5** | **0.832** | **0.797** | **0.856** |
+| trained + the current table | the same run, both scores standardised and added | 0.826 | 0.838 | - |
+| trained, KLUE RoBERTa large | first run: 3 epochs, 2e-5 | 0.802 | 0.787 | 0.878 |
 
 The numbers are Spearman's rank correlation. The two human sets are WS-353 (a Korean translation, 134 of its pairs can be read by the table) and clues from a broadcast word game (75 clues, 38 of them readable by the table; every figure on the broadcast uses those 38).
 
-**Differences from the current table, with 95% intervals** that draw whole targets (88 targets for WS-353, 11 for the broadcast):
+**Differences from the current table, with 95% intervals** (the trained figures are of the first run, 4 epochs at 3e-5; the repeat with the defaults gave WS-353 +0.103 [0.028, 0.182] and broadcast +0.109 [-0.104, 0.309]) that draw whole targets (88 targets for WS-353, 11 for the broadcast):
 
 - trained against the table on WS-353: **+0.098 [0.021, 0.180]**;
 - trained against the table on the broadcast: **+0.093 [-0.128, 0.314]**;
 - live Gemma 4 31B against the table: WS-353 +0.107 [0.031, 0.193], broadcast +0.058 [-0.137, 0.149].
 
-**The larger encoder.** KLUE RoBERTa large (revision `28d911204e9022eda172571ca8cc61eaffd942f7`), 3 epochs at 2e-5, gives 0.878 on the unseen targets but 0.802 on WS-353 and 0.787 on the broadcast clues, against 0.856, 0.832 and 0.797 for base. It agrees better with the teachers and no better with people, and it is three times as large and slower, so base stays the choice. This run was not repeated for this folder.
+**The larger encoder.** KLUE RoBERTa large (revision `28d911204e9022eda172571ca8cc61eaffd942f7`), 3 epochs at 2e-5, gives 0.878 on the unseen targets but 0.802 on WS-353 and 0.787 on the broadcast clues, against 0.856, 0.832 and 0.797 for base (4 epochs at 3e-5). The two were trained with different settings, so this is not a pure test of size: the learning rate and the number of epochs differ as well. Its learning curve on the unseen targets was 0.858, 0.874 and 0.878 after epochs 1 to 3, still rising a little. Read with that care, large agrees better with the teachers and no better with people, and it is three times as large and slower, so base stays the choice. This run was not repeated for this folder.
 
-**More pairs help.** With a quarter, half and all of the pairs the unseen-target figure is 0.804, 0.838 and 0.856 (the first two from 4-epoch runs with `--fraction`).
+**More pairs help.** With a quarter, half and all of the pairs the unseen-target figure is 0.804, 0.838 and 0.856 (all three first runs of 4 epochs at 3e-5; a quarter and a half with `--fraction`; the quarter took 131 s and the half 257 s).
 
-**Speed and cost.** Live, one pair a call: 0.34 s at the median with Gemma 4 31B and 0.62 s with Claude Haiku 5.5; $0.023 and $0.034 per 1,000 pairs. The trained model has 110.6 million parameters (442 MB), and scored one pair in 61 ms on a CPU while the machine was busy. Training took 380 s on an Apple M1 Max in the first run.
+**Speed and cost.** Live, one pair a call: 0.34 s at the median with Gemma 4 31B and 0.62 s with Claude Haiku 5.5; $0.023 and $0.034 per 1,000 pairs. The trained model has 110.6 million parameters (442 MB), and scored one pair in 61 ms on a CPU while the machine was busy. Training took 380 s (4 epochs, 3e-5) on an Apple M1 Max in the first run.
 
-**Repeating the training here.** Training from the committed pairs with the command above, three times on an Apple GPU (two runs of 3 epochs, one of 4), gave 0.855, 0.856 and 0.855 on the unseen targets against 0.856 in the first run, in 211 to 410 seconds. On the human pairs the two runs that were measured gave:
+**Repeating the training here.** With the defaults (4 epochs at 3e-5) and the committed pairs, one run on an Apple GPU took 448 s and gave **0.859** on the unseen targets against 0.856 in the first run. Its learning curve on the unseen targets was 0.827, 0.846, 0.857 and 0.859 after epochs 1 to 4. Before the defaults were corrected, three runs with other settings were made; they are kept because they show that the result does not hang on one setting:
 
-| | unseen targets | WS-353, 134 pairs | broadcast, 38 pairs | flipped orderings |
-| --- | ---: | ---: | ---: | ---: |
-| first run (the table above) | 0.856 | 0.832 | 0.797 | 4 of 80 |
-| repeat 1 | 0.855 | 0.835 | 0.764 | 2 of 80 |
-| repeat 2 | 0.856 | 0.839 | 0.773 | 2 of 80 |
+| run | epochs, learning rate | unseen targets | WS-353, 134 pairs | broadcast, 38 pairs | flipped orderings | time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| first run (the table above) | 4, 3e-5 | 0.856 | 0.832 | 0.797 | 4 of 80 | 380 s |
+| repeat with the defaults | 4, 3e-5 | 0.859 | 0.837 | 0.813 | 4 of 80 | 448 s |
+| earlier run A | 3, 2e-5 | 0.855 | 0.835 | 0.764 | 2 of 80 | 211 s |
+| earlier run B | 3, 2e-5 | 0.856 | 0.839 | 0.773 | 2 of 80 | 266 s |
+| earlier run C | 4, 2e-5 | 0.855 | not measured | not measured | not measured | 410 s |
 
-The repeats give 0.032 and 0.024 less than the first run on the broadcast, well inside its interval, and fewer flips. The WS-353 figure repeats within 0.007.
+The curves of the unseen targets, by epoch: run A 0.829, 0.849, 0.855; run B 0.834, 0.850, 0.856; run C 0.826, 0.846, 0.853, 0.855. The repeat with the defaults differs from the first run by 0.003 on the unseen targets, 0.005 on WS-353 and 0.016 on the broadcast, with the same 4 flips. The two runs at 2e-5 gave a lower broadcast figure (0.764 and 0.773) and 2 flips; with 38 pairs this is not a difference one can rely on.
 
 ## Limits
 
 - **The broadcast gain is not proven.** It rests on 38 pairs and 11 targets, and the interval of the difference, [-0.128, 0.314], contains zero. Only the WS-353 gain has an interval above zero.
 - **Language models may have seen WS-353.** It is public and old, so the live models and the teachers may have met it. The broadcast clues are less likely to be in a training set, but they are few.
-- **Training does not repeat to the digit.** The seeds are fixed, but a GPU does not add numbers in a fixed order. The figure on the unseen targets repeated within 0.001. The figures on the 134 and 38 human pairs move more, because each is decided by few targets: the broadcast figure was 0.764 to 0.797 over three runs, and the flipped orderings 2 to 4 of 80.
+- **Training does not repeat to the digit.** The seeds are fixed, but a GPU does not add numbers in a fixed order. The figure on the unseen targets repeated within 0.004 over five runs and three settings. The figures on the 134 and 38 human pairs move more, because each is decided by few targets: the broadcast figure was 0.764 to 0.813 over four runs, and the flipped orderings 2 to 4 of 80.
 - **The trained model flips 4 of 80 everyday orderings** (in a pair of hints for one target, it gave the farther hint the higher score), where the current table flips none of the 67 it can read. The live models flip 0 to 1.
 - **A repeated question gets another answer.** The same question to Claude Haiku 5.5 twice gave the same score 36% of the time, 4 points apart on average and 80 at most (rank correlation 0.96). A game that asks a live model has to keep the first answer.
 - **The scores are the teachers'.** The model learns what two language models think of a pair, so it takes over what they get wrong. The unseen-target figure is against the same teachers.
