@@ -5642,13 +5642,14 @@
       "branch": "gusta-session-self-improve-hwalgo-03a18cb5",
       "head": "983dcafbfa680f161c3e2cb892905754c49cacde",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-13T14:18:15.622Z",
+      "status": "paused",
+      "at": "2026-12-13T14:18:19.932Z",
       "agentChecks": [],
       "verificationCommands": [
         "pnpm exec vitest run apps/server/src/match/word-data.test.ts apps/server/src/modes/word-release.test.ts packages/engine/test/games/word-data.test.ts"
       ],
-      "landed": "339f42384b0de4b78acc791d488143f12d3e2d41"
+      "landed": "339f42384b0de4b78acc791d488143f12d3e2d41",
+      "reason": "session-ended"
     }
   },
   "gate": null,
