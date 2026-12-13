@@ -1,0 +1,140 @@
+# The trained-engine pilot
+
+A small experiment that you can repeat. It fine-tunes a Korean language model to score how strongly one word brings another to mind, using scores given by two open-weight language models, and compares the result with people, with a broadcast word game and with the statistics in the library around it. **The library does not use any of this.** Nothing in `word_similarity/` imports the pilot, and one of the library's checks fails if it does.
+
+Run everything from the folder above this one, as modules: `python3 -m pilot.train`.
+
+```sh
+python3 -m pip install -r pilot/requirements.txt
+python3 -m unittest pilot.test_pilot      # no key, no download, no GPU
+```
+
+## What is here
+
+| file | role |
+| --- | --- |
+| `pairs.tsv.gz` | the 43,647 labelled pairs: `hint`, `target`, `split` (`train` or `test`), `gemma` and `deepseek` (each teacher's score, 0 to 100) |
+| `common.py` | what the scripts share: the pairs file, the judge's instruction, one chat call, rank correlation and the interval that draws whole targets |
+| `draw.py` | draws the pairs to label from a word game's score table |
+| `label.py` | labels pairs with one teacher, 50 to a call, stopping at a spending cap |
+| `train.py` | fine-tunes the encoder on the committed pairs and scores more pairs |
+| `live.py` | measures a model that is asked one pair per call: latency, cost and scores |
+| `compare.py` | compares series of scores with ratings and the broadcast, and measures how often a repeated question gets the same answer |
+| `test_pilot.py` | checks that need no key: a local server stands in for the chat API |
+| `requirements.txt` | the versions that ran |
+
+## The pairs
+
+`pairs.tsv.gz`, SHA-256 `d704a1207b20d85d54848ea5354c025c76a154ed10ca61b48a0e8ce6fda0b2d1`, is a gzipped TSV of 43,647 distinct ordered pairs (4,512 targets, 23,244 hints): 39,746 in `train` and 3,901 in `test`. The 268 targets of `test` never appear in `train`, so the test rows measure what the model does with a target it has not seen.
+
+| | |
+| --- | --- |
+| teacher `gemma` | Gemma 4 31B (`google/gemma-4-31b-it`), Apache 2.0; mean score 35.0 |
+| teacher `deepseek` | DeepSeek V4.1 Flash (`deepseek/deepseek-v4.1-flash`), MIT; mean score 36.4 |
+| agreement of the two | Spearman 0.806 |
+| labelled | 2026-12-13, through OpenRouter, 50 pairs to a call, temperature 0, reasoning off; $0.38 for both teachers and about five minutes |
+| judge's instruction | `JUDGE` in `common.py`: a Korean game judge who scores from 0 to 100 how strongly the target comes to mind for an adult, in half-point steps |
+
+Only words went to the teachers. The model that was trained uses the mean of the two scores.
+
+How the pairs were drawn: for each of the table's answers, pairs from four bands of its scores (95 and up, 90 to 95, 80 to 90, 50 to 80), the nearest hints by word vector, and familiar words; then 2,500 more targets that are not answers of the game, each with hints that are near, far and random. Words are "familiar" if they have a vector and are among the closest 400 hints of three answers or more. A pair that people have rated, in either direction, is never drawn, and every target that people have rated, with 120 more answers drawn at random, forms `test`.
+
+## Repeat it
+
+**Training** reads only `pairs.tsv.gz` and downloads `klue/roberta-base` at the pinned revision `02f94ba5e3fcb7e2a58a390b8639b0fac974a8da`. Seeds, batch size (64), learning rate (2e-5), loss (Huber, delta 0.15) and 3 epochs are the defaults. It picks CUDA, then Apple's GPU, then the CPU.
+
+```sh
+python3 -m pilot.train --score judgements.json --scores-out trained.json --save model-folder
+```
+
+It prints, after each epoch, Spearman's rank correlation with the teachers' mean on a fifteenth of the training targets and on the unseen targets of `test`. `--score` takes a TSV with `hint` and `target` columns, or a judgements file (below), and writes a score by row number.
+
+**Labelling again** costs money, about $0.38 for all pairs and two teachers. The key comes from the environment and is never written anywhere:
+
+```sh
+OPENROUTER_API_KEY=... python3 -m pilot.label pairs-to-label.tsv gemma.json --model google/gemma-4-31b-it --cap 0.20
+```
+
+It continues from the rows already in the output and stops at the cap. The labels of a new run will not be the same: a model's answer to the same question varies (see the repeat test below).
+
+**Drawing** needs the score table of the word game that uses this library:
+
+```sh
+python3 -m pilot.draw --table <table folder> --held-out held-out.tsv --fasttext cc.ko.300.vec.gz --cache vectors.npy --out pairs-to-label.tsv
+```
+
+- `--table` was the folder of the game's shipped table, edition `expanded-2012-v2`: `association.json.gz` (its words, and its answers with their nearest hints) and `scores.manifest.json` with the shards of half-point scores. The script needs nothing else of the game.
+- `--held-out` was every pair that people or the broadcast had rated, one `hint<TAB>target` per line (365 lines, 158 targets): the 75 broadcast clues, 80 orderings with both hints, and 134 pairs of WS-353. Those targets became `test` and those pairs were never drawn. A line with one word names a target only. The file is not here, see below.
+- `--fasttext` was fastText's `cc.ko.300.vec.gz` (CC BY-SA 3.0); `--cache` keeps the vocabulary's vectors for the next run.
+
+With those inputs the script draws exactly the pairs of `pairs.tsv.gz`, in the same order. The seed is fixed.
+
+**Comparing** needs ratings that are not committed. `judgements.json` is a list of `[hint, target, [[tag, value], ...]]`; the tags `ws`, `fit`, `hold` and `closer` are described in `python3 -m pilot.compare --help`. `live.py` and `label.py` accept the same file for their pairs.
+
+```sh
+python3 -m pilot.compare judgements.json --table <table folder> --blend \
+    --series trained=trained.json --series gemma-live=live.json:google/gemma-4-31b-it@zero
+python3 -m pilot.compare --repeat first-run.json second-run.json anthropic/claude-haiku-5.5@zero
+```
+
+## Results
+
+Measured 2026-12-13. Pairs whose targets are in the human tests were kept out of training.
+
+| engine | WS-353, 134 pairs | broadcast, 38 pairs | unseen targets against the teachers, 3,901 pairs |
+| --- | ---: | ---: | ---: |
+| the library's statistics (the current table) | 0.734 | 0.705 | 0.796 |
+| live Gemma 4 31B, one call per pair | 0.841 | 0.763 | - |
+| live Claude Haiku 5.5 | 0.813 | 0.729 | - |
+| **trained**, KLUE RoBERTa base | **0.832** | **0.797** | **0.856** |
+| trained + the current table | 0.826 | 0.838 | - |
+| trained, KLUE RoBERTa large | 0.802 | 0.787 | 0.878 |
+
+The numbers are Spearman's rank correlation. The two human sets are WS-353 (a Korean translation, 134 of its pairs can be read by the table) and clues from a broadcast word game (75 clues, 38 of them readable by the table; every figure on the broadcast uses those 38).
+
+**Differences from the current table, with 95% intervals** that draw whole targets (88 targets for WS-353, 11 for the broadcast):
+
+- trained against the table on WS-353: **+0.098 [0.021, 0.180]**;
+- trained against the table on the broadcast: **+0.093 [-0.128, 0.314]**;
+- live Gemma 4 31B against the table: WS-353 +0.107 [0.031, 0.193], broadcast +0.058 [-0.137, 0.149].
+
+**The larger encoder.** KLUE RoBERTa large (revision `28d911204e9022eda172571ca8cc61eaffd942f7`), 3 epochs at 2e-5, gives 0.878 on the unseen targets but 0.802 on WS-353 and 0.787 on the broadcast clues, against 0.856, 0.832 and 0.797 for base. It agrees better with the teachers and no better with people, and it is three times as large and slower, so base stays the choice. This run was not repeated for this folder.
+
+**More pairs help.** With a quarter, half and all of the pairs the unseen-target figure is 0.804, 0.838 and 0.856 (the first two from 4-epoch runs with `--fraction`).
+
+**Speed and cost.** Live, one pair a call: 0.34 s at the median with Gemma 4 31B and 0.62 s with Claude Haiku 5.5; $0.023 and $0.034 per 1,000 pairs. The trained model has 110.6 million parameters (442 MB), and scored one pair in 61 ms on a CPU while the machine was busy. Training took 380 s on an Apple M1 Max in the first run.
+
+**Repeating the training here.** Training from the committed pairs with the command above, three times on an Apple GPU (two runs of 3 epochs, one of 4), gave 0.855, 0.856 and 0.855 on the unseen targets against 0.856 in the first run, in 211 to 410 seconds. On the human pairs the two runs that were measured gave:
+
+| | unseen targets | WS-353, 134 pairs | broadcast, 38 pairs | flipped orderings |
+| --- | ---: | ---: | ---: | ---: |
+| first run (the table above) | 0.856 | 0.832 | 0.797 | 4 of 80 |
+| repeat 1 | 0.855 | 0.835 | 0.764 | 2 of 80 |
+| repeat 2 | 0.856 | 0.839 | 0.773 | 2 of 80 |
+
+The repeats give 0.032 and 0.024 less than the first run on the broadcast, well inside its interval, and fewer flips. The WS-353 figure repeats within 0.007.
+
+## Limits
+
+- **The broadcast gain is not proven.** It rests on 38 pairs and 11 targets, and the interval of the difference, [-0.128, 0.314], contains zero. Only the WS-353 gain has an interval above zero.
+- **Language models may have seen WS-353.** It is public and old, so the live models and the teachers may have met it. The broadcast clues are less likely to be in a training set, but they are few.
+- **Training does not repeat to the digit.** The seeds are fixed, but a GPU does not add numbers in a fixed order. The figure on the unseen targets repeated within 0.001. The figures on the 134 and 38 human pairs move more, because each is decided by few targets: the broadcast figure was 0.764 to 0.797 over three runs, and the flipped orderings 2 to 4 of 80.
+- **The trained model flips 4 of 80 everyday orderings** (in a pair of hints for one target, it gave the farther hint the higher score), where the current table flips none of the 67 it can read. The live models flip 0 to 1.
+- **A repeated question gets another answer.** The same question to Claude Haiku 5.5 twice gave the same score 36% of the time, 4 points apart on average and 80 at most (rank correlation 0.96). A game that asks a live model has to keep the first answer.
+- **The scores are the teachers'.** The model learns what two language models think of a pair, so it takes over what they get wrong. The unseen-target figure is against the same teachers.
+- **The pairs were drawn by the table's scores and the vectors**, so they favour the pairs the table finds close; the table's own figure against the teachers (0.796) is helped by this.
+- **Whether the weights of a fine-tuned KLUE model may be published is not known**: the benchmark is CC BY-SA 4.0, but the model page names no licence. No weights are in the repository.
+
+## Two attempts that failed
+
+1. **Raising or blending the current table by the position of the hint inside its answer.** A small gain on a table that is being replaced. It exposed answers with no 95% word (315 of them, 126 for 나무), which became a requirement for the new scale instead.
+2. **Two short vectors for each word**, one as hint and one as target, learned from public word vectors (fastText, and a text-embedding model) on the teachers' scores. On the unseen targets it was no better than the plain cosine of the vectors (0.68 against 0.69), it was worse than the current table on WS-353, and it flipped 17 to 21 of the 80 orderings. A model that reads the two words together has none of these faults.
+
+A port of the statistics to Go or Rust was considered and not tried: a lookup already takes about 1 microsecond.
+
+## Not included, and why
+
+- **The ratings and the broadcast clues** (the held-out list and `judgements.json`), and every file made with them: the scores of the live models, the teachers on those pairs and the trained model's scores on them. The WS-353 translation and its scores have unclear terms, and these files list its pairs and scores. The figures above stand in their place.
+- **Model weights, downloaded vectors and the game's table**: large, and some have terms of their own. The scripts name each model and revision, and the table's folder is an argument.
+- **An API key.** The scripts read `OPENROUTER_API_KEY`.
+- **The scripts of the two failed attempts**, and the calibration curve of a rating to the broadcast's percentages: they are described above, and none is needed to repeat the result.

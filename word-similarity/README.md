@@ -209,6 +209,7 @@ python3 -m word_similarity.evaluate --table old=<folder> --table new=<folder> --
 | `word_similarity/sources.py`, `evidence.py` | a searchable index of the dictionaries and links, to see why two words are close |
 | `word_similarity/fixture.py` | a made-up language of 384 words that needs no download |
 | `tests/` | the checks |
+| `pilot/` | a small experiment that you can repeat: a fine-tuned model trained on pairs labelled by two language models. The library does not use it (see its README) |
 
 ## Install and check
 
@@ -220,7 +221,7 @@ python3 -m pip install -r requirements.txt   # NumPy and SciPy
 python3 -m unittest                          # a few seconds, no download
 ```
 
-`requirements-build.txt` adds what reading the real source files needs. One of the checks fails when a file of the library names a main folder of the repository around it, climbs out of this folder with a relative path, or imports a module that is not declared. It skips hidden folders and virtual environments.
+`requirements-build.txt` adds what reading the real source files needs. One of the checks fails when a file of the library names a main folder of the repository around it, climbs out of this folder with a relative path, or imports a module that is not declared. It reads every file that is text, whatever its name ends with, so a `.sh` or `.yml` file counts too, and it skips binary files, hidden folders and virtual environments. Another fails if the library or its checks import the pilot.
 
 ## Source files
 
@@ -268,7 +269,7 @@ Raw dumps are not in the repository. Tables derived from these sources must carr
 
 The folder uses nothing around it, so moving takes three steps.
 
-1. Copy the folder. To keep its history, split it into a branch and clone that branch. The split reads the whole history of the repository, so it can take minutes.
+1. Copy the folder. To keep its history, split it into a branch and clone that branch. The split reads the whole history of the repository, so it can take minutes. The earlier history stays in this repository as it was; the new repository gets a copy of it as far as it touched this folder.
 
    ```sh
    git subtree split --prefix=word-similarity -b word-similarity-only

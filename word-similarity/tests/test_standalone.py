@@ -13,21 +13,30 @@ from pathlib import Path
 FOLDER = Path(__file__).resolve().parents[1]
 PACKAGES = {"numpy", "scipy", "pyarrow", "onnxruntime", "tokenizers", "torch", "transformers"}
 ALLOWED = PACKAGES | set(sys.stdlib_module_names) | {"word_similarity"}
-TEXT = {".py", ".md", ".txt", ".json", ".toml"}
 # The folders that the surrounding repository keeps its own files in.
 SURROUNDING = re.compile(r"(?<![\w-])(?:apps|packages|spec)/")
 CLIMBING = re.compile(r"[\w./-]*\.\./[\w./-]*")
 PARENTS = re.compile(r"\.parents\[(\d+)\]")
 
 
+def is_text(path):
+    """Whether a file is text, whatever its name ends with: it has no zero byte and reads as UTF-8."""
+    data = path.read_bytes()
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return b"\0" not in data
+
+
 def own_files(folder):
-    """The text files of the library. Git's files, virtual environments and what Python or an editor leaves behind are
-    not the library's, and many of them are not text."""
+    """The text files of the library, whatever they end with (`.sh` and `.yml` count). Git's files, virtual
+    environments and what Python or an editor leaves behind are not the library's, and many of them are not text."""
     for parent, folders, files in os.walk(folder):
         folders[:] = sorted(name for name in folders if not name.startswith((".", "__pycache__"))
                             and not Path(parent, name, "pyvenv.cfg").exists())
         yield from (Path(parent, name) for name in sorted(files)
-                    if not name.startswith(".") and Path(name).suffix in TEXT)
+                    if not name.startswith(".") and is_text(Path(parent, name)))
 
 
 def imported_modules(source):
@@ -82,6 +91,22 @@ class Standalone(unittest.TestCase):
             "apps.md names apps" + "/", f"climb.md climbs out with {up}rules.md", "packages.md names packages" + "/",
             "spec.md names spec" + "/", f"part/climb.py climbs out with {up}{up}home",
             "part/game.py imports calibration", "part/parents.py climbs out with parents[2]"])
+
+    def test_a_script_or_a_workflow_that_names_the_repository_around_is_seen(self):
+        self.write("run.sh", "cd apps" + "/server && ./go\n")
+        self.write("ci.yml", "paths: [packages" + "/x]\n")
+        self.write("Makefile", "all:\n\tcat spec" + "/notes\n")
+        self.write("data.bin", b"apps" + b"/\x00\x01")
+        self.assertEqual(outside_references(self.folder), [
+            "Makefile names spec" + "/", "ci.yml names packages" + "/", "run.sh names apps" + "/"])
+
+    def test_the_library_does_not_import_the_pilot(self):
+        name = "pi" + "lot"  # the name is joined here, so that this file does not name it
+        pattern = re.compile(rf"\b(?:import|from)\s+{name}\b")
+        for path in own_files(FOLDER / "word_similarity"):
+            self.assertIsNone(pattern.search(path.read_text(encoding="utf-8")), path.name)
+        for path in own_files(FOLDER / "tests"):
+            self.assertIsNone(pattern.search(path.read_text(encoding="utf-8")), path.name)
 
     def test_files_that_are_not_the_librarys_are_not_read(self):
         binary = b"\x00\xff\xfe\x9c"
