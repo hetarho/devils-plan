@@ -45,6 +45,15 @@ Computer presenters draw from familiar dictionary nouns, envelope words, and tra
 
 ## Checks
 
+Run the byte check before and after any change to the scoring code. It needs NumPy and SciPy, no download, and takes a few seconds.
+
+```sh
+python3 apps/server/word-data/golden_check.py              # exits 1 when a score byte or a ranked list changed
+python3 apps/server/word-data/golden_check.py --selftest   # also alters a weight, a table value and a display boundary, and must catch each
+```
+
+It writes a made-up language of 384 words in the formats the build reads and takes it through the real scoring path: the nine signals, the closest sense, the five directional channels, the similarity, the display scale, the closest words, the presenters' hints and the fit. `golden.json` holds only digests of bytes and ranked lists, because raw similarities differ in their last digits between NumPy versions. The sentence encoder and the masked-word model are replaced by fixed numbers, so a change inside those two models is not seen. Record new digests with `--write` only when a score change is intended.
+
 The build prints three checks.
 
 1. Orderings. `orderings.tsv` holds 80 pairs a typical person ranks without hesitation, written before the first fit and never used to fit. 72 are scoreable and 6 flip: 콩 검은콩 < 소금, 상어 백상아리 < 바다, 도마 칼 < 접시, 침대 이불 < 소파, 수박 여름 < 겨울, 생선 고등어 < 닭. No word rule corrects them.
