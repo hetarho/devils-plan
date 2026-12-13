@@ -1,5 +1,5 @@
 # ARCH Game platform
-> r14 | Runtime, serving, game source review, and verification
+> r15 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -34,8 +34,11 @@
   | packages/contracts | zod schemas and inferred types for messages and per-viewer views | engine |
   | apps/server | rooms, timers, persistence, HTTP and WebSocket | engine, contracts |
   | apps/web | the browser app | contracts; engine only for display helpers |
+  | word-similarity | offline Python library that scores how strongly one Korean word evokes another, from versioned sources and a coefficient profile | nothing in this repository |
   - Node 24; pnpm pinned in packageManager, never npm or yarn installs; ESLint and Prettier
   - I/O (database, sockets, clock, randomness) lives in apps/server and is injected; engine and contracts never import it
+  - word-similarity holds no game rule and can move to its own repository with its folder. Callers pass it the vocabulary, the target words, the source paths and the profile. Its coefficients are profile data, not code.
+  - apps/server/word-data holds the Hidden Word side: the answer pool, presenter clues, broadcast clues, score editions and the build that calls word-similarity. At run time the server reads only the built edition files and runs no Python. →~GAMES-16
 - ARCH-7 [o] Each game's engine is deterministic over serializable state
   - state is JSON-serializable plain data, the seeded RNG state included; no clock, Math.random or I/O inside the engine; the caller passes `now`
   - create(options, seed) → state; act(state, seat, action, now) → next state or a rejection reason; advance(state, now) → next state and the next deadline; view(state, viewer) → that seat's or a spectator's view
@@ -81,6 +84,7 @@
   - tests and CI use a fake decision client or an injected `fetch` and never call a real OpenRouter API
 
 ## chg
+- r15 261213 ARCH-6✎ four workspace packages → also word-similarity, an offline Python library with no dependency on the game, called by the Hidden Word build in apps/server/word-data.
 - r14 261212 ARCH-2✎ unspecified stage→beta with unchanged browsers and review at launch. ARCH-3✎ ARCH-12✎ skip docs-only pushes→also skip tooling-only and mixed docs/tooling pushes. ARCH-11✎ Chromium in batch→CI only until launch.
 - r13 261210 ARCH-8✎ a failing request is refused and the process goes on → also a room whose timer, boot restore or view fails closes alone with `closed` reason `fault` and the app returns to the room list; a room screen that fails to draw leaves its room, any other screen offers a reload.
 - r12 261210 ARCH-3✎ CI on every push and pull request → on every push to `main` and every pull request; other branch pushes run no workflow.

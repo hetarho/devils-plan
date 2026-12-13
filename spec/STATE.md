@@ -17,7 +17,7 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ADMIN | 7 | 7 | - | 0 |
-| ARCH | 14 | 14 | - | 0 |
+| ARCH | 15 | 15 | - | 0 |
 | DESIGN | 19 | 19 | - | 0 |
 | GAMES | 53 | 53 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
@@ -42,6 +42,7 @@
 | low-bench-261212 | converted@261212 |
 | tray-261212 | converted@261212 |
 | slots-261213 | converted@261213 |
+| hwalgo-261213 | open@261213 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -56,6 +57,10 @@
 | T410 | Drag coins, chips and cubes in Auction Bingo, Point Gomoku and Gradation | ARCH DESIGN GAMES | T405 | todo | - |
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
+| T415 | Pin the Hidden Word scoring path with a data-free fixture | ARCH GAMES | - | todo | wordsim |
+| T416 | Move the Korean word-similarity code out of the game folder | ARCH GAMES | T415 | todo | wordsim |
+| T417 | Give word-similarity one public interface and a sentence index | ARCH GAMES | T416 | todo | wordsim |
+| T418 | Evaluate a coefficient profile inside word-similarity | ARCH GAMES | T417 | todo | wordsim |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
