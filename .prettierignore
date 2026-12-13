@@ -13,3 +13,5 @@ apps/web/src/play/styles/
 apps/web/src/match/styles/
 # The Hidden Word data and its build notes (moved from the legacy match) stay as they were.
 apps/server/word-data/
+# The offline word-similarity library: its profile and source record are pinned by digest, so no formatter touches them.
+word-similarity/

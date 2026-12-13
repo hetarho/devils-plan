@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Build the offline dictionary and link index from prepared inputs (build-only, no network).
 
-    python3 sources.py import --inputs DIR --out DIR [--stop-after STAGE]
-    python3 sources.py report --index DIR/index.sqlite
+    python3 -m word_similarity.sources import --inputs DIR --vocabulary FILE --out DIR [--stop-after STAGE]
+    python3 -m word_similarity.sources report --index DIR/index.sqlite
 
-DIR holds the prepared files listed in source-versions.json. Every file is checked against its
-digest before it is read. The import writes `index.partial.sqlite` one stage at a time, records
-each finished stage, resumes after an interruption and renames the file to `index.sqlite` once
-complete. Rows enter in a fixed order, so a second import gives identical counts and IDs.
+DIR holds the prepared files listed in source-versions.json. FILE is gzipped JSON whose `words` list is the
+reference vocabulary: a word's ID is its place in that list. Every file is checked against its digest before it
+is read. The import writes `index.partial.sqlite` one stage at a time, records each finished stage, resumes
+after an interruption and renames the file to `index.sqlite` once complete. Rows enter in a fixed order, so a
+second import gives identical counts and IDs.
 """
 
 import argparse
@@ -20,8 +21,7 @@ import sys
 import zlib
 from array import array
 
-HERE = Path(__file__).resolve().parent
-MANIFEST = HERE / "source-versions.json"
+MANIFEST = Path(__file__).resolve().parents[1] / "source-versions.json"
 SOURCE_ORDER = ("basic", "standard", "urimalsaem", "wiktionary")
 STAGES = ("vocab", "senses", "relations", "wiki")
 
@@ -63,8 +63,8 @@ def verify_inputs(inputs, spec):
             raise SystemExit(f"입력 지문 불일치: {name}")
 
 
-def vocabulary(spec):
-    path = HERE / spec["vocabulary"]["file"]
+def vocabulary(path, spec):
+    """The ordered reference words, from the one file the prepared inputs were made with."""
     if sha256(path) != spec["vocabulary"]["sha256"]:
         raise SystemExit("기준 어휘 지문 불일치")
     with gzip.open(path, "rt", encoding="utf-8") as stream:
@@ -160,10 +160,10 @@ RUNNERS = {
 }
 
 
-def run_import(inputs, out, stop_after=None):
+def run_import(inputs, vocabulary_file, out, stop_after=None):
     spec = manifest()
     verify_inputs(inputs, spec)
-    words = vocabulary(spec)
+    words = vocabulary(vocabulary_file, spec)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     final, partial = out / "index.sqlite", out / "index.partial.sqlite"
@@ -250,13 +250,14 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("import")
     run.add_argument("--inputs", required=True)
+    run.add_argument("--vocabulary", required=True, help="gzipped JSON with the ordered `words` list")
     run.add_argument("--out", required=True)
     run.add_argument("--stop-after", choices=STAGES)
     rep = sub.add_parser("report")
     rep.add_argument("--index", required=True)
     args = parser.parse_args()
     if args.command == "import":
-        final = run_import(args.inputs, args.out, args.stop_after)
+        final = run_import(args.inputs, args.vocabulary, args.out, args.stop_after)
         if final is None:
             return
         args.index = final

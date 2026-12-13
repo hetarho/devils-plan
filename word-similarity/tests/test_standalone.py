@@ -1,0 +1,106 @@
+"""The folder has to work on its own, so nothing in it may lead to the repository around it."""
+
+import ast
+import os
+import posixpath
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+FOLDER = Path(__file__).resolve().parents[1]
+PACKAGES = {"numpy", "scipy", "pyarrow", "onnxruntime", "tokenizers", "torch", "transformers"}
+ALLOWED = PACKAGES | set(sys.stdlib_module_names) | {"word_similarity"}
+TEXT = {".py", ".md", ".txt", ".json", ".toml"}
+# The folders that the surrounding repository keeps its own files in.
+SURROUNDING = re.compile(r"(?<![\w-])(?:apps|packages|spec)/")
+CLIMBING = re.compile(r"[\w./-]*\.\./[\w./-]*")
+PARENTS = re.compile(r"\.parents\[(\d+)\]")
+
+
+def own_files(folder):
+    """The text files of the library. Git's files, virtual environments and what Python or an editor leaves behind are
+    not the library's, and many of them are not text."""
+    for parent, folders, files in os.walk(folder):
+        folders[:] = sorted(name for name in folders if not name.startswith((".", "__pycache__"))
+                            and not Path(parent, name, "pyvenv.cfg").exists())
+        yield from (Path(parent, name) for name in sorted(files)
+                    if not name.startswith(".") and Path(name).suffix in TEXT)
+
+
+def imported_modules(source):
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            yield from (name.name.split(".")[0] for name in node.names)
+        elif isinstance(node, ast.ImportFrom) and not node.level:
+            yield node.module.split(".")[0]
+
+
+def outside_references(folder):
+    """Every own file that names a folder of the surrounding repository, climbs out of this folder or imports a module
+    that is not declared."""
+    found = []
+    for path in own_files(folder):
+        name, text = path.relative_to(folder), path.read_text(encoding="utf-8")
+        found += [f"{name} names {match}" for match in SURROUNDING.findall(text)]
+        found += [f"{name} climbs out with {match}" for match in CLIMBING.findall(text)
+                  if posixpath.normpath(posixpath.join(name.parent.as_posix(), match)).startswith("..")]
+        found += [f"{name} climbs out with parents[{match}]" for match in PARENTS.findall(text)
+                  if int(match) >= len(name.parts)]
+        if path.suffix == ".py":
+            found += [f"{name} imports {module}" for module in sorted(set(imported_modules(text)) - ALLOWED)]
+    return found
+
+
+class Standalone(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+
+    def write(self, name, content):
+        path = self.folder / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content if isinstance(content, bytes) else content.encode())
+
+    def test_nothing_leads_outside(self):
+        self.assertEqual(outside_references(FOLDER), [])
+        names = {path.relative_to(FOLDER).as_posix() for path in own_files(FOLDER)}
+        self.assertLessEqual({"README.md", "profile.json", "word_similarity/scorer.py", "tests/test_standalone.py"}, names)
+
+    def test_each_way_out_is_seen(self):
+        up = "../"  # the names are joined here, so that this file does not lead outside itself
+        for name in ("apps", "packages", "spec"):
+            self.write(f"{name}.md", f"see {name}/notes")
+        self.write("climb.md", f"[rules]({up}rules.md)")
+        self.write("part/climb.py", f"import json\nHOME = '{up}{up}home'\nOURS = '{up}profile.json'\n")
+        self.write("part/parents.py", "ROOT = here.parents[" + "2]\nOURS = here.parents[1]\n")
+        self.write("part/game.py", "import json\nfrom calibration import mix\n")
+        self.assertEqual(outside_references(self.folder), [
+            "apps.md names apps" + "/", f"climb.md climbs out with {up}rules.md", "packages.md names packages" + "/",
+            "spec.md names spec" + "/", f"part/climb.py climbs out with {up}{up}home",
+            "part/game.py imports calibration", "part/parents.py climbs out with parents[2]"])
+
+    def test_files_that_are_not_the_librarys_are_not_read(self):
+        binary = b"\x00\xff\xfe\x9c"
+        for name in (".git/index", ".git/notes.txt", ".venv/lib/module.py", ".DS_Store", "__pycache__/module.pyc",
+                     "word_similarity/__pycache__/module.pyc", "env/lib/module.py", "scores.npy"):
+            self.write(name, binary)
+        self.write("env/pyvenv.cfg", "home = /usr/bin")
+        self.write("README.md", "only this")
+        self.assertEqual([path.name for path in own_files(self.folder)], ["README.md"])
+        self.assertEqual(outside_references(self.folder), [])
+
+
+class Commands(unittest.TestCase):
+    def test_each_command_starts_without_a_warning(self):
+        for module in ("sources", "evidence", "evaluate"):
+            done = subprocess.run([sys.executable, "-m", f"word_similarity.{module}", "--help"], cwd=FOLDER,
+                                  capture_output=True, text=True)
+            self.assertEqual((done.returncode, done.stderr), (0, ""), module)
+
+
+if __name__ == "__main__":
+    unittest.main()

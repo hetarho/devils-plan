@@ -1,5 +1,7 @@
 # Hidden Word association data
 
+This folder holds the game's side of Hidden Word: the answers, the clues, the built score tables and the scripts that build and check them. The scoring algorithm, its coefficients and its sources are in the library [`word-similarity`](../../../word-similarity/README.md) at the repository root. The scripts here find it through `library.py`, so there is nothing to install beyond the packages in `word-similarity/requirements.txt`.
+
 The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v1` holds all 2,012 columns and is the default for new games since T272 (see Score shards and the release checks at the end). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
 
 `association.json.gz` stores the vocabulary, each answer's closest hints, and a separate ranked shortlist for computer presenters. The builder stores each half-point percentage as a byte from 0 to 200 in `scores.bin`. The server reads each hint's row on demand and reuses a fixed set of buffers; the matrix is never resident whole.
@@ -27,23 +29,32 @@ python3 apps/server/word-data/score_shards.py selftest
 
 `openWordData(dir)` in `src/match/word-data.ts` reads either layout: the manifest and shards when `scores.manifest.json` is there, else `scores.bin`. Both answer `byte(hint, column)` the same way, synchronously, from a 128-row cache over open file handles. It checks the table's vocabulary and column order against the manifest, every shard's size and, unless told not to, its checksum while opening (measured: 82 MB in about 0.25 s, so about 1 s for 330 MB). A truncated, missing, reordered or foreign shard stops the open with every handle closed, and a failed row read leaves its cache slot empty.
 
-Local development, the packaged server and the container share this layout: `pnpm stage:data` copies the table, `scores.bin`, `editions/` and the licenses into `dist/word-data`, and the api image's existing `COPY dist` carries them. `source-versions.json` travels with them for the attribution of the derived data (CC BY-SA 3.0, below).
+Local development, the packaged server and the container share this layout: `pnpm stage:data` copies the table, `scores.bin`, `editions/` and the licenses into `dist/word-data`, and the api image's existing `COPY dist` carries them. `source-versions.json` travels with them for the attribution of the derived data (CC BY-SA 3.0, below). It is a copy of the library's file, kept here because the api image is built from `apps/server` and `packages/` alone. The directional build refuses to start when the two differ, so a new table ships with the record of its own sources.
 
 ## How clues are scored
 
 The broadcast describes meaning overlap, co-occurrence and relationships. Its exact model and coefficients are unverified. This implementation estimates them from published clues. [Broadcast scoring evidence](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-hidword.md)
 
-Each hint gets one similarity S, the sum of non-negative weights times nine signals: Korean fastText cosine, sentence co-occurrence, shared Wikipedia articles (each article gives a smaller vote as its number of distinct nouns grows), the indirect path through the nouns in the answer's definitions (나무 → 식물 → 삼투압), compound heads, and, per dictionary sense of the answer, the gloss similarity, the definition vector, the lexical relation and the definition anchors. Every signal passes one global rarity transform that is the same for all answers, so more evidence on any signal never lowers S.
+The library's README explains the signals, the channels, the closest sense and the curve. `build.py` takes each answer's column from the library's `Scorer`, with the profile that ships there. The game adds only this: the exact answer scores 100%, and a hint at 95% or more starts guessing.
 
-A homonym answer scores a hint by its closest sense: the sense-bound signals are computed per dictionary sense and the largest S counts. Word-level signals cover senses the dictionary lacks.
-
-One non-decreasing curve turns S into the percentage, and the exact answer scores 100%. There is no transition gate, cap, penalty, per-clue correction or reviewed-clue floor, so the number of hints at 95% or more differs per answer (least 0, median 2, most 56; 59 of the 500 answers have none).
+The rest of this section describes the original 500-answer table, made from the nine meaning signals alone. One non-decreasing curve turns the similarity S into the percentage. There is no transition gate, cap, penalty, per-clue correction or reviewed-clue floor, so the number of hints at 95% or more differs per answer (least 0, median 2, most 56; 59 of the 500 answers have none).
 
 The weights and the curve are fitted together on the 54 scoreable broadcast clues, with weights bounded at 0 and a ridge toward equal weights chosen by whole-answer held-out error. The fit sees no single clue's correction. The 54 clues cannot tell the nine weights apart, so they stay near equal (0.085 to 0.128).
 
 Computer presenters draw from familiar dictionary nouns, envelope words, and transparent compounds in the answer's definition. The shortlist favors concrete characteristics and words associated with the intended dictionary sense. Related envelope words help distinguish meanings such as 북 the instrument and 북 as a direction. Later hints also favor words whose scores narrow the plausible answers given the clues already shown. [Reviewed clues](reviewed-clues.tsv) raise a word's relevance as a presenter hint only and never a score.
 
 ## Checks
+
+Run the byte check before and after any change to the scoring code. It needs NumPy and SciPy, no download, and takes a few seconds.
+
+```sh
+python3 apps/server/word-data/golden_check.py              # exits 1 when a score byte or a ranked list changed
+python3 apps/server/word-data/golden_check.py --selftest   # also alters a weight, a table value and a display boundary, and must catch each
+```
+
+It writes the library's made-up language of 384 words in the formats the build reads and takes it through the real scoring path: the nine signals, the closest sense, the five directional channels, the similarity, the display scale, the closest words, the presenters' hints and the fit. `golden.json` holds only digests of bytes and ranked lists, because raw similarities differ in their last digits between NumPy versions. The sentence encoder and the masked-word model are replaced by fixed numbers, so a change inside those two models is not seen. Record new digests with `--write` only when a score change is intended.
+
+`evaluate_direction.py` measures a finished table against human judgements. Its measures (rank correlation, agreement with choices, mean absolute error) come from the library's `evaluate.py`. The script adds the game's table layout, the rules that turn each published set into pairs, and the 95% counts. To compare two coefficient profiles without the game, use the library's command; its README shows how.
 
 The build prints three checks.
 
@@ -61,14 +72,9 @@ The build prints three checks.
 
 Both error columns are mean absolute error, and the below-60% column has five observations. The curve is the closest non-decreasing fit, so it stays low at the top where S ranks the broadcast clues loosely. Dropping the gates, caps and per-clue corrections costs the earlier fit's agreement with the broadcast; the orderings follow closeness instead (GAMES-16). 파리 scores 프랑스 94.0%, 런던 89.0%, 영국 83.5% and 이탈리아 83.0%.
 
-- Korean vectors are from fastText's CC and Wikipedia model. The derived association data is provided under CC BY-SA 3.0. [Model and authors](https://fasttext.cc/docs/en/crawl-vectors.html) · [License](https://creativecommons.org/licenses/by-sa/3.0/)
-- Noun entries are from the MeCab-Ko-Dic seed dictionaries listed below at `df15a487444d88565ea18f8250330276497cc9b9`. [Dictionary](https://github.com/erip/mecab-ko-dic/tree/df15a487444d88565ea18f8250330276497cc9b9/seed) · [License](LICENSE-MeCab-Ko-Dic)
-- Glosses and lexical relationships are from the National Institute of Korean Language's Korean Basic Dictionary JSON release dated 2026-11-19. [Dictionary export](https://krdict.korean.go.kr/download/downloadPopup)
-- The co-occurrence corpus uses all three `20231101.ko` parquet shards of the Korean Wikipedia snapshot. [Korean corpus](https://huggingface.co/datasets/wikimedia/wikipedia/tree/main/20231101.ko)
+The derived association data is provided under CC BY-SA 3.0. [License](https://creativecommons.org/licenses/by-sa/3.0/) The library's README lists the vectors, dictionaries, Wikipedia text and models it comes from. The noun list is from MeCab-Ko-Dic. [License](LICENSE-MeCab-Ko-Dic)
 
-The glossary encoder uses the quantized ONNX model and tokenizer from the same multilingual E5 release. [Model and files](https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx)
-
-To rebuild, install NumPy, SciPy, PyArrow, ONNX Runtime and tokenizers. Provide the Korean `cc.ko.300.vec.gz` text model and MeCab-Ko-Dic seed files in this order, plus the dictionary ZIP, the Wikipedia shards and, for the WS-353 check, the benchmark CSV.
+To rebuild, install `word-similarity/requirements-build.txt`. Provide the Korean `cc.ko.300.vec.gz` text model and MeCab-Ko-Dic seed files in this order, plus the dictionary ZIP, the Wikipedia shards and, for the WS-353 check, the benchmark CSV.
 
 ```sh
 python3 apps/server/word-data/build.py cc.ko.300.vec.gz \
@@ -80,31 +86,13 @@ python3 apps/server/word-data/build.py cc.ko.300.vec.gz \
 
 ## Offline dictionary and directional evidence
 
-`sources.py` and `evidence.py` hold the build-only evidence for an entered hint and a proposed secret. They read prepared inputs from a local directory, never the network, and write outside the web and runtime packages. `source-versions.json` records every input's size, SHA-256, edition, attribution and terms. NamuWiki is not an input.
+The library can show why two words are close. Its README describes the index and the sources. This table's word list is the reference vocabulary, so pass it when building the index:
 
 ```sh
-python3 apps/server/word-data/sources.py import --inputs <prepared dir> --out <index dir>
-python3 apps/server/word-data/evidence.py lookup --index <index dir>/index.sqlite --inputs <prepared dir> 프랑스 파리
-python3 apps/server/word-data/evidence.py check --index <index dir>/index.sqlite --inputs <prepared dir>
+cd word-similarity
+python3 -m word_similarity.sources import --inputs <prepared dir> --vocabulary ../apps/server/word-data/association.json.gz --out <index dir>
+python3 -m word_similarity.evidence lookup --index <index dir>/index.sqlite --inputs <prepared dir> 프랑스 파리
 ```
-
-The prepared dir is `research/hidden-word/data` at `60f0f56f`. The import rejects a missing or changed input before reading it. It writes `index.partial.sqlite` stage by stage (vocab, senses, relations, wiki), marks each finished stage with its data in one transaction, resumes after an interruption and renames the file when complete. Rows go in a fixed order, so IDs and the content digest repeat: a clean run and an interrupted-then-resumed run both gave `522c2e1c…63f2c8`, in about 22 s.
-
-Coverage on the pinned 165,038-word vocabulary, measured:
-
-| source | words with a meaning | share |
-| --- | ---: | ---: |
-| Korean Basic Dictionary | 25,658 | 15.6% |
-| Standard Korean Dictionary | 81,013 | 49.1% |
-| 우리말샘 | 88,435 | 53.6% |
-| Korean Wiktionary | 20,619 | 12.5% |
-| union | 88,800 | 53.8% |
-
-The union holds 270,455 distinct word and gloss pairs, 260,372 typed 우리말샘 relations and 3,615,710 directed Wikipedia word links. These equal the research counts (88,800, 270,455, 260,372), because the prepared lexicon is already limited to this vocabulary. Counts straight from the raw dumps are larger: the raw 우리말샘 XML (2026-06-02) and the Standard Dictionary (spellcheck-ko commit 3bac2835) hold many entries outside the noun list, and the Basic Dictionary release is dated 2026-11-19, a different edition from either.
-
-Directions stay separate. For 프랑스 → 파리 the denominator is the 92,863 sentences of 프랑스 and for 파리 → 프랑스 the 19,944 of 파리, with 3,641 shared sentences, so the two conditional shares are 3.9% and 18.3%. 파리 has both a city sense and insect senses. A dictionary edge `word → target` and a Wikipedia link `word → target` are stored one way; the reverse is a different row. `evidence.py check` runs a small asymmetric fixture and the pinned numbers.
-
-Terms: raw dumps are not committed. Redistributed derived tables carry the attributions in `source-versions.json` under CC BY-SA.
 
 ## Answer catalogue
 
@@ -132,7 +120,7 @@ Review: every 17th word of each category was read for familiarity and a natural 
 
 ## Building the 2,012-answer edition in partitions
 
-The assembler checks the three study-table digests against directional-model.json, each added row's vocabulary width, float32 type and finite values, and all 13 partition checksum manifests. It writes cloze-cache.manifest.json with the answer and base-table digests, model revision, graph and study pins, partition-manifest digests and assembled-file digests. The scoring build checks that provenance and the cache shape before using it.
+The assembler checks the three study-table digests against the library's `profile.json`, each added row's vocabulary width, float32 type and finite values, and all 13 partition checksum manifests. It writes cloze-cache.manifest.json with the answer and base-table digests, model revision, graph and study pins, partition-manifest digests and assembled-file digests. The scoring build checks that provenance and the cache shape before using it.
 
 T289's immutable release identifier is expanded-2012-v1. Its source identifiers are the ordered 2,012-answer list (answers.txt, SHA-256 d393f71449c5176354907be1f7012bdf5eeeafb75099def47f35b149166329ab), the pinned klue/roberta-base@02f94ba5e3fcb7e2a58a390b8639b0fac974a8da cloze model, the four graph digests, the original study score-table digests (scores.bin SHA-256 523d13a64a8bcb728c8dccb7c8767559ee4b74ae7777395e4790b451e0497d2c; association.json.gz SHA-256 99dd7c9965fb66bc2bf5677d4c03a00d0ab972363dd76a5630e129cee2c450f5), and the 13 partition manifests recorded in the assembled cache manifest. The builder checks both study-table digests and restores the original 500 score columns by answer name; it computes the other 1,512 columns from their own cloze rows. The release manifest records the final table, answer order and every shard digest. T272 owns release selection; this task does not switch the default.
 
@@ -292,7 +280,7 @@ From T272 until T346 new games were dealt from `expanded-2012-v1`; T346 replaced
 
 ### Extra hint ranks against the enlarged bank (T273, measured 261210)
 
-`evaluate_new_hints.py` recomputes the pilot's rank-only fusion for the 20,000 hints outside the vocabulary (KURE title and lead similarity, masked-word probability, lead mentions) against all 2,012 answers, then reads a rank-to-percent map fitted on the 1,239 vocabulary probes the game scores for real, and reports the 에펠탑 → 파리 rank (1 of 500 in the pilot), percent and 95-transition errors, upper-term and synonym ranks and false positives. The `ranks` step needs torch, transformers and the pilot's local KURE and KLUE checkpoints on a GPU; the `report` step needs numpy only. Measured 261210 on `expanded-2012-v2` (2,012 answers; `ranks` 91 s on the RTX 2080 Ti, 21,239 hints = 20,000 + 1,239 probes): 에펠탑 → 파리 is rank 1 of 2,012 (1 of 500 in the pilot). On the 1,239 probes the game's best answer is the retrieval's top 1 for 27.0% and top 5 for 50.2% (MRR 0.38). The rank-to-percent map (cross-fitted) mean error is 17.0 points over 2.49 M cells, 57.4 at 80-95% and 68.7 at the 2,568 game-95%+ cells; it predicts no transition at all, so all 2,568 are missed and none premature. Relations (small, sparse labels): synonyms 15 with top-5 13% and median rank 470, upper terms 40 with top-5 37.5% and median rank 13.5, one lower term. 47 of 56 relation cues have an unlabelled rank-1, an upper bound on false positives. Decision: not score-ready. The 20,000 stay rank-only, outside the answer pool and without a percent; any release of extra playable hints needs its own measured change.
+`evaluate_new_hints.py` recomputes the pilot's rank-only fusion for the 20,000 hints outside the vocabulary (KURE title and lead similarity, masked-word probability, lead mentions) against all 2,012 answers, then reads a rank-to-percent map fitted on the 1,239 vocabulary probes the game scores for real, and reports the 에펠탑 → 파리 rank (1 of 500 in the pilot), percent and 95-transition errors, upper-term and synonym ranks and false positives. The `ranks` step needs torch, transformers and the pilot's local KURE and KLUE checkpoints on a GPU; the `report` step needs NumPy and SciPy only. Measured 261210 on `expanded-2012-v2` (2,012 answers; `ranks` 91 s on the RTX 2080 Ti, 21,239 hints = 20,000 + 1,239 probes): 에펠탑 → 파리 is rank 1 of 2,012 (1 of 500 in the pilot). On the 1,239 probes the game's best answer is the retrieval's top 1 for 27.0% and top 5 for 50.2% (MRR 0.38). The rank-to-percent map (cross-fitted) mean error is 17.0 points over 2.49 M cells, 57.4 at 80-95% and 68.7 at the 2,568 game-95%+ cells; it predicts no transition at all, so all 2,568 are missed and none premature. Relations (small, sparse labels): synonyms 15 with top-5 13% and median rank 470, upper terms 40 with top-5 37.5% and median rank 13.5, one lower term. 47 of 56 relation cues have an unlabelled rank-1, an upper bound on false positives. Decision: not score-ready. The 20,000 stay rank-only, outside the answer pool and without a percent; any release of extra playable hints needs its own measured change.
 
 ## The re-spaced scale above 94%: `expanded-2012-v2` (T346)
 
@@ -303,7 +291,7 @@ The edition is built without `--study-scores`: every answer, the original 500 in
 ```sh
 python3 apps/server/word-data/build.py <build inputs above> --directional <prepared dir> --cloze-cache <assembled cache with cloze-cache.manifest.json> --out <work>/scores --similarity-out <work>/similarity.npy
 python3 apps/server/word-data/score_shards.py shard --data <work>/scores --out apps/server/word-data/editions/expanded-2012-v2 --edition expanded-2012-v2
-python3 apps/server/word-data/directional.py cells --scores <work>/scores/scores.bin --lookup <work>/scores/association.json.gz
+python3 apps/server/word-data/calibration.py cells --scores <work>/scores/scores.bin --lookup <work>/scores/association.json.gz
 ```
 
 Measured 261210 against the raw v1 table of the T289 release build (same vocabulary and answer order):
@@ -313,7 +301,7 @@ Measured 261210 against the raw v1 table of the T289 release build (same vocabul
 - Answers with at least five other words at 95% (the GAMES-22 deal): 691 → 972 (original 500: 226 → 311; added: 465 → 661). Answers with no 95% word: 469 → 315.
 - Broadcast clues (non-exact): mean absolute error 11.80 → 11.72 on the 28 fitting pairs and 10.24 → 10.19 on the 10 held-out pairs; the largest moves are toward the broadcast (`서점 ← 책` 95.0 → 96.0 against 97.5, `손님 ← 고객` 94.5 → 95.0 against 99.8).
 - Examples (secret ← entered hint): `고추 ← 고추장` 94.5 → 95.0, `컴퓨터 ← 키보드` 94.5 → 95.0, `바다 ← 파도` 95.5 → 96.5, `김치 ← 배추` 96.5 → 97.0; `고추장 ← 고추` stays 94.0 (its similarity is just above the 94% boundary, below the new 94.5 one).
-- The pinned observation `빵 → 우유` in calibration.py reads 95.5 (95.0 on v1); `directional.py cells` and `check` pass.
+- The pinned observation `빵 → 우유` in calibration.py reads 95.5 (95.0 on v1); `calibration.py cells` and the library's checks pass.
 - Bot pace (`word-hints.ts --matches 400 --seed 5000 --levels beginner,normal,expert --seats 4 --dir <table>`, the same seeds on both tables; the deals differ because each table deals its own dealable answers): `normal` 1.992 [1.989–1.994] → 1.992 [1.989–1.995] hints per stage with every stage ending in a transition; `beginner` 3.155 → 3.164, fallback 0.09% → 0.22%; `expert` 1.00 on both. Computer presenters pick from their ranked hint lists, so the higher scale hardly changes their pace.
 - Bot level (`WORD_EDITION=expanded-2012-v2 simulate.ts word-compass --matches 400 --seed 1 --levels normal`): `normal` 50.2% [46.9–53.6], inside the 45–55% tolerance (v1 on the same seed after T345: 51.9% [48.7–55.2]). No bot parameter was touched.
 

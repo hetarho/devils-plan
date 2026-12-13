@@ -31,7 +31,8 @@ import numpy as np
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from evaluate_direction import Table  # noqa: E402
-from signals import WORD, noun_lookup  # noqa: E402
+import library  # noqa: E402, F401  (finds word_similarity)
+from word_similarity.signals import WORD, noun_lookup  # noqa: E402
 
 TRANSITION = 95.0
 EXAMPLES = ["에펠탑", "성급함", "데이트코스"]
