@@ -205,8 +205,13 @@
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T405 | work | gusta-session-self-improve-slots13-27740df7 | 5cbc6e1fc8fa | 2026-12-13T11:44Z |
+| T415 | work | gusta-session-self-improve-hwalgo-03a18cb5 | 3ed181773fa3 | 2026-12-13T12:27Z |
+| T416 | work | gusta-session-self-improve-hwalgo-03a18cb5 | 3ed181773fa3 | 2026-12-13T12:27Z |
+| T417 | work | gusta-session-self-improve-hwalgo-03a18cb5 | 3ed181773fa3 | 2026-12-13T12:27Z |
+| T418 | work | gusta-session-self-improve-hwalgo-03a18cb5 | 3ed181773fa3 | 2026-12-13T12:27Z |
 
 ## log
+- 261213 T415 T416 T417 T418 integrated
 - 261213 T405 integrated
 - 261213 gusta-update-ssot ARCH start; gusta-create-task review/hwalgo-261213 start
 - 261213 T414 done
@@ -226,4 +231,3 @@
 - 261212 gusta-create-task review/low-bench-261212 start
 - 261212 gusta-create-task review/small-art-261212 start
 - 261212 T399 14e12c12 submitted by /root/entry and approved by /root/artreview 08e93d8b. Immediate drags and exchanges 21 of 24 to 24 of 24. No E2E changes.
-- 261212 T399 integrated
