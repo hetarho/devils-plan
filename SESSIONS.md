@@ -207,12 +207,7 @@
 |---|---|---|---|---|
 | T191 | e2e | gusta-session-start-e2e-a01d3667 | bc5c98ce3eb8 | 2026-12-08T01:20Z |
 | T405 | work | gusta-session-self-improve-slots13-27740df7 | 5cbc6e1fc8fa | 2026-12-13T11:44Z |
-| T415 | work | gusta-session-self-improve-hwalgo-03a18cb5 | 3ed181773fa3 | 2026-12-13T12:27Z |
-| T416 | work | gusta-session-self-improve-hwalgo-03a18cb5 | 3ed181773fa3 | 2026-12-13T12:27Z |
-| T417 | work | gusta-session-self-improve-hwalgo-03a18cb5 | 3ed181773fa3 | 2026-12-13T12:27Z |
-| T418 | work | gusta-session-self-improve-hwalgo-03a18cb5 | 3ed181773fa3 | 2026-12-13T12:27Z |
 | T412 | work | gusta-session-self-improve-slots13-27740df7 | 60c578ff4004 | 2026-12-13T13:07Z |
-| T420 | work | gusta-session-self-improve-hwalgo-03a18cb5 | a39fd7551877 | 2026-12-13T13:52Z |
 
 ## log
 - 261213 T420 integrated
