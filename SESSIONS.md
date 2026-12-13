@@ -198,6 +198,7 @@
 - 261213 decided GAMES-29 T414: 두 입력 화면은? → 공용 입력란에 fields(여러 칸) 지원을 더해 한 폼에 테스트할 정답·테스트할 문제와 점수 확인 버튼, 600px 아래는 세로로 쌓음; 새 그림 없이 기존 낱말 쪽지·도장 재사용 (alt: 정답 먼저 정하고 문제를 넣는 두 단계 입력 | 히든 워드 전용 화면 컴포넌트와 새 그림)
 - 261213 decided GAMES-29 T414: 검증 범위는? → 엔진 단위 테스트·골든 재기록·기존 히든 워드 E2E 확장(CI, 반영 뒤)과 통합 후보에서 390×664·844×390 레이아웃 host 확인; 새 E2E 스펙 없음 (alt: 새 연습 전용 E2E 스펙 | 레이아웃 확인 생략)
 - 261213 decided GAMES-29 T413 T414: 첫 단어 고르기 제한 시간과 브라우저 검증은? → 최초 30분을 유지하고 기존 E2E를 CI에서 실행. 앞선 45초 축소와 통합 후보 브라우저 검수 결정을 GAMES@53과 태스크 검증 계획에서 교체함.
+- 261213 decided -: review/hwalgo-261213 T415: separate the similarity algorithm → own root folder word-similarity/, Python kept (alt: under packages/ | port to Go now)
 
 ## unlanded
 | id | tag | branch | commit | at |
