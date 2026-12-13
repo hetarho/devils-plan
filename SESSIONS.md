@@ -200,6 +200,7 @@
 - 261213 decided GAMES-29 T413 T414: 첫 단어 고르기 제한 시간과 브라우저 검증은? → 최초 30분을 유지하고 기존 E2E를 CI에서 실행. 앞선 45초 축소와 통합 후보 브라우저 검수 결정을 GAMES@53과 태스크 검증 계획에서 교체함.
 - 261213 decided -: review/hwalgo-261213 T415: separate the similarity algorithm → own root folder word-similarity/, Python kept (alt: under packages/ | port to Go now)
 - 261213 decided -: ARCH-14 T420: research scripts that call OpenRouter sit outside apps/server → allowed for hand-run scripts in word-similarity/pilot with an environment key and a cap (alt: keep the scripts out of the repository)
+- 261213 suggest -: review/hwalgo-261213 T420: the second review approved the pilot and left seven small points. word-similarity/README.md:224 still says the standalone check skips hidden folders (it reads them now). tests/test_standalone.py: a .git file of a submodule, a binary file without a zero byte, and an odd-length file that starts with FF FE each trip the check, and a pilot import spread over several lines is not seen. pilot/label.py:97 prints that the cap did not act after a run that made no call. pilot/common.py:89 discards every answer of an endpoint that reports usage as null. ARCH-14 says tests never run the pilot scripts, and they do start them against a local stand-in: "never against a real API" is what is meant. Text: pilot/README.md:44-52, 109, 147, 153, pilot/compare.py:12, and the 12 to 19 flips in the T420 result (README: 13 to 19)
 
 ## unlanded
 | id | tag | branch | commit | at |
