@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r52 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r53 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -329,12 +329,13 @@
   - A seat's pairs and scores are shown only to that seat and only during the practice.
   - After the practice no lookup exists: taking an envelope, choosing the hidden word and every later phase offer none, and the server refuses one. ← a seat must not test the words it drew
   - Reconnecting to the room and a game restored from storage keep the done marks and the original deadline.
-  - Choosing the first hidden word has the same site time cap as choosing the second (`packages/engine/src/games/word-compass.ts`). ← the practice holds the preparation time
+  - The first round gives seats up to 30 minutes to choose a hidden word.
 
 ## flow
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r53 261213 GAMES-29✎ first-word choice cap 45 seconds → 30 minutes.
 - r52 261213 GAMES-29+ Hidden Word opens with a 5-minute practice of 테스트할 정답 and 테스트할 문제 before the envelope pick, ended early when every human seat is done, with no lookup after it. Removed: the similarity lookup on a seat's own envelope while choosing the first word. First-word choice cap 30 minutes → the second word's site cap.
 - r51 261213 GAMES-18✎ a card inserts at an occupied slot and shifts the rest, and only the first empty slot takes a card → every slot is independent, an occupied one is replaced, and the time limit fills only the empty slots. GAMES-10✎ the Secret Code rack sorts itself as cards are placed → cards stay in the chosen slots and are read in alphabetical order when registered.
 - r50 261210 GAMES-16✎ one wide display step above 94% → even steps widening to the same 98% point, every answer scored through one path. GAMES-22✎ 691 dealable answers of `expanded-2012-v1` → 972 of `expanded-2012-v2`; v1 is removed and its stored games close.
