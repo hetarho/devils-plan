@@ -15,7 +15,7 @@
 - [o] Players rate scores, and the trained engine is retrained from the ratings from time to time ← the owner prefers this to a one-off rating session
 - [o] Display scale and the spread of 95% words per answer are tuned apart from the engines ← the game can be balanced without retraining
 - [x] Raise or blend the current table by the hint's position inside its answer ← a small gain on a table that is being replaced; the uneven answers it exposed (315 without a 95% word, 126 for 나무) become a requirement for the new scale
-- [x] Two short vectors per word trained on public word vectors ← no better than plain cosine on unseen answers (0.68 against 0.69), worse than the current table on WS-353, and 17–21 of 80 orderings flipped
+- [x] Two short vectors per word trained on public word vectors ← no better than plain cosine on unseen answers (0.68 against 0.69 with fastText vectors, 0.44 against 0.47 with a text-embedding model), worse than the current table on WS-353, and 17 or more of 80 orderings flipped
 - [x] Port the statistics engine to Go or Rust now ← a live lookup already takes about 1 µs, and a better method gained more than another language
 
 ## shape
@@ -23,6 +23,7 @@
 - library: the same call for every engine; each result names its engine and version; a batch call fills a table for a fixed answer list
 - live AI: the first answer for a pair is kept for the whole match, so the same hint never scores twice; on a timeout or error another engine answers ← the same question to Haiku gave the same score only 36% of the time, 4 points apart on average and 80 at most
 - feedback: after a match a player marks a score as too low, right or too high → ratings collect → retrain → the new model replaces the old one only if it does better on a fixed test set. Scores never change during a match, and one player's repeated votes count once per pair
+- gate: the trained engine does not become the default until it beats the current table on a fresh human test set and flips no everyday ordering
 - test set: human ratings that no engine was tuned on; the 75 broadcast clues are used up
 - v1: the library with three engines, one evaluation, and a choice of engine for a Hidden Word room / not: public release, a rating page, other languages
 
@@ -36,8 +37,8 @@ Measured 261213. Pairs whose answers are in human tests were kept out of trainin
 | trained, KLUE RoBERTa base | 0.832 | 0.797 | 0.856 |
 | trained + current table | 0.826 | 0.838 | - |
 
-- Trained against the current table: WS-353 +0.098 [0.019, 0.179]; broadcast +0.093 [−0.133, 0.305], so the broadcast gain is not proven. Language models may have seen WS-353.
-- Training: 43,647 pairs labelled for $0.38 in under five minutes, then 380 s on an M1 Max. With a quarter, half and all of the pairs the unseen-answer figure is 0.804, 0.838 and 0.856.
+- Trained against the current table: WS-353 +0.098 [0.019, 0.179]; broadcast +0.093 [−0.133, 0.305]. The current table was itself fitted on 28 of those 38 clues; on the 10 others it gets 0.877 and the trained engine 0.607, so nothing here shows the trained engine to be better on the broadcast. Language models may have seen WS-353.
+- Training: 43,647 pairs labelled for $0.38 in under five minutes, then 380 s on an M1 Max. With a quarter, half and all of the pairs the unseen-answer figure is 0.804, 0.838 and 0.856. Training again gave 0.859. A larger encoder copies its teachers better (0.878) but agrees with people no better (WS-353 0.802).
 - Trained engine on a CPU: 61 ms per pair, measured while the machine was busy; 110.6 million parameters, 442 MB before compression. It flips 4 of 80 orderings, where the current table flips none of the 67 it can read.
 
 ## views
