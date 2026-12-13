@@ -1,0 +1,9 @@
+# Only for reading the real source files. The checks need none of these.
+-r requirements.txt
+pyarrow        # Wikipedia parquet files
+onnxruntime    # sentence encoder for dictionary definitions
+tokenizers     # its tokenizer
+
+# Only for new masked-word rows, on a GPU. These versions made the rows in use.
+torch==2.6.0
+transformers==4.57.6

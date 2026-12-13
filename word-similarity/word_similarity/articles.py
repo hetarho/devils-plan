@@ -6,7 +6,7 @@ from collections import Counter
 import numpy as np
 from scipy import sparse
 
-from signals import GENERIC_HEADS, WORD, noun_lookup
+from .signals import GENERIC_HEADS, WORD, noun_lookup
 
 
 def article_terms(paths, words):
@@ -50,12 +50,12 @@ class ArticleAssociations:
         npmi = lift / np.maximum(1, np.log(total / (counts + .001)))
         return npmi * weighted / (weighted + 3), np.log1p(weighted) / 8
 
-    def pivots(self, answer):
+    def pivots(self, target):
         signals = self.signals
-        terms = Counter(noun for definition in self.definitions.get(answer, ())
+        terms = Counter(noun for definition in self.definitions.get(target, ())
                         for noun in map(self.lookup, WORD.findall(definition))
-                        if noun in self.definitions and noun != answer and noun not in GENERIC_HEADS)
-        index = signals.indices[answer]
+                        if noun in self.definitions and noun != target and noun not in GENERIC_HEADS)
+        index = signals.indices[target]
 
         def priority(word):
             other = signals.indices[word]
@@ -66,9 +66,9 @@ class ArticleAssociations:
         supported = (word for word in terms if self.frequency[signals.indices[word]] >= 10)
         return [signals.indices[word] for word in sorted(supported, key=priority, reverse=True)[:8]]
 
-    def for_answer(self, answer):
-        index = self.signals.indices[answer]
-        pivots = self.pivots(answer)
+    def for_target(self, target):
+        index = self.signals.indices[target]
+        pivots = self.pivots(target)
         association, counts = self.evidence([index, *pivots])
         bridge = np.zeros_like(association[0])
         if pivots:

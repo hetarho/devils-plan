@@ -1,15 +1,36 @@
-"""Read the broadcast clues, the ordering pairs and the human similarity benchmark."""
+"""The broadcast clues, the ordering pairs, the human similarity benchmark and the known cells of a built table.
 
+    python3 calibration.py cells --scores scores.bin --lookup association.json.gz   # the observed directional cells
+    python3 calibration.py compare --scores new.bin --reference ref.bin             # byte comparison of two tables
+"""
+
+import argparse
 import csv
+import gzip
+import json
+import sys
 from pathlib import Path
 
 import numpy as np
+
+import library  # noqa: F401  (finds word_similarity)
+from word_similarity.sources import sha256
 
 
 EXAMPLES = Path(__file__).with_name("broadcast-scores.tsv")
 ORDERINGS = Path(__file__).with_name("orderings.tsv")
 BENCHMARK = Path(__file__).with_name("ws353-ko.csv")
 BASELINE_CURVE = (40, 78, 55, 20)
+# A hint at 95% or more starts guessing.
+HIGH_SCORE = 95
+LOW_SCORE = 60
+# The previous published model on the same broadcast data (README, r33): clues reaching 95% of 21,
+# premature transitions of 33, mean error below 95% and below 60%.
+R33_FIGURES = {
+    "r33 previous model, held-out": (20, 11, 8.74, 2.60),
+    "r33 balanced model, held-out": (16, 3, 7.26, 1.90),
+    "r33 balanced model, fitted": (17, 3, 6.64, 1.40),
+}
 
 
 def read_examples(vocabulary, path=EXAMPLES):
@@ -37,10 +58,14 @@ def read_benchmark(vocabulary, path):
             if row["word 1"] in vocabulary and row["word 2"] in vocabulary], len(rows)
 
 
-def mix(features, weights):
-    meaning, context, relationship = features
-    meaning_weight, context_weight, relationship_weight = weights
-    return meaning_weight * meaning + context_weight * context + relationship_weight * relationship
+def transitions(predicted, observed):
+    """Missed and premature 95% transitions and the mean error on ordinary and low clues."""
+    high = observed >= HIGH_SCORE
+    low = observed < LOW_SCORE
+    error = np.abs(predicted - observed)
+    return {"reached": int(np.sum(predicted[high] >= HIGH_SCORE)), "high": int(high.sum()),
+            "premature": int(np.sum(predicted[~high] >= HIGH_SCORE)), "early": int((~high).sum()),
+            "ordinary": float(error[~high].mean()), "low": float(error[low].mean()), "lows": int(low.sum())}
 
 
 def half_point_scores(ranks, last_rank, curve=BASELINE_CURVE):
@@ -64,3 +89,51 @@ def check_directional_cells(percent, cells=DIRECTIONAL_IN_POOL + DIRECTIONAL_ADD
     """`percent(hint, secret)` reads a generated cell. Returns the cells that differ from the observation."""
     return [(hint, secret, want, percent(hint, secret)) for hint, secret, want in cells
             if percent(hint, secret) != want]
+
+
+def compare(new, reference, words, answers):
+    """Byte-compare two score tables. The 95%-or-more cells of a secret other than the hint itself are the
+    transitions into guessing: both tables must hold the same ones. Reports the first differing cells."""
+    a = np.memmap(new, np.uint8, "r", shape=(words, answers))
+    b = np.memmap(reference, np.uint8, "r", shape=(words, answers))
+    diff = np.argwhere(a != b)
+    high = lambda t: (t >= 190) & (t < 200)
+    return {"cells": int(a.size), "different": int(len(diff)), "first": diff[:5].tolist(),
+            "transitions": int(high(a).sum()), "referenceTransitions": int(high(b).sum()),
+            "transitionsDiffer": int((high(a) != high(b)).sum()), "sha256": sha256(new)}
+
+
+def read_cells(scores, lookup, cells):
+    """Percent of (hint, secret) cells from a generated table and its lookup (words and answer order)."""
+    with gzip.open(lookup, "rt", encoding="utf-8") as stream:
+        data = json.load(stream)
+    words = {w: i for i, w in enumerate(data["words"])}
+    answers = {a: i for i, a in enumerate(data["answers"])}
+    table = np.memmap(scores, np.uint8, "r", shape=(len(words), len(answers)))
+    return {(h, s): table[words[h], answers[s]] / 2 for h, s in cells if s in answers}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    cmp = sub.add_parser("compare")
+    cmp.add_argument("--scores", required=True)
+    cmp.add_argument("--reference", required=True)
+    cmp.add_argument("--words", type=int, default=165038)
+    cmp.add_argument("--answers", type=int, default=500)
+    cells = sub.add_parser("cells")
+    cells.add_argument("--scores", required=True)
+    cells.add_argument("--lookup", required=True)
+    args = parser.parse_args(argv)
+    if args.command == "cells":
+        seen = read_cells(args.scores, args.lookup, [(h, s) for h, s, _ in DIRECTIONAL_IN_POOL])
+        wrong = check_directional_cells(lambda h, s: seen[(h, s)], DIRECTIONAL_IN_POOL)
+        print(json.dumps({f"{h}->{s}": v for (h, s), v in seen.items()}, ensure_ascii=False), "mismatch:", wrong)
+        return 1 if wrong else 0
+    result = compare(args.scores, args.reference, args.words, args.answers)
+    print(json.dumps(result))
+    return 0 if result["different"] == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

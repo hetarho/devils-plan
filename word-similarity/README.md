@@ -1,0 +1,138 @@
+# word-similarity
+
+This library scores how strongly one Korean word brings another to mind. It works offline: it reads dictionaries, Wikipedia text and word vectors from files, and computes a score for any pair of nouns in its vocabulary.
+
+## What a score means
+
+A score belongs to an ordered pair: a **hint** (the word given) and a **target** (the word it should evoke). It is a percentage in half-point steps, and a higher score means a closer association.
+
+- **Direction counts.** In the tables built with the shipped profile, 산타 → 크리스마스 scores 93.5% and 크리스마스 → 산타 91.0%.
+- **It is a position on a scale, not a probability.** 90% does not mean that 90% of people would think of the target. The scale was fitted to scores published for a broadcast word game, and then spread so that close words can be told apart at the top.
+- **Every pair takes the same path.** There is no list of exceptions, no bonus for a category and no correction for a single word.
+- **The library does not treat a word and itself as special.** A caller that wants 100% for the exact word sets it.
+
+## How a score is made
+
+```text
+nouns, vectors, dictionary, Wikipedia text ─→ nine meaning signals ─→ base similarity ─┐
+                                                                                       ├─→ similarity ─→ curve ─→ score
+sentence lists, link graphs, masked-word table ─→ five directional channels ───────────┘
+```
+
+1. **Nine meaning signals** compare the two words. The first five give one value per word. The last four are read for each dictionary sense of the target, and the closest sense counts, so a homonym is not averaged.
+
+   | signal | what it reads |
+   | --- | --- |
+   | fastText | cosine of the two word vectors |
+   | co-occurrence | how much more often the words share a Wikipedia sentence than chance |
+   | shared articles | the same for articles; a long article counts less |
+   | indirect concept | articles shared through the nouns of the target's definition (나무 → 식물 → 삼투압) |
+   | compound head | one word is the last part of the other, a compound |
+   | gloss | similarity of the two dictionary definitions, from a sentence encoder |
+   | definition | similarity of the words used in the two definitions |
+   | relation | a dictionary link such as synonym or broader term |
+   | anchor | one definition names the other word |
+
+2. **Five directional channels** read the hint as the cue and the target as the response, so the two directions differ.
+
+   | channel | what it reads |
+   | --- | --- |
+   | `in-cond0.5k5` | the share of the hint's sentences that also hold the target, raised for a rare target and lowered for few sentences |
+   | `in-walk2` | two steps along dictionary links from the hint to the target |
+   | `in-wikilinks` | the share of the hint's Wikipedia links that point at the target |
+   | `in-linkwalk` | two steps along Wikipedia links |
+   | `cloze-0.5` | how well the language model KLUE RoBERTa fills the target into "[hint]라는 단어에서 연상되는 단어는 ▢이다.", less half of what it gives without the hint |
+
+3. Each signal and channel goes through a table that turns its raw value into 0 to 1 by how rare that value is. The **similarity** is the weighted sum. No weight is negative, so more evidence never lowers a score.
+4. One non-decreasing **curve** turns the similarity into a half-point score.
+
+## The profile
+
+All coefficients are in one data file, `profile.json`. To try other coefficients, copy it, change the copy and pass its path. No code has to change.
+
+| field | meaning |
+| --- | --- |
+| `base_signal_names`, `base_weights`, `base_tables` | the nine signals in order, one weight each, and one table each: the raw value at each of 51 steps from 0 to 1 |
+| `channel_weights`, `channel_tables` | the same for the five channels, by name |
+| `knots`, `steps` | the fitted curve: the similarity at each knot, and the rise in percentage points to the next one |
+| `display_boundaries`, `display_levels` | the display scale: the similarity where each half-point level starts. It has one level more than boundaries |
+| `broadcast_fraction` | the share of the fitted curve in the final score (0.25); the display scale gives the rest |
+| `curve`, `frequency_gain` | the form of the curve. Only `interpolated-display` and 0 are supported |
+| `inputs` | SHA-256 digests of the prepared graphs and the masked-word table the profile was made for, and of the score table it was checked against |
+| `name`, `estimation`, `high_weight`, `source_model` | notes on where the profile came from; the code does not read them |
+
+All weights together must total 1, no weight or step may be negative, and boundaries and levels must not fall. A profile that breaks a rule is refused.
+
+## What is in the folder
+
+| file | role |
+| --- | --- |
+| `profile.json` | the coefficients |
+| `source-versions.json` | size, digest, edition and terms of every source file |
+| `word_similarity/vocabulary.py` | reads the nouns and their vectors |
+| `word_similarity/signals.py`, `articles.py`, `glosses.py` | compute the meaning signals |
+| `word_similarity/closest_sense.py` | collects the nine signals of a target and combines them |
+| `word_similarity/directional.py` | the profile, the curve, the directional channels and the masked-word rows |
+| `word_similarity/fitting.py` | derives signal tables, signal weights and a curve from pairs with known percentages |
+| `word_similarity/sources.py`, `evidence.py` | a searchable index of the dictionaries and links, to see why two words are close |
+| `word_similarity/fixture.py` | a made-up language of 384 words that needs no download |
+| `tests/` | the checks |
+
+## Install and check
+
+Python 3.11 or later.
+
+```sh
+cd word-similarity
+python3 -m pip install -r requirements.txt   # NumPy and SciPy
+python3 -m unittest                          # about a second, no download
+```
+
+`requirements-build.txt` adds what reading the real source files needs. One of the checks fails when a file in this folder names a path of the repository around it or imports a module that is not declared.
+
+## Source files
+
+Nothing is downloaded by the code, and no source file is in this folder. NamuWiki is not used. `source-versions.json` records the edition, digest and terms of the prepared files.
+
+- **Nouns:** the MeCab-Ko-Dic seed files at commit `df15a487444d88565ea18f8250330276497cc9b9`. [Files](https://github.com/erip/mecab-ko-dic/tree/df15a487444d88565ea18f8250330276497cc9b9/seed)
+- **Vectors:** fastText's Korean CC and Wikipedia model, `cc.ko.300.vec.gz`, CC BY-SA 3.0. [Model and authors](https://fasttext.cc/docs/en/crawl-vectors.html) A noun without a vector takes the mean vector of the compounds that contain it.
+- **Definitions and relations:** the Korean Basic Dictionary of the National Institute of Korean Language, JSON release of 2026-11-19. [Export](https://krdict.korean.go.kr/download/downloadPopup)
+- **Text:** the three `20231101.ko` files of the Korean Wikipedia snapshot. [Files](https://huggingface.co/datasets/wikimedia/wikipedia/tree/main/20231101.ko)
+- **Sentence encoder:** the quantized ONNX model and tokenizer of multilingual E5 small. [Files](https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx)
+- **Prepared files:** sentence lists (`evidence-0.sqlite` to `evidence-3.sqlite`) and `graphs/*.npz`, all in the order of one reference vocabulary of 165,038 nouns. `source-versions.json` says where they were kept.
+
+## Look up the evidence for a pair
+
+`sources.py` joins the Korean Basic Dictionary, the Standard Korean Dictionary, 우리말샘 and Korean Wiktionary with the Wikipedia links in one SQLite file. `evidence.py` reads it. Both work only on local files.
+
+```sh
+python3 -m word_similarity.sources import --inputs <prepared dir> --vocabulary <vocabulary.json.gz> --out <index dir>
+python3 -m word_similarity.evidence lookup --index <index dir>/index.sqlite --inputs <prepared dir> 프랑스 파리
+python3 -m word_similarity.evidence check --index <index dir>/index.sqlite --inputs <prepared dir>
+```
+
+The vocabulary is gzipped JSON whose `words` list gives the reference nouns in order. The import refuses a missing or changed file before it reads anything. It works in stages (vocab, senses, relations, wiki), continues after an interruption, and gives the same IDs and content digest every time: a clean run and a resumed run both gave `522c2e1c…63f2c8`, in about 22 s.
+
+Coverage of the 165,038 reference words, as measured:
+
+| source | words with a meaning | share |
+| --- | ---: | ---: |
+| Korean Basic Dictionary | 25,658 | 15.6% |
+| Standard Korean Dictionary | 81,013 | 49.1% |
+| 우리말샘 | 88,435 | 53.6% |
+| Korean Wiktionary | 20,619 | 12.5% |
+| any of them | 88,800 | 53.8% |
+
+Together they hold 270,455 distinct word and gloss pairs, 260,372 typed 우리말샘 relations and 3,615,710 directed Wikipedia links. The raw dictionaries are larger, because the prepared files keep only the reference words.
+
+Each direction is stored on its own. 프랑스 and 파리 share 3,641 sentences. That is 3.9% of the 92,863 sentences of 프랑스 and 18.3% of the 19,944 of 파리. 파리 has both a city sense and insect senses.
+
+Raw dumps are not in the repository. Tables derived from these sources must carry the attributions in `source-versions.json` under CC BY-SA.
+
+## Move this folder to its own repository
+
+The folder uses nothing around it, so moving takes three steps.
+
+1. Copy the folder, or keep its history with `git subtree split --prefix=word-similarity`.
+2. Run `python3 -m unittest` in the copy.
+3. In each program that uses the library, make `word_similarity` importable from the new place. A program that checks its own table against known digests should repeat that check.

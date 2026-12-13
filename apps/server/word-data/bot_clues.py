@@ -4,7 +4,8 @@ from collections import Counter
 
 import numpy as np
 
-from signals import GENERIC_HEADS, WORD, noun_lookup
+import library  # noqa: F401  (finds word_similarity)
+from word_similarity.signals import GENERIC_HEADS, WORD, noun_lookup
 
 
 GENERIC_HINTS = GENERIC_HEADS | {"등", "모양", "몸", "사이", "양쪽", "지역"}
@@ -56,7 +57,7 @@ class BotClues:
         score = scores.astype(np.float32) / 2
         # A characteristic in the intended definition outweighs a co-mention about an unrelated sense.
         relevance = (8 * anchors + 12 * meaning + 4 * self.familiarity
-                     + 9 * evidence.affinity + 4 * evidence.features[:, 0] + .12 * score)
+                     + 9 * evidence.affinity + 4 * evidence.lexical + .12 * score)
         relevance[reviewed] += 20
         ranked = candidates[np.argsort(-relevance[candidates], kind="stable")]
         strong = ranked[scores[ranked] >= 190][:16]

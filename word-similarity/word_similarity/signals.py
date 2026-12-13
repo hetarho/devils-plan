@@ -1,4 +1,4 @@
-"""Compute meaning, co-occurrence, and relationship signals for Hidden Word."""
+"""Compute the meaning, co-occurrence and relationship signals of one target word against every hint."""
 
 import json
 import re
@@ -118,12 +118,12 @@ def noun_lookup(vocabulary):
     return lookup
 
 
-def count_sentences(paths, vocabulary, answers):
+def count_sentences(paths, vocabulary, targets):
     from pyarrow.parquet import ParquetFile
 
     lookup = noun_lookup(vocabulary)
     frequencies = Counter()
-    pairs = {word: Counter() for word in answers}
+    pairs = {word: Counter() for word in targets}
     sentence_count = 0
     for path in sorted(paths):
         for batch in ParquetFile(path).iter_batches(columns=["text"], batch_size=512):
@@ -135,8 +135,8 @@ def count_sentences(paths, vocabulary, answers):
                         continue
                     sentence_count += 1
                     frequencies.update(nouns)
-                    for answer in nouns.intersection(pairs):
-                        pairs[answer].update(nouns)
+                    for target in nouns.intersection(pairs):
+                        pairs[target].update(nouns)
     return frequencies, pairs, sentence_count
 
 
@@ -170,7 +170,7 @@ def meaning_vectors(words, vectors, definitions, frequencies, relations):
 
 @dataclass
 class Association:
-    """One answer's word-level signals and, for each dictionary sense, its sense-bound signals."""
+    """One target's word-level signals and, for each dictionary sense, its sense-bound signals."""
 
     cosine: np.ndarray
     cooccurrence: np.ndarray
@@ -205,14 +205,14 @@ class AssociationSignals:
                 self.head_of[self.indices[word]] = self.indices[head]
                 self.compounds_of[self.indices[head]].append(self.indices[word])
 
-    def for_answer(self, answer):
-        index = self.indices[answer]
+    def for_target(self, target):
+        index = self.indices[target]
         size = len(self.words)
         cosine = self.vectors @ self.vectors[index]
 
         # The corpus corroborates the fastText signal. Discount scarce observations.
         cooccurrence = np.zeros(size, dtype=np.float32)
-        cooccurring = self.pairs[answer]
+        cooccurring = self.pairs[target]
         if cooccurring:
             neighbors = np.fromiter((self.indices[word] for word in cooccurring), dtype=np.intp)
             counts = np.fromiter(cooccurring.values(), dtype=np.float32)
@@ -225,7 +225,7 @@ class AssociationSignals:
             head[self.head_of[index]] = 1
         head[self.compounds_of.get(index, [])] = 1
 
-        # Each dictionary sense of the answer keeps its own meaning match and relations.
+        # Each dictionary sense of the target keeps its own meaning match and relations.
         count = max(1, self.sense_counts.get(index, 0))
         meaning = np.zeros((count, size), dtype=np.float32)
         relation = np.zeros((count, size), dtype=np.float32)
@@ -236,10 +236,10 @@ class AssociationSignals:
                 best = np.zeros(size, dtype=np.float32)
                 np.maximum.at(best, self.owners, pairs[:, column])
                 meaning[self.slots[sense]] = best
-        for slot, links in enumerate(self.relations.senses.get(answer, ())):
+        for slot, links in enumerate(self.relations.senses.get(target, ())):
             for other, strength in links.items():
                 relation[slot, self.indices[other]] = strength
-        for other, strength in self.relations.shared.get(answer, {}).items():
+        for other, strength in self.relations.shared.get(target, {}).items():
             column = self.indices[other]
             relation[:, column] = np.maximum(relation[:, column], strength)
         return Association(cosine, cooccurrence, head, meaning, relation, bool(owned))

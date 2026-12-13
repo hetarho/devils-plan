@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Directional evidence for an entered hint and a proposed secret, read offline.
+"""Look up the evidence that links two words, one direction at a time, offline.
 
-    python3 evidence.py lookup --index index.sqlite --inputs DIR 프랑스 파리
-    python3 evidence.py check [--index index.sqlite --inputs DIR]
+    python3 -m word_similarity.evidence lookup --index index.sqlite --inputs DIR 프랑스 파리
+    python3 -m word_similarity.evidence check [--index index.sqlite --inputs DIR]
 
-`index.sqlite` comes from `sources.py import`. Sentence postings stay in the prepared
+`index.sqlite` comes from `word_similarity.sources import`. Sentence postings stay in the prepared
 `evidence-N.sqlite` shards (word ID modulo 4). Nothing here reads the network.
 """
 
@@ -15,7 +15,7 @@ import sqlite3
 import tempfile
 import unicodedata
 
-import sources
+from . import sources
 
 
 def word_id(db, word):
