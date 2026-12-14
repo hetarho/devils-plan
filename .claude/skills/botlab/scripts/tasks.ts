@@ -1,5 +1,5 @@
 // Turns the toolkit's task templates (assets/tasks/) into task files of a gusta project, one per lab stage, so that
-// `/gusta-start` runs the whole lab for one game: profile, core, referee and gates, game model, contest, decision
+// `/gusta start` runs the whole lab for one game: profile, core, referee and gates, game model, contest, decision
 // tables, model choosers, difficulty ladder, dashboard, product change request.
 //
 //   node <kit>/tasks.ts --game <id> [--dir spec/tasks] [--state spec/STATE.md | --no-state] [--dry]
@@ -165,4 +165,4 @@ if (dry) {
   } else console.log(`No STATE file at ${stateFile ?? '(--no-state)'}: add these rows to its \`## tasks\` table.\n${files.map(row).join('\n')}`);
 }
 console.log(`\nssot ${ssot} · base ${base} · run ${run}.`);
-console.log('Not done here: `vibe plan-sync` before, `vibe task reserve` for the ids, the spec-only commit and `vibe plan-push` after, and STATE `## next`. Run the spec lint before /gusta-start.');
+console.log('Not done here: `vibe plan-sync` before, `vibe task reserve` for the ids, the spec-only commit and `vibe plan-push` after, and STATE `## next`. Run the spec lint before /gusta start.');

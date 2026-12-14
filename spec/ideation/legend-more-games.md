@@ -17,7 +17,7 @@
 - [x] 규칙 레이스 (season 1 main match) ← a race over hidden rules for a large cast, content heavy
 
 ## shape
-- flow: a new evidence report confirms a candidate's praise and rules → /gusta-sketch adds it to GAMES-23 → engine task → table task
+- flow: a new evidence report confirms a candidate's praise and rules → /gusta sketch adds it to GAMES-23 → engine task → table task
 
 ## domains
 - [?] GAMES: new GAMES-23 entries and a rules decision per admitted game

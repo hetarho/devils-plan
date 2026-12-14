@@ -34,7 +34,7 @@ description: >-
 
 **두 가지로 돌린다.**
 - **직접**: `/botlab <게임>` — 이 대화가 0단계에서 묻고 9단계까지 이어 간다. 2단계의 참가작은 백그라운드 서브 에이전트로 동시에 만든다.
-- **gusta 태스크로**: 0단계만 사람과 하고, `node .claude/skills/botlab/scripts/tasks.ts --game <game>`으로 단계별 태스크를 `spec/tasks/`에 만든 뒤 `/gusta-start`에 맡긴다. 태스크 세션은 묻지 않고 서브 에이전트를 쓰지 않으므로, 필요한 답은 전부 `INTAKE.md`에 미리 있어야 한다. → `assets/tasks/README.md`
+- **gusta 태스크로**: 0단계만 사람과 하고, `node .claude/skills/botlab/scripts/tasks.ts --game <game>`으로 단계별 태스크를 `spec/tasks/`에 만든 뒤 `/gusta start`에 맡긴다. 태스크 세션은 묻지 않고 서브 에이전트를 쓰지 않으므로, 필요한 답은 전부 `INTAKE.md`에 미리 있어야 한다. → `assets/tasks/README.md`
 
 ## 지킬 원칙 (이유와 함께)
 
@@ -105,7 +105,7 @@ description: >-
 ### 9. 정리와 제품 적용 → `references/product.md`
 `botlab/games/<game>/results/README.md`에 산출물과 수치를 모은다(`assets/RESULTS.template.md`를 채운다, 사용자가 쓰는 언어로): 봇 알고리즘 설명, 결정 AI의 후보 묶음·카드·지시문과 채택 여부, LLM 프롬프트, 난이도 사다리, 대시보드 경로, 재현 명령, 지출. 모델을 부르지 못했으면 `ask.ts --dry 1`로 찍은 질문 하나를 그대로 싣는다. 사용자에게는 표 몇 개와 결론을 먼저 말한다 — 무엇이 통했고, 무엇을 닫았는지.
 
-제품에 넣는 것은 실험실의 일이 아니라 **프로젝트의 변경 절차**의 일이다. 실험실은 `results/PRODUCT.md`에 변경 요청을 쓴다(`assets/PRODUCT.template.md`): 넣을 구성과 그 근거 수치, 바꿔야 하는 스펙 결정, 이식 계획, 넣은 뒤 다시 잴 것. gusta 프로젝트에서는 그 요청문으로 `/gusta-start <요청>`을 돌린다(스펙 먼저, 하위 브랜치). 엔진이 재현 가능해야 하면 시간 예산을 작업량 예산으로 바꿔 다시 재고, 이식한 뒤에는 실험실 선수와 같은 수를 두는지·같은 세기인지, 제품의 레벨 그대로 사다리가 서는지(`--ladder`)를 다시 잰다.
+제품에 넣는 것은 실험실의 일이 아니라 **프로젝트의 변경 절차**의 일이다. 실험실은 `results/PRODUCT.md`에 변경 요청을 쓴다(`assets/PRODUCT.template.md`): 넣을 구성과 그 근거 수치, 바꿔야 하는 스펙 결정, 이식 계획, 넣은 뒤 다시 잴 것. gusta 프로젝트에서는 그 요청문으로 `/gusta start <요청>`을 돌린다(스펙 먼저, 하위 브랜치). 엔진이 재현 가능해야 하면 시간 예산을 작업량 예산으로 바꿔 다시 재고, 이식한 뒤에는 실험실 선수와 같은 수를 두는지·같은 세기인지, 제품의 레벨 그대로 사다리가 서는지(`--ladder`)를 다시 잰다.
 
 ## 흔한 잘못
 
