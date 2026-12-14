@@ -217,8 +217,10 @@
 | T410 | work | gusta-session-self-improve-slots13-27740df7 | 2ad0926f0f1c | 2026-12-13T17:44Z |
 | T409 | work | gusta-session-self-improve-slots13-27740df7 | c4da3f6e7efe | 2026-12-13T19:43Z |
 | T422 | work | gusta-session-self-improve-slots13-27740df7 | f7d076e06a4e | 2026-12-13T21:46Z |
+| T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 
 ## log
+- 261214 T421 integrated
 - 261213 T422 integrated
 - 261213 T409 integrated
 - 261213 T410 integrated
@@ -238,4 +240,3 @@
 - 261213 GAMES r51 GAMES-29+ Hidden Word practice; gusta-create-task GAMES -> T413 T414 (9 decided)
 - 261213 slots13: owner-approved slot UX rework, T405-T412 started
 - 261213 gusta-update-ssot GAMES start (Hidden Word practice before envelopes)
-- 261212 31개 게임 확인, 13개 게임의 주요 물체 그림 적용, 모바일과 키보드 보완. 독립 승인 12건, 운영 362782c6, 전체 1588 통과 20 건너뜀 및 Chromium 39건 WebKit 39건 통과. 보고서 spec/reports/261212-walltone.md.
