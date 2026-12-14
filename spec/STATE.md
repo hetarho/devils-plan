@@ -18,7 +18,7 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ADMIN | 7 | 7 | - | 0 |
-| ARCH | 16 | 16 | - | 0 |
+| ARCH | 17 | 17 | - | 0 |
 | DESIGN | 20 | 20 | - | 0 |
 | GAMES | 53 | 53 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
@@ -59,6 +59,7 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
+| T424 | Take browser E2E out of CI until production | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -72,6 +73,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
+- gusta-implement-task T424
 - gusta-implement-task T405
 - inspect work board for remaining tasks
 - review/cohesion-261211 F14 and F15 wait for the owner

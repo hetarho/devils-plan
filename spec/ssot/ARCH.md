@@ -1,5 +1,5 @@
 # ARCH Game platform
-> r16 | Runtime, serving, game source review, and verification
+> r17 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -13,14 +13,15 @@
   - validation-baseline: measured 261212 from Playwright 1.65.1's browser manifest for CI on Ubuntu, Chromium 159.0.8154.6 and WebKit 27.2. Exact stable browser and OS versions on user devices remain unverified.
   - Design for the phone-sized touch screen first. Every screen appears and is playable by touch on a phone.
   - Serve on loopback by default. Link-sharing on another device uses the same server address reachable by both devices.
-- ARCH-3 [o] Verify puzzle invariants, independent room participants, and browser completion of the solo and room flows. `pnpm test` runs the typecheck, lint, format check and Vitest projects; the e2e scripts run Playwright (→~ARCH-11).
+- ARCH-3 [o] Verify puzzle invariants, independent room participants and the solo and room flows with deterministic checks. `pnpm test` runs the typecheck, lint, format check and Vitest projects (→~ARCH-11).
   - prepare: `pnpm run --if-present setup`
   - task, before each done commit: `pnpm run --if-present typecheck`
-  - Run the focused tests that cover the changed behavior and the task's acceptance. For new Playwright specs, check discovery at the task stage and leave browser execution to CI.
-  - batch, once on the final integration candidate before code push: `pnpm test`. Until launch no session runs the e2e scripts locally: push to main, then read the E2E workflow's result for that commit and fix what it reports ← a local browser run held each push for many minutes (owner 261208)
-  - CI runs on pull requests and pushes to `main`. Skip both CI/CD and E2E on a push if every changed file matches `spec/**`, `**/*.md`, `.claude/**`, `.codex/**`, `.gusta-lock.json` or `botlab/**` ← documentation and these tools are outside the product build and test inputs
-  - `pnpm test` gates the deploy. Playwright runs separately in CI and does not gate the deploy until launch ← a deploy waited about 30 minutes on the browser suite
-  - Pushes of other branches run no workflow. The integration gate runs `pnpm test` on its candidate before landing ← running both browser suites on each session backup duplicates CI
+  - Run the focused tests that cover the changed behavior and the task's acceptance.
+  - batch, once on the final integration candidate before code push: `pnpm test`
+  - No automated browser E2E before production (→=ARCH-2): none is written, listed at any stage, or run locally or in CI, and no session starts a browser test. From production a minimal set runs in CI only (→=ARCH-11) ← each push to `main` held the two browser suites for 15 to 35 minutes (measured 261215)
+  - Observe a screen only where a task's acceptance names that observation.
+  - CI runs `pnpm test` on pull requests and pushes to `main`, and it gates the deploy. Skip CI/CD on a push if every changed file matches `spec/**`, `**/*.md`, `.claude/**`, `.codex/**`, `.gusta-lock.json` or `botlab/**` ← documentation and these tools are outside the product build and test inputs
+  - Pushes of other branches run no workflow. The integration gate runs `pnpm test` on its candidate before landing
 - ARCH-4 [o] For every game derived from a reference, record verification evidence before implementing its rules.
   - Record the episode and time or a direct rules reference alongside each core mechanic. Mark which facts were observed in the footage, stated in the rules or subtitles, supplied by the owner, or established for this site.
   - Review footage for motion, visibility and timing when text sources leave those details unclear. Keep unresolved mechanics open. Request clarification before choosing an unresolved rule that changes play or the outcome, while continuing the independently confirmed work.
@@ -67,8 +68,9 @@
   - keep site.webmanifest's install metadata; no service worker ← a cached shell would fight the version reload, and offline play is out of scope
 - ARCH-11 [o] Workspace tests
   - Vitest projects: engine (rules, and the golden records recorded from the first site as fixtures that each game reproduces), contracts, server integration (rooms, timers, snapshot and restore, reconnect) against in-process PGlite
-  - Playwright drives the built web against a real server, with several browser contexts for multi-seat play. Until launch, run it only in CI on Chromium and WebKit (→=ARCH-3) ← WebKit stands in for Safari (→~ARCH-2)
-  - a game's ARCH-4 browser acceptance becomes a Playwright spec when its web port lands
+  - Playwright E2E drives the built web against a real server, with several browser contexts for multi-seat play. It is a production-stage check: from production a minimal set runs in CI only, on Chromium and WebKit ← WebKit stands in for Safari (→~ARCH-2)
+  - Before production the existing specs under `tests/e2e` stay in the repository unrun, and no new spec is written (→=ARCH-3)
+  - Before production a game's ARCH-4 browser acceptance is checked through focused deterministic tests of its rules, views and web model. It may become a Playwright spec at production
 - ARCH-12 [o] Production serves web and server from the Seoul VPS; Cloudflare is DNS only with the proxy off ← measured 261207 from a Korean network: through Cloudflare (served from LAX) about 300 ms per API request, direct to the VPS about 5 ms
   - containers: static (the built web), api (apps/server), db (PostgreSQL); the shared edge Caddy routes `/api/*` and `/ws` to api and everything else to static, on one origin
   - on pushes to `main` covered by →=ARCH-3, the deployment workflow runs checks → images → migrate and roll out api and wait for its health check → roll out static; a push that leaves apps/server and packages/ untouched never restarts api
@@ -85,6 +87,7 @@
   - tests and CI use a fake decision client or an injected `fetch` and never call a real OpenRouter API
 
 ## chg
+- r17 261215 ARCH-3✎ ARCH-11✎ Playwright on Chromium and WebKit in CI on every push to `main` until launch, new specs checked for discovery at the task stage → no automated browser E2E before production, a minimal set in CI only from production; existing specs stay unrun and no new spec is written.
 - r16 261213 ARCH-14✎ OpenRouter only from apps/server → also from hand-run research scripts in word-similarity/pilot, with an environment key and a spending cap.
 - r15 261213 ARCH-6✎ four workspace packages → also word-similarity, an offline Python library with no dependency on the game, called by the Hidden Word build in apps/server/word-data.
 - r14 261212 ARCH-2✎ unspecified stage→beta with unchanged browsers and review at launch. ARCH-3✎ ARCH-12✎ skip docs-only pushes→also skip tooling-only and mixed docs/tooling pushes. ARCH-11✎ Chromium in batch→CI only until launch.
