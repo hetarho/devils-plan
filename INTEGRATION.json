@@ -5679,8 +5679,8 @@
       "branch": "chore/gusta-update-0.22.2",
       "head": "df24fcc0039aa096d509daebc46b8da471963a72",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-15T07:06:49.951Z",
+      "status": "ready",
+      "at": "2026-12-15T07:06:54.947Z",
       "agentChecks": [],
       "verificationCommands": []
     }
