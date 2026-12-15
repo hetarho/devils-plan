@@ -5667,6 +5667,22 @@
       "agentChecks": [],
       "verificationCommands": [],
       "landed": "e2be40ddb56999e06d84f89bfff0dd4068972669"
+    },
+    "287197d39a8444aa1a654ec5": {
+      "id": "287197d39a8444aa1a654ec5",
+      "owner": "8e156b25-30b7-4e68-95e3-581a242a0bd7",
+      "tag": "gu22",
+      "kind": "implementation",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "chore/gusta-update-0.22.2",
+      "head": "df24fcc0039aa096d509daebc46b8da471963a72",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-15T07:06:49.951Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
