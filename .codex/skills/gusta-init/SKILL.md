@@ -22,11 +22,12 @@ user-invocable: false
   - 아니오: 끝난 작업이 기본 브랜치에 바로 반영된다. → `land=<기본>`, `land-via=merge`, `deploy=-`
   - 예: 통합 브랜치에 모았다가 "배포해줘"(`vibe deploy`)로 기본 브랜치에 올린다 — 후보가 없으면 `develop`을 새로 만드는 안을 추천한다. → `land=<통합>`, `deploy=<기본>`
   - 그 밖: PR(→ `land=<기본>`, `land-via=pr`) 또는 커밋만(→ `land=current`, `deploy=-`).
-- **push**(true/false): PR 전략이면 작업 브랜치는 어느 쪽이든 올라간다고 알린다.
+- **push**(true/false): land 발행 여부다. 작업 사본은 기본으로 올린다. 코드 비공개 요청은 `push=false`·`session-push=false`와 merge를 함께 쓴다.
 - **plan**: land가 current일 때만 묻는다.
 - **version**: 반영 때 CLI가 버전을 올릴지(auto/off). major는 사람이 직접 올린다는 점, 버전 변경으로 배포하는 CI가 있으면 반영이 곧 릴리스라는 점을 알린다. 루트 `package.json`에 `version`이 없거나 land-via가 pr이면 적용되지 않는다고 알리고 `off`로 쓴다.
 - **agent-block**(true/false): `npx @haeram/gusta agent-block --check --json`의 `files`·`block`을 보여 주고, 그 블록을 두고 업데이트 때 갱신해도 되는지 묻는다.
 - **agents**: `npx @haeram/gusta agents --json`의 `tools`를 도구·버전·로그인 여부·모델 수(`superseded` 없는 models)로 보여 주고 쓸 도구와 순서를 묻는다 — 사용 한도에 닿으면 이 목록 안에서만 다음 도구로 넘어간다. 로그인 안 된 도구는 고를 수 없다고 알린다. → `agents=claude,codex`처럼 쉼표로.
+  - 같은 출력의 `conversation`·`permission`도 한 줄씩 알린다.
 
 ## 3. 쓰기
 - land 브랜치가 로컬에 없으면 알린 뒤 `git branch <land> <기본>`으로 만든다.
