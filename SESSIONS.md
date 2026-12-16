@@ -254,6 +254,7 @@
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 
 ## log
+- 261216 gusta-create-task GAMES r57 → T437 T438 T439 T440 T441 T442 T443 T444 (T436 base bumped); order T436/T437/T438 → T439/T440 → T441 → T442 → T443 → T444
 - 261216 gusta-update-ssot GAMES r57: GAMES-22✎ GAMES-29✎ GAMES-30✎ GAMES-31✎ (2,112 answers, dictionary headword hints, spaced forms)
 - 261216 gusta-update-ssot GAMES start
 - 261216 sketch word-expansion complete, 657 pass general count, 585 pass everyday count, 100 reviewed with 1000 examples, GAMES r56 T436
@@ -273,4 +274,3 @@
 - 261216 gusta-update-ssot GAMES start (hidden word: playable secrets, 0.1 scores, familiar hints)
 - 261216 T424 done
 - 261216 T430 done
-- 261216 T429 done
