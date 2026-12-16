@@ -239,6 +239,7 @@
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 
 ## log
+- 261216 gusta-create-task GAMES r55: T431 tenths format, T432 edition data, T433 deal rule and switch, T434 everyday hints, T435 play measurement
 - 261216 gusta-update-ssot GAMES r55: GAMES-22 ten hints above 95.0 without the answer in them, GAMES-30 0.1 steps and everyday presenter words, GAMES-31 reference answers compared only
 - 261216 gusta-update-ssot GAMES start (hidden word: playable secrets, 0.1 scores, familiar hints)
 - 261216 T424 done
@@ -258,4 +259,3 @@
 - 261216 sketch word-association start
 - 261215 gusta-update 0.21.0 → 0.22.2 landed on main df24fcc0 (install with gusta-yammy, FORMAT migration, agent block auto-call on: owner approved the default; no project rule conflict; T424 still todo)
 - 261214 gusta-update 0.20.0 → 0.21.0 landed on main e2be40dd (install, FORMAT migration, ARCH r17, T424, /gusta naming in project docs)
-- 261214 ARCH r16..r17 ARCH-3✎ ARCH-11✎ no automated E2E before production; T424 created (remove the E2E workflow, README and deploy.yml notes)
