@@ -2,7 +2,7 @@
 
 This folder holds the game's side of Hidden Word: the answers, the clues, the built score tables and the scripts that build and check them. The scoring algorithm, its coefficients and its sources are in the library [`word-similarity`](../../../word-similarity/README.md) at the repository root. The scripts here find it through `library.py`, so there is nothing to install beyond the packages in `word-similarity/requirements.txt`.
 
-The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v1` holds all 2,012 columns and is the default for new games since T272 (see Score shards and the release checks at the end). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
+The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v2` holds all 2,012 columns and is the one new games use (see Score shards and [Selected release](#selected-release-v2-after-the-v3-trial-t430)). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
 
 `association.json.gz` stores the vocabulary, each answer's closest hints, and a separate ranked shortlist for computer presenters. The builder stores each half-point percentage as a byte from 0 to 200 in `scores.bin`. The server reads each hint's row on demand and reuses a fixed set of buffers; the matrix is never resident whole.
 
@@ -371,3 +371,20 @@ The run used Python 3.10 with NumPy 1.26.4, SciPy 1.15.3, onnxruntime 1.23.2, to
 | 고무 | 천연고무 92.5, 플라스틱 93.0, 라텍스 91.0, 탄력 90.5, 생고무 95.0, 고무나무 97.0, 탄성 87.5, 타이어 87.5 | 2 |
 
 The fifteen percentages equal those of the T427 trial. With this profile 고무 has fewer than the five words at 95% that a game needs to deal it. This is a build check and no verdict on the candidate, which T429 builds in full and compares.
+
+## Selected release: v2 after the v3 trial (T430)
+
+New games use **`expanded-2012-v2`** with word-compass engine version 7. The candidate `expanded-2012-v3` is rejected, and nothing in the game changed: no edition folder, engine file or golden record.
+
+**Why.** T429's [verdict](association-results.md) is fail. The candidate misses the public examples, reverses one everyday ordering (도마: 칼 below 접시) and leaves 고무 not dealable. Its independent human test has no judgement.
+
+**Cross-check (2026-12-16).** The digests T429 recorded match the files on disk in all 66 comparisons, with none missing: the 38 build inputs (profile `4a858cec…` among them), the three report scripts, the frozen cases and orderings, the four evidence files, and both editions' manifests, tables and shards. Running `association_report.py decide` again on that evidence gives `association-results.json` byte for byte (exit 1).
+
+**Checks.** `word-compass.test.ts` (which replays the golden records), `word-compass.edition.test.ts`, `word-data.test.ts` and `word-release.test.ts`: 60 tests passed. `word-compass.record.test.ts` only writes the records and was skipped. `golden.test.ts` and `golden-record.test.ts`: 14 passed. The typecheck passed.
+
+**What another trial needs.** A new candidate from a changed, frozen profile, because this one fails whatever the human test would say. It passes only with all of the following (GAMES-31, GAMES-20, GAMES-22):
+
+- 활 and 화살 each beat 농구 and 탁구 for 양궁, 천연고무 beats 플라스틱 for 고무, and the direct clues gain points.
+- No everyday ordering reversed, and both 양궁 and 고무 dealable (five other words at 95%).
+- Human judgements for the 48 frozen comparisons ([blind sheet](association-check.md#collect-the-judgements)), with higher agreement than v2, direct clues improving, indirect clues at least as well told from weak ones, and no larger share of weak controls at 95%. None has been judged or scored, so the test is still unused.
+- Complete verified data, six consecutive deals without a repeated word, and `normal` bots inside 45–55% with the levels in order.
