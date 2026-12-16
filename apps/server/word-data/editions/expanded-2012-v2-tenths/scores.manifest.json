@@ -1,0 +1,85 @@
+{
+ "format": "hidden-word-scores",
+ "version": 2,
+ "cell": "u16le",
+ "steps": 10,
+ "edition": "expanded-2012-v2-tenths",
+ "rows": 165038,
+ "width": 2012,
+ "bytes": 664112912,
+ "vocabulary": "05016faf306c84c5200eeecb8aa7f89220a554621d239192e8c4a77bdab90aee",
+ "answers": "681264c045503956da0f90b691af564b2a01341d664165daf8fc2d97988aae71",
+ "table": "b04c2c82f678fbb112f36b2a7db0b2deffc3feb4e3989cdd2f1e42ee82dae760",
+ "shards": [
+  {
+   "first": 0,
+   "rows": 16677,
+   "path": "scores-0000.bin",
+   "bytes": 67108248,
+   "sha256": "9f89056ff43f66bdeab2de91fe9812e9b4e4e2fda2448f848bb9d33a73c1a347"
+  },
+  {
+   "first": 16677,
+   "rows": 16677,
+   "path": "scores-0001.bin",
+   "bytes": 67108248,
+   "sha256": "1e9773775a7a8e5b0d9d3edcdc99f6d2a69b8b7cff8fee0b355a850ac0692443"
+  },
+  {
+   "first": 33354,
+   "rows": 16677,
+   "path": "scores-0002.bin",
+   "bytes": 67108248,
+   "sha256": "60dd9d75d7a702e42730a758c3f5e21882eba825a5214b1f7148629064c9bbe5"
+  },
+  {
+   "first": 50031,
+   "rows": 16677,
+   "path": "scores-0003.bin",
+   "bytes": 67108248,
+   "sha256": "51b95b789ca98f1f665a19af68619a1645aa6a807628f1e9eb123c06bdee225b"
+  },
+  {
+   "first": 66708,
+   "rows": 16677,
+   "path": "scores-0004.bin",
+   "bytes": 67108248,
+   "sha256": "52a7458bc73cab6b92455d49042d461bce37e3d832ed554841c732778bd355a0"
+  },
+  {
+   "first": 83385,
+   "rows": 16677,
+   "path": "scores-0005.bin",
+   "bytes": 67108248,
+   "sha256": "f74875e2168d0870b07345066e2e08230049e51a740d5b42f3e00f59eff197e6"
+  },
+  {
+   "first": 100062,
+   "rows": 16677,
+   "path": "scores-0006.bin",
+   "bytes": 67108248,
+   "sha256": "3a12296e9aa588ef8fc9ee3913ca678bc5cd26d4ff952e32ee857a67e060780d"
+  },
+  {
+   "first": 116739,
+   "rows": 16677,
+   "path": "scores-0007.bin",
+   "bytes": 67108248,
+   "sha256": "0d1b83b99a0948617b0fb8021f63a99d932d1b56c54fb1526bcbb533bf91d962"
+  },
+  {
+   "first": 133416,
+   "rows": 16677,
+   "path": "scores-0008.bin",
+   "bytes": 67108248,
+   "sha256": "d648271fc4bd8981efdc66d3c009b1213e7ff3744b127edccd305b271baaa3d8"
+  },
+  {
+   "first": 150093,
+   "rows": 14945,
+   "path": "scores-0009.bin",
+   "bytes": 60138680,
+   "sha256": "8f37d72c5def760cce371d44b15003d7266fe998a9f1e5e3e5d8c2c3b5f213fe"
+  }
+ ]
+}
