@@ -2,7 +2,7 @@
 
 This folder holds the game's side of Hidden Word: the answers, the clues, the built score tables and the scripts that build and check them. The scoring algorithm, its coefficients and its sources are in the library [`word-similarity`](../../../word-similarity/README.md) at the repository root. The scripts here find it through `library.py`, so there is nothing to install beyond the packages in `word-similarity/requirements.txt`.
 
-The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v2-tenths` holds all 2,012 columns in steps of 0.1 and is the one new games use (see Score shards and [Selected release](#selected-release-expanded-2012-v2-tenths-t433)). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
+The answer pool in `answers.txt` lists 2,112 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns, then 100 reviewed answers (T439). The 100 are in no score edition yet, so no game deals them. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v2-tenths` holds the columns of the first 2,012 in steps of 0.1 and is the one new games use (see Score shards and [Selected release](#selected-release-expanded-2012-v2-tenths-t433)). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
 
 `association.json.gz` stores the vocabulary, each answer's closest hints, and a separate ranked shortlist for computer presenters. The builder stores each half-point percentage as a byte from 0 to 200 in `scores.bin`. The server reads each hint's row on demand and reuses a fixed set of buffers; the matrix is never resident whole.
 
@@ -105,7 +105,7 @@ python3 -m word_similarity.evidence lookup --index <index dir>/index.sqlite --in
 
 ## Answer catalogue
 
-`python3 apps/server/word-data/validate-answers.py [--list-problems]` checks the catalogue and exits 1 on an error. It counts normalized forms once (Unicode NFC, spaces removed, homonyms as one string), keeps the first 500 equal to the shipped answers, requires every answer in the 165,038-word noun vocabulary (the row a typed hint of that exact word reaches), and requires every added answer to have a row in `reviewed-clues.tsv` with an opening and a decisive column of at least one supported noun each and three in all. Clue words that repeat the answer or fall outside the vocabulary are listed as bot-clue candidates; the check lists none now. `reviewed-clues.tsv` only raises a word's relevance as a presenter hint and never a score. A rank-only or hint-only word is not an answer.
+`python3 apps/server/word-data/validate-answers.py [--list-problems]` checks the catalogue and exits 1 on an error. It counts normalized forms once (Unicode NFC, spaces removed, homonyms as one string), keeps the first 500 equal to the shipped answers and the first 2,012 in their words and order, requires every answer in the 165,038-word noun vocabulary (the row a typed hint of that exact word reaches), and requires every added answer to have a row in `reviewed-clues.tsv` with an opening and a decisive column of at least one supported noun each and three in all. Clue words that repeat the answer or fall outside the vocabulary are listed as bot-clue candidates; the check lists none now. `reviewed-clues.tsv` only raises a word's relevance as a presenter hint and never a score. A rank-only or hint-only word is not an answer.
 
 Added answers by category (1,512), each line of `answers.txt` holding twelve words of one category in the order below:
 
@@ -126,6 +126,26 @@ Added answers by category (1,512), each line of `answers.txt` holding twelve wor
 | 그 밖의 일상 사물 | 82 |
 
 Review: every 17th word of each category was read for familiarity and a natural clue (예: 김치 호떡 필통 생일 미용실 마라톤 하늘 여행). Tokenization fragments, specialist terms, spelling variants and non-nouns (the first candidate pass removed 232 duplicates or words outside the vocabulary, and a weeding pass removed awkward compounds) did not count toward the total. The clues are authored for the answer's intended sense and were filtered to supported nouns; the dictionary-gloss evidence of `bot_clues.py` needs the build inputs and is not run here, so T271 checks the generated table.
+
+Reviewed answers added after those (100, T439), by the subjects of the record:
+
+| subject | added | answers |
+| --- | ---: | --- |
+| 음식 | 18 | 음식 고기 과일 양념 채소 빵 밥 튀김 술 식사 콩 반찬 찌개 음료 곡물 단맛 반죽 향신료 |
+| 생활 | 12 | 돈 옷 전기 주식 그릇 선거 수업 문제 전화 화면 우편 쓰레기 |
+| 자연 | 12 | 동물 물 식물 꽃 곤충 세균 금속 태양계 바닷물 가축 불 공룡 |
+| 장소 | 11 | 건물 집 유럽 대학 아시아 길 가게 서울 방 초등학교 농촌 |
+| 문화 | 11 | 책 그림 노래 현악기 타악기 공연 춤 한글 글씨 미술 반주 |
+| 운동 | 9 | 경기 투수 홈런 올림픽 운동 우승 선수 골키퍼 슛 |
+| 사람 | 8 | 어머니 아버지 가족 동생 경찰 부모 결혼 부부 |
+| 교통 | 6 | 엔진 비행기 선박 승용차 대중교통 항공사 |
+| 시간 | 5 | 시간 아침 일요일 공휴일 음력 |
+| 신체 | 5 | 머리 혈액 몸 얼굴 치아 |
+| 감정 | 3 | 마음 사랑 감정 |
+
+They are the `reviewed` rows of [`261216-word-expansion.tsv`](../../../spec/reports/261216-word-expansion.tsv), appended to `answers.txt` in that file's order: eight lines of twelve and one of four, so unlike the 1,512 a line can mix subjects. Each had at least ten everyday qualifying hints among the hint words supported before the addition. The evidence is that TSV and, with ten examples an answer, [the word expansion record](../../../spec/ideation/done/word-expansion.md); `screen_answers.py record` checks one against the other ([Screening new answers](#screening-new-answers-t436)). Their `reviewed-clues.tsv` rows take three opening and three decisive words from those ten examples, none containing the answer.
+
+The builds of the 2,012-answer editions described below read the 2,012-line `answers.txt` (SHA-256 `d393f714…6329ab`); to repeat one, take that file from commit `be7fbe65`.
 
 ## Building the 2,012-answer edition in partitions
 

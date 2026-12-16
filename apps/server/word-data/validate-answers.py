@@ -11,8 +11,13 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import score_shards
+
 DATA = Path(__file__).parent
 STABLE_PREFIX = 500  # the first answers keep their order; the original catalogue
+PREVIOUS_PREFIX = 2012  # the answers before the last addition keep their words and order
+# `score_shards.digest_words` of those answers, the `answers` digest of the `expanded-2012-v2-tenths` manifest.
+PREVIOUS_DIGEST = "681264c045503956da0f90b691af564b2a01341d664165daf8fc2d97988aae71"
 
 
 def normal(word):
@@ -41,6 +46,8 @@ def check(minimum=2000):
     stable = list(association["answers"])[:STABLE_PREFIX]
     if sorted(forms[:STABLE_PREFIX]) != sorted(stable):
         errors.append("the first 500 answers differ from the shipped catalogue")
+    if score_shards.digest_words(forms[:PREVIOUS_PREFIX]) != PREVIOUS_DIGEST:
+        errors.append(f"the first {PREVIOUS_PREFIX} answers or their order changed")
     for form in forms:
         if form not in vocabulary:
             errors.append(f"{form} has no supported hint row (not in the noun vocabulary)")
