@@ -221,6 +221,7 @@
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 
 ## log
+- 261216 GAMES r54 GAMES-16 amended and GAMES-30 added for offline associations. word-association remains ready for other engines and ratings.
 - 261216 gusta-update-ssot GAMES start
 - 261216 sketch word-association start
 - 261215 gusta-update 0.21.0 → 0.22.2 landed on main df24fcc0 (install with gusta-yammy, FORMAT migration, agent block auto-call on: owner approved the default; no project rule conflict; T424 still todo)
@@ -240,4 +241,3 @@
 - 261213 T412 integrated
 - 261213 T415 T416 T417 T418 integrated
 - 261213 T405 integrated
-- 261213 gusta-update-ssot ARCH start; gusta-create-task review/hwalgo-261213 start
