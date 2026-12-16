@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| wd16 | hq-dev1-pve2-vm2 | autopilot | 2026-12-16T04:28Z | 2026-12-16T05:59Z | T435 | gusta-session-start-wd16-5d08080d | b680f4ce3cea | 5d0c7967ab98227cef8414ec |
+| wd16 | hq-dev1-pve2-vm2 | autopilot | 2026-12-16T04:28Z | 2026-12-16T05:59Z | - | gusta-session-start-wd16-5d08080d | b680f4ce3cea | 5d0c7967ab98227cef8414ec |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -246,8 +246,10 @@
 | T432 | wd16 | gusta-session-start-wd16-5d08080d | 6d793ee00bd7 | 2026-12-16T04:56Z |
 | T433 | wd16 | gusta-session-start-wd16-5d08080d | 993077971c41 | 2026-12-16T05:08Z |
 | T434 | wd16 | gusta-session-start-wd16-5d08080d | 467bcc6c5140 | 2026-12-16T05:17Z |
+| T435 | wd16 | gusta-session-start-wd16-5d08080d | b680f4ce3cea | 2026-12-16T05:59Z |
 
 ## log
+- 261216 T435 done
 - 261216 T434 done
 - 261216 T433 done
 - 261216 T432 done
@@ -267,4 +269,3 @@
 - 261216 gusta-doc-review GAMES reviewed, no revision. GAMES-16 combines Hidden Word with unrelated game rules. Separate its scoring in the planned r54 change. ARCH-14 pulls all of ADMIN for offline tasks.
 - 261216 gusta-doc-review GAMES start
 - 261216 gusta-create-task GAMES start
-- 261216 GAMES r54 GAMES-16 amended and GAMES-30 added for offline associations. word-association remains ready for other engines and ratings.
