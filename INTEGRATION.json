@@ -5786,7 +5786,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 603059
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "22ed79a5610f4db0d30cea08a0a14d2b1e137500",
     "cohort": [
@@ -5933,14 +5933,105 @@
     "at": "2026-12-16T08:48:32.825Z",
     "deadline": "2026-12-16T09:48:21.202Z",
     "candidate": "8017b34be5bb5b31ca0345563ed8616a8a2cfa57",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 309880,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "22ed79a5610f4db0d30cea08a0a14d2b1e137500",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "stage": "beta",
+        "commit": "8017b34be5bb5b31ca0345563ed8616a8a2cfa57",
+        "tree": "61b4b84a2e401dc424676b1a75a2feae6dfb6be8",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-be2ebec6-e3a8-4598-9690-729c826ffc90.log",
+        "tail": [
+          "",
+          " Test Files  1 failed | 132 passed | 16 skipped (149)",
+          "      Tests  1 failed | 1631 passed | 20 skipped (1652)",
+          "   Start at  17:51:05",
+          "   Duration  174.50s (tests 83%, import 13%, transform 4%)",
+          "",
+          " ELIFECYCLE  Command failed with exit code 1.",
+          " ELIFECYCLE  Test failed. See above for more details."
+        ],
+        "failedTests": [
+          "× deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues 145384ms",
+          "FAIL  |engine| packages/engine/src/games/loop-fence/fence-puzzle.test.ts > dealFence > deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues"
+        ],
+        "failure": "assertion",
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "8017b34be5bb5b31ca0345563ed8616a8a2cfa57",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 309880,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "22ed79a5610f4db0d30cea08a0a14d2b1e137500",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "stage": "beta",
+            "commit": "8017b34be5bb5b31ca0345563ed8616a8a2cfa57",
+            "tree": "61b4b84a2e401dc424676b1a75a2feae6dfb6be8",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-be2ebec6-e3a8-4598-9690-729c826ffc90.log",
+            "tail": [
+              "",
+              " Test Files  1 failed | 132 passed | 16 skipped (149)",
+              "      Tests  1 failed | 1631 passed | 20 skipped (1652)",
+              "   Start at  17:51:05",
+              "   Duration  174.50s (tests 83%, import 13%, transform 4%)",
+              "",
+              " ELIFECYCLE  Command failed with exit code 1.",
+              " ELIFECYCLE  Test failed. See above for more details."
+            ],
+            "failedTests": [
+              "× deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues 145384ms",
+              "FAIL  |engine| packages/engine/src/games/loop-fence/fence-puzzle.test.ts > dealFence > deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues"
+            ],
+            "failure": "assertion",
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-16T08:54:01.787Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-ef4728f5-01dc-4a16-8862-34493476e7af",
     "branch": "integration/ef4728f5-01dc-4a16-8862-34493476e7af",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
