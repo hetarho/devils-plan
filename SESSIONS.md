@@ -222,6 +222,7 @@
 - 261216 decided GAMES-31: 0.1 단위 판이 GAMES-31 점수 교체 관문 대상인가 → 아니다. 같은 v2 연상도를 더 잘게 읽는 판이라 v2와 칸 단위 대조와 플레이 점검으로 확인한다. 예시 정답 고무·양궁은 출제 여부와 무관하게 비교만 하고, 모델 교체 관문은 그대로 둔다 (alt: GAMES-31 전체 비교 재실시 — 모델이 바뀌지 않아 대상이 아님)
 - 261216 suggest T433: 히든워드 0.1 단위 판 반영 전 VPS 디스크 여유를 확인하면 좋다: api 이미지의 word-data가 약 332MB 늘고(664MB 추가, v2 332MB 제거) 저장소 기록에는 664MB가 더해진다. T433이 staged 크기를 기록한다
 - 261216 suggest T433: T433 before the switch to `expanded-2012-v2-tenths`: `packages/engine/calibration/word-data.ts` accepts only manifest version 1 (one-byte cells), and the engine and contracts Hidden Word tests and word-hints.ts load the current edition through it; `calibration/reference-bluff-word.ts:251` divides the raw cell by 2. Neither file is in the touches of T431–T435. Add both to T433's touches and read `steps` there (layout in apps/server/word-data/README.md, Score shards).
+- 261216 suggest T433: A stored Hidden Word game whose score edition was removed closes only at its next timed step (up to 15 minutes in a hint stage); until then its players see the old table and their hints are refused. Closing it at restore with the engine hasWordEdition check in apps/server would end it at once (ARCH-8, GAMES-22).
 
 ## unlanded
 | id | tag | branch | commit | at |
