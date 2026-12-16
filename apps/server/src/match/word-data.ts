@@ -13,10 +13,10 @@ import { gunzipSync } from 'node:zlib';
 import { LEGACY_WORD_EDITION, type WordData, type WordTable } from '@archive/engine';
 
 // The Hidden Word association data (GAMES-16), read here at the server boundary and handed to the engine
-// (ARCH-7). The gzip table is parsed once; the score matrix stays on disk, one byte per vocabulary word
+// (ARCH-7). The gzip table is parsed once; the score matrix stays on disk, one cell per vocabulary word
 // and answer, and a row is fetched when a hint asks for it. The matrix is either the original contiguous
 // `scores.bin` or an edition of row-range shards ending in `scores.manifest.json` (word-data/score_shards.py
-// writes it); both answer `byte(hint, column)` the same way.
+// writes it), in one-byte half points or two-byte tenths; all answer `byte(hint, column)` with the raw cell.
 
 export const ASSOCIATION_FILE = 'association.json.gz';
 export const SCORES_FILE = 'scores.bin';
@@ -27,7 +27,12 @@ export const ROW_CACHE = 128;
 export const SHARD_LIMIT = 64 * 1024 * 1024;
 
 const MANIFEST_FORMAT = 'hidden-word-scores';
-const MANIFEST_VERSION = 1;
+/** The score cells of each manifest version: version 1 half points, version 2 little-endian tenths of a point. */
+const CELLS = {
+  1: { bytes: 1, steps: 2 },
+  2: { bytes: 2, steps: 10, name: 'u16le' },
+} as const;
+type Cell = (typeof CELLS)[keyof typeof CELLS];
 const HASH_CHUNK = 1024 * 1024;
 
 export interface WordDataReader {
@@ -52,6 +57,7 @@ interface Shard {
 
 interface Manifest {
   edition: string;
+  cell: Cell;
   rows: number;
   width: number;
   bytes: number;
@@ -85,11 +91,21 @@ function text(value: unknown, name: string): string {
   return value;
 }
 
+function cellOf(raw: Record<string, unknown>): Cell {
+  if (raw.version === 1) return CELLS[1];
+  if (raw.version !== 2) throw new Error('Unknown Hidden Word manifest format or version');
+  if (raw.cell !== CELLS[2].name || raw.steps !== CELLS[2].steps) {
+    throw new Error('Unknown Hidden Word manifest score cell');
+  }
+  return CELLS[2];
+}
+
 function parseManifest(source: string): Manifest {
   const raw: unknown = JSON.parse(source);
-  if (!isRecord(raw) || raw.format !== MANIFEST_FORMAT || raw.version !== MANIFEST_VERSION) {
+  if (!isRecord(raw) || raw.format !== MANIFEST_FORMAT) {
     throw new Error('Unknown Hidden Word manifest format or version');
   }
+  const cell = cellOf(raw);
   if (!Array.isArray(raw.shards) || raw.shards.length === 0) {
     throw new Error('Hidden Word manifest lists no shards');
   }
@@ -109,6 +125,7 @@ function parseManifest(source: string): Manifest {
   });
   return {
     edition: text(raw.edition, 'edition'),
+    cell,
     rows: integer(raw.rows, 'rows', 1),
     width: integer(raw.width, 'width', 1),
     bytes: integer(raw.bytes, 'bytes', 1),
@@ -123,6 +140,7 @@ function parseManifest(source: string): Manifest {
 function checkManifest(manifest: Manifest, table: WordTable, tableDigest: string): void {
   const answerWords = Object.keys(table.answers);
   const { width, rows } = manifest;
+  const rowBytes = width * manifest.cell.bytes;
   if (table.words.length !== rows || answerWords.length !== width) {
     throw new Error(
       `Hidden Word table is ${String(table.words.length)} words × ${String(answerWords.length)} answers, manifest ${String(rows)} × ${String(width)}`,
@@ -144,14 +162,14 @@ function checkManifest(manifest: Manifest, table: WordTable, tableDigest: string
         `Hidden Word shard ${shard.path} starts at row ${String(shard.first)}, expected ${String(next)}`,
       );
     }
-    if (shard.bytes !== shard.rows * width || shard.bytes >= SHARD_LIMIT) {
+    if (shard.bytes !== shard.rows * rowBytes || shard.bytes >= SHARD_LIMIT) {
       throw new Error(
         `Hidden Word shard ${shard.path} declares ${String(shard.bytes)} bytes for ${String(shard.rows)} rows`,
       );
     }
     next += shard.rows;
   }
-  if (next !== rows || manifest.bytes !== rows * width) {
+  if (next !== rows || manifest.bytes !== rows * rowBytes) {
     throw new Error('Hidden Word shards do not cover the score matrix exactly');
   }
 }
@@ -182,6 +200,7 @@ export function openWordData(dir: string, options: OpenWordDataOptions = {}): Wo
   const files: number[] = [];
   const segments: Segment[] = [];
   let edition: string | null = null;
+  let cell: Cell = CELLS[1];
   try {
     let manifestSource: string | undefined;
     try {
@@ -204,6 +223,7 @@ export function openWordData(dir: string, options: OpenWordDataOptions = {}): Wo
       const manifest = parseManifest(manifestSource);
       checkManifest(manifest, table, createHash('sha256').update(tableBytes).digest('hex'));
       edition = manifest.edition;
+      cell = manifest.cell;
       for (const shard of manifest.shards) {
         const file = openSync(join(dir, shard.path), 'r');
         files.push(file);
@@ -238,13 +258,15 @@ export function openWordData(dir: string, options: OpenWordDataOptions = {}): Wo
     return undefined;
   };
 
+  const rowBytes = width * cell.bytes;
   const rows = Array.from({ length: ROW_CACHE }, () => ({
     index: -1,
-    scores: Buffer.alloc(width),
+    scores: Buffer.alloc(rowBytes),
   }));
   let open = true;
   const data: WordData = {
     ...table,
+    steps: cell.steps,
     byte(hint, column) {
       if (!open) throw new Error('Hidden Word score file is closed');
       const row = rows[hint % ROW_CACHE];
@@ -256,13 +278,15 @@ export function openWordData(dir: string, options: OpenWordDataOptions = {}): Wo
         // A failed read leaves the slot empty rather than half one row and half another.
         row.index = -1;
         if (
-          readSync(segment.file, row.scores, 0, width, (hint - segment.first) * width) !== width
+          readSync(segment.file, row.scores, 0, rowBytes, (hint - segment.first) * rowBytes) !==
+          rowBytes
         ) {
           throw new Error('Incomplete Hidden Word score row');
         }
         row.index = hint;
       }
-      return row.scores[column] ?? 0;
+      if (cell.bytes === 1) return row.scores[column] ?? 0;
+      return column < width ? row.scores.readUInt16LE(column * cell.bytes) : 0;
     },
   };
   return {

@@ -8,7 +8,7 @@ The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the orig
 
 ## Score shards
 
-The matrix has one row per supported hint word and one byte per answer, in the order of `association.json.gz` (`words` and the keys of `answers`). Column order is part of the format. The original edition is the contiguous `scores.bin` (500 columns, 82,519,000 bytes). A larger matrix is an edition folder written by `score_shards.py`:
+The matrix has one row per supported hint word and one cell per answer, in the order of `association.json.gz` (`words` and the keys of `answers`). Column order is part of the format. The original edition is the contiguous `scores.bin` (500 columns, 82,519,000 bytes). A larger matrix is an edition folder written by `score_shards.py`:
 
 ```text
 editions/<id>/association.json.gz   the table the rows belong to
@@ -20,14 +20,23 @@ A shard is strictly smaller than 64 MiB (`rows = (64 MiB − 1) // width`, so 33
 
 **Expected size for 165,038 × 2,012:** 332,056,456 raw bytes in 5 shards, four of 67,108,248 bytes (33,354 rows) and one of 31,622 rows, 63,623,464 bytes, plus the 1–2 MB table. Run `score_shards.py size --rows 165038 --width 2012` for the figure.
 
+**Two layouts.** The manifest's `version` names the score cell, and the readers take it from there:
+
+| version | cell | extra manifest fields | score |
+|---|---|---|---|
+| 1 | one byte, 0–200 | none | half points, cell / 2 |
+| 2 | two bytes, little-endian, 0–1000 | `"cell": "u16le"`, `"steps": 10` | tenths of a point, cell / 10 |
+
+In version 2 `bytes`, in total and per shard, is rows × width × 2, so a shard holds `(64 MiB − 1) // (width × 2)` rows. `shard --cell u16` makes one from a contiguous `scores.bin` of two-byte cells. The contiguous `scores.bin` that the server opens without a manifest is always one byte a cell. **Expected size for 165,038 × 2,012 in version 2:** 664,112,912 raw bytes in 10 shards of at most 16,677 rows (67,108,248 bytes); `size --cell u16` prints it.
+
 ```sh
-python3 apps/server/word-data/score_shards.py shard --data <folder with scores.bin> --out apps/server/word-data/editions/<id> --edition <id>
+python3 apps/server/word-data/score_shards.py shard --data <folder with scores.bin> --out apps/server/word-data/editions/<id> --edition <id>   # --cell u16 for two-byte tenths
 python3 apps/server/word-data/score_shards.py verify apps/server/word-data/editions/<id>   # sizes, digests, no stray or missing shard
 python3 apps/server/word-data/score_shards.py check-sizes apps/server/word-data --tracked   # fails on any tracked file of 100 MiB or more
 python3 apps/server/word-data/score_shards.py selftest
 ```
 
-`openWordData(dir)` in `src/match/word-data.ts` reads either layout: the manifest and shards when `scores.manifest.json` is there, else `scores.bin`. Both answer `byte(hint, column)` the same way, synchronously, from a 128-row cache over open file handles. It checks the table's vocabulary and column order against the manifest, every shard's size and, unless told not to, its checksum while opening (measured: 82 MB in about 0.25 s, so about 1 s for 330 MB). A truncated, missing, reordered or foreign shard stops the open with every handle closed, and a failed row read leaves its cache slot empty.
+`openWordData(dir)` in `src/match/word-data.ts` reads either form: the manifest and shards when `scores.manifest.json` is there, else `scores.bin`. Both answer `byte(hint, column)` with the raw cell, and `steps` with the cells per point, synchronously, from a 128-row cache over open file handles. It checks the table's vocabulary and column order against the manifest, every shard's size and, unless told not to, its checksum while opening (measured: 82 MB in about 0.25 s, so about 1 s for 330 MB). A truncated, missing, reordered or foreign shard stops the open with every handle closed, and a failed row read leaves its cache slot empty.
 
 Local development, the packaged server and the container share this layout: `pnpm stage:data` copies the table, `scores.bin`, `editions/` and the licenses into `dist/word-data`, and the api image's existing `COPY dist` carries them. `source-versions.json` travels with them for the attribution of the derived data (CC BY-SA 3.0, below). It is a copy of the library's file, kept here because the api image is built from `apps/server` and `packages/` alone. The directional build refuses to start when the two differ, so a new table ships with the record of its own sources.
 

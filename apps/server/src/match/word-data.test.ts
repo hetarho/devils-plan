@@ -54,6 +54,33 @@ const matrixOf = (salt = 0): Buffer => {
   }
   return scores;
 };
+// The same table in two-byte tenths (manifest version 2): five tenths to each half point, and in the row of hint 150
+// the literal cells score_shards.py's selftest packs. 94.9, 95.0 and 95.1 sit around the guessing threshold.
+const EDGE_ROW = 150;
+const EDGE = [949, 950, 951, 1000];
+const EDGE_BYTES = Buffer.from('b503b603b703e803', 'hex');
+const tenth = (hint: number, column: number, salt = 0): number =>
+  (hint === EDGE_ROW ? EDGE[column] : undefined) ?? ((score(hint, column) + salt) % 201) * 5;
+const tenthsMatrix = (salt = 0): Buffer => {
+  const scores = Buffer.alloc(VOCABULARY * ANSWERS * 2);
+  for (let hint = 0; hint < VOCABULARY; hint += 1) {
+    for (let column = 0; column < ANSWERS; column += 1) {
+      scores.writeUInt16LE(tenth(hint, column, salt), (hint * ANSWERS + column) * 2);
+    }
+  }
+  EDGE_BYTES.copy(scores, EDGE_ROW * ANSWERS * 2);
+  return scores;
+};
+const LAYOUTS = {
+  halves: { version: 1, cellBytes: 1, fields: {}, matrix: matrixOf },
+  tenths: {
+    version: 2,
+    cellBytes: 2,
+    fields: { cell: 'u16le', steps: 10 },
+    matrix: tenthsMatrix,
+  },
+};
+type Layout = keyof typeof LAYOUTS;
 const tempDir = (): string => {
   const dir = mkdtempSync(join(tmpdir(), 'word-data-'));
   dirs.push(dir);
@@ -68,14 +95,16 @@ function fixture(matrix?: Buffer): string {
 }
 
 /** An edition as score_shards.py writes it: uneven row-range shards, the manifest written last. */
-function sharded(rowCounts: number[], edition = 'e1', salt = 0): string {
+function sharded(rowCounts: number[], edition = 'e1', salt = 0, layout: Layout = 'halves'): string {
+  const { version, cellBytes, fields } = LAYOUTS[layout];
+  const rowBytes = ANSWERS * cellBytes;
   const dir = tempDir();
   const table = tableBytes();
-  const matrix = matrixOf(salt);
+  const matrix = LAYOUTS[layout].matrix(salt);
   writeFileSync(join(dir, ASSOCIATION_FILE), table);
   let first = 0;
   const shards = rowCounts.map((rows, index) => {
-    const bytes = matrix.subarray(first * ANSWERS, (first + rows) * ANSWERS);
+    const bytes = matrix.subarray(first * rowBytes, (first + rows) * rowBytes);
     const path = `scores-${String(index).padStart(4, '0')}.bin`;
     writeFileSync(join(dir, path), bytes);
     const entry = { first, rows, path, bytes: bytes.length, sha256: sha(bytes) };
@@ -84,11 +113,12 @@ function sharded(rowCounts: number[], edition = 'e1', salt = 0): string {
   });
   const manifest = {
     format: 'hidden-word-scores',
-    version: 1,
+    version,
+    ...fields,
     edition,
     rows: VOCABULARY,
     width: ANSWERS,
-    bytes: VOCABULARY * ANSWERS,
+    bytes: VOCABULARY * rowBytes,
     vocabulary: sha(words.join('\n')),
     answers: sha(answerWords.join('\n')),
     table: sha(table),
@@ -158,11 +188,33 @@ describe('openWordData over a sharded edition', () => {
     const edition = openWordData(sharded([200]));
     for (let hint = 0; hint < VOCABULARY; hint += 1) edition.data.byte(hint, 0);
     // a second pass still answers from fresh reads, and the data object keeps no matrix
-    expect(Object.keys(edition.data).sort()).toEqual(['answers', 'byte', 'words']);
+    expect(Object.keys(edition.data).sort()).toEqual(['answers', 'byte', 'steps', 'words']);
     edition.close();
   });
 
-  const rejected: [string, (dir: string) => void, RegExp][] = [
+  it('reads two-byte tenths through eviction and shard boundaries', () => {
+    const edition = openWordData(sharded(UNEVEN, 'e1', 0, 'tenths'));
+    expect(edition.data.steps).toBe(10);
+    const order = Array.from({ length: VOCABULARY }, (_, hint) => hint);
+    for (const hint of [...order, ...order.reverse(), 0, VOCABULARY - 1]) {
+      for (let column = 0; column < ANSWERS; column += 1) {
+        expect(edition.data.byte(hint, column)).toBe(tenth(hint, column));
+      }
+    }
+    expect(EDGE.map((_, column) => edition.data.byte(EDGE_ROW, column))).toEqual(EDGE);
+    expect(edition.data.byte(0, ANSWERS)).toBe(0); // past the last column, as in the one-byte layout
+    expect(() => edition.data.byte(VOCABULARY, 0)).toThrow(/outside the score matrix/);
+    edition.close();
+    expect(() => edition.data.byte(0, 0)).toThrow(/closed/);
+  });
+
+  const editManifest = (dir: string, edit: (manifest: Record<string, unknown>) => void): void => {
+    const path = join(dir, MANIFEST_FILE);
+    const manifest = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+    edit(manifest);
+    writeFileSync(path, JSON.stringify(manifest));
+  };
+  const rejected: [string, (dir: string, layout: Layout) => void, RegExp][] = [
     [
       'a truncated shard',
       (dir) => {
@@ -179,16 +231,16 @@ describe('openWordData over a sharded edition', () => {
     ],
     [
       'a shard of another edition',
-      (dir) => {
-        const other = sharded(UNEVEN, 'e2', 5);
+      (dir, layout) => {
+        const other = sharded(UNEVEN, 'e2', 5, layout);
         writeFileSync(join(dir, 'scores-0003.bin'), readFileSync(join(other, 'scores-0003.bin')));
       },
       /scores-0003.bin does not match its checksum/,
     ],
     [
       'a manifest of another edition',
-      (dir) => {
-        const other = sharded(UNEVEN, 'e2', 5);
+      (dir, layout) => {
+        const other = sharded(UNEVEN, 'e2', 5, layout);
         writeFileSync(join(dir, MANIFEST_FILE), readFileSync(join(other, MANIFEST_FILE)));
       },
       /does not match its checksum/,
@@ -224,13 +276,56 @@ describe('openWordData over a sharded edition', () => {
       },
       /starts at row/,
     ],
+    [
+      'a shard one byte short of its rows',
+      (dir) => {
+        const shard = join(dir, 'scores-0004.bin');
+        truncateSync(shard, readFileSync(shard).length - 1);
+      },
+      /scores-0004.bin is \d+ bytes, expected/,
+    ],
+    [
+      'reordered shards',
+      (dir) => {
+        editManifest(dir, (manifest) => (manifest.shards as unknown[]).reverse());
+      },
+      /starts at row/,
+    ],
+    [
+      'an unknown manifest version',
+      (dir) => {
+        editManifest(dir, (manifest) => (manifest.version = 3));
+      },
+      /Unknown Hidden Word manifest format or version/,
+    ],
+    [
+      'an unknown score cell',
+      (dir) => {
+        editManifest(dir, (manifest) =>
+          Object.assign(manifest, { version: 2, cell: 'u16be', steps: 10 }),
+        );
+      },
+      /Unknown Hidden Word manifest score cell/,
+    ],
+    [
+      'the other layout over the same bytes',
+      (dir, layout) => {
+        const other = LAYOUTS[layout === 'halves' ? 'tenths' : 'halves'];
+        editManifest(dir, (manifest) =>
+          Object.assign(manifest, { version: other.version, ...other.fields }),
+        );
+      },
+      /declares \d+ bytes for 1 rows/,
+    ],
   ];
-  it.each(rejected)('rejects %s and closes every handle', (_name, damage, message) => {
-    const dir = sharded(UNEVEN);
-    damage(dir);
-    const before = openFiles();
-    expect(() => openWordData(dir)).toThrow(message);
-    expect(openFiles()).toBe(before);
+  describe.each(Object.keys(LAYOUTS) as Layout[])('in %s', (layout) => {
+    it.each(rejected)('rejects %s and closes every handle', (_name, damage, message) => {
+      const dir = sharded(UNEVEN, 'e1', 0, layout);
+      damage(dir, layout);
+      const before = openFiles();
+      expect(() => openWordData(dir)).toThrow(message);
+      expect(openFiles()).toBe(before);
+    });
   });
 
   it('skips checksums only on request, but still checks sizes', () => {
@@ -284,13 +379,37 @@ describe('openWordData over a sharded edition', () => {
       reader.close();
       renameSync(out, `${out}-moved`); // an edition is a folder: moving it keeps it valid
       openWordData(`${out}-moved`).close();
+
+      // two-byte tenths: the script takes the bytes as they are and the reader finds the same cells
+      writeFileSync(join(source, SCORES_FILE), tenthsMatrix());
+      const fine = join(tempDir(), 'edition');
+      const args = ['--data', source, '--out', fine, '--edition', 'py2', '--cell', 'u16'];
+      const write = spawnSync('python3', ['-I', PYTHON, 'shard', ...args], { encoding: 'utf8' });
+      expect(write.stderr).toBe('');
+      expect(spawnSync('python3', ['-I', PYTHON, 'verify', fine]).status).toBe(0);
+      const tenths = openWordData(fine);
+      expect([tenths.edition, tenths.data.steps]).toEqual(['py2', 10]);
+      for (const hint of [0, 127, 128, EDGE_ROW, 199]) {
+        for (let column = 0; column < ANSWERS; column += 1) {
+          expect(tenths.data.byte(hint, column)).toBe(tenth(hint, column));
+        }
+      }
+      tenths.close();
     },
   );
 });
 
 describe('Hidden Word with registered data', () => {
-  it('starts, reads the score of a known hint and reads it again after a restore', async () => {
-    const reader = openWordData(fixture());
+  it.each([
+    ['half points', () => fixture(), [0], [(score(EDGE_ROW, 0) / 2).toFixed(1)]],
+    [
+      'tenths',
+      () => sharded(UNEVEN, 'e1', 0, 'tenths'),
+      [0, 1, 2, 3],
+      ['100.0', '95.1', '95.0', '94.9'], // the newest lookup first
+    ],
+  ])('shows a known hint in %s, again after a restore', async (_name, dir, columns, expected) => {
+    const reader = openWordData(dir());
     setWordData(reader.data);
     const engine = await loadEngine('word-compass');
     const seats = [
@@ -299,17 +418,21 @@ describe('Hidden Word with registered data', () => {
     ];
     const start = engine.create({}, 7, seats, 0);
     expect(start.state).toMatchObject({ phase: 'practice' });
-    const answer = answerWords[0] ?? '';
-    const hint = words[150] ?? '';
-    const lookup = engine.act(start.state, 0, { type: 'practice', answer, hint }, 2);
-    if (isRejection(lookup)) throw new Error(lookup.reason);
+    const hint = words[EDGE_ROW] ?? '';
+    let state = start.state;
+    for (const column of columns) {
+      const answer = answerWords[column] ?? '';
+      const lookup = engine.act(state, 0, { type: 'practice', answer, hint }, 2);
+      if (isRejection(lookup)) throw new Error(lookup.reason);
+      state = lookup.state;
+    }
 
     const texts = (value: unknown): string[] =>
       JSON.stringify(value).match(/"detail":"[0-9.]+%"/g) ?? [];
-    const live = texts(engine.view(lookup.state, 0));
-    expect(live).toEqual([`"detail":"${(score(150, 0) / 2).toFixed(1)}%"`]);
+    const live = texts(engine.view(state, 0));
+    expect(live).toEqual(expected.map((percent) => `"detail":"${percent}%"`));
 
-    const restored = JSON.parse(JSON.stringify(lookup.state)) as unknown;
+    const restored = JSON.parse(JSON.stringify(state)) as unknown;
     expect(texts(engine.view(restored, 0))).toEqual(live);
     reader.close();
   });
@@ -317,9 +440,9 @@ describe('Hidden Word with registered data', () => {
 
 describe('openWordEditions', () => {
   /** The original data folder with a sharded edition copied under editions/<id>/. */
-  function withEdition(id: string, folderName = id, salt = 5): string {
+  function withEdition(id: string, folderName = id, layout: Layout = 'halves'): string {
     const dir = fixture();
-    const edition = sharded([60, 140], id, salt);
+    const edition = sharded([60, 140], id, 5, layout);
     const target = join(dir, 'editions', folderName);
     mkdirSync(target, { recursive: true });
     for (const name of readdirSync(edition)) renameSync(join(edition, name), join(target, name));
@@ -345,6 +468,17 @@ describe('openWordEditions', () => {
     } finally {
       open.close();
     }
+  });
+
+  it('opens a tenths edition beside the half-point original, each with its own steps', () => {
+    const open = openWordEditions(withEdition('fine', 'fine', 'tenths'));
+    const legacy = open.editions.get(LEGACY_WORD_EDITION);
+    const fine = open.editions.get('fine');
+    expect([legacy?.steps, fine?.steps]).toEqual([2, 10]);
+    expect(legacy?.byte(EDGE_ROW, 1)).toBe(score(EDGE_ROW, 1));
+    expect(EDGE.map((_, column) => fine?.byte(EDGE_ROW, column))).toEqual(EDGE);
+    expect(fine?.byte(199, 35)).toBe(tenth(199, 35, 5));
+    open.close();
   });
 
   it('opens only the original when no edition folder exists', () => {

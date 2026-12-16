@@ -6,6 +6,12 @@ import engine, {
   type WordCompassState,
   type WordData,
 } from '../../src/games/word-compass.ts';
+import {
+  dealableAnswers,
+  similarity,
+  thresholdCell,
+  wordDataFrom,
+} from '../../src/games/word-compass/words.ts';
 import { isRejection } from '../../src/types.ts';
 
 // Two small editions over the same words: matches pin the edition they were dealt with (GAMES-22, ARCH-7), so
@@ -97,6 +103,36 @@ beforeAll(() => {
 });
 afterAll(() => {
   expect(hasWordEdition(EXPANDED_ID)).toBe(true);
+});
+
+describe('word-compass score steps', () => {
+  const table = { words: ['가', '나', '다', '라'], answers: { 라: { nearest: [3, 2, 1, 0] } } };
+
+  it('reads tenths beside half points, exactly', () => {
+    setWordData(wordDataFrom(table, Uint16Array.of(949, 950, 951, 1000), 10), 'steps-tenths');
+    setWordData(wordDataFrom(table, Uint8Array.of(189, 190, 191, 200)), 'steps-halves');
+    const read = (edition: string) =>
+      table.words.map((hint) => similarity({ edition }, '라', hint));
+    expect(read('steps-tenths')).toEqual([94.9, 95, 95.1, 100]);
+    expect(read('steps-halves')).toEqual([94.5, 95, 95.5, 100]);
+  });
+
+  it('keeps the threshold an integer cell of the table, two steps a point when the table names none', () => {
+    expect(thresholdCell({ steps: 10 })).toBe(950);
+    expect(thresholdCell({ steps: 2 })).toBe(190);
+    expect(thresholdCell({})).toBe(190);
+  });
+
+  it('counts the words that start guessing in the steps of the edition', () => {
+    const deal = (id: string, fifth: number) => {
+      const words = VOCABULARY.slice(0, 6);
+      const cells = Uint16Array.of(1000, 990, 980, 970, 960, fifth);
+      const answers = { [words[0] ?? '']: { nearest: [0, 1, 2, 3, 4, 5] } };
+      setWordData(wordDataFrom({ words, answers }, cells, 10), id);
+      return dealableAnswers(id).length;
+    };
+    expect([deal('steps-at', 950), deal('steps-under', 949)]).toEqual([1, 0]);
+  });
 });
 
 describe('word-compass score editions', () => {

@@ -10,11 +10,23 @@ export interface WordTable {
   answers: Readonly<Record<string, { nearest: readonly number[]; botHints?: readonly number[] }>>;
 }
 
-/** A word table with its score rows: `byte(hint, column)` is the half-point similarity of vocabulary word `hint`. */
+/** A word table with its score rows, in half points or in tenths of a point. */
 export interface WordData extends WordTable {
-  /** Half-percent steps, 0–200, of vocabulary word `hint` against the answer in column `column` of `answers`. */
+  /** Cells per percentage point: 2 for a half-point table, 10 for a tenths table. A table without it is 2. */
+  steps?: number;
+  /**
+   * The raw stored cell of vocabulary word `hint` against the answer in column `column` of `answers`, an integer of
+   * 0 to 100 × `steps`. The name is from the first layout, one byte a cell; a tenths cell holds up to 1000.
+   */
   byte(hint: number, column: number): number;
 }
+
+const HALF_POINTS = 2;
+const stepsOf = (source: Pick<WordData, 'steps'>): number => source.steps ?? HALF_POINTS;
+
+/** THRESHOLD in the table's own integer cells, so a threshold test compares cells and never a fraction. */
+export const thresholdCell = (source: Pick<WordData, 'steps'>): number =>
+  THRESHOLD * stepsOf(source);
 
 interface WordIndex {
   data: WordData;
@@ -56,13 +68,14 @@ const DEALABLE_WORDS = 5;
 
 export function dealableWords(edition: string, index: WordIndex): readonly string[] {
   if (edition === LEGACY_WORD_EDITION) return index.answerWords;
+  const threshold = thresholdCell(index.data);
   // `nearest` runs from the closest word down, so it is read only until the first word under the threshold.
   index.dealable ??= index.answerWords.filter((answer, column) => {
     const own = index.wordIndex.get(answer);
     let count = 0;
     for (const hint of required(index.data.answers[answer], 'answer').nearest) {
       if (hint === own) continue;
-      if (index.data.byte(hint, column) < THRESHOLD * 2) return false;
+      if (index.data.byte(hint, column) < threshold) return false;
       count += 1;
       if (count >= DEALABLE_WORDS) return true;
     }
@@ -81,10 +94,14 @@ export const dealableAnswers = (edition: string): readonly string[] => {
 /** Whether the edition's data is loaded, so a caller can refuse a start or a restore naming one that is not. */
 export const hasWordEdition = (edition: string): boolean => editions.has(edition);
 
-/** Word data over the whole score matrix, one row per vocabulary word and one byte per answer, in answer order. */
-export const wordDataFrom = (table: WordTable, scores: Uint8Array): WordData => {
+/** Word data over the whole score matrix, one row per vocabulary word and one cell per answer, in answer order. */
+export const wordDataFrom = (
+  table: WordTable,
+  scores: Uint8Array | Uint16Array,
+  steps: number = HALF_POINTS,
+): WordData => {
   const width = Object.keys(table.answers).length;
-  return { ...table, byte: (hint, column) => scores[hint * width + column] ?? 0 };
+  return { ...table, steps, byte: (hint, column) => scores[hint * width + column] ?? 0 };
 };
 
 /** The edition a match plays with: its own pin, or the original for a game saved before the pin existed. */
@@ -99,7 +116,7 @@ export const data = (game: { edition?: string | undefined }): WordIndex => {
   return found;
 };
 
-/** The similarity of a hint to the hidden word, 0–100 in half points. */
+/** The similarity of a hint to the hidden word, 0–100 in the steps of the match's edition. */
 export function similarity(
   game: { edition?: string | undefined },
   secret: string,
@@ -110,6 +127,6 @@ export function similarity(
     source.byte(
       required(wordIndex.get(hint), 'hint word'),
       required(answerColumns.get(secret), 'answer word'),
-    ) / 2
+    ) / stepsOf(source)
   );
 }
