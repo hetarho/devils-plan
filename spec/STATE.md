@@ -13,7 +13,6 @@
 | match-records | open@261207 |
 | legend-more-games | open@261209 |
 | word-association | ready@261216 |
-| word-expansion | ready@261216 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
@@ -21,7 +20,7 @@
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 17 | 17 | - | 0 |
 | DESIGN | 20 | 20 | - | 0 |
-| GAMES | 55 | 55 | - | 0 |
+| GAMES | 56 | 56 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## review
@@ -60,6 +59,7 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
+| T436 | Recheck new Hidden Word answers against the everyday hint preference | ARCH GAMES | T435 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -73,6 +73,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
+- gusta-implement-task T436
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405
 - inspect work board for remaining tasks

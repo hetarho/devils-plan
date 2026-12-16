@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r55 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r56 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -312,6 +312,7 @@
   - Include everyday nouns across subjects that players can explain with familiar clues. Spelling, spacing and duplicate senses of one displayed word count once toward the minimum. Hint-only words and research rankings do not count.
   - New games deal only answers that at least ten different hints score above 95.0% for in their edition. The answer itself does not count. A hint containing the whole answer does not count: 고무나무, 생고무 and 천연고무 for 고무. A hint at exactly 95.0% does not count. The original 500-answer edition still deals its whole bank. ← with fewer such hints a presenter has almost nothing to give: 고무 has 2 and 양궁 5
   - The count covers every word a player may enter as a hint. The rule is the same for every answer. No score is raised, no answer excepted and no count or threshold lowered to admit an answer or to fill a deal.
+  - When looking for new answers, recommend familiar nouns with at least ten qualifying everyday hints first. Count everyday words in the full hint vocabulary using the current edition, before adding any candidates. Inspect examples for the intended meaning. This preference does not change which answers a game can deal. →=GAMES-30
   - Of 2,012 answers, 435 qualify in `expanded-2012-v2-tenths` (measured 261216). Each edition keeps all its answers for restored games, the practice, research and the minimum above.
   - Remove a replaced edition and close its saved games as failed rooms. A saved game is never rescored on another edition. →~ARCH-8
   - On each successful Hidden Word start, draw all 30 words without replacement, excluding all 30 from each of this room's previous five Hidden Word deals. Count unopened envelopes and unchosen words. After five later deals a word is eligible again. The second round reuses the existing envelopes.
@@ -353,6 +354,7 @@
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r56 261216 GAMES-22✎ new answer search: familiarity across subjects → prioritize ten qualifying everyday hints for the intended meaning. The deal rule stays the same.
 - r55 261216 GAMES-22✎ deal: five other words at 95% or higher (972 of `expanded-2012-v2`) → ten hints above 95.0% that do not contain the answer (435 of `expanded-2012-v2-tenths`). GAMES-30✎ half-point percentages → 0.1 steps; presenter and automatic clue: the closest word → everyday words without the answer in them. GAMES-31✎ reference answers must stay dealable → compared whether or not dealt.
 - r54 261216 GAMES-16✎ GAMES-22✎ GAMES-29✎ scoring inside the general match rules → GAMES-30+ specific direct clues and corroborated indirect links on the same display curve. GAMES-31+ offline comparison against independent Korean choices and play checks before an edition switch.
 - r53 261213 GAMES-29✎ first-word choice cap 45 seconds → 30 minutes.
