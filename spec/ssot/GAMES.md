@@ -1,5 +1,5 @@
 # GAMES Game catalogue and series
-> r54 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
+> r55 | Original family games inspired by the researched Season 3 catalogue and a hall of fame of praised season 1 and 2 matches
 
 ## decisions
 - GAMES-1 [o] Provide the playable matches and their stages in the catalogue below. Build each match around the type of play in its reference. Use original content, board layouts, piece designs and art. →! ARCH-4
@@ -310,9 +310,10 @@
 
 - GAMES-22 [o] Hidden Word draws six envelopes of five different words from at least 2,000 distinct, familiar Korean answers. →!GAMES-30
   - Include everyday nouns across subjects that players can explain with familiar clues. Spelling, spacing and duplicate senses of one displayed word count once toward the minimum. Hint-only words and research rankings do not count.
-  - New games deal only answers with at least five other words scoring 95% or higher in their edition. The original 500-answer edition still deals its whole bank. ← without the filter, 469 answers had no such hint and 23% of stages fell back to an automatic clue
-  - Of 2,012 answers, 691 qualify in `expanded-2012-v1` and 972 in `expanded-2012-v2`. Each edition keeps all its answers for restored games, research and the minimum above.
-  - Remove a replaced edition and close its saved games as failed rooms. →~ARCH-8
+  - New games deal only answers that at least ten different hints score above 95.0% for in their edition. The answer itself does not count. A hint containing the whole answer does not count: 고무나무, 생고무 and 천연고무 for 고무. A hint at exactly 95.0% does not count. The original 500-answer edition still deals its whole bank. ← with fewer such hints a presenter has almost nothing to give: 고무 has 2 and 양궁 5
+  - The count covers every word a player may enter as a hint. The rule is the same for every answer. No score is raised, no answer excepted and no count or threshold lowered to admit an answer or to fill a deal.
+  - Of 2,012 answers, 435 qualify in `expanded-2012-v2-tenths` (measured 261216). Each edition keeps all its answers for restored games, the practice, research and the minimum above.
+  - Remove a replaced edition and close its saved games as failed rooms. A saved game is never rescored on another edition. →~ARCH-8
   - On each successful Hidden Word start, draw all 30 words without replacement, excluding all 30 from each of this room's previous five Hidden Word deals. Count unopened envelopes and unchosen words. After five later deals a word is eligible again. The second round reuses the existing envelopes.
   - The window belongs to the room across rematches, practice 한 판 더, other games and reconnects. Other rooms start independently. A refused start, duplicate start or restored match does not advance it. An already dealt game keeps its envelopes and score edition. No private deal history appears in player or spectator views. →~ARCH-7 →~ARCH-9
 
@@ -327,26 +328,32 @@
   - Reconnecting to the room and a game restored from storage keep the done marks and the original deadline.
   - The first round gives seats up to 30 minutes to choose a hidden word.
 
-- GAMES-30 [o] Hidden Word scores the association from the entered hint to the secret. Reversing the words can change the score. Every pair shares one non-decreasing conversion to half-point game percentages. An exact match scores 100%. A submitted hint at 95% or higher starts guessing. The percentage measures association on the game scale. It does not predict what fraction of people would give the answer.
+- GAMES-30 [o] Hidden Word scores the association from the entered hint to the secret. Reversing the words can change the score. Every pair shares one non-decreasing conversion to game percentages in steps of 0.1 point. Only an exact match scores 100%. A submitted hint at 95.0% or higher starts guessing. The percentage measures association on the game scale. It does not predict what fraction of people would give the answer.
   - Give more weight to how specifically a hint brings the secret to mind. A characteristic part, material, use or familiar pairing can be stronger evidence than membership in the same category or frequent mention in the same articles. A category can still evoke a familiar example more strongly than the reverse. →~GAMES-31
   - An indirect connection counts strongly only when the step through a shared concept is specific and independently supported. Two strong pairs alone do not imply a strong third pair. For example, 주몽 may evoke 활 without evoking 양궁 as strongly as 활 does.
   - Use non-negative weights for word, shared-concept and closest-sense evidence and for directional evidence from Korean sentences, descriptions, links and offline masked-word predictions. No fixed hierarchy or category bonus, per-pair override, transition gate, cap or per-answer quota applies.
   - Compile scores, closest hints and bot choices offline from versioned sources. Preparation and play read the same local data. A meaning or retrieval rank alone does not qualify an extra input for a game percentage.
   - Keep the common display curve. Above 94% the steps continue the spacing below it and widen evenly up to the unchanged 98% point. The same underlying association still gives the same percentage at every level. Better evidence may change the underlying association anywhere on the scale. Every answer of an edition, the original 500 included, follows this path.
+  - The 0.1 steps divide each half-point step of that curve into five equal parts of the underlying association. A score rounded down to the half point is the half-point score of the same association, so the same hints start guessing. No digit is appended to a half-point score, drawn at random or set for one pair. ← the checked transitions, pace and bot balance carry over
+  - The practice, submitted hints, automatic clues, computer seats, the shown percentage and the deal rule of →=GAMES-22 read the same 0.1 score of the game's edition. The original 500-answer edition keeps its half-point scores.
   - The common scale uses grouped broadcast evidence. Check game pace on separate bot seeds. Check both directions against human associations, reporting Korean first responses separately from prompted ratings and translated surveys. Keep the intuitive ordering target of no flipped pairs, Korean WS-353 Spearman, missed and premature broadcast transitions, and ordinary and low score errors.
-  - Computer presenters use familiar Korean nouns connected to the envelope word's intended meaning. Earlier hints narrow the field and later hints point more directly to the answer, with progression set by bot difficulty. Players can enter any supported common or proper noun.
+  - Computer presenters use familiar Korean nouns connected to the envelope word's intended meaning. Earlier hints narrow the field and later hints point more directly to the answer, with progression set by bot difficulty. Players can enter any supported common or proper noun, a word containing the answer included.
+  - A computer presenter and the automatic clue, revealed when a stage's hints end below 95.0%, never give a word containing the whole answer. They put an everyday word that starts guessing ahead of a rarer word with a higher score: 방 or 부엌 before 건넌방 for 안방, 벼 or 벼농사 before 이앙기 and 논매기 for 모내기. The examples test the general rule and set no list for one answer.
+  - When no such everyday word is left unused they take the closest unused word that does not contain the answer. A hint is never repeated and a stage always ends.
   - See the [Hidden Word episode evidence and room acceptance](https://github.com/hetarho/devils-plan/blob/322e1e15a5110a9b4a480d89871c1310030bf412/spec/reports/261203-hidword.md).
 
 - GAMES-31 [o] Replace the default Hidden Word scores only after an offline comparison shows that the new scores better reflect Korean speakers' associations. Keep the current edition when evidence is missing, tied or worse. →!GAMES-30
   - Compare the displayed scores for the same hints and answers. Direct clues must gain points and outrank weaker topical clues in the reference cases. For 양궁, 활 and 화살 must each beat 농구 and 탁구. For 고무, 천연고무 must beat 플라스틱. These examples test the general rule and never supply score adjustments or minimum scores.
   - Check indirect clues separately against weak connections through the same concept. Reward clear associations without increasing the share of weak controls that start guessing. Report 석궁 and 주몽 alongside the direct clues for 양궁 without prescribing a percentage.
   - Require higher agreement with independent Korean human choices on held-out answers, with direct clues improving and clear indirect clues at least as well distinguished from weak ones. Freeze the comparisons before fitting. Keep the reference cases, previously inspected benchmarks, model labels and broadcast examples separate from this test. Require zero reversals of the scoreable everyday orderings.
-  - Check the complete edition for playable answers, transitions, pace and bot balance. Both reference answers must remain dealable under the usual rule. Practice, human hints and computer seats read the same verified edition. →!GAMES-20/22/29
+  - Check the complete edition for playable answers, transitions, pace and bot balance. The reference answers are compared whether or not →=GAMES-22 deals them. Practice, human hints and computer seats read the same verified edition. →!GAMES-20/22/29
+  - An edition that reads the same verified association in finer steps, with unchanged sources, weights, evidence and curve, is not a replacement under this decision. Check it cell for cell against the edition it refines and by the play checks above. →=GAMES-30
 
 ## flow
 - Open or join a lobby → choose a bundle (1·2 레전드 게임 | 데블스 플랜 3) → choose one game → play the match → shared results → same lobby
 
 ## chg
+- r55 261216 GAMES-22✎ deal: five other words at 95% or higher (972 of `expanded-2012-v2`) → ten hints above 95.0% that do not contain the answer (435 of `expanded-2012-v2-tenths`). GAMES-30✎ half-point percentages → 0.1 steps; presenter and automatic clue: the closest word → everyday words without the answer in them. GAMES-31✎ reference answers must stay dealable → compared whether or not dealt.
 - r54 261216 GAMES-16✎ GAMES-22✎ GAMES-29✎ scoring inside the general match rules → GAMES-30+ specific direct clues and corroborated indirect links on the same display curve. GAMES-31+ offline comparison against independent Korean choices and play checks before an edition switch.
 - r53 261213 GAMES-29✎ first-word choice cap 45 seconds → 30 minutes.
 - r52 261213 GAMES-29+ Hidden Word opens with a 5-minute practice of 테스트할 정답 and 테스트할 문제 before the envelope pick, ended early when every human seat is done, with no lookup after it. Removed: the similarity lookup on a seat's own envelope while choosing the first word. First-word choice cap 30 minutes → the second word's site cap.
