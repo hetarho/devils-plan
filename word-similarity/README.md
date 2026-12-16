@@ -46,6 +46,34 @@ sentence lists, link graphs, masked-word table ─→ five directional channels 
 3. Each signal and channel goes through a table that turns its raw value into 0 to 1 by how rare that value is. The **similarity** is the weighted sum. No weight is negative, so more evidence never lowers a score.
 4. One non-decreasing **curve** turns the similarity into a half-point score.
 
+## Optional association channels
+
+Three more channels read how specifically a hint selects a target. **The shipped profile names none of them**, so it scores as before. A profile under trial adds weights and tables for them.
+
+| channel | what it reads |
+| --- | --- |
+| `in-direct` | the share of the hint's links that reach the target |
+| `in-role` | the same over links through a role: what a thing is made of, holds or is used with |
+| `in-bridge` | the best path through one middle word: (share of the hint's links that reach it) × (share of its links that reach the target), as far as another source bears out the hint and target |
+
+- **Links.** A definition that names another word links the two, and either can be the hint. So does a dictionary relation, with the strength its kind has in the meaning signals. An edge of the three dictionary graphs runs from hint to target only. Several sources for one link count once, at the strongest. A word does not link to itself.
+- **Alternatives.** A share divides by all of the hint's links (by 1 if they total less), so a broad word, or one with many senses, gives little to each. A link of any sense of the target counts in full. The two directions of a pair differ.
+- **Roles.** Grammar finds them in definitions (`X로 만든`, `X을 원료로`, `X을 넣어`, `X을 쓰는` and similar). The library holds no list of words or categories.
+- **Support for a path.** The hint's Wikipedia article links to the target, which is full support. Otherwise the masked-word template gives the target more with the hint than with the neutral cue 어떤: for a ratio r above 1 the path counts 1 − 1/r. With neither, a path adds nothing, however strong its two links are. The middle word is never the hint or the target.
+- **No evidence is 0.** A table of these channels must start at 0 or above and be above 0 from its second value, so that 0 adds nothing. No weight may be negative.
+
+Ask for the rows by giving `Channels` a lexicon. Without one, a profile that names these channels cannot score.
+
+```py
+from word_similarity.associations import Lexicon
+
+lexicon = Lexicon(sources.words, sources.definitions, sources.signals.relations)
+sources.channels = Channels("prepared", len(sources.words), ClozeSource("cloze"), lexicon=lexicon)
+rows = sources.channels.rows(target, sources.signals.indices[target])  # every channel on its own, per hint
+```
+
+Cost, measured with made-up inputs of the reference size (165,038 words, 25,658 defined, 3.8 million links), because the real files are not at hand: the links are built once in about 4 s and keep 32 MB, with about 0.25 GB more at the peak of the build. The three rows of one target take about 1 to 3 ms (median of 100 targets) and 3 to 6 MB while they are computed. The five most linked targets took up to 25 ms and 35 MB.
+
 ## Use it
 
 This example runs as it stands, on a made-up language of 384 words that ships with the library. One of the checks runs it and compares what it prints.
@@ -117,7 +145,7 @@ All coefficients are in one data file, `profile.json`. To try other coefficients
 | field | meaning |
 | --- | --- |
 | `base_signal_names`, `base_weights`, `base_tables` | the nine signals in order, one weight each, and one table each: the raw value at each of 51 steps from 0 to 1 |
-| `channel_weights`, `channel_tables` | the same for the five channels, by name |
+| `channel_weights`, `channel_tables` | the same for the five channels and any of the association channels, by name |
 | `knots`, `steps` | the fitted curve: the similarity at each knot, and the rise in percentage points to the next one |
 | `display_boundaries`, `display_levels` | the display scale: the similarity where each half-point level starts. It has one level more than boundaries |
 | `broadcast_fraction` | the share of the fitted curve in the final score (0.25); the display scale gives the rest |
@@ -202,6 +230,7 @@ python3 -m word_similarity.evaluate --table old=<folder> --table new=<folder> --
 | `word_similarity/signals.py`, `articles.py`, `glosses.py` | compute the meaning signals |
 | `word_similarity/closest_sense.py` | collects the nine signals of a target and combines them |
 | `word_similarity/directional.py` | the five directional channels: the sentence index, the link graphs and the masked-word rows |
+| `word_similarity/associations.py` | the optional association channels: direct links, role links and supported paths |
 | `word_similarity/profile.py` | reads a profile and refuses a malformed one |
 | `word_similarity/scorer.py` | scores a pair, a column or a table; applies the curve; reads a table back |
 | `word_similarity/evaluate.py` | measures scores against human judgements |

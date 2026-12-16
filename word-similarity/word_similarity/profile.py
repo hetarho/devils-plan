@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .associations import ASSOCIATION_CHANNELS
 from .closest_sense import DEPTHS, SIGNALS
 from .directional import CHANNELS
 
@@ -38,8 +39,9 @@ def find_problem(profile):
             or not len(SIGNALS) == len(profile["base_weights"]) == len(profile["base_tables"])):
         return f"needs one weight and one table for each signal: {', '.join(SIGNALS)}"
     channels = profile["channel_weights"].keys()
-    if channels != profile["channel_tables"].keys() or not channels <= set(CHANNELS):
-        return f"channel weights and tables must name the same channels, out of: {', '.join(CHANNELS)}"
+    known = (*CHANNELS, *ASSOCIATION_CHANNELS)
+    if channels != profile["channel_tables"].keys() or not channels <= set(known):
+        return f"channel weights and tables must name the same channels, out of: {', '.join(known)}"
     tables = [*profile["base_tables"], *profile["channel_tables"].values()]
     weights = [*profile["base_weights"], *profile["channel_weights"].values()]
     lists = [np.asarray(values, float) for values in (*tables, weights, *(profile[name] for name in NUMBER_LISTS))]
@@ -47,6 +49,10 @@ def find_problem(profile):
         return "weights, tables, curve and display scale must be lists of numbers"
     if any(len(table) != len(DEPTHS) or np.any(np.diff(table) < 0) for table in tables):
         return f"every table needs {len(DEPTHS)} values that do not fall"
+    # An association value of 0 means no evidence. It reads as depth 0 only if the table has left 0 by its next step.
+    if any(table[0] < 0 or table[1] <= 0 for name, table in profile["channel_tables"].items()
+           if name in ASSOCIATION_CHANNELS):
+        return "an association table needs a first value of 0 or above and a second value above 0"
     if not np.isclose(sum(weights), 1) or min([*weights, *profile["steps"]]) < -1e-7:
         return "needs non-negative weights that total one and a non-decreasing curve"
     if len(profile["knots"]) != len(profile["steps"]) + 1 or np.any(np.diff(profile["knots"]) < 0):

@@ -1,7 +1,8 @@
 """Read five channels that depend on the direction of a pair: the hint is the cue and the target the response.
 
 Nothing here calls a model per hint. The channels come from prepared sentence postings, dictionary and link graphs
-and a masked-word table; the model is needed only for a target that the table lacks.
+and a masked-word table; the model is needed only for a target that the table lacks. With a lexicon, the channels of
+`associations.py` are read as well.
 """
 
 import json
@@ -11,6 +12,8 @@ import zlib
 
 import numpy as np
 from scipy import sparse
+
+from .associations import Associations, normalized
 
 CHANNELS = ("in-cond0.5k5", "in-walk2", "in-wikilinks", "in-linkwalk", "cloze-0.5")
 GRAPHS = ("basic", "standard", "wiktionary", "wikilinks")
@@ -87,33 +90,35 @@ class Postings:
         return out
 
 
-def normalized(matrix):
-    """Outgoing mass shared between a cue's senses and available continuations."""
-    denom = np.asarray(matrix.sum(axis=1)).ravel()
-    return matrix.multiply((1 / np.maximum(1, denom))[:, None]).tocsr()
-
-
 class Channels:
-    """The five directional rows of one target, each over every possible hint. `inputs` is the folder of prepared
-    files, `size` the number of vocabulary words and `cloze` the source of masked-word rows."""
+    """The directional rows of one target, each over every possible hint. `inputs` is the folder of prepared
+    files, `size` the number of vocabulary words and `cloze` the source of masked-word rows. A `lexicon`
+    (`associations.Lexicon`) adds the optional association rows."""
 
-    def __init__(self, inputs, size, cloze, postings=None):
+    def __init__(self, inputs, size, cloze, postings=None, lexicon=None):
         graphs = {name: sparse.load_npz(Path(inputs) / "graphs" / f"{name}.npz") for name in GRAPHS}
-        walk = normalized(graphs["basic"].maximum(graphs["standard"]).maximum(graphs["wiktionary"]))
+        dictionary = graphs["basic"].maximum(graphs["standard"]).maximum(graphs["wiktionary"])
+        walk = normalized(dictionary)
         self.walk_in = walk.T.tocsr()
         links = normalized(graphs["wikilinks"])
         self.links_in = links.T.tocsr()
         self.postings = postings or Postings.read(inputs, size)
         self.cloze = cloze
+        self.associations = Associations(lexicon, dictionary) if lexicon else None
 
     def rows(self, target, index):
-        return {
+        rows = {
             "in-cond0.5k5": self.postings.condition(index),
             "in-walk2": (self.walk_in.getrow(index) @ self.walk_in).toarray().ravel(),
             "in-wikilinks": self.links_in.getrow(index).toarray().ravel(),
             "in-linkwalk": (self.links_in.getrow(index) @ self.links_in).toarray().ravel(),
             "cloze-0.5": self.cloze.row(target),
         }
+        if self.associations:
+            # The masked-word row kept a share of the neutral value; taking off the rest leaves the lift over it.
+            lift = rows["cloze-0.5"] - (1 - NEUTRAL_SHARE) * self.cloze.prior(target)
+            rows.update(self.associations.rows(index, rows["in-wikilinks"], lift))
+        return rows
 
 
 # --- masked-word prediction -----------------------------------------------------------------
@@ -144,6 +149,10 @@ class CachedCloze:
         k = self.names[target]
         return self.table[k].astype(np.float32) - NEUTRAL_SHARE * self.neutral[k]
 
+    def prior(self, target):
+        """The neutral cue's log probability of the target."""
+        return float(self.neutral[self.names[target]])
+
 
 class KlueCloze:
     """Fill the KLUE template '[힌트]라는 단어에서 연상되는 단어는 [MASK]이다.' for one target.
@@ -158,6 +167,7 @@ class KlueCloze:
         self.right = tokenizer(CLOZE_TEMPLATE[2], add_special_tokens=False)["input_ids"]
         self.cues = tokenizer(hints, add_special_tokens=False)["input_ids"]
         self.neutral_cue = tokenizer(NEUTRAL_CUE, add_special_tokens=False)["input_ids"]
+        self.priors = {}
 
     def sequence(self, cue, length):
         t = self.tokenizer
@@ -166,15 +176,23 @@ class KlueCloze:
     def row(self, target):
         tokens = self.tokenizer(target, add_special_tokens=False)["input_ids"]
         if not tokens or self.tokenizer.unk_token_id in tokens:
+            self.priors[target] = 0.0  # every hint is unscored, so none lifts the target
             return np.full(len(self.cues), UNSCORED, np.float32)
         n = len(tokens)
         # The neutral cue 어떤 gives the response's own prior in the same template.
         neutral = float(np.asarray(self.predict([self.sequence(self.neutral_cue, n)], tokens), np.float32).mean())
+        self.priors[target] = neutral
         out = np.empty(len(self.cues), np.float32)
         for start in range(0, len(self.cues), 256):
             rows = [self.sequence(c, n) for c in self.cues[start:start + 256]]
             out[start:start + len(rows)] = cloze_value(self.predict(rows, tokens), neutral)
         return out
+
+    def prior(self, target):
+        """The neutral cue's log probability of the target."""
+        if target not in self.priors:
+            self.row(target)
+        return self.priors[target]
 
 
 def torch_predict(folder, device="cuda"):
@@ -213,9 +231,15 @@ class ClozeSource:
             tokenizer, predict = torch_predict(model)
             self.model = KlueCloze(tokenizer, predict, hints)
 
-    def row(self, target):
+    def source(self, target):
         if self.cache and target in self.cache.names:
-            return self.cache.row(target)
+            return self.cache
         if self.model is None:
             raise LookupError(f"빈칸 예측 표에 {target}이(가) 없습니다. KLUE 모델 폴더를 지정하세요")
-        return self.model.row(target)
+        return self.model
+
+    def row(self, target):
+        return self.source(target).row(target)
+
+    def prior(self, target):
+        return self.source(target).prior(target)
