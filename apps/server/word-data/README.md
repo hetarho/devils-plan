@@ -2,7 +2,7 @@
 
 This folder holds the game's side of Hidden Word: the answers, the clues, the built score tables and the scripts that build and check them. The scoring algorithm, its coefficients and its sources are in the library [`word-similarity`](../../../word-similarity/README.md) at the repository root. The scripts here find it through `library.py`, so there is nothing to install beyond the packages in `word-similarity/requirements.txt`.
 
-The answer pool in `answers.txt` lists 2,112 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns, then 100 reviewed answers (T439). The 100 are in no score edition yet, so no game deals them. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v2-tenths` holds the columns of the first 2,012 in steps of 0.1 and is the one new games use (see Score shards and [Selected release](#selected-release-expanded-2012-v2-tenths-t433)). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
+The answer pool in `answers.txt` lists 2,112 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns, then 100 reviewed answers (T439). The 100 have columns only in `editions/expanded-2112-v2-tenths` ([below](#the-2112-answer-edition-expanded-2112-v2-tenths-t441)), which no game uses yet. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v2-tenths` holds the columns of the first 2,012 in steps of 0.1 and is the one new games use (see Score shards and [Selected release](#selected-release-expanded-2012-v2-tenths-t433)). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
 
 `association.json.gz` stores the vocabulary, each answer's closest hints, and a separate ranked shortlist for computer presenters. The builder stores each half-point percentage as a byte from 0 to 200 in `scores.bin`. The server reads each hint's row on demand and reuses a fixed set of buffers; the matrix is never resident whole.
 
@@ -543,7 +543,7 @@ python3 apps/server/word-data/screen_answers.py screen --columns <work>/new-colu
 
 `screen` prints both counts, and the TSV lists for each new target its everyday and other qualifying words with scores, priority first. It refuses an incomplete or altered folder, half-point cells, a score above 100.0, a 100.0 anywhere but the target's own word, another vocabulary or order, targets that are the same word after NFC normalization and removing spaces, and an `--out` inside `word-data/`. Add `--evidence spec/reports/261216-word-expansion.tsv` to report every hint of a listed answer that differs from the TSV, and every reviewed answer the columns lack. A run over the 2,012 columns of the current edition took 39 seconds and 0.8 GB (measured 261216); they give 고무 2, 양궁 5, 모내기 7 and 안방 13 qualifying hints, the counts above.
 
-The repository has no command that scores a new target in tenths from the sources; the edition build supplies those columns. An edition with added hint words has another vocabulary and is refused here: pass the rows of the earlier words to `screen()` instead. Once the current edition is removed, restore its `association.json.gz` from Git into a folder outside this one and pass it as `--current`.
+`extend_edition.py build` scores new answers in tenths from the sources, as columns of a whole edition. An edition with added hint words has another vocabulary and is refused here; `extend_edition.py check` passes the rows of the earlier words to `screen()` instead. Once the current edition is removed, restore its `association.json.gz` from Git into a folder outside this one and pass it as `--current`.
 
 ## Dictionary headwords for new hints (T437)
 
@@ -703,6 +703,112 @@ The vectors, noun files, `krdict.zip`, E5 files, three Wikipedia files, prepared
 | `model.safetensors`, `tokenizer.json` | `klue/roberta-base@02f94ba5` | `0833ea5b78f6d45cc713d097ebd8206d30c892ddbb46ae6c6122aae2efcb7c59`, `66ac6204e18a45fa724fca7d44bc5f450881aa4c34f6352ddf27ada2294f07d3` |
 
 Run times on 12 CPU threads and one RTX 2080 Ti (measured 261216): `vectors` 53 s, `dictionary` 44 s, `glosses` 100 s, `graphs` 216 s, `text` 97 s on 10 processes, `cloze` 189 s, 12 minutes in all. A run with everything finished takes 23 s. The CPU stages used Python 3.10 with NumPy 1.26.4, SciPy 1.15.3, onnxruntime 1.23.2 and pyarrow 25.0.1, and `cloze` Python 3.11 with NumPy 2.4.6, SciPy 1.17.1, torch 2.6.0+cu124 and transformers 4.57.6.
+
+## The 2,112-answer edition: `expanded-2112-v2-tenths` (T441)
+
+This edition holds every pair of `expanded-2012-v2-tenths` unchanged, the 100 new answers and a scored row for each of the 68,234 added hint words: 233,272 rows × 2,112 columns in tenths. The sources, weights and curve are those of the edition it extends, so it is checked against that one cell by cell (GAMES-31). **No game uses it yet.**
+
+**Make it again.** The evidence folder is the one of [`added_cues.py`](#evidence-of-the-added-hint-words-t440).
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 apps/server/word-data/extend_edition.py build --cues <evidence folder> --out <work>/columns   # 4.5 minutes on 6 processes
+python3 apps/server/word-data/score_shards.py shard --data <work>/columns --out apps/server/word-data/editions/expanded-2112-v2-tenths --edition expanded-2112-v2-tenths --cell u16
+cp <work>/columns/scale.json apps/server/word-data/editions/expanded-2112-v2-tenths/
+python3 apps/server/word-data/extend_edition.py check --edition apps/server/word-data/editions/expanded-2112-v2-tenths    # 1.5 minutes, needs the earlier edition
+python3 apps/server/word-data/extend_edition.py report --edition apps/server/word-data/editions/expanded-2112-v2-tenths   # the tables below
+python3 apps/server/word-data/test_extend_edition.py      # a tiny edition of a made-up language, 2 seconds
+```
+
+`build` scores the whole matrix through the new path, earlier pairs included, with the step edges in the earlier edition's `scale.json`. It then copies the earlier cells from the earlier edition. The scored ones serve only to show that the new rows and columns are on the same scale: more than 1 difference in 100,000, or one across 95.0, stops the build.
+
+| file | SHA-256 |
+|---|---|
+| input: `scores.manifest.json` of `expanded-2012-v2-tenths` | `0e4eb4e7efd39dc014a963aadad0c4530460a704f05f3d47444ae1eb39f81d23` |
+| input: `hint-headwords.tsv.gz` | `2d9bb055c1e8e936a0866408e70e06cf2d65cc885a340ae3af9843bef8d1d2fb` |
+| input: `added-cues.manifest.json` | `8d1d9adeeb5608013466f287b5b283168c9fa18d97059d9b9b16d9872675cd97` |
+| input: `word-similarity/profile.json` | `de38a0d6c284ca7b01cc9375619d392f84d73cfab8b3e981af915ff209684ca6` |
+| result: `association.json.gz` | `e7385aca82b1258bea9ef6162246c5b56a351643b5c9886c4af2978c0e1117e0` |
+| result: `scores.manifest.json` | `1e3c1461fa3a21d094c16f0f500714c263ec56438b0af2ba40a5991b3c9d2d55` |
+| result: `scale.json` | `e176505c9987b426ab10dd4bba36279f8433cc66d1c3a12386519f9b3edd3530` |
+
+A second full build gave the same `scores.bin`, `association.json.gz` and `scale.json` byte for byte (Python 3.10, NumPy 1.26.4, SciPy 1.15.3).
+
+**The word table** has the shape of the earlier ones and two more fields:
+
+| field | content |
+|---|---|
+| `words` | the 165,038 earlier words in their order, then the added words, most frequent first |
+| `answers` | the 2,012 earlier answers in their order, then the 100 in the order of `answers.txt`; this is the column order |
+| `spaced` | game form → its fully spaced patterns, `{"버스기사": ["버스 기사"], …}`: 42,078 forms, 39,127 added and 2,951 earlier ones |
+| `added` | `{"first": 165038, "everyday": 9113}`: the first added row, and how many rows from there are everyday words |
+
+- `nearest` is made again over all rows for every answer, by the builder's own length rule (985 hints instead of 697), by tenths and then by association. In 40 earlier lists two neighbouring earlier words with the same score changed places, because their associations are equal but for the last digits.
+- `botHints` of an earlier answer is copied. A new answer gets its list from `bot_clues.py` over the earlier words, ordered by the rule of `presenter_hints.py`, so no list names an added word. The same path makes all 2,012 earlier lists again exactly. Read by eye, the new lists follow the intended sense, homonyms included: 불 → 화재, 길 → 도로, 방 → 침실, 술 → 소주.
+- `scale.json` names the inputs, the steps, the differing cells and `dealt`, the dealt answers in column order.
+
+### Checks (measured 261216)
+
+| check | result |
+|---|---|
+| earlier cells against `expanded-2012-v2-tenths` | 332,056,456 compared, **0 differ** |
+| 100.0 | at each answer's own cell and nowhere else |
+| earlier cells scored again beside the added words, all 2,012 answers | 332,056,456 compared, **4 differ, each by 0.1, none across 95.0** |
+| the 11 control answers of the search among them | 1,815,418 compared, 0 differ |
+| the 100 new answers against `spec/reports/261216-word-expansion.tsv` | **0 mismatches** in words, scores and counts; 10 everyday hints at least |
+| cells above the largest association of the earlier scale | **0 clipped at the top step** |
+
+- The 4 cells are 여기저기 → 공기 (75.2, scored 75.3), 이담 → 마루 (31.7, 31.6), 납득 → 구급상자 (26.8, 26.9) and 딜레마 → 코뿔소 (29.8, 29.9). The edition keeps the shipped value. The whole bank was compared instead of a sample, so there is no seed.
+- 19 new cells lie on the edge of a half-point step: the scorer works in float64 and the scale in float32, and the rounding crossed the edge. They take the nearest tenth of their step.
+
+### Added hint words
+
+No word was cut: all 68,234 fit the staged limit. They have **392 cells above 95.0**, in 315 rows; 270 of these cells belong to everyday words. The highest is 스시 → 초밥, 98.1. In 142 of the 392 the word contains the answer (운전면허증 → 운전면허), so it can be typed but does not count for the deal.
+
+| best score of an added row | least | 5% | 25% | median | 75% | 95% | most |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| over the 2,112 answers | 14.2 | 39.4 | 64.6 | 80.7 | 84.8 | 90.6 | 98.1 |
+
+| word | three closest answers | 버스 | 택시 | 정류장 |
+|---|---|---:|---:|---:|
+| 버스기사 | 버스 87.8 · 운전기사 86.8 · 택시 84.1 | 87.8 | 84.1 | 52.5 |
+| 버스터미널 | 터미널 95.2 · 고속버스 90.7 · 버스 90.6 | 90.6 | 78.5 | 89.5 |
+| 버스정류장 | 정류장 94.0 · 버스 90.7 · 시내버스 89.8 | 90.7 | 83.3 | 94.0 |
+| 택시기사 | 택시 92.8 · 손님 85.1 · 집주인 84.5 | 70.7 | 92.8 | 45.5 |
+| 너 | 사랑 87.1 · 마음 85.5 · 집 84.4 | 48.4 | 52.0 | 41.0 |
+| 그녀 | 사랑 88.8 · 어머니 87.7 · 결혼 86.0 | 50.5 | 61.0 | 34.9 |
+| 누구 | 사랑 84.0 · 마음 83.8 · 가족 83.6 | 61.6 | 43.3 | 50.1 |
+| 무엇 | 마음 84.9 · 사랑 84.3 · 문제 83.9 | 48.6 | 31.4 | 7.8 |
+| 이것 | 문제 83.4 · 시간 83.1 · 점 83.0 | 59.4 | 51.7 | 43.7 |
+
+운전 is not an answer, so it has no column. No pronoun starts guessing for any answer. Most added words have no dictionary definition or link ([coverage](#coverage-of-the-added-words)), and the common path gives them no substitute for it.
+
+### Answers that can be dealt (GAMES-22)
+
+**540 of the 2,112 answers**: the 435 of the earlier edition, the 100 new ones and 5 earlier answers that reach ten through one added word each. The list in column order is `dealt` in `scale.json`; its digest (`score_shards.digest_words`) is `6b5bc1c393a3111a16a2de7c87269ef30891828031f66c4b88264980e802789f`. Reading `nearest` from the front, as the engine does, gives the same answers as a scan of every cell.
+
+| newly dealt | hints that count | the added word among them |
+|---|---:|---|
+| 우동 | 10 | 좌동 95.1 |
+| 에스프레소 | 10 | 카페라테 96.0 |
+| 프린터 | 10 | 복합기 95.4 |
+| 동메달 | 10 | 국가대표 95.1 |
+| 운동장 | 10 | 헬스장 95.1 |
+
+**버스기사 does not count for 버스**: it contains the answer, and it scores 87.8. The 22 hints that count for 버스 are 자동차 교통 운행 노선 트럭 터미널 전철 택시 급행 리무진 대중교통 환승 승객 기차 정류장 승용차 운임 노선도 정거장 교통수단 정류소 승합차. 좌동 ("the same as at left") for 우동 is noise of the text evidence that the rule counts all the same.
+
+### Size
+
+| | bytes |
+|---|---:|
+| scores, 15 shards of at most 15,887 rows (67,106,688 bytes) | 985,340,928 |
+| tracked edition folder | 992,396,608 |
+| staged `dist/word-data` with this edition alone beside the original table | 1,076,661,625 |
+| `STAGED_BYTES_LIMIT` | 1,200,000,000 |
+
+The staged size is the sum of the files that `pnpm stage:data` copies, the small records beside the editions included; it is 323,943,043 bytes more than with `expanded-2012-v2-tenths` alone. While both editions are in the tree it is 1,745,115,190.
+
+`STAGED_BYTES_LIMIT` in `extend_edition.py` is a site choice: it bounds the growth of the api image to about 450 MB over the 752,685,875 bytes staged before. No harder limit is near: the repository host takes files under 100 MiB and pushes up to 2 GiB. The free disk of the VPS is not recorded here, so look at it before the rollout. When a longer list goes over the limit, `build` keeps the most frequent added words that fit and prints how many.
 
 ## Earlier decision: v2 after the v3 trial (T430)
 
