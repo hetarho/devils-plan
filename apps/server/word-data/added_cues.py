@@ -54,6 +54,7 @@ from word_similarity.glosses import GlossNeighbors, encode_definitions, encode_g
 from word_similarity.scorer import Sources
 
 DATA_DIR = Path(__file__).resolve().parent
+# The edition whose words the evidence extends. It left the tree with T444; README says how to restore it.
 EDITION = DATA_DIR / "editions" / "expanded-2012-v2-tenths"
 MANIFEST = "added-cues.manifest.json"
 FORMAT = {"format": "hidden-word-added-cues", "version": 1}

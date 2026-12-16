@@ -40,6 +40,7 @@ from word_similarity.profile import PROFILE, load_profile
 from word_similarity.scorer import Scorer
 
 DATA_DIR = Path(__file__).resolve().parent
+# The edition that was extended. It left the tree with T444; README says how to restore it.
 BASE = DATA_DIR / "editions" / "expanded-2012-v2-tenths"
 # The most that `pnpm stage:data` may put into dist/word-data with this edition as the only one beside the original
 # table. README, "The 2,112-answer edition", has the reason for the value.

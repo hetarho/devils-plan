@@ -1,4 +1,7 @@
 /// <reference types="node" />
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import engine, {
   CURRENT_WORD_EDITION,
@@ -7,7 +10,7 @@ import engine, {
   setWordData,
   wordDataFrom,
 } from '../../src/games/word-compass.ts';
-import { registerWordEdition } from '../../calibration/word-data.ts';
+import { registerWordEdition, WORD_DATA_DIR } from '../../calibration/word-data.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { BOT_LEVELS } from '../../src/bots.ts';
 import { isRejection } from '../../src/types.ts';
@@ -306,14 +309,22 @@ describe('word-compass golden records', () => {
   // Owner 261216 (GAMES-22): the current edition deals only answers with ten or more hints above 95.0.
   describe('the current edition deals only answers with ten hints above 95.0', () => {
     const seats = [0, 1, 2].map((index) => ({ name: `s${String(index)}`, bot: false }));
+    // The rows and columns of `expanded-2012-v2-tenths`, which come first, and the SHA-256 of its dealt answers.
+    const EARLIER_WORDS = 165_038;
+    const EARLIER_ANSWERS = 2012;
+    const EARLIER_DEALT = '7b5d2be53c0b17bb056a461fc6018ccb64992a6083959521cb648768d5c4c9e8';
 
     it(
-      'agrees answer by answer with a scan of every cell of the table',
+      'agrees answer by answer with a scan of every cell and with the list recorded at the build',
       { timeout: 120_000 },
       () => {
         const { table, data } = registerWordEdition(CURRENT_WORD_EDITION);
         const answers = Object.keys(table.answers);
+        expect([table.words.length, answers.length]).toEqual([233_272, 2112]);
+        expect(table.added).toEqual({ first: EARLIER_WORDS, everyday: 9113 });
         const counts = answers.map(() => 0);
+        // The same count over the rows the earlier edition had.
+        const earlierCounts = answers.slice(0, EARLIER_ANSWERS).map(() => 0);
         const exact: string[] = [];
         table.words.forEach((hint, row) => {
           for (let column = 0; column < answers.length; column += 1) {
@@ -321,13 +332,29 @@ describe('word-compass golden records', () => {
             if (cell <= 950) continue;
             const answer = defined(answers[column]);
             if (cell === 1000) exact.push(`${hint}/${answer}`);
-            if (!hint.includes(answer)) counts[column] = defined(counts[column]) + 1;
+            if (hint.includes(answer)) continue;
+            counts[column] = defined(counts[column]) + 1;
+            if (row < EARLIER_WORDS && column < EARLIER_ANSWERS)
+              earlierCounts[column] = defined(earlierCounts[column]) + 1;
           }
         });
         const dealable = dealableAnswers(CURRENT_WORD_EDITION);
         expect(dealable).toEqual(answers.filter((_, column) => defined(counts[column]) >= 10));
-        // The count T432 measured with its own script, and the one GAMES-22 names.
-        expect(dealable).toHaveLength(435);
+        const scale = JSON.parse(
+          readFileSync(join(WORD_DATA_DIR, 'editions', CURRENT_WORD_EDITION, 'scale.json'), 'utf8'),
+        ) as { dealt: string[] };
+        expect(dealable).toEqual(scale.dealt);
+        expect(dealable).toHaveLength(540);
+
+        // Every earlier pair kept its score, so the earlier rows and columns still give the 435 answers the removed
+        // edition dealt; the digest was taken from that edition before it left the tree.
+        const earlier = answers.filter((_, column) => (earlierCounts[column] ?? 0) >= 10);
+        expect(earlier).toHaveLength(435);
+        expect(createHash('sha256').update(earlier.join('\n')).digest('hex')).toBe(EARLIER_DEALT);
+        const added = answers.slice(EARLIER_ANSWERS);
+        expect(added).toHaveLength(100);
+        const listed = new Set(dealable);
+        expect([...earlier, ...added].filter((answer) => !listed.has(answer))).toEqual([]);
         for (const answer of ['고무', '양궁', '모내기']) expect(dealable).not.toContain(answer);
         expect(dealable).toContain('안방');
         // Only the exact word reads 100.

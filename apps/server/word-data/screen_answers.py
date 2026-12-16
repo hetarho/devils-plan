@@ -23,7 +23,8 @@ import score_shards
 
 DATA_DIR = Path(__file__).resolve().parent
 REPOSITORY = DATA_DIR.parents[2]
-CURRENT = DATA_DIR / "editions" / "expanded-2012-v2-tenths"  # the hint order and the catalogue
+# The hint order and the catalogue the record was made on. It left the tree with T444; README says how to restore it.
+CURRENT = DATA_DIR / "editions" / "expanded-2012-v2-tenths"
 EVIDENCE = REPOSITORY / "spec" / "reports" / "261216-word-expansion.tsv"
 RECORD = REPOSITORY / "spec" / "ideation" / "done" / "word-expansion.md"
 COLUMNS = ("answer", "group", "everyday", "qualifying", "everyday_hints_percent", "other_hints_percent")

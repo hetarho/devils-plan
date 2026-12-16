@@ -59,7 +59,7 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T444 | Deal new Hidden Word games from `expanded-2112-v2-tenths` | ARCH GAMES | T443 | todo | - |
+| T444 | Deal new Hidden Word games from `expanded-2112-v2-tenths` | ARCH GAMES | T443 | doing@261216.hint16 | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

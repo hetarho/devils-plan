@@ -2,7 +2,7 @@
 
 This folder holds the game's side of Hidden Word: the answers, the clues, the built score tables and the scripts that build and check them. The scoring algorithm, its coefficients and its sources are in the library [`word-similarity`](../../../word-similarity/README.md) at the repository root. The scripts here find it through `library.py`, so there is nothing to install beyond the packages in `word-similarity/requirements.txt`.
 
-The answer pool in `answers.txt` lists 2,112 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns, then 100 reviewed answers (T439). The 100 have columns only in `editions/expanded-2112-v2-tenths` ([below](#the-2112-answer-edition-expanded-2112-v2-tenths-t441)), which no game uses yet. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v2-tenths` holds the columns of the first 2,012 in steps of 0.1 and is the one new games use (see Score shards and [Selected release](#selected-release-expanded-2012-v2-tenths-t433)). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
+The answer pool in `answers.txt` lists 2,112 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns, then 100 reviewed answers (T439). The 100 have columns only in `editions/expanded-2112-v2-tenths` ([below](#the-2112-answer-edition-expanded-2112-v2-tenths-t441)), the edition new games use. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. That edition holds all 2,112 columns in steps of 0.1 and 68,234 more hint words (see Score shards and [Selected release](#selected-release-expanded-2112-v2-tenths-t444)). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
 
 `association.json.gz` stores the vocabulary, each answer's closest hints, and a separate ranked shortlist for computer presenters. The builder stores each half-point percentage as a byte from 0 to 200 in `scores.bin`. The server reads each hint's row on demand and reuses a fixed set of buffers; the matrix is never resident whole.
 
@@ -16,7 +16,7 @@ editions/<id>/scores-0000.bin …     raw rows [first, first + rows), no header,
 editions/<id>/scores.manifest.json  written last; no manifest, no edition
 ```
 
-A shard is strictly smaller than 64 MiB (`rows = (64 MiB − 1) // width`, so 33,354 rows at the current width of 2,012) and so is far from the repository host's 100 MiB limit. The manifest records the format and version, the edition id, the rows, width and total bytes, SHA-256 digests of the vocabulary order, the answer order and the table file, and per shard its first row, row count, file name, byte size and SHA-256. The writer fills a temporary sibling folder, writes the manifest last and renames the folder into place; an existing edition is never replaced.
+A shard is strictly smaller than 64 MiB (`rows = (64 MiB − 1) // width`, so 33,354 rows of one-byte cells at a width of 2,012) and so is far from the repository host's 100 MiB limit. The manifest records the format and version, the edition id, the rows, width and total bytes, SHA-256 digests of the vocabulary order, the answer order and the table file, and per shard its first row, row count, file name, byte size and SHA-256. The writer fills a temporary sibling folder, writes the manifest last and renames the folder into place; an existing edition is never replaced.
 
 **Expected size for 165,038 × 2,012:** 332,056,456 raw bytes in 5 shards, four of 67,108,248 bytes (33,354 rows) and one of 31,622 rows, 63,623,464 bytes, plus the 1–2 MB table. Run `score_shards.py size --rows 165038 --width 2012` for the figure.
 
@@ -305,7 +305,7 @@ Normal presenters: on the original bank the selected table gives 3.25 [3.15–3.
 
 ### Rollout
 
-From T272 until T346 new games were dealt from `expanded-2012-v1`; T346 replaced it with `expanded-2012-v2` and removed v1, and T433 replaced that with `expanded-2012-v2-tenths` and removed v2 (see [Selected release](#selected-release-expanded-2012-v2-tenths-t433)). The versions and counts below are those of T272. New games are dealt from the current edition and from the room's last five deals' exclusion: `main.ts` passes `wordEdition: CURRENT_WORD_EDITION` and `excludeWordDeals`, the server does not start when that edition is not in `word-data`, and a game saved without an edition field still plays the original table. The word-compass engine version is 5 and the golden fixture holds the four earlier shapes on the original table (byte-equal to the version-4 records) followed by the same four on the current edition, with seat 0 giving a real 95% hint and a real guess. `src/modes/word-release.test.ts` plays two seats through the room's messages on the committed shards: six starts in one room and in a second room share no word within a room (180 words each, the seventh start avoids deals two to six), a new game reaches the guess stage on a 95% hint, one runs to the automatic closest word, a game restored after its prep plays on to the same scores as the uninterrupted one, and a version-4 snapshot restored under the new default keeps the original table while the room's next game uses the new edition.
+From T272 until T346 new games were dealt from `expanded-2012-v1`; T346 replaced it with `expanded-2012-v2` and removed v1, T433 replaced that with `expanded-2012-v2-tenths` and removed v2, and T444 replaced that with `expanded-2112-v2-tenths` (see [Selected release](#selected-release-expanded-2112-v2-tenths-t444)). The versions and counts below are those of T272. New games are dealt from the current edition and from the room's last five deals' exclusion: `main.ts` passes `wordEdition: CURRENT_WORD_EDITION` and `excludeWordDeals`, the server does not start when that edition is not in `word-data`, and a game saved without an edition field still plays the original table. The word-compass engine version is 5 and the golden fixture holds the four earlier shapes on the original table (byte-equal to the version-4 records) followed by the same four on the current edition, with seat 0 giving a real 95% hint and a real guess. `src/modes/word-release.test.ts` plays two seats through the room's messages on the committed shards: six starts in one room and in a second room share no word within a room (180 words each, the seventh start avoids deals two to six), a new game reaches the guess stage on a 95% hint, one runs to the automatic closest word, a game restored after its prep plays on to the same scores as the uninterrupted one, and a version-4 snapshot restored under the new default keeps the original table while the room's next game uses the new edition.
 
 ### Extra hint ranks against the enlarged bank (T273, measured 261210)
 
@@ -403,6 +403,8 @@ The fifteen percentages equal those of the T427 trial. With this profile 고무 
 
 ## Tenths of a point: `expanded-2012-v2-tenths` (T432)
 
+**The earlier edition.** It left the tree with T444; [Selected release](#selected-release-expanded-2112-v2-tenths-t444) has the command that brings it back. Its sections describe it as it was.
+
 This edition holds every pair of `expanded-2012-v2` in steps of 0.1 (manifest version 2). The sources, weights, evidence and curve are unchanged, so it is checked against v2 cell by cell and is not a candidate under GAMES-31.
 
 **Scale.** Each half-point step covers a range `[lo, hi)` of the association before rounding. `fine_scale.py` cuts that range into five equal parts: `tenths = 5 × v2 cell + clip(floor(5 × (s − lo) / (hi − lo)), 0, 4)`. The half-point part is v2's own cell, so rounding down to the half point always gives the v2 score and the same hints start guessing. The edges come from bisecting `word_similarity.scorer.encode` with the shipped profile, in float32, and are kept in the edition's `scale.json`. The curve gives 197 steps, 0.0 to 98.0. The highest, 98.0, has no upper edge in the profile and ends at the largest association of the matrix, 0.8253598, so the highest non-exact score is 98.4.
@@ -450,15 +452,69 @@ Hints above 95.0 per answer, words that contain the answer included: least 0, me
 | 모내기 | 7 | 벼 벼농사 못자리 볍씨 이앙기 김매기 논매기 |
 | 안방 | 13 | 방 사랑방 부엌 마루 안채 작은방 큰방 건넌방 골방 대청마루 뒷방 웃방 윗방 |
 
-**Size.** The scores are 664,112,912 bytes in ten shards of at most 67,108,248 bytes, and the whole folder is 668,456,036 bytes tracked. The staged size is under [Selected release](#selected-release-expanded-2012-v2-tenths-t433).
+**Size.** The scores are 664,112,912 bytes in ten shards of at most 67,108,248 bytes, and the whole folder is 668,456,036 bytes tracked. The staged size is under [Earlier release](#earlier-release-expanded-2012-v2-tenths-t433).
 
-## Selected release: `expanded-2012-v2-tenths` (T433)
+## Selected release: `expanded-2112-v2-tenths` (T444)
 
-New games use **`expanded-2012-v2-tenths`** with word-compass engine version 8. The practice, submitted hints, the automatic clue, computer seats and the shown percentage all read its 0.1 scores. A hint at 95.0 or more starts the guessing. Games on the original 500-answer table keep their half-point scores and their whole bank.
+New games use **`expanded-2112-v2-tenths`** with word-compass engine version 9. The practice, submitted hints, the automatic clue, computer seats and the shown percentage all read its 0.1 scores. A hint at 95.0 or more starts the guessing. Games on the original 500-answer table keep their half-point scores and their whole bank. All figures were measured on 261216.
+
+**Answers.** The edition has 2,112 answers, and **540 of them are dealt**: the 435 that the earlier edition dealt, the 100 new ones, and 5 earlier answers that reach ten qualifying hints through one added word each. Those five are 우동, 에스프레소, 프린터, 동메달 and 운동장. `word-compass.test.ts` checks the engine's list against every cell, against the list recorded at the build and against the earlier 435, and draws 180 different words in six deals in a row for 200 seeds. A start with fewer than 30 unused words left is refused. The 100 new answers are:
+
+> 음식 동물 돈 물 책 고기 건물 옷 머리 마음 과일 양념 식물 꽃 채소 집 어머니 그림 혈액 곤충 노래 시간 아버지 경기 투수 빵 몸 세균 밥 전기 유럽 얼굴 엔진 현악기 홈런 타악기 튀김 금속 대학 술 올림픽 주식 그릇 비행기 선거 공연 가족 식사 아침 선박 운동 사랑 콩 태양계 춤 일요일 찌개 반찬 동생 감정 아시아 문제 수업 길 가게 경찰 서울 바닷물 음료 전화 우승 곡물 결혼 가축 단맛 부부 한글 부모 선수 방 공휴일 승용차 초등학교 글씨 불 골키퍼 음력 우편 미술 화면 공룡 반죽 치아 농촌 반주 대중교통 향신료 항공사 쓰레기 슛
+
+**Hint words.** 68,234 dictionary headwords were added to the 165,038 earlier words, 233,272 in all; none was cut for size. 9,113 of them are everyday and 39,127 can also be typed with the dictionary's spaces, as can 2,951 earlier words. [The list and its rules](#dictionary-headwords-for-new-hints-t437) come from 978,793 distinct game forms. 91,800 of those were already supported, and these were left out:
+
+| reason | game forms |
+|---|---:|
+| no word vector | 574,652 |
+| other part of speech | 119,913 |
+| only dialect, North Korean or archaic senses | 107,741 |
+| proverb or idiom | 14,277 |
+| not Hangul or over 15 syllables | 2,176 |
+
+**Example scores.** 버스기사 gives 87.8 for 버스 and 84.1 for 택시, also when typed as `버스 기사`. It contains 버스, so it does not count toward dealing 버스 and no computer gives it. `word-release.test.ts` checks that the practice, the submitted hint and a computer seat read the same 87.8. [More examples](#added-hint-words):
+
+| hint | closest answer |
+|---|---|
+| 너 | 사랑 87.1 |
+| 그녀 | 사랑 88.8 |
+| 누구 | 사랑 84.0 |
+| 무엇 | 마음 84.9 |
+| 이것 | 문제 83.4 |
+| 버스터미널 | 터미널 95.2 |
+| 버스정류장 | 정류장 94.0 |
+| 택시기사 | 택시 92.8 |
+
+**Cell comparisons.** All 332,056,456 earlier pairs keep their score: **0 differ**. Scored again through the extended path, 4 of them came out 0.1 away and none crossed 95.0; the edition keeps the earlier value. Added evidence changed nothing for the earlier words: 0 of 8,747,014 cells over 53 answers differ. The 100 new answers match the reviewed evidence with 0 mismatches. [All checks](#checks-measured-261216)
+
+**Play.** [The play record](editions/expanded-2112-v2-tenths-play.md) (T443) ends with the verdict **`switch`**. These are simulated estimates; no human comparison was made.
+
+| | this edition | earlier edition |
+|---|---|---|
+| `normal`, seed 1 | 48.5% [45.3–51.7] | 49.7% |
+| `normal`, seed 20261216 | 51.2% [48.0–54.4] | 48.4% |
+| hints per stage | 1.995 | 1.995 |
+| fewest everyday presenter words above 95.0 for a dealt answer | 3 | 3 |
+
+Some added words start the guessing for an answer they do not bring to mind, such as 좌동 for 우동. The record lists them.
+
+**Size.** The tracked edition folder is 992,396,608 bytes. `pnpm --filter ./apps/server stage:data` puts 1,076,743,390 bytes into `dist/word-data`, under the limit of 1,200,000,000 and 324,057,515 more than the 752,685,875 of the earlier release. The free disk of the VPS has not been checked, so look at it before the rollout.
+
+**The earlier edition is removed.** A stored game of `expanded-2012-v2-tenths` is never rescored: its room closes as a failed room at the first timed step that needs a score (ARCH-8). These research tools still read that edition: `fine_scale.py check`, `extend_edition.py build` and `check`, `screen_answers.py`, and `added_cues.py make` and `headwords.py build` for its word table. To run them, bring it back and do not commit it:
+
+```sh
+git restore --source=0d787df3 --worktree -- apps/server/word-data/editions/expanded-2012-v2-tenths
+```
+
+`fine_scale.py check` and `association_check.py` also need v2, whose command is in the next section. Without the earlier edition `test_screen_answers.py` skips its one test on the recorded evidence.
+
+## Earlier release: `expanded-2012-v2-tenths` (T433)
+
+T444 replaced this release. From T433 until then new games used **`expanded-2012-v2-tenths`** with word-compass engine version 8. The practice, submitted hints, the automatic clue, computer seats and the shown percentage all read its 0.1 scores. A hint at 95.0 or more starts the guessing. Games on the original 500-answer table keep their half-point scores and their whole bank.
 
 **Play on this edition.** [The play record](editions/expanded-2012-v2-tenths-play.md) (T435) has the hint counts of every dealable answer, the pace and level of computer players, a guessability stand-in and what a stricter deal rule would cost.
 
-**Deal rule (GAMES-22).** A new game deals only answers that at least ten hints score above 95.0 for. The answer itself, a word that contains it and a hint at exactly 95.0 do not count. **435 of the 2,012 answers** qualify; under v2 it was 972, with five words at 95% or more. `word-compass.test.ts` checks the engine's list answer by answer against every cell of the table. 고무, 양궁 and 모내기 are not dealt. Six deals in a row need 180 different words, so a room always has enough; a start with fewer than 30 unused words left is refused.
+**Deal rule (GAMES-22), unchanged since.** A new game deals only answers that at least ten hints score above 95.0 for. The answer itself, a word that contains it and a hint at exactly 95.0 do not count. **435 of the 2,012 answers** qualify; under v2 it was 972, with five words at 95% or more. 고무, 양궁 and 모내기 are not dealt, then or now. Six deals in a row need 180 different words, so a room always has enough; a start with fewer than 30 unused words left is refused.
 
 **v2 is removed.** A stored game of it is never rescored: its room closes as a failed room at the first timed step that needs a score (ARCH-8). The research tools above (`association_check.py`, `association_report.py`, `fine_scale.py`) still compare against v2. To run them, bring it back and do not commit it:
 
@@ -477,13 +533,13 @@ A computer presenter and the automatic clue never give a word that contains the 
 `presenter_hints.py` orders the presenter shortlists (`botHints`) of an edition from its own table and scores: everyday words from 95.0, then rarer words from 95.0, then the words below 95.0, each part in the order `bot_clues.py` gave it. Words containing the answer are taken out and none is added. The scores, `nearest` and the deal rule do not change. It rewrites the manifest's `table` digest too.
 
 ```sh
-python3 apps/server/word-data/presenter_hints.py apply apps/server/word-data/editions/expanded-2012-v2-tenths    # standard library only, about 7 seconds
-python3 apps/server/word-data/presenter_hints.py check apps/server/word-data/editions/expanded-2012-v2-tenths
-python3 apps/server/word-data/presenter_hints.py report apps/server/word-data/editions/expanded-2012-v2-tenths --words 안방,모내기,바다,김치
+python3 apps/server/word-data/presenter_hints.py apply apps/server/word-data/editions/expanded-2112-v2-tenths    # standard library only, about 7 seconds
+python3 apps/server/word-data/presenter_hints.py check apps/server/word-data/editions/expanded-2112-v2-tenths
+python3 apps/server/word-data/presenter_hints.py report apps/server/word-data/editions/expanded-2112-v2-tenths --words 안방,모내기,바다,김치
 python3 apps/server/word-data/test_presenter_hints.py
 ```
 
-**What counts as everyday.** The vocabulary is in the frequency order of the source word vectors. A word is everyday when its place is under `EVERYDAY_RANK`, or when it is one of the 2,012 answers. The examples need a value above 28,932 (벼농사) and at most 52,099 (건넌방). Values tried on the 435 dealable answers, counting shortlist words above 95.0 that do not contain the answer (measured 261216):
+**What counts as everyday.** The vocabulary is in the frequency order of the source word vectors. A word is everyday when its place is under `EVERYDAY_RANK`, or when it is one of the answers of the edition. The examples need a value above 28,932 (벼농사) and at most 52,099 (건넌방). Values tried on the 435 dealable answers of the earlier edition, counting shortlist words above 95.0 that do not contain the answer (measured 261216):
 
 | `EVERYDAY_RANK` | answers with none | fewer than three | fewer than six |
 | ---: | ---: | --- | ---: |
@@ -519,7 +575,7 @@ Shortlist words at 95.0 or more, before and after. The words below 95.0 keep the
 
 `screen_answers.py` repeats the search for new answers on two inputs: the evidence already recorded, and newly built score columns. It changes no score, catalogue or edition. Standard library only.
 
-**Rules.** A hint qualifies when it scores above 95.0 and does not contain the answer; exactly 95.0 does not count, and a shorter word inside the answer does. It is everyday when its place in the vocabulary is under `EVERYDAY_RANK` or it is an answer of the current edition ([Everyday words](#everyday-words-for-computer-presenters-t434)). A target never makes a hint everyday. A target is `priority` with at least ten everyday qualifying hints, `general` with at least ten qualifying hints in all, and `below` otherwise. Targets already in the current edition are named and left out of every count. The current edition, `--current`, is `editions/expanded-2012-v2-tenths`: it gives the hint order and the catalogue.
+**Rules.** A hint qualifies when it scores above 95.0 and does not contain the answer; exactly 95.0 does not count, and a shorter word inside the answer does. It is everyday when its place in the vocabulary is under `EVERYDAY_RANK` or it is an answer of the current edition ([Everyday words](#everyday-words-for-computer-presenters-t434)). A target never makes a hint everyday. A target is `priority` with at least ten everyday qualifying hints, `general` with at least ten qualifying hints in all, and `below` otherwise. Targets already in the current edition are named and left out of every count. In this section the current edition, `--current`, is `editions/expanded-2012-v2-tenths`, the one the record was made on: it gives the hint order and the catalogue. It left the tree with T444, so [restore it](#selected-release-expanded-2112-v2-tenths-t444) first.
 
 ### The supplied scores
 
@@ -543,11 +599,11 @@ python3 apps/server/word-data/screen_answers.py screen --columns <work>/new-colu
 
 `screen` prints both counts, and the TSV lists for each new target its everyday and other qualifying words with scores, priority first. It refuses an incomplete or altered folder, half-point cells, a score above 100.0, a 100.0 anywhere but the target's own word, another vocabulary or order, targets that are the same word after NFC normalization and removing spaces, and an `--out` inside `word-data/`. Add `--evidence spec/reports/261216-word-expansion.tsv` to report every hint of a listed answer that differs from the TSV, and every reviewed answer the columns lack. A run over the 2,012 columns of the current edition took 39 seconds and 0.8 GB (measured 261216); they give 고무 2, 양궁 5, 모내기 7 and 안방 13 qualifying hints, the counts above.
 
-`extend_edition.py build` scores new answers in tenths from the sources, as columns of a whole edition. An edition with added hint words has another vocabulary and is refused here; `extend_edition.py check` passes the rows of the earlier words to `screen()` instead. Once the current edition is removed, restore its `association.json.gz` from Git into a folder outside this one and pass it as `--current`.
+`extend_edition.py build` scores new answers in tenths from the sources, as columns of a whole edition. An edition with added hint words has another vocabulary and is refused here; `extend_edition.py check` passes the rows of the earlier words to `screen()` instead.
 
 ## Dictionary headwords for new hints (T437)
 
-`hint-headwords.tsv.gz` lists the headwords of 우리말샘 and 표준국어대사전 that can become hint words under GAMES-30. It is an input of the next edition: no game reads it, and it changes no score.
+`hint-headwords.tsv.gz` lists the headwords of 우리말샘 and 표준국어대사전 that can become hint words under GAMES-30. It is an input of `expanded-2112-v2-tenths`; no game reads the list itself. `--table` below is the earlier edition's, [restored](#selected-release-expanded-2112-v2-tenths-t444) from Git.
 
 ```sh
 python3 apps/server/word-data/headwords.py build --opendict <우리말샘 XML folder> --stdict <표준국어대사전 XML folder> \
@@ -706,7 +762,7 @@ Run times on 12 CPU threads and one RTX 2080 Ti (measured 261216): `vectors` 53 
 
 ## The 2,112-answer edition: `expanded-2112-v2-tenths` (T441)
 
-This edition holds every pair of `expanded-2012-v2-tenths` unchanged, the 100 new answers and a scored row for each of the 68,234 added hint words: 233,272 rows × 2,112 columns in tenths. The sources, weights and curve are those of the edition it extends, so it is checked against that one cell by cell (GAMES-31). **No game uses it yet.**
+This edition holds every pair of `expanded-2012-v2-tenths` unchanged, the 100 new answers and a scored row for each of the 68,234 added hint words: 233,272 rows × 2,112 columns in tenths. The sources, weights and curve are those of the edition it extends, so it is checked against that one cell by cell (GAMES-31). It is the [selected release](#selected-release-expanded-2112-v2-tenths-t444) since T444. `build` and `check` read the earlier edition, which has to be restored first.
 
 **Make it again.** The evidence folder is the one of [`added_cues.py`](#evidence-of-the-added-hint-words-t440).
 
@@ -808,7 +864,7 @@ No word was cut: all 68,234 fit the staged limit. They have **392 cells above 95
 | staged `dist/word-data` with this edition alone beside the original table | 1,076,661,625 |
 | `STAGED_BYTES_LIMIT` | 1,200,000,000 |
 
-The staged size is the sum of the files that `pnpm stage:data` copies, the small records beside the editions included; it is 323,943,043 bytes more than with `expanded-2012-v2-tenths` alone. While both editions are in the tree it is 1,745,115,190. In Git the new edition adds about 604 MiB of compressed objects.
+The staged size is the sum of the files when T441 built the edition. [Selected release](#selected-release-expanded-2112-v2-tenths-t444) has the size `stage:data` measured, with the play record of T443 included. In Git the new edition adds about 604 MiB of compressed objects.
 
 `STAGED_BYTES_LIMIT` in `extend_edition.py` is a site choice: it bounds the growth of the api image to about 450 MB over the 752,685,875 bytes staged before. No harder limit is near: the repository host takes files under 100 MiB and pushes up to 2 GiB. The free disk of the VPS is not recorded here, so look at it before the rollout. When a longer list goes over the limit, `build` keeps the most frequent added words that fit and prints how many.
 

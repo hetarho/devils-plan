@@ -13,7 +13,7 @@ from unittest import mock
 import presenter_hints
 import score_shards
 
-SHIPPED = Path(__file__).parent / "editions" / "expanded-2012-v2-tenths"
+SHIPPED = Path(__file__).parent / "editions" / "expanded-2112-v2-tenths"
 RANK = 4
 # In frequency order: the first four are everyday by RANK, 부엌 is everyday as an answer.
 WORDS = ["방", "마루", "벽", "집", "안방", "건넌방", "안방마님", "골방", "부엌", "문간"]

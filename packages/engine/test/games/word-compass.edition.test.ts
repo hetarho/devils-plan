@@ -1,6 +1,4 @@
 /// <reference types="node" />
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import engine, {
   CURRENT_WORD_EDITION,
@@ -17,7 +15,7 @@ import {
   thresholdCell,
   wordDataFrom,
 } from '../../src/games/word-compass/words.ts';
-import { registerWordEdition, WORD_DATA_DIR } from '../../calibration/word-data.ts';
+import { registerWordEdition } from '../../calibration/word-data.ts';
 import { BOT_LEVELS } from '../../src/bots.ts';
 import { isRejection } from '../../src/types.ts';
 
@@ -594,41 +592,8 @@ function givenBy(
   return given;
 }
 
-describe('the edition expanded-2112-v2-tenths', () => {
-  const ID = 'expanded-2112-v2-tenths';
-  const REFERENCE_ANSWERS = 2012;
-
-  it(
-    'deals the recorded answers, as a scan of every cell does, the earlier 435 and the added 100 among them',
-    { timeout: 120_000 },
-    () => {
-      const { table, data } = registerWordEdition(ID);
-      const answers = Object.keys(table.answers);
-      expect([table.words.length, answers.length]).toEqual([233_272, 2112]);
-      expect(table.added).toEqual({ first: 165_038, everyday: 9113 });
-      const counts = answers.map(() => 0);
-      table.words.forEach((hint, row) => {
-        for (let column = 0; column < answers.length; column += 1)
-          if (data.byte(row, column) > 950 && !hint.includes(answers[column] ?? ''))
-            counts[column] = (counts[column] ?? 0) + 1;
-      });
-      const dealt = dealableAnswers(ID);
-      expect(dealt).toEqual(answers.filter((_, column) => (counts[column] ?? 0) >= 10));
-      const scale = JSON.parse(
-        readFileSync(join(WORD_DATA_DIR, 'editions', ID, 'scale.json'), 'utf8'),
-      ) as { dealt: string[] };
-      expect(dealt).toEqual(scale.dealt);
-      expect(dealt).toHaveLength(540);
-
-      expect(CURRENT_WORD_EDITION).toBe('expanded-2012-v2-tenths');
-      registerWordEdition(CURRENT_WORD_EDITION);
-      const earlier = dealableAnswers(CURRENT_WORD_EDITION);
-      const added = answers.slice(REFERENCE_ANSWERS);
-      expect([earlier.length, added.length]).toEqual([435, 100]);
-      const listed = new Set(dealt);
-      expect([...earlier, ...added].filter((answer) => !listed.has(answer))).toEqual([]);
-    },
-  );
+describe('the current edition', () => {
+  const ID = CURRENT_WORD_EDITION;
 
   it('takes 버스 기사 for 버스 from a person and never gives it, over 200 seeds', () => {
     const { table, data } = registerWordEdition(ID);

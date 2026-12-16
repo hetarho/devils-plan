@@ -66,7 +66,10 @@ export type { WordData, WordTable } from './word-compass/words.ts';
 // seed. A computer presenter and the automatic clue never give a word that contains the hidden word, and the automatic
 // clue takes an everyday word that starts guessing before a rarer one with a higher score (GAMES-30). The original table
 // keeps its earlier choices.
-export const ENGINE_VERSION = 8;
+// 9: new games deal from `expanded-2112-v2-tenths`, with 100 more answers and 68,234 more hint words, each also typed
+// with the spaces its dictionary lists (540 dealable answers instead of 435). Earlier pairs keep their scores, but the
+// same seed gives other envelopes and bot choices.
+export const ENGINE_VERSION = 9;
 
 export type {
   WordCompassAction,

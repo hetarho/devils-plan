@@ -16,8 +16,8 @@ import { memoryStore } from '../rooms/index.ts';
 import { sequenceIds } from '../rooms/testing.ts';
 import { type ModeRoom, composeServer } from './index.ts';
 
-// T272, T433: the edition that new Hidden Word games are dealt from, read through the shipped reader (the committed
-// `editions/expanded-2012-v2-tenths` shards, not a fixture), played by two seats through the room's own messages: prep, the
+// T272, T444: the edition that new Hidden Word games are dealt from, read through the shipped reader (the committed
+// `editions/expanded-2112-v2-tenths` shards, not a fixture), played by two seats through the room's own messages: prep, the
 // 95% transition or the automatic clue, the guess and the scoring, from a new game and from one restored mid-way.
 
 /** The fields of the match state the test reads; the engine's state type is not part of its public exports. */
@@ -41,6 +41,10 @@ interface WordState {
 }
 
 const DATA_DIR = fileURLToPath(new URL('../../word-data/', import.meta.url));
+/** Words GAMES-30 names as examples of the added headwords. */
+const ADDED = ['너', '그녀', '누구', '무엇', '이것', '버스터미널', '버스정류장', '택시기사'];
+/** The edition games were dealt from before the current one; it left the tree with T444. */
+const REMOVED = 'expanded-2012-v2-tenths';
 const START = 1_800_000_000_000;
 const device = (n: number) => `device-${String(n).padStart(10, '0')}`;
 
@@ -244,10 +248,11 @@ describe(
   'the shipped expanded edition is the default for new Hidden Word games (GAMES-16, GAMES-22)',
   { timeout: 60_000 },
   () => {
-    it('ships a pool of at least 2,000 answers with the original 500 first', () => {
+    it('ships a pool of 2,112 answers with the original 500 first', () => {
       const answers = Object.keys(current.answers);
       expect(new Set(answers).size).toBe(answers.length);
-      expect(answers.length).toBeGreaterThanOrEqual(2000);
+      expect(answers).toHaveLength(2112);
+      expect([...editions.editions.keys()]).toEqual([LEGACY_WORD_EDITION, CURRENT_WORD_EDITION]);
       const original = editions.editions.get(LEGACY_WORD_EDITION);
       expect(Object.keys(original?.answers ?? {})).toEqual(answers.slice(0, 500));
     });
@@ -297,7 +302,7 @@ describe(
       expect(room.stage).toBe('question');
       const start = room.match?.state as WordState;
       expect(start.edition).toBe(CURRENT_WORD_EDITION);
-      expect(room.match?.version).toBe(8);
+      expect(room.match?.version).toBe(9);
       expect(first.views().at(-1)?.match).toMatchObject({
         phase: 'practice',
         dueAt: START + 300000,
@@ -332,6 +337,93 @@ describe(
       // The spectator and the other seat never see the hidden word before the reveal.
       const open = JSON.stringify(first.views().find((view) => view.match?.phase === 'choose'));
       expect(open).not.toContain('"secret"');
+    });
+
+    it('reads 버스기사 for 버스 as one score in the practice, as a hint, typed with its space and by a computer', () => {
+      const score = percentIn(current, '버스기사', '버스');
+      expect(score).toBe(87.8);
+      /** A match whose person presents 버스, put into every envelope by hand, after both practice lookups. */
+      const presenting = () => {
+        const made = build();
+        const { room, first, second } = made.room();
+        first.send({ type: 'room.seat', slot: 3, occupied: true });
+        first.send({ type: 'room.botLevel', slot: 3, difficulty: 'expert' });
+        first.send({ type: 'room.start', game: WORD_GAME });
+        for (const hint of ['버스기사', '버스 기사']) {
+          sendMove(room, first, { type: 'practice', answer: '버스', hint });
+          const shown = first.views().at(-1)?.match?.boards;
+          expect(shown?.find(({ style }) => style === 'word-practice')?.cells).toMatchObject([
+            { text: '버스 → 버스기사', detail: `${score.toFixed(1)}%` },
+          ]);
+        }
+        for (const peer of [first, second]) sendMove(room, peer, { type: 'practice-done' });
+        const at = () => room.match?.state as WordState;
+        const computer = at().seats[2]?.id ?? '';
+        for (const [index, peer] of [first, second].entries()) {
+          const free = at().envelopes.findIndex(
+            (_, envelope) => !at().seats.some((seat) => seat.envelope === envelope),
+          );
+          if (at().seats[index]?.envelope === undefined)
+            sendMove(room, peer, { type: 'envelope', index: free });
+        }
+        for (let guard = 0; at().phase === 'envelopes' && guard < 50; guard += 1)
+          made.clock.advance(1000);
+        const order = (at() as unknown as { order: string[] }).order;
+        order.sort((a, b) => Number(a === computer) - Number(b === computer));
+        const peers = [first, second];
+        const presenter = at().seats.findIndex((seat) => seat.id === order[0]);
+        const mine = at().seats[presenter]?.envelope ?? -1;
+        at().envelopes[mine] = (at().envelopes[mine] ?? []).map(() => '버스');
+        for (const [index, peer] of peers.entries())
+          sendMove(room, peer, {
+            type: 'choose',
+            value: at().envelopes[at().seats[index]?.envelope ?? -1]?.[0],
+          });
+        for (let guard = 0; at().phase === 'choose' && guard < 50; guard += 1)
+          made.clock.advance(1000);
+        expect(at()).toMatchObject({ phase: 'hints', speaker: order[0], secret: '버스' });
+        const peer = peers[presenter];
+        if (!peer) throw new Error('no person presents');
+        return { ...made, room, peer, at, computer };
+      };
+
+      for (const value of ['버스기사', '버스 기사']) {
+        const { clock, room, peer, at, computer } = presenting();
+        sendMove(room, peer, { type: 'hint', value });
+        expect(at().hints).toMatchObject([{ word: '버스기사', score }]);
+        expect(JSON.stringify(peer.views().at(-1)?.match?.boards)).toContain(
+          `${score.toFixed(1)}%`,
+        );
+        // A close hint opens the guesses; taken off the table again, it leaves the computer 버스기사 alone to read.
+        // No other answer has that score for it, so the best fit is 버스 only when both read the same cell.
+        sendMove(room, peer, { type: 'hint', value: '자동차' });
+        expect(at().phase).toBe('guesses');
+        at().hints.length = 1;
+        for (let guard = 0; !at().guesses[computer] && guard < 60; guard += 1) clock.advance(1000);
+        expect(at().guesses[computer]).toEqual(['버스']);
+      }
+    });
+
+    it('takes the added words that are no plain noun, or hold an answer, as hints', () => {
+      const made = build();
+      const { room, first, second } = made.room();
+      first.send({ type: 'room.start', game: WORD_GAME });
+      // Both seats play on to the first hint, so one of them presents.
+      play({ room, clock: made.clock }, [first, second], [true, true], 6);
+      const state = () => room.match?.state as WordState;
+      expect(state()).toMatchObject({ phase: 'hints', hints: [], stage: 1 });
+      const speaker = state().seats.findIndex((seat) => seat.id === state().speaker);
+      const peer = [first, second][speaker];
+      if (!peer) throw new Error('no person presents');
+      const given = ADDED.map((word) => ({
+        word,
+        score: percentIn(current, word, state().secret ?? ''),
+      }));
+      for (const { word, score } of given) {
+        expect(score).toBeLessThan(95);
+        sendMove(room, peer, { type: 'hint', value: word });
+      }
+      expect(state().hints).toMatchObject(given);
     });
 
     it('runs the hints to the automatic clue when no word scores 95%, and scores the guess', () => {
@@ -429,10 +521,10 @@ describe(
       const store = memoryStore();
       for (const { room } of [gone, kept]) {
         const saved = JSON.parse(JSON.stringify(room)) as ModeRoom;
-        if (room === gone.room) (saved.match?.state as WordState).edition = 'expanded-2012-v2';
+        if (room === gone.room) (saved.match?.state as WordState).edition = REMOVED;
         store.set(saved);
       }
-      expect(editions.editions.has('expanded-2012-v2')).toBe(false);
+      expect(editions.editions.has(REMOVED)).toBe(false);
       const after = build(store);
       const [host] = gone.room.players;
       const back = after.connect(device(1), { room: gone.room.code, token: host?.token ?? '' });

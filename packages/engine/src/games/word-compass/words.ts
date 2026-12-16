@@ -48,8 +48,8 @@ interface WordIndex {
 /** The edition of the original 500-answer table: a game dealt before editions existed has no edition field. */
 export const LEGACY_WORD_EDITION = 'legacy-500';
 
-/** The edition every new game is dealt from once its data, versioning and replay checks passed (T272, T433). */
-export const CURRENT_WORD_EDITION = 'expanded-2012-v2-tenths';
+/** The edition every new game is dealt from once its data, versioning and replay checks passed (T272, T444). */
+export const CURRENT_WORD_EDITION = 'expanded-2112-v2-tenths';
 
 /** Where the spaces of a word stand, its parts given: bit n is set when a space follows its first n syllables. */
 function breaksOf(parts: readonly string[]): number {

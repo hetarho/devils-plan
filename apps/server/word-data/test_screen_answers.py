@@ -199,6 +199,7 @@ class Record(Case):
         self.assertIn("새답: in the record, not reviewed in the TSV", err)
 
 
+@unittest.skipUnless(screen_answers.CURRENT.is_dir(), "expanded-2012-v2-tenths left the tree with T444; README says how to restore it")
 class Shipped(unittest.TestCase):
     def test_the_reviewed_record_agrees_with_its_evidence(self):
         words, catalogue = screen_answers.read_current(screen_answers.CURRENT)
