@@ -59,7 +59,6 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T440 | Prepare the evidence of the added hint words from the edition's own sources | ARCH GAMES | T437 T438 | doing@261216.hint16 | - |
 | T441 | Build `expanded-2112-v2-tenths`: 100 answer columns and the added hint rows | ARCH GAMES | T439 T440 | todo | - |
 | T442 | Read a typed spaced headword as its hint and load the 2,112-answer edition | ARCH GAMES | T441 | todo | - |
 | T443 | Measure play on `expanded-2112-v2-tenths` before games use it | ARCH GAMES | T442 | todo | - |
@@ -77,7 +76,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
-- gusta-implement-task T440
+- gusta-implement-task T441
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405
 - inspect work board for remaining tasks
