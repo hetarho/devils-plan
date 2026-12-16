@@ -13,6 +13,7 @@
 | match-records | open@261207 |
 | legend-more-games | open@261209 |
 | word-association | ready@261216 |
+| word-expansion | ready@261216 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
