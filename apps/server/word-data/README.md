@@ -806,7 +806,7 @@ No word was cut: all 68,234 fit the staged limit. They have **392 cells above 95
 | staged `dist/word-data` with this edition alone beside the original table | 1,076,661,625 |
 | `STAGED_BYTES_LIMIT` | 1,200,000,000 |
 
-The staged size is the sum of the files that `pnpm stage:data` copies, the small records beside the editions included; it is 323,943,043 bytes more than with `expanded-2012-v2-tenths` alone. While both editions are in the tree it is 1,745,115,190.
+The staged size is the sum of the files that `pnpm stage:data` copies, the small records beside the editions included; it is 323,943,043 bytes more than with `expanded-2012-v2-tenths` alone. While both editions are in the tree it is 1,745,115,190. In Git the new edition adds about 604 MiB of compressed objects.
 
 `STAGED_BYTES_LIMIT` in `extend_edition.py` is a site choice: it bounds the growth of the api image to about 450 MB over the 752,685,875 bytes staged before. No harder limit is near: the repository host takes files under 100 MiB and pushes up to 2 GiB. The free disk of the VPS is not recorded here, so look at it before the rollout. When a longer list goes over the limit, `build` keeps the most frequent added words that fit and prints how many.
 
