@@ -214,6 +214,7 @@
 - 261216 suggest T427: T427 후보(association-profile.json)는 그대로 쓰면 안 된다: 양궁·고무 기준 사례 실패, 도마 순서 1건 뒤집힘, 캐시된 개발 정답 58개에서 95% 이상 힌트 중앙값 7→3(5개 미만 22→37개). 곡선을 고정한 채 가중치만 바꾸면 출제 가능한 답이 줄어드니 T429 전에 곡선·승격 조건을 어떻게 할지 /gusta sketch로 정할 것. 원자료 캐시는 커밋에 없고 research 작업 트리 .local에만 있다
 - 261216 decided T428: T428: what invalidates a candidate checkpoint → every input file, the builder and library code, numeric package versions, vocabulary and answer order and batch size, so any edit restarts from nothing; a slice writes slice/ and never an edition (alt: key on data and profile only, which lets a code change mix columns)
 - 261216 suggest GAMES-31: T429: 후보 expanded-2012-v3는 fail, v2 유지. 다음 후보가 통과하려면 48문항 블라인드 시트(apps/server/word-data/association-check.md)를 사람이 판단해야 함; 공개 예시(활·화살·천연고무), 도마 순서, 고무 배분 자격도 함께 고쳐야 함
+- 261216 decided GAMES-30: 히든워드 0.1 단위 점수를 어떻게 만들까 → v2의 0.5 단계마다 반올림 전 연상도 구간을 5등분한다. 0.5 단위로 내리면 v2 점수와 같아 95% 전환 힌트·속도·봇 균형이 그대로다 (alt: 반올림 전 값을 0.1로 다시 반올림 — 전환 힌트가 바뀌어 재검증 필요 | 0.5 점수에 자릿수만 덧붙이기 — 요청이 금지)
 
 ## unlanded
 | id | tag | branch | commit | at |
