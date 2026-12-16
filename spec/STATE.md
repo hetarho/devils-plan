@@ -59,7 +59,6 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T424 | Take browser E2E out of CI until production | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -74,7 +73,6 @@
 
 ## next
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
-- gusta-implement-task T424
 - gusta-implement-task T405
 - inspect work board for remaining tasks
 - review/cohesion-261211 F14 and F15 wait for the owner
