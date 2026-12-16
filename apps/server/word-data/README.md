@@ -495,6 +495,36 @@ Shortlist words at 95.0 or more, before and after. The words below 95.0 keep the
 
 **Digests after T434.** `association.json.gz` `fc1ebde2b1acc37ef12fec3b210f6c2a950504148b3d30bbdc4c60d247580d05`, `scores.manifest.json` `0e4eb4e7efd39dc014a963aadad0c4530460a704f05f3d47444ae1eb39f81d23`. To try another `EVERYDAY_RANK`, first restore both files from `ba896972`, because `apply` keeps the order it finds inside each part.
 
+## Screening new answers (T436)
+
+`screen_answers.py` repeats the search for new answers on two inputs: the evidence already recorded, and newly built score columns. It changes no score, catalogue or edition. Standard library only.
+
+**Rules.** A hint qualifies when it scores above 95.0 and does not contain the answer; exactly 95.0 does not count, and a shorter word inside the answer does. It is everyday when its place in the vocabulary is under `EVERYDAY_RANK` or it is an answer of the current edition ([Everyday words](#everyday-words-for-computer-presenters-t434)). A target never makes a hint everyday. A target is `priority` with at least ten everyday qualifying hints, `general` with at least ten qualifying hints in all, and `below` otherwise. Targets already in the current edition are named and left out of every count. The current edition, `--current`, is `editions/expanded-2012-v2-tenths`: it gives the hint order and the catalogue.
+
+### The supplied scores
+
+```sh
+python3 apps/server/word-data/screen_answers.py record
+python3 apps/server/word-data/test_screen_answers.py
+```
+
+`record` reads `spec/reports/261216-word-expansion.tsv` and `spec/ideation/done/word-expansion.md` and the current edition's word table (not its scores). It reports every row whose counts, group, hint scores or everyday split do not follow from its own hints, and every reviewed answer, count or example of the record that the TSV does not have. It exits 1 on any mismatch. The TSV lists only qualifying hints, so this checks the examples and counts; it cannot screen a new word.
+
+Result on 261216: 4,688 targets (100 reviewed, 485 other priority, 72 general only, 4,031 below), so 657 pass the general rule and 585 of them have priority. All 100 reviewed answers and their 1,000 examples match: **0 mismatched or missing**.
+
+### Newly built columns
+
+The columns are a score-shard folder of their own, outside the release folders: one `u16` cell of tenths per hint and target, the hint words exactly those of the current edition in its order. Write `scores.bin` (little-endian, hints × targets, a target's own word at 1000) and `association.json.gz` (`{"words": [...], "answers": {"<target>": {}, ...}}`, keys in column order) into a work folder, then:
+
+```sh
+python3 apps/server/word-data/score_shards.py shard --data <work>/columns --out <work>/new-columns --edition new-columns --cell u16
+python3 apps/server/word-data/screen_answers.py screen --columns <work>/new-columns --out <work>/screen.tsv
+```
+
+`screen` prints both counts, and the TSV lists for each new target its everyday and other qualifying words with scores, priority first. It refuses an incomplete or altered folder, half-point cells, a score above 100.0, a 100.0 anywhere but the target's own word, another vocabulary or order, targets that are the same word after NFC normalization and removing spaces, and an `--out` inside `word-data/`. Add `--evidence spec/reports/261216-word-expansion.tsv` to report every hint of a listed answer that differs from the TSV, and every reviewed answer the columns lack. A run over the 2,012 columns of the current edition took 39 seconds and 0.8 GB (measured 261216); they give 고무 2, 양궁 5, 모내기 7 and 안방 13 qualifying hints, the counts above.
+
+The repository has no command that scores a new target in tenths from the sources; the edition build supplies those columns. An edition with added hint words has another vocabulary and is refused here: pass the rows of the earlier words to `screen()` instead. Once the current edition is removed, restore its `association.json.gz` from Git into a folder outside this one and pass it as `--current`.
+
 ## Earlier decision: v2 after the v3 trial (T430)
 
 The candidate `expanded-2012-v3` was rejected and the game kept `expanded-2012-v2` with engine version 7. Nothing in the game changed: no edition folder, engine file or golden record.
