@@ -1,0 +1,3020 @@
+{
+ "conditions": {
+  "bot-rules": {
+   "failures": [],
+   "gaps": [],
+   "status": "pass"
+  },
+  "complete-data": {
+   "failures": [],
+   "gaps": [],
+   "status": "pass"
+  },
+  "deal": {
+   "failures": [],
+   "gaps": [],
+   "status": "pass"
+  },
+  "eligibility": {
+   "failures": [
+    "고무 is not dealable: 2 words at 95%"
+   ],
+   "gaps": [],
+   "status": "fail"
+  },
+  "independent-test": {
+   "failures": [],
+   "gaps": [
+    "48 of 48 frozen comparisons have no usable human judgement",
+    "no direct comparison is judged and readable",
+    "no indirect comparison is judged and readable"
+   ],
+   "status": "unmeasured"
+  },
+  "ordering": {
+   "failures": [
+    "the candidate reverses 1 everyday orderings"
+   ],
+   "gaps": [],
+   "status": "fail"
+  },
+  "public-examples": {
+   "failures": [
+    "천연고무 → 고무 did not rise",
+    "천연고무 → 고무 does not beat 플라스틱",
+    "고무 has 2 qualifying hints and needs 5 to be dealt",
+    "활 → 양궁 does not beat 농구",
+    "활 → 양궁 does not beat 탁구",
+    "화살 → 양궁 did not rise",
+    "화살 → 양궁 does not beat 농구",
+    "화살 → 양궁 does not beat 탁구"
+   ],
+   "gaps": [],
+   "status": "fail"
+  }
+ },
+ "decision": "retain expanded-2012-v2",
+ "failing": [
+  "public-examples",
+  "ordering",
+  "eligibility"
+ ],
+ "gaps": [],
+ "hashes": {
+  "cases": "b927cf58cbb3ad8d58cd2e71977000304a5833ea29fdd3ed40f66032fe2ea221",
+  "code": {
+   "association_check.py": "0f54ec229426181b6f6f4028c2c0d75e51844c55cff1a0c4875946db8c8174a2",
+   "association_report.py": "eb958015d729cd4aad2da84cf852a03a4f5113c6b609c995be7aa8d950769b52",
+   "evaluate_direction.py": "65e940a66368666f46492afcca29159ba43201ce156f75cf048145730cc4378c"
+  },
+  "evidence_files": {
+   "check": "655f5ac16e5b67a6e05e0f4aa3b4a9abfdc96189548593c146e1ad55439b7916",
+   "evidence": "f733bc76419ebbd88b986e1897e2320fcf3f5ec6269bec954d9c1847e9461451",
+   "play": "a4ae36ba8c6414508b842162623447e055554ee36b9136aa3b9f7f51d47fdd22",
+   "tables": "37047763186fc1ad5deeeb42b3d2556a9419fdf88778307dc0761d5d50c36d9a"
+  },
+  "orderings": "b737118ed14d3f3b5a3a1b7e944d4d4301cc0fff7c90f63b78c238681b721c03",
+  "tables": {
+   "baseline": {
+    "manifest": "675a4cc12bc7e3fbd586fd428f033a433565061107e4df1caecbd588a3eeed32",
+    "table": "b04c2c82f678fbb112f36b2a7db0b2deffc3feb4e3989cdd2f1e42ee82dae760"
+   },
+   "candidate": {
+    "manifest": "129369b7c06835bfa31cdab7d811380d9ea2d66642e84b559c57174a94fd9246",
+    "table": "455014330ed2e8ad4b3154bf93aa82f963bc75bc76e9cc6b560d563ef8e5a900"
+   }
+  }
+ },
+ "measurements": {
+  "candidate_manifest": {
+   "identity": {
+    "answers": "681264c045503956da0f90b691af564b2a01341d664165daf8fc2d97988aae71",
+    "batchAnswers": 50,
+    "complete": true,
+    "edition": "expanded-2012-v3",
+    "facts": {
+     "nearest": 697,
+     "numpy": "1.26.4",
+     "onnxruntime": "1.23.2",
+     "pyarrow": "25.0.1",
+     "scipy": "1.15.3",
+     "tokenizers": "0.23.3"
+    },
+    "files": {
+     "answers.txt": "d393f71449c5176354907be1f7012bdf5eeeafb75099def47f35b149166329ab",
+     "cloze-cache-manifest": "0c88ab7b12e818861b7220886be75ab1d5f4ae6aa1d93886575914f93bb6d350",
+     "code/word-data/association_build.py": "64ea0c7928785eab3317757f453f70bb7db96f983376bd4c2e8b04b789891eaf",
+     "code/word-data/bot_clues.py": "fc26b88b83ced12be48fcf49f22d28698555bb66515d04f9942313b59bf9749e",
+     "code/word-data/build.py": "5575265feda12836df9cea6b147b99fa15f5efdc54c4aca34fbe6c32424c86fb",
+     "code/word_similarity/__init__.py": "7ffe6deeffdbd207c235bc50160447ff81c8f7cfb7583dbb781da84486edd21f",
+     "code/word_similarity/articles.py": "7e403f00efd4116d83c6f56d4f23ceec3d776e63850d4c5b819341ff4c8f915a",
+     "code/word_similarity/associations.py": "4a4b6ad09c9871b034d016eb5e5c6921f7a8cdb1c26b8ea3c65ddd6b6a4a56c9",
+     "code/word_similarity/closest_sense.py": "3a7e5aabf72d9a74b7bc8434d81e371a45d7dc81b7d323e3c10cf24e66800746",
+     "code/word_similarity/directional.py": "ddffa35481713552fa318b7830c39b50d76ecfad675c83f2910a3f822248601c",
+     "code/word_similarity/evaluate.py": "51b1965c15dd28d45dcfbd0c3f7828bd0e703647e476738c6597cfd90ba877d7",
+     "code/word_similarity/evidence.py": "bc102a4fd15589760f662b0fd193a34854229bcdf0ede3f3cf351911195d9082",
+     "code/word_similarity/fitting.py": "a42272893420056c53865daeada24a87e3f253a649a78d221281b4cb9ead3fe0",
+     "code/word_similarity/fixture.py": "0dcd5eb70648fdfe7036ecbbb090b0479c270013212ae99f98a660facc62f6b8",
+     "code/word_similarity/glosses.py": "4b3be95e1dfcf4d416869295d81a173fb91fa6429490752960d11bedfa67cde8",
+     "code/word_similarity/profile.py": "172812b380e641427b34d2724af483c4fe69d135896e1932a8e4a5c267573ca4",
+     "code/word_similarity/scorer.py": "9bad7bffbad55ae4967dab04241051d739377c41905d47e17b9ef2165c69f830",
+     "code/word_similarity/signals.py": "764b7fad96ac60633ddf9d17d60962b82100f88e19cf2279d62630bf355d7251",
+     "code/word_similarity/sources.py": "f4c866173c94a300581191f3d6b0e70cb8c3a0f9698664b686d8e90b7de9ed92",
+     "code/word_similarity/vocabulary.py": "0e680bac431a52dc0ccfd1359d48251a7c769e598efeb32f24b63f2e46696d6b",
+     "corpus/0": "28ff69a402878eba3be42dfd187f37876b917b72eb9b05896ed7469fa681bb03",
+     "corpus/1": "60795ca350aec5c6813651e181c8e506a1c1b1461d56575b54c25632ed28dd14",
+     "corpus/2": "5e16f59e25871042fcd2bb1ca8540085e02a4a88177df95447aefe9420e2be64",
+     "dictionary": "347fe2d225ff2adb48e4ca04fc7ad2004ff4b051b16925b3f43f4d8ce9584adc",
+     "gloss-model": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+     "gloss-tokenizer": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+     "nouns/0": "f3b6be8daf6245ff78be128562da53e61dc3445e14d1436a5c6ada803551047e",
+     "nouns/1": "6634260d5971a3a5568b14d6f0aad3ab76bad7373f2c4f899a769e04a976e67a",
+     "nouns/2": "48bbb16554dde798f5669f6e59328d0645d14319f8e5b6c5961a290d1dbd5489",
+     "nouns/3": "3ad1e76dd6d88393d6baf65a2d44a5099d1a4ff89b631c0b09e89c97b26fe7f3",
+     "nouns/4": "3f20555627a6f6e0ea9bdcefb7a5029ced824b01ff1ae05f006ab325fab4fedc",
+     "nouns/5": "c46f81b6badd11701b4c66b43c27a389688f3a3ca944f54b64aa50fe10e114fb",
+     "nouns/6": "df12ef913b37751c80782477d2e1e169e6194fadc74364c20ec32001298481a0",
+     "profile": "4a858cec478f056f17981f5ccc43ef90af9930374cc8ec27c5692e3462bda7dc",
+     "reference": "994348ed98dddcf87864e7c562ee0f2d9e6f87a959affaf9f47d68ab3467860b",
+     "reviewed-clues.tsv": "236d59ceb9f33043311ad495988e3733904c092b109d5edd59c04671fccb2623",
+     "source-versions.json": "b2d93d4afe36a8c38bde29c57719bbf8fcfc3e63d995364f5957eac8e593fe1a",
+     "vectors": "9d71f0ae144e0f89dd233bfa7eca421be26bd1e5dd18e2cc56888a04be982d97"
+    },
+    "format": "hidden-word-candidate",
+    "version": 1,
+    "vocabulary": "05016faf306c84c5200eeecb8aa7f89220a554621d239192e8c4a77bdab90aee"
+   },
+   "output": {
+    "complete": true,
+    "edition": "expanded-2012-v3",
+    "editionManifest": "129369b7c06835bfa31cdab7d811380d9ea2d66642e84b559c57174a94fd9246",
+    "format": "hidden-word-candidate",
+    "key": "162d1942c36697c9be43177522dc3dae5dc7724c62366863d54cbdbd37dd17b3",
+    "rows": 165038,
+    "scores": "d1380b915e051aee860f99892af37c59a4f0211ca4a8c643f66a3a79faa47d5f",
+    "shards": [
+     {
+      "bytes": 67108248,
+      "first": 0,
+      "path": "scores-0000.bin",
+      "rows": 33354,
+      "sha256": "fb7fe996406c0740b82c52a38c958631239d9792ca4e580d260aa2b4e22aeb4f"
+     },
+     {
+      "bytes": 67108248,
+      "first": 33354,
+      "path": "scores-0001.bin",
+      "rows": 33354,
+      "sha256": "54233cf29a70b3c9e86e54fb5a1709304e75de030ff93bfdcf5f8fb84b488517"
+     },
+     {
+      "bytes": 67108248,
+      "first": 66708,
+      "path": "scores-0002.bin",
+      "rows": 33354,
+      "sha256": "039a21caaf4920e9d5868f33be64cb87bafcefddf198d78b478202ebeb9b321f"
+     },
+     {
+      "bytes": 67108248,
+      "first": 100062,
+      "path": "scores-0003.bin",
+      "rows": 33354,
+      "sha256": "16561adb0237aae43fcaa2e5cbe05098a73ed2202ce32e59bdf084116c0a2c60"
+     },
+     {
+      "bytes": 63623464,
+      "first": 133416,
+      "path": "scores-0004.bin",
+      "rows": 31622,
+      "sha256": "c680889315d2014f2095d0536832fab804e61a8d7368cb2fdf61b04baca39f00"
+     }
+    ],
+    "table": "455014330ed2e8ad4b3154bf93aa82f963bc75bc76e9cc6b560d563ef8e5a900",
+    "version": 1,
+    "width": 2012
+   }
+  },
+  "evidence": {
+   "baseline_profile": "de38a0d6c284ca7b01cc9375619d392f84d73cfab8b3e981af915ff209684ca6",
+   "mismatched": [],
+   "pairs": [
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.049,
+       "co-occurrence": 0.0494,
+       "compound head": 0.0509,
+       "definition": 0.0,
+       "fastText": 0.0363,
+       "gloss": 0.0,
+       "in-cond0.5k5": 0.1283,
+       "in-linkwalk": 0.0,
+       "in-walk2": 0.0473,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0188,
+       "relation": 0.0,
+       "shared articles": 0.0471
+      },
+      "score": 92.5,
+      "similarity": 0.4271
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0949,
+       "co-occurrence": 0.0,
+       "compound head": 0.0487,
+       "definition": 0.0,
+       "fastText": 0.0805,
+       "gloss": 0.0,
+       "in-cond0.5k5": 0.0385,
+       "in-direct": 0.0475,
+       "in-linkwalk": 0.0,
+       "in-role": 0.0,
+       "in-walk2": 0.0471,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0195,
+       "relation": 0.0,
+       "shared articles": 0.0533
+      },
+      "score": 92.5,
+      "similarity": 0.4299
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.0459,
+      "co-occurrence": -0.0494,
+      "compound head": -0.0022,
+      "definition": 0.0,
+      "fastText": 0.0442,
+      "gloss": 0.0,
+      "in-cond0.5k5": -0.0898,
+      "in-direct": 0.0475,
+      "in-linkwalk": 0.0,
+      "in-role": 0.0,
+      "in-walk2": -0.0002,
+      "in-wikilinks": 0.0,
+      "indirect concept": 0.0007,
+      "relation": 0.0,
+      "shared articles": 0.0062
+     },
+     "hint": "천연고무",
+     "target": "고무"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0354,
+       "co-occurrence": 0.0704,
+       "compound head": 0.0,
+       "definition": 0.0296,
+       "fastText": 0.0535,
+       "gloss": 0.0483,
+       "in-cond0.5k5": 0.1345,
+       "in-linkwalk": 0.0194,
+       "in-walk2": 0.0302,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.041,
+       "relation": 0.0,
+       "shared articles": 0.0608
+      },
+      "score": 95.5,
+      "similarity": 0.5232
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0685,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0074,
+       "fastText": 0.1187,
+       "gloss": 0.039,
+       "in-cond0.5k5": 0.0403,
+       "in-direct": 0.0,
+       "in-linkwalk": 0.0223,
+       "in-role": 0.0,
+       "in-walk2": 0.0301,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0424,
+       "relation": 0.0,
+       "shared articles": 0.0689
+      },
+      "score": 93.0,
+      "similarity": 0.4376
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.0331,
+      "co-occurrence": -0.0704,
+      "compound head": 0.0,
+      "definition": -0.0222,
+      "fastText": 0.0652,
+      "gloss": -0.0093,
+      "in-cond0.5k5": -0.0942,
+      "in-direct": 0.0,
+      "in-linkwalk": 0.0029,
+      "in-role": 0.0,
+      "in-walk2": -0.0001,
+      "in-wikilinks": 0.0,
+      "indirect concept": 0.0014,
+      "relation": 0.0,
+      "shared articles": 0.0081
+     },
+     "hint": "플라스틱",
+     "target": "고무"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0276,
+       "co-occurrence": 0.0724,
+       "compound head": 0.0,
+       "definition": 0.0,
+       "fastText": 0.0308,
+       "gloss": 0.0,
+       "in-cond0.5k5": 0.1666,
+       "in-linkwalk": 0.0361,
+       "in-walk2": 0.0401,
+       "in-wikilinks": 0.0053,
+       "indirect concept": 0.0384,
+       "relation": 0.0,
+       "shared articles": 0.0562
+      },
+      "score": 95.0,
+      "similarity": 0.4734
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0534,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0,
+       "fastText": 0.0682,
+       "gloss": 0.0,
+       "in-cond0.5k5": 0.05,
+       "in-direct": 0.0376,
+       "in-linkwalk": 0.0415,
+       "in-role": 0.0,
+       "in-walk2": 0.0399,
+       "in-wikilinks": 0.0094,
+       "indirect concept": 0.0397,
+       "relation": 0.0,
+       "shared articles": 0.0636
+      },
+      "score": 91.0,
+      "similarity": 0.4033
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.0258,
+      "co-occurrence": -0.0724,
+      "compound head": 0.0,
+      "definition": 0.0,
+      "fastText": 0.0374,
+      "gloss": 0.0,
+      "in-cond0.5k5": -0.1166,
+      "in-direct": 0.0376,
+      "in-linkwalk": 0.0054,
+      "in-role": 0.0,
+      "in-walk2": -0.0002,
+      "in-wikilinks": 0.0041,
+      "indirect concept": 0.0013,
+      "relation": 0.0,
+      "shared articles": 0.0074
+     },
+     "hint": "라텍스",
+     "target": "고무"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0377,
+       "cloze-0.5": 0.0377,
+       "co-occurrence": 0.06,
+       "compound head": 0.0,
+       "definition": 0.0247,
+       "fastText": 0.0117,
+       "gloss": 0.0573,
+       "in-cond0.5k5": 0.1264,
+       "in-linkwalk": 0.0,
+       "in-walk2": 0.04,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0568,
+       "relation": 0.0,
+       "shared articles": 0.0362
+      },
+      "score": 95.0,
+      "similarity": 0.4883
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.016,
+       "cloze-0.5": 0.073,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0062,
+       "fastText": 0.0259,
+       "gloss": 0.0462,
+       "in-cond0.5k5": 0.0379,
+       "in-direct": 0.0402,
+       "in-linkwalk": 0.0,
+       "in-role": 0.0,
+       "in-walk2": 0.0399,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0587,
+       "relation": 0.0,
+       "shared articles": 0.0409
+      },
+      "score": 90.5,
+      "similarity": 0.3848
+     },
+     "change": {
+      "anchor": -0.0217,
+      "cloze-0.5": 0.0353,
+      "co-occurrence": -0.06,
+      "compound head": 0.0,
+      "definition": -0.0185,
+      "fastText": 0.0142,
+      "gloss": -0.0111,
+      "in-cond0.5k5": -0.0885,
+      "in-direct": 0.0402,
+      "in-linkwalk": 0.0,
+      "in-role": 0.0,
+      "in-walk2": -0.0001,
+      "in-wikilinks": 0.0,
+      "indirect concept": 0.0019,
+      "relation": 0.0,
+      "shared articles": 0.0047
+     },
+     "hint": "탄력",
+     "target": "고무"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0377,
+       "cloze-0.5": 0.0272,
+       "co-occurrence": 0.0516,
+       "compound head": 0.0509,
+       "definition": 0.0504,
+       "fastText": 0.047,
+       "gloss": 0.0677,
+       "in-cond0.5k5": 0.1441,
+       "in-linkwalk": 0.0,
+       "in-walk2": 0.0391,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0119,
+       "relation": 0.0,
+       "shared articles": 0.0397
+      },
+      "score": 96.5,
+      "similarity": 0.5674
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.016,
+       "cloze-0.5": 0.0526,
+       "co-occurrence": 0.0,
+       "compound head": 0.0487,
+       "definition": 0.0127,
+       "fastText": 0.1043,
+       "gloss": 0.0546,
+       "in-cond0.5k5": 0.0432,
+       "in-direct": 0.0425,
+       "in-linkwalk": 0.0,
+       "in-role": 0.0,
+       "in-walk2": 0.039,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0123,
+       "relation": 0.0,
+       "shared articles": 0.0449
+      },
+      "score": 95.0,
+      "similarity": 0.4708
+     },
+     "change": {
+      "anchor": -0.0217,
+      "cloze-0.5": 0.0254,
+      "co-occurrence": -0.0516,
+      "compound head": -0.0022,
+      "definition": -0.0377,
+      "fastText": 0.0573,
+      "gloss": -0.0131,
+      "in-cond0.5k5": -0.1009,
+      "in-direct": 0.0425,
+      "in-linkwalk": 0.0,
+      "in-role": 0.0,
+      "in-walk2": -0.0001,
+      "in-wikilinks": 0.0,
+      "indirect concept": 0.0004,
+      "relation": 0.0,
+      "shared articles": 0.0052
+     },
+     "hint": "생고무",
+     "target": "고무"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0377,
+       "cloze-0.5": 0.0915,
+       "co-occurrence": 0.0682,
+       "compound head": 0.0,
+       "definition": 0.0435,
+       "fastText": 0.0294,
+       "gloss": 0.0584,
+       "in-cond0.5k5": 0.1638,
+       "in-linkwalk": 0.0261,
+       "in-walk2": 0.039,
+       "in-wikilinks": 0.0053,
+       "indirect concept": 0.0539,
+       "relation": 0.0,
+       "shared articles": 0.0513
+      },
+      "score": 97.5,
+      "similarity": 0.668
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.016,
+       "cloze-0.5": 0.1773,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0109,
+       "fastText": 0.0651,
+       "gloss": 0.0471,
+       "in-cond0.5k5": 0.0491,
+       "in-direct": 0.0426,
+       "in-linkwalk": 0.0299,
+       "in-role": 0.0,
+       "in-walk2": 0.0389,
+       "in-wikilinks": 0.0093,
+       "indirect concept": 0.0557,
+       "relation": 0.0,
+       "shared articles": 0.0581
+      },
+      "score": 97.0,
+      "similarity": 0.6
+     },
+     "change": {
+      "anchor": -0.0217,
+      "cloze-0.5": 0.0858,
+      "co-occurrence": -0.0682,
+      "compound head": 0.0,
+      "definition": -0.0326,
+      "fastText": 0.0357,
+      "gloss": -0.0113,
+      "in-cond0.5k5": -0.1147,
+      "in-direct": 0.0426,
+      "in-linkwalk": 0.0038,
+      "in-role": 0.0,
+      "in-walk2": -0.0001,
+      "in-wikilinks": 0.004,
+      "indirect concept": 0.0018,
+      "relation": 0.0,
+      "shared articles": 0.0068
+     },
+     "hint": "고무나무",
+     "target": "고무"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0184,
+       "co-occurrence": 0.0643,
+       "compound head": 0.0,
+       "definition": 0.0281,
+       "fastText": 0.0379,
+       "gloss": 0.0574,
+       "in-cond0.5k5": 0.1315,
+       "in-linkwalk": 0.0,
+       "in-walk2": 0.0333,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0369,
+       "relation": 0.0,
+       "shared articles": 0.0503
+      },
+      "score": 94.5,
+      "similarity": 0.4581
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0357,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0071,
+       "fastText": 0.084,
+       "gloss": 0.0463,
+       "in-cond0.5k5": 0.0394,
+       "in-direct": 0.0,
+       "in-linkwalk": 0.0,
+       "in-role": 0.0,
+       "in-walk2": 0.0332,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0382,
+       "relation": 0.0,
+       "shared articles": 0.0569
+      },
+      "score": 87.5,
+      "similarity": 0.3408
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.0173,
+      "co-occurrence": -0.0643,
+      "compound head": 0.0,
+      "definition": -0.021,
+      "fastText": 0.0461,
+      "gloss": -0.0111,
+      "in-cond0.5k5": -0.0921,
+      "in-direct": 0.0,
+      "in-linkwalk": 0.0,
+      "in-role": 0.0,
+      "in-walk2": -0.0001,
+      "in-wikilinks": 0.0,
+      "indirect concept": 0.0013,
+      "relation": 0.0,
+      "shared articles": 0.0066
+     },
+     "hint": "탄성",
+     "target": "고무"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0409,
+       "co-occurrence": 0.0695,
+       "compound head": 0.0,
+       "definition": 0.0137,
+       "fastText": 0.0277,
+       "gloss": 0.0386,
+       "in-cond0.5k5": 0.1364,
+       "in-linkwalk": 0.0171,
+       "in-walk2": 0.0249,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0135,
+       "relation": 0.0,
+       "shared articles": 0.0562
+      },
+      "score": 93.0,
+      "similarity": 0.4384
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0792,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0034,
+       "fastText": 0.0614,
+       "gloss": 0.0311,
+       "in-cond0.5k5": 0.0409,
+       "in-direct": 0.0,
+       "in-linkwalk": 0.0196,
+       "in-role": 0.0,
+       "in-walk2": 0.0248,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.014,
+       "relation": 0.0,
+       "shared articles": 0.0636
+      },
+      "score": 87.5,
+      "similarity": 0.338
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.0383,
+      "co-occurrence": -0.0695,
+      "compound head": 0.0,
+      "definition": -0.0103,
+      "fastText": 0.0337,
+      "gloss": -0.0075,
+      "in-cond0.5k5": -0.0955,
+      "in-direct": 0.0,
+      "in-linkwalk": 0.0025,
+      "in-role": 0.0,
+      "in-walk2": -0.0001,
+      "in-wikilinks": 0.0,
+      "indirect concept": 0.0005,
+      "relation": 0.0,
+      "shared articles": 0.0074
+     },
+     "hint": "타이어",
+     "target": "고무"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0377,
+       "cloze-0.5": 0.0729,
+       "co-occurrence": 0.0467,
+       "compound head": 0.0,
+       "definition": 0.0215,
+       "fastText": 0.0312,
+       "gloss": 0.0283,
+       "in-cond0.5k5": 0.0869,
+       "in-linkwalk": 0.0189,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0039,
+       "indirect concept": 0.057,
+       "relation": 0.0,
+       "shared articles": 0.0396
+      },
+      "score": 93.5,
+      "similarity": 0.4446
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.016,
+       "cloze-0.5": 0.1412,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0054,
+       "fastText": 0.0691,
+       "gloss": 0.0228,
+       "in-cond0.5k5": 0.0261,
+       "in-direct": 0.0372,
+       "in-linkwalk": 0.0217,
+       "in-role": 0.0,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0069,
+       "indirect concept": 0.0589,
+       "relation": 0.0,
+       "shared articles": 0.0448
+      },
+      "score": 94.0,
+      "similarity": 0.4502
+     },
+     "change": {
+      "anchor": -0.0217,
+      "cloze-0.5": 0.0683,
+      "co-occurrence": -0.0467,
+      "compound head": 0.0,
+      "definition": -0.0161,
+      "fastText": 0.0379,
+      "gloss": -0.0055,
+      "in-cond0.5k5": -0.0608,
+      "in-direct": 0.0372,
+      "in-linkwalk": 0.0028,
+      "in-role": 0.0,
+      "in-walk2": 0.0,
+      "in-wikilinks": 0.003,
+      "indirect concept": 0.0019,
+      "relation": 0.0,
+      "shared articles": 0.0052
+     },
+     "hint": "활",
+     "target": "양궁"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0481,
+       "co-occurrence": 0.0337,
+       "compound head": 0.0,
+       "definition": 0.0141,
+       "fastText": 0.0302,
+       "gloss": 0.0307,
+       "in-cond0.5k5": 0.066,
+       "in-linkwalk": 0.0214,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0042,
+       "indirect concept": 0.0477,
+       "relation": 0.0,
+       "shared articles": 0.033
+      },
+      "score": 87.0,
+      "similarity": 0.329
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0932,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0035,
+       "fastText": 0.067,
+       "gloss": 0.0248,
+       "in-cond0.5k5": 0.0198,
+       "in-direct": 0.0,
+       "in-linkwalk": 0.0245,
+       "in-role": 0.0,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0074,
+       "indirect concept": 0.0493,
+       "relation": 0.0,
+       "shared articles": 0.0373
+      },
+      "score": 86.5,
+      "similarity": 0.3268
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.0451,
+      "co-occurrence": -0.0337,
+      "compound head": 0.0,
+      "definition": -0.0106,
+      "fastText": 0.0368,
+      "gloss": -0.0059,
+      "in-cond0.5k5": -0.0462,
+      "in-direct": 0.0,
+      "in-linkwalk": 0.0031,
+      "in-role": 0.0,
+      "in-walk2": 0.0,
+      "in-wikilinks": 0.0032,
+      "indirect concept": 0.0016,
+      "relation": 0.0,
+      "shared articles": 0.0043
+     },
+     "hint": "화살",
+     "target": "양궁"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0866,
+       "co-occurrence": 0.0494,
+       "compound head": 0.0,
+       "definition": 0.0368,
+       "fastText": 0.0536,
+       "gloss": 0.0519,
+       "in-cond0.5k5": 0.0844,
+       "in-linkwalk": 0.0223,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0041,
+       "indirect concept": 0.0253,
+       "relation": 0.0,
+       "shared articles": 0.06
+      },
+      "score": 95.0,
+      "similarity": 0.4742
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.1678,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0092,
+       "fastText": 0.1188,
+       "gloss": 0.0418,
+       "in-cond0.5k5": 0.0253,
+       "in-direct": 0.0,
+       "in-linkwalk": 0.0256,
+       "in-role": 0.0,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0072,
+       "indirect concept": 0.0262,
+       "relation": 0.0,
+       "shared articles": 0.0679
+      },
+      "score": 95.0,
+      "similarity": 0.4898
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.0812,
+      "co-occurrence": -0.0494,
+      "compound head": 0.0,
+      "definition": -0.0276,
+      "fastText": 0.0652,
+      "gloss": -0.0101,
+      "in-cond0.5k5": -0.0591,
+      "in-direct": 0.0,
+      "in-linkwalk": 0.0033,
+      "in-role": 0.0,
+      "in-walk2": 0.0,
+      "in-wikilinks": 0.0031,
+      "indirect concept": 0.0009,
+      "relation": 0.0,
+      "shared articles": 0.0079
+     },
+     "hint": "농구",
+     "target": "양궁"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0804,
+       "co-occurrence": 0.0558,
+       "compound head": 0.0,
+       "definition": 0.0285,
+       "fastText": 0.0617,
+       "gloss": 0.0376,
+       "in-cond0.5k5": 0.1024,
+       "in-linkwalk": 0.0247,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0043,
+       "indirect concept": 0.0194,
+       "relation": 0.0,
+       "shared articles": 0.0697
+      },
+      "score": 95.0,
+      "similarity": 0.4845
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.1557,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0072,
+       "fastText": 0.1367,
+       "gloss": 0.0303,
+       "in-cond0.5k5": 0.0307,
+       "in-direct": 0.0,
+       "in-linkwalk": 0.0283,
+       "in-role": 0.0,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0076,
+       "indirect concept": 0.0201,
+       "relation": 0.0,
+       "shared articles": 0.0789
+      },
+      "score": 95.0,
+      "similarity": 0.4955
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.0753,
+      "co-occurrence": -0.0558,
+      "compound head": 0.0,
+      "definition": -0.0213,
+      "fastText": 0.075,
+      "gloss": -0.0073,
+      "in-cond0.5k5": -0.0717,
+      "in-direct": 0.0,
+      "in-linkwalk": 0.0036,
+      "in-role": 0.0,
+      "in-walk2": 0.0,
+      "in-wikilinks": 0.0033,
+      "indirect concept": 0.0007,
+      "relation": 0.0,
+      "shared articles": 0.0092
+     },
+     "hint": "탁구",
+     "target": "양궁"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0957,
+       "co-occurrence": 0.0308,
+       "compound head": 0.0,
+       "definition": 0.0,
+       "fastText": 0.0308,
+       "gloss": 0.0,
+       "in-cond0.5k5": 0.073,
+       "in-linkwalk": 0.0228,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0226,
+       "relation": 0.0,
+       "shared articles": 0.0188
+      },
+      "score": 85.0,
+      "similarity": 0.2946
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.1854,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0,
+       "fastText": 0.0683,
+       "gloss": 0.0,
+       "in-cond0.5k5": 0.0219,
+       "in-direct": 0.0,
+       "in-linkwalk": 0.0262,
+       "in-role": 0.0,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0234,
+       "relation": 0.0,
+       "shared articles": 0.0213
+      },
+      "score": 88.0,
+      "similarity": 0.3465
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.0897,
+      "co-occurrence": -0.0308,
+      "compound head": 0.0,
+      "definition": 0.0,
+      "fastText": 0.0375,
+      "gloss": 0.0,
+      "in-cond0.5k5": -0.0511,
+      "in-direct": 0.0,
+      "in-linkwalk": 0.0034,
+      "in-role": 0.0,
+      "in-walk2": 0.0,
+      "in-wikilinks": 0.0,
+      "indirect concept": 0.0008,
+      "relation": 0.0,
+      "shared articles": 0.0025
+     },
+     "hint": "석궁",
+     "target": "양궁"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0457,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0186,
+       "fastText": 0.0227,
+       "gloss": 0.015,
+       "in-cond0.5k5": 0.0,
+       "in-linkwalk": 0.0097,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0177,
+       "relation": 0.0,
+       "shared articles": 0.0104
+      },
+      "score": 52.5,
+      "similarity": 0.1397
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.0885,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0047,
+       "fastText": 0.0504,
+       "gloss": 0.0121,
+       "in-cond0.5k5": 0.0,
+       "in-direct": 0.0,
+       "in-linkwalk": 0.0112,
+       "in-role": 0.0,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0183,
+       "relation": 0.0,
+       "shared articles": 0.0117
+      },
+      "score": 69.5,
+      "similarity": 0.1968
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.0428,
+      "co-occurrence": 0.0,
+      "compound head": 0.0,
+      "definition": -0.0139,
+      "fastText": 0.0277,
+      "gloss": -0.0029,
+      "in-cond0.5k5": 0.0,
+      "in-direct": 0.0,
+      "in-linkwalk": 0.0015,
+      "in-role": 0.0,
+      "in-walk2": 0.0,
+      "in-wikilinks": 0.0,
+      "indirect concept": 0.0006,
+      "relation": 0.0,
+      "shared articles": 0.0013
+     },
+     "hint": "주몽",
+     "target": "양궁"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.1127,
+       "co-occurrence": 0.0572,
+       "compound head": 0.0,
+       "definition": 0.0,
+       "fastText": 0.064,
+       "gloss": 0.0,
+       "in-cond0.5k5": 0.1441,
+       "in-linkwalk": 0.0,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0198,
+       "relation": 0.059,
+       "shared articles": 0.0436
+      },
+      "score": 95.5,
+      "similarity": 0.5004
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.0,
+       "cloze-0.5": 0.2183,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0,
+       "fastText": 0.1418,
+       "gloss": 0.0,
+       "in-cond0.5k5": 0.0432,
+       "in-direct": 0.0475,
+       "in-linkwalk": 0.0,
+       "in-role": 0.0,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0205,
+       "relation": 0.0448,
+       "shared articles": 0.0493
+      },
+      "score": 96.5,
+      "similarity": 0.5654
+     },
+     "change": {
+      "anchor": 0.0,
+      "cloze-0.5": 0.1056,
+      "co-occurrence": -0.0572,
+      "compound head": 0.0,
+      "definition": 0.0,
+      "fastText": 0.0778,
+      "gloss": 0.0,
+      "in-cond0.5k5": -0.1009,
+      "in-direct": 0.0475,
+      "in-linkwalk": 0.0,
+      "in-role": 0.0,
+      "in-walk2": 0.0,
+      "in-wikilinks": 0.0,
+      "indirect concept": 0.0007,
+      "relation": -0.0142,
+      "shared articles": 0.0057
+     },
+     "hint": "국궁",
+     "target": "양궁"
+    },
+    {
+     "baseline": {
+      "parts": {
+       "anchor": 0.0377,
+       "cloze-0.5": 0.0425,
+       "co-occurrence": 0.0543,
+       "compound head": 0.0,
+       "definition": 0.0175,
+       "fastText": 0.018,
+       "gloss": 0.0151,
+       "in-cond0.5k5": 0.1128,
+       "in-linkwalk": 0.0099,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.0145,
+       "relation": 0.0,
+       "shared articles": 0.0379
+      },
+      "score": 89.0,
+      "similarity": 0.3601
+     },
+     "candidate": {
+      "parts": {
+       "anchor": 0.016,
+       "cloze-0.5": 0.0822,
+       "co-occurrence": 0.0,
+       "compound head": 0.0,
+       "definition": 0.0044,
+       "fastText": 0.0399,
+       "gloss": 0.0122,
+       "in-cond0.5k5": 0.0338,
+       "in-direct": 0.0425,
+       "in-linkwalk": 0.0113,
+       "in-role": 0.0,
+       "in-walk2": 0.0,
+       "in-wikilinks": 0.0,
+       "indirect concept": 0.015,
+       "relation": 0.0,
+       "shared articles": 0.0429
+      },
+      "score": 85.0,
+      "similarity": 0.3003
+     },
+     "change": {
+      "anchor": -0.0217,
+      "cloze-0.5": 0.0397,
+      "co-occurrence": -0.0543,
+      "compound head": 0.0,
+      "definition": -0.0131,
+      "fastText": 0.0219,
+      "gloss": -0.0029,
+      "in-cond0.5k5": -0.079,
+      "in-direct": 0.0425,
+      "in-linkwalk": 0.0014,
+      "in-role": 0.0,
+      "in-walk2": 0.0,
+      "in-wikilinks": 0.0,
+      "indirect concept": 0.0005,
+      "relation": 0.0,
+      "shared articles": 0.005
+     },
+     "hint": "주몽",
+     "target": "활"
+    }
+   ]
+  },
+  "frozen_check": {
+   "binding": {
+    "baseline": {
+     "manifest": "675a4cc12bc7e3fbd586fd428f033a433565061107e4df1caecbd588a3eeed32",
+     "table": "b04c2c82f678fbb112f36b2a7db0b2deffc3feb4e3989cdd2f1e42ee82dae760"
+    },
+    "candidate": {
+     "manifest": "129369b7c06835bfa31cdab7d811380d9ea2d66642e84b559c57174a94fd9246",
+     "table": "455014330ed2e8ad4b3154bf93aa82f963bc75bc76e9cc6b560d563ef8e5a900"
+    },
+    "cases": "b927cf58cbb3ad8d58cd2e71977000304a5833ea29fdd3ed40f66032fe2ea221",
+    "decision": "429d6e14975811a1977b2e266ab87d1f002144800ef939bae5a29f78627ccf45",
+    "fitted": "c940bfc1fc93279ac16d872e37fcd0571a04153239d0c5d89a087415063929fd",
+    "observed": "3f3ea0d36bdb1924df197131d2a31ffdde185f8d7501ded358f444ff0c868b29",
+    "orderings": "b737118ed14d3f3b5a3a1b7e944d4d4301cc0fff7c90f63b78c238681b721c03",
+    "ws353": "1a2d9048dfde1a63e864c59f292db42ebe62b63469900d08bb87b074cc96306e"
+   },
+   "independent": {
+    "direct": {
+     "n": 0
+    },
+    "frozen": {
+     "direct": 24,
+     "indirect": 24
+    },
+    "indirect": {
+     "n": 0
+    },
+    "overall": {
+     "n": 0
+    },
+    "weak_controls": {
+     "baseline": {
+      "high": 0,
+      "rate": null
+     },
+     "candidate": {
+      "high": 0,
+      "rate": null
+     },
+     "n": 0,
+     "newly_high": []
+    }
+   },
+   "orderings": {
+    "baseline": {
+     "reversed": 0,
+     "scoreable": 67,
+     "ties": 2
+    },
+    "candidate": {
+     "reversed": 1,
+     "scoreable": 67,
+     "ties": 2
+    },
+    "pairs": 80,
+    "shared": {
+     "baseline": {
+      "reversed": [],
+      "ties": [
+       [
+        "기차",
+        "열차",
+        "철도"
+       ],
+       [
+        "의자",
+        "안락의자",
+        "등받이"
+       ]
+      ]
+     },
+     "candidate": {
+      "reversed": [
+       [
+        "도마",
+        "칼",
+        "접시"
+       ]
+      ],
+      "ties": [
+       [
+        "기차",
+        "열차",
+        "철도"
+       ],
+       [
+        "의자",
+        "안락의자",
+        "등받이"
+       ]
+      ]
+     },
+     "pairs": 67
+    }
+   },
+   "overlap": {
+    "broadcast": [],
+    "fitted": [],
+    "orderings": [],
+    "public": [],
+    "survey": [],
+    "ws353": []
+   },
+   "verdict": "fail"
+  },
+  "play": {
+   "deals": {
+    "baseline": {
+     "dealable": 972,
+     "deals": 6,
+     "distinct_words": 180,
+     "reference_answers_dealable": {
+      "고무": true,
+      "양궁": true
+     },
+     "refused": null
+    },
+    "candidate": {
+     "dealable": 685,
+     "deals": 6,
+     "distinct_words": 180,
+     "reference_answers_dealable": {
+      "고무": false,
+      "양궁": true
+     },
+     "refused": null
+    }
+   },
+   "hints": {
+    "baseline": {
+     "beginner": {
+      "byStage": {
+       "1": {
+        "fallback": 0,
+        "interval95": [
+         4,
+         4
+        ],
+        "meanHints": 4,
+        "stages": 3200,
+        "transition": 1
+       },
+       "2": {
+        "fallback": 0,
+        "interval95": [
+         3,
+         3
+        ],
+        "meanHints": 3,
+        "stages": 2537,
+        "transition": 1
+       },
+       "3": {
+        "fallback": 0.00796812749003984,
+        "interval95": [
+         2.04,
+         2.10762331838565
+        ],
+        "meanHints": 2.0717131474103585,
+        "stages": 2008,
+        "transition": 0.9920318725099602
+       }
+      },
+      "edition": "expanded-2012-v2",
+      "level": "beginner",
+      "matches": 400,
+      "overall": {
+       "fallback": 0.002065848934796643,
+       "interval95": [
+        3.1604291735853876,
+        3.1849056603773587
+       ],
+       "meanHints": 3.1724983860555196,
+       "stages": 7745,
+       "transition": 0.9979341510652033
+      },
+      "seats": 4
+     },
+     "easy": {
+      "byStage": {
+       "1": {
+        "fallback": 0,
+        "interval95": [
+         3,
+         3
+        ],
+        "meanHints": 3,
+        "stages": 3200,
+        "transition": 1
+       },
+       "2": {
+        "fallback": 0,
+        "interval95": [
+         2,
+         2
+        ],
+        "meanHints": 2,
+        "stages": 2202,
+        "transition": 1
+       },
+       "3": {
+        "fallback": 0.005287508261731659,
+        "interval95": [
+         1.0194300518134716,
+         1.0978473581213308
+        ],
+        "meanHints": 1.0528750826173165,
+        "stages": 1513,
+        "transition": 0.9947124917382684
+       }
+      },
+      "edition": "expanded-2012-v2",
+      "level": "easy",
+      "matches": 400,
+      "overall": {
+       "fallback": 0.0011569052783803326,
+       "interval95": [
+        2.2425806451612904,
+        2.2695664823974395
+       ],
+       "meanHints": 2.255531453362256,
+       "stages": 6915,
+       "transition": 0.9988430947216197
+      },
+      "seats": 4
+     },
+     "expert": {
+      "byStage": {
+       "1": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 3200,
+        "transition": 1
+       },
+       "2": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 955,
+        "transition": 1
+       },
+       "3": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 58,
+        "transition": 1
+       }
+      },
+      "edition": "expanded-2012-v2",
+      "level": "expert",
+      "matches": 400,
+      "overall": {
+       "fallback": 0,
+       "interval95": [
+        1,
+        1
+       ],
+       "meanHints": 1,
+       "stages": 4213,
+       "transition": 1
+      },
+      "seats": 4
+     },
+     "hard": {
+      "byStage": {
+       "1": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 3200,
+        "transition": 1
+       },
+       "2": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 955,
+        "transition": 1
+       },
+       "3": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 58,
+        "transition": 1
+       }
+      },
+      "edition": "expanded-2012-v2",
+      "level": "hard",
+      "matches": 400,
+      "overall": {
+       "fallback": 0,
+       "interval95": [
+        1,
+        1
+       ],
+       "meanHints": 1,
+       "stages": 4213,
+       "transition": 1
+      },
+      "seats": 4
+     },
+     "normal": {
+      "byStage": {
+       "1": {
+        "fallback": 0,
+        "interval95": [
+         2,
+         2
+        ],
+        "meanHints": 2,
+        "stages": 3200,
+        "transition": 1
+       },
+       "2": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 25,
+        "transition": 1
+       },
+       "3": {
+        "fallback": 0,
+        "interval95": [
+         null,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 1,
+        "transition": 1
+       }
+      },
+      "edition": "expanded-2012-v2",
+      "level": "normal",
+      "matches": 400,
+      "overall": {
+       "fallback": 0,
+       "interval95": [
+        1.9885696632684584,
+        1.9950248756218905
+       ],
+       "meanHints": 1.9919404835709857,
+       "stages": 3226,
+       "transition": 1
+      },
+      "seats": 4
+     }
+    },
+    "candidate": {
+     "beginner": {
+      "byStage": {
+       "1": {
+        "fallback": 0,
+        "interval95": [
+         4,
+         4
+        ],
+        "meanHints": 4,
+        "stages": 3200,
+        "transition": 1
+       },
+       "2": {
+        "fallback": 0.0019409937888198758,
+        "interval95": [
+         3.003112840466926,
+         3.0309597523219813
+        ],
+        "meanHints": 3.015527950310559,
+        "stages": 2576,
+        "transition": 0.9980590062111802
+       },
+       "3": {
+        "fallback": 0.015865384615384615,
+        "interval95": [
+         2.095698405026583,
+         2.1925820256776034
+        ],
+        "meanHints": 2.1427884615384616,
+        "stages": 2080,
+        "transition": 0.9841346153846153
+       }
+      },
+      "edition": "expanded-2012-v3",
+      "level": "beginner",
+      "matches": 400,
+      "overall": {
+       "fallback": 0.004837067209775967,
+       "interval95": [
+        3.1694262610704658,
+        3.2026941161519886
+       ],
+       "meanHints": 3.1854633401221997,
+       "stages": 7856,
+       "transition": 0.995162932790224
+      },
+      "seats": 4
+     },
+     "easy": {
+      "byStage": {
+       "1": {
+        "fallback": 0,
+        "interval95": [
+         3,
+         3
+        ],
+        "meanHints": 3,
+        "stages": 3200,
+        "transition": 1
+       },
+       "2": {
+        "fallback": 0.0031180400890868597,
+        "interval95": [
+         2.0081227436823106,
+         2.0492027334851937
+        ],
+        "meanHints": 2.0280623608017816,
+        "stages": 2245,
+        "transition": 0.9968819599109131
+       },
+       "3": {
+        "fallback": 0.01893939393939394,
+        "interval95": [
+         1.1257071024512886,
+         1.2593295382669196
+        ],
+        "meanHints": 1.1893939393939394,
+        "stages": 1584,
+        "transition": 0.9810606060606061
+       }
+      },
+      "edition": "expanded-2012-v3",
+      "level": "easy",
+      "matches": 400,
+      "overall": {
+       "fallback": 0.005263906672357377,
+       "interval95": [
+        2.261203406393969,
+        2.30349750178444
+       ],
+       "meanHints": 2.281547873097169,
+       "stages": 7029,
+       "transition": 0.9947360933276427
+      },
+      "seats": 4
+     },
+     "expert": {
+      "byStage": {
+       "1": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 3200,
+        "transition": 1
+       },
+       "2": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 609,
+        "transition": 1
+       },
+       "3": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 11,
+        "transition": 1
+       }
+      },
+      "edition": "expanded-2012-v3",
+      "level": "expert",
+      "matches": 400,
+      "overall": {
+       "fallback": 0,
+       "interval95": [
+        1,
+        1
+       ],
+       "meanHints": 1,
+       "stages": 3820,
+       "transition": 1
+      },
+      "seats": 4
+     },
+     "hard": {
+      "byStage": {
+       "1": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 3200,
+        "transition": 1
+       },
+       "2": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 609,
+        "transition": 1
+       },
+       "3": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 11,
+        "transition": 1
+       }
+      },
+      "edition": "expanded-2012-v3",
+      "level": "hard",
+      "matches": 400,
+      "overall": {
+       "fallback": 0,
+       "interval95": [
+        1,
+        1
+       ],
+       "meanHints": 1,
+       "stages": 3820,
+       "transition": 1
+      },
+      "seats": 4
+     },
+     "normal": {
+      "byStage": {
+       "1": {
+        "fallback": 0,
+        "interval95": [
+         2,
+         2
+        ],
+        "meanHints": 2,
+        "stages": 3200,
+        "transition": 1
+       },
+       "2": {
+        "fallback": 0,
+        "interval95": [
+         1,
+         1
+        ],
+        "meanHints": 1,
+        "stages": 21,
+        "transition": 1
+       }
+      },
+      "edition": "expanded-2012-v3",
+      "level": "normal",
+      "matches": 400,
+      "overall": {
+       "fallback": 0,
+       "interval95": [
+        1.9907120743034055,
+        1.9959539371304078
+       ],
+       "meanHints": 1.9934802856255822,
+       "stages": 3221,
+       "transition": 1
+      },
+      "seats": 4
+     }
+    }
+   },
+   "matches": 400,
+   "rates": {
+    "baseline": {
+     "beginner": {
+      "interval95": [
+       0.0,
+       0.0
+      ],
+      "rate": 0.0
+     },
+     "easy": {
+      "interval95": [
+       0.0,
+       0.006999999999999999
+      ],
+      "rate": 0.003
+     },
+     "expert": {
+      "interval95": [
+       0.878,
+       0.907
+      ],
+      "rate": 0.893
+     },
+     "hard": {
+      "interval95": [
+       0.878,
+       0.907
+      ],
+      "rate": 0.893
+     },
+     "normal": {
+      "interval95": [
+       0.45399999999999996,
+       0.521
+      ],
+      "rate": 0.488
+     }
+    },
+    "candidate": {
+     "beginner": {
+      "interval95": [
+       0.0,
+       0.004
+      ],
+      "rate": 0.002
+     },
+     "easy": {
+      "interval95": [
+       0.0,
+       0.003
+      ],
+      "rate": 0.002
+     },
+     "expert": {
+      "interval95": [
+       0.863,
+       0.892
+      ],
+      "rate": 0.877
+     },
+     "hard": {
+      "interval95": [
+       0.863,
+       0.892
+      ],
+      "rate": 0.877
+     },
+     "normal": {
+      "interval95": [
+       0.478,
+       0.5429999999999999
+      ],
+      "rate": 0.51
+     }
+    }
+   },
+   "seats": 4,
+   "seed": 429000,
+   "step": 3
+  },
+  "tables": {
+   "benchmarks": {
+    "baseline": {
+     "answers": 2012,
+     "broadcast fitted set": {
+      "clues": 28,
+      "early_triggers": 1,
+      "high": 13,
+      "high_reached": 6,
+      "low": 3,
+      "low_mae": 31.333333333333332,
+      "mae": 11.725,
+      "of": 55,
+      "ordinary": 15,
+      "ordinary_mae": 18.466666666666665
+     },
+     "broadcast holdout": {
+      "clues": 10,
+      "early_triggers": 0,
+      "high": 5,
+      "high_reached": 1,
+      "low": 0,
+      "low_mae": null,
+      "mae": 10.190000000000001,
+      "of": 20,
+      "ordinary": 5,
+      "ordinary_mae": 13.580000000000002
+     },
+     "first-response adult": {
+      "agreement": 0.6636904761904762,
+      "clusters": 14,
+      "interval95": [
+       0.5871544835750222,
+       0.7640845070422535
+      ],
+      "n": 168,
+      "ties": 9
+     },
+     "first-response child (park)": {
+      "agreement": 0.8554216867469879,
+      "clusters": 14,
+      "interval95": [
+       0.7824405029187248,
+       0.9323333672017882
+      ],
+      "n": 166,
+      "ties": 4
+     },
+     "first-response child (school 1992)": {
+      "agreement": 0.6504854368932039,
+      "clusters": 28,
+      "interval95": [
+       0.5380434782608695,
+       0.7558139534883721
+      ],
+      "n": 103,
+      "ties": 10
+     },
+     "orderings": {
+      "reversed": 0,
+      "scoreable": 67,
+      "ties": 2
+     },
+     "prompted ratings": {
+      "agreement": 0.7070707070707071,
+      "clusters": 4,
+      "interval95": [
+       0.6302521008403361,
+       0.7906976744186046
+      ],
+      "n": 99,
+      "ties": 4
+     },
+     "rows": 165038,
+     "translated reciprocal": {
+      "agreement": 0.7241379310344828,
+      "clusters": 23,
+      "interval95": [
+       0.5967741935483871,
+       0.84
+      ],
+      "n": 29,
+      "ties": 6
+     },
+     "ws353": {
+      "pairs": 135,
+      "spearman": 0.7360259474193338
+     }
+    },
+    "candidate": {
+     "answers": 2012,
+     "broadcast fitted set": {
+      "clues": 28,
+      "early_triggers": 0,
+      "high": 13,
+      "high_reached": 6,
+      "low": 3,
+      "low_mae": 33.333333333333336,
+      "mae": 12.028571428571428,
+      "of": 55,
+      "ordinary": 15,
+      "ordinary_mae": 17.866666666666667
+     },
+     "broadcast holdout": {
+      "clues": 10,
+      "early_triggers": 0,
+      "high": 5,
+      "high_reached": 1,
+      "low": 0,
+      "low_mae": null,
+      "mae": 13.16,
+      "of": 20,
+      "ordinary": 5,
+      "ordinary_mae": 16.919999999999998
+     },
+     "first-response adult": {
+      "agreement": 0.6636904761904762,
+      "clusters": 14,
+      "interval95": [
+       0.5732446828323462,
+       0.7661882182565636
+      ],
+      "n": 168,
+      "ties": 5
+     },
+     "first-response child (park)": {
+      "agreement": 0.858433734939759,
+      "clusters": 14,
+      "interval95": [
+       0.7875,
+       0.932
+      ],
+      "n": 166,
+      "ties": 1
+     },
+     "first-response child (school 1992)": {
+      "agreement": 0.6699029126213593,
+      "clusters": 28,
+      "interval95": [
+       0.5499896694214876,
+       0.780373831775701
+      ],
+      "n": 103,
+      "ties": 2
+     },
+     "orderings": {
+      "reversed": 1,
+      "scoreable": 67,
+      "ties": 2
+     },
+     "prompted ratings": {
+      "agreement": 0.702020202020202,
+      "clusters": 4,
+      "interval95": [
+       0.644,
+       0.775
+      ],
+      "n": 99,
+      "ties": 3
+     },
+     "rows": 165038,
+     "translated reciprocal": {
+      "agreement": 0.7413793103448276,
+      "clusters": 23,
+      "interval95": [
+       0.6206896551724138,
+       0.8541666666666666
+      ],
+      "n": 29,
+      "ties": 7
+     },
+     "ws353": {
+      "pairs": 135,
+      "spearman": 0.7389179508898651
+     }
+    },
+    "got-worse": {
+     "candidate vs baseline: first-response adult": {
+      "better": 5,
+      "shared": 168,
+      "worse": 8
+     },
+     "candidate vs baseline: first-response child (park)": {
+      "better": 3,
+      "shared": 166,
+      "worse": 3
+     },
+     "candidate vs baseline: first-response child (school 1992)": {
+      "better": 8,
+      "shared": 103,
+      "worse": 6
+     },
+     "candidate vs baseline: prompted ratings": {
+      "better": 6,
+      "shared": 99,
+      "worse": 9
+     },
+     "candidate vs baseline: translated reciprocal": {
+      "better": 4,
+      "shared": 29,
+      "worse": 3
+     }
+    },
+    "unmeasured": [
+     "baseline: low broadcast scores (below 60%) in broadcast holdout",
+     "candidate: low broadcast scores (below 60%) in broadcast holdout"
+    ]
+   },
+   "comparison": {
+    "any_high": {
+     "gained": [
+      "간판",
+      "꽃다발",
+      "꽃병",
+      "내비게이션",
+      "노을",
+      "느타리",
+      "도끼",
+      "로또",
+      "리모컨",
+      "막창",
+      "문구점",
+      "벙어리장갑",
+      "베스트셀러",
+      "세일",
+      "소용돌이",
+      "손거울",
+      "수상",
+      "스웨터",
+      "양념치킨",
+      "억새",
+      "열대야",
+      "이웃집",
+      "잔치국수",
+      "주걱",
+      "카카오톡",
+      "캠핑카",
+      "털모자",
+      "털실",
+      "해장",
+      "햇살",
+      "흥정"
+     ],
+     "kept": 1497,
+     "lost": [
+      "가오리",
+      "게",
+      "경보기",
+      "계란찜",
+      "고치",
+      "괭이",
+      "교통카드",
+      "구청",
+      "국자",
+      "굴뚝",
+      "귓불",
+      "그네",
+      "기저귀",
+      "김",
+      "까치",
+      "깔때기",
+      "깡통",
+      "깨",
+      "꽹과리",
+      "낙하산",
+      "너구리",
+      "농가",
+      "누에",
+      "눈싸움",
+      "다람쥐",
+      "다리미",
+      "달래",
+      "대합실",
+      "덤",
+      "덩어리",
+      "도마",
+      "도시락",
+      "독수리",
+      "동그라미",
+      "동지",
+      "돛",
+      "두루미",
+      "드라이버",
+      "등대",
+      "뜀틀",
+      "뜸",
+      "라떼",
+      "라이터",
+      "레고",
+      "리코더",
+      "마스코트",
+      "마카롱",
+      "매트리스",
+      "머리띠",
+      "머리핀",
+      "모기향",
+      "못",
+      "문고리",
+      "물걸레",
+      "물레",
+      "물티슈",
+      "미터기",
+      "밀크셰이크",
+      "바비큐",
+      "방향제",
+      "백조",
+      "버너",
+      "별똥별",
+      "보리차",
+      "보자기",
+      "보청기",
+      "복권",
+      "부럼",
+      "부탄가스",
+      "분리수거",
+      "불가사리",
+      "블루베리",
+      "비자",
+      "빨래집게",
+      "산딸기",
+      "산책로",
+      "살구",
+      "서리",
+      "석류",
+      "석쇠",
+      "선착장",
+      "세면대",
+      "세배",
+      "세뱃돈",
+      "세차장",
+      "세탁소",
+      "소고",
+      "소꿉놀이",
+      "소라",
+      "소화기",
+      "소화제",
+      "솜사탕",
+      "송사리",
+      "쇠똥구리",
+      "수구",
+      "수납장",
+      "수달",
+      "수선화",
+      "수수",
+      "수영장",
+      "수정과",
+      "스위치",
+      "스카프",
+      "시래기",
+      "시약",
+      "시험관",
+      "쓰레기봉투",
+      "아궁이",
+      "아보카도",
+      "알람",
+      "알맹이",
+      "암벽등반",
+      "애국가",
+      "액자",
+      "앵두",
+      "앵커",
+      "약과",
+      "얼룩말",
+      "에어백",
+      "여행사",
+      "역무원",
+      "연",
+      "연날리기",
+      "연못",
+      "열기구",
+      "영수증",
+      "영화제",
+      "오리발",
+      "오므라이스",
+      "오선지",
+      "옷걸이",
+      "옹기",
+      "우럭",
+      "우박",
+      "위장",
+      "윈드서핑",
+      "유도",
+      "은",
+      "이발소",
+      "이사",
+      "이어달리기",
+      "장독",
+      "장터",
+      "전동차",
+      "점토",
+      "정비소",
+      "제기차기",
+      "제비",
+      "조약돌",
+      "종이접기",
+      "종지",
+      "주사위",
+      "중장비",
+      "지렁이",
+      "지우개",
+      "진눈깨비",
+      "집게",
+      "집배원",
+      "쪽파",
+      "체중계",
+      "치실",
+      "치타",
+      "칠면조",
+      "카멜레온",
+      "카스텔라",
+      "카펫",
+      "캔버스",
+      "커튼",
+      "케이블카",
+      "코뿔소",
+      "코스모스",
+      "코알라",
+      "코코넛",
+      "콘센트",
+      "콩자반",
+      "텀블러",
+      "토스터",
+      "튜브",
+      "튤립",
+      "파래",
+      "파이",
+      "판다",
+      "팝콘",
+      "패러글라이딩",
+      "팩스",
+      "팽이",
+      "포인트",
+      "풍뎅이",
+      "피겨",
+      "핀셋",
+      "하객",
+      "학",
+      "해파리",
+      "핸들",
+      "호두과자",
+      "홍고추",
+      "황사",
+      "회",
+      "횡단보도",
+      "휴게소"
+     ]
+    },
+    "baseline": {
+     "answers": 2012,
+     "answers_without_95": 315,
+     "dealable": 972,
+     "inexact": [],
+     "non_exact_95_cells": 16318,
+     "per_answer_min_q25_median_q75_q90_max": [
+      0.0,
+      1.0,
+      4.0,
+      10.0,
+      20.0,
+      126.0
+     ],
+     "unordered_nearest": []
+    },
+    "candidate": {
+     "answers": 2012,
+     "answers_without_95": 484,
+     "dealable": 685,
+     "inexact": [],
+     "non_exact_95_cells": 10667,
+     "per_answer_min_q25_median_q75_q90_max": [
+      0.0,
+      1.0,
+      2.0,
+      6.0,
+      13.0,
+      114.0
+     ],
+     "unordered_nearest": []
+    },
+    "cells": {
+     "all": 332056456,
+     "changed": 330356439,
+     "high_gained": 1462,
+     "high_lost": 7113
+    },
+    "dealable": {
+     "gained": [
+      "골목",
+      "높이뛰기",
+      "동굴",
+      "로션",
+      "만화책",
+      "선생님",
+      "손톱",
+      "스케이트",
+      "안개",
+      "오리",
+      "우표",
+      "원피스",
+      "입장권",
+      "졸업식",
+      "진주",
+      "한가위",
+      "한파",
+      "현관"
+     ],
+     "kept": 667,
+     "lost": [
+      "가사",
+      "가수",
+      "가스레인지",
+      "가지",
+      "간",
+      "갈치",
+      "감",
+      "강낭콩",
+      "강물",
+      "개구리",
+      "개나리",
+      "객실",
+      "거미",
+      "거울",
+      "거짓말",
+      "건반",
+      "검도",
+      "검색",
+      "게",
+      "게시판",
+      "계곡",
+      "계산기",
+      "고구마",
+      "고모",
+      "고무",
+      "곱창",
+      "과수원",
+      "과학자",
+      "관광버스",
+      "광어",
+      "구급차",
+      "구두",
+      "국화",
+      "귀걸이",
+      "금연",
+      "급식",
+      "기린",
+      "기숙사",
+      "기타",
+      "깻잎",
+      "꼬치",
+      "꽃가루",
+      "꽃게",
+      "꽃무늬",
+      "꽹과리",
+      "나무껍질",
+      "나방",
+      "나사",
+      "냄비",
+      "냉이",
+      "네트",
+      "녹두",
+      "녹음",
+      "놀이기구",
+      "높이",
+      "누룽지",
+      "느티나무",
+      "늑대",
+      "다람쥐",
+      "단소",
+      "닭갈비",
+      "담장",
+      "대나무",
+      "대사관",
+      "대추",
+      "덮밥",
+      "도시락",
+      "돈가스",
+      "동물원",
+      "동지",
+      "된장국",
+      "두꺼비",
+      "두부",
+      "둥지",
+      "드럼",
+      "딸기",
+      "뚝배기",
+      "뜸",
+      "라켓",
+      "럭비",
+      "립스틱",
+      "마술",
+      "마요네즈",
+      "마우스",
+      "마취",
+      "막내",
+      "말",
+      "망고",
+      "망치",
+      "매실",
+      "매표소",
+      "메뚜기",
+      "멜론",
+      "멧돼지",
+      "면도",
+      "면접",
+      "모내기",
+      "모니터",
+      "문어",
+      "물방울",
+      "미끼",
+      "미식축구",
+      "민요",
+      "바나나",
+      "바퀴벌레",
+      "반지",
+      "밤나무",
+      "방석",
+      "방학",
+      "배트",
+      "번개",
+      "번데기",
+      "벌집",
+      "벚나무",
+      "베개",
+      "베이컨",
+      "벽화",
+      "변기",
+      "보라",
+      "보증금",
+      "복숭아",
+      "볼링",
+      "부두",
+      "부추",
+      "불고기",
+      "붕어",
+      "브레이크",
+      "블루베리",
+      "비둘기",
+      "빙하",
+      "뺨",
+      "사과나무",
+      "사료",
+      "사마귀",
+      "사자",
+      "사전",
+      "사진기",
+      "살구",
+      "삽",
+      "상사",
+      "상인",
+      "상장",
+      "새싹",
+      "샌드위치",
+      "생크림",
+      "석류",
+      "선글라스",
+      "설사",
+      "세수",
+      "셀러리",
+      "소고",
+      "소방차",
+      "소시지",
+      "소프트볼",
+      "손목시계",
+      "손바닥",
+      "송이버섯",
+      "쇼핑",
+      "수박",
+      "수수",
+      "수영장",
+      "수육",
+      "수제비",
+      "수채화",
+      "수프",
+      "숙주",
+      "순두부찌개",
+      "스키",
+      "스키장",
+      "스테이크",
+      "시럽",
+      "식탁",
+      "식혜",
+      "신분증",
+      "실로폰",
+      "싹",
+      "아메리카노",
+      "아몬드",
+      "아빠",
+      "아스팔트",
+      "악보",
+      "악어",
+      "안과",
+      "애벌레",
+      "야식",
+      "약사",
+      "양파",
+      "엄지",
+      "여객선",
+      "여우",
+      "연구실",
+      "연어",
+      "엽서",
+      "오렌지",
+      "오르간",
+      "오므라이스",
+      "오이",
+      "온도계",
+      "온돌",
+      "와이파이",
+      "요구르트",
+      "요금소",
+      "우물",
+      "운동복",
+      "운전대",
+      "원룸",
+      "유니폼",
+      "유자차",
+      "유화",
+      "육개장",
+      "은행나무",
+      "이마",
+      "이메일",
+      "이모",
+      "이빨",
+      "이사",
+      "이삭",
+      "일기",
+      "일식",
+      "입국",
+      "잉어",
+      "자두",
+      "자몽",
+      "자석",
+      "작업복",
+      "잠자리",
+      "잡채",
+      "잣",
+      "장구",
+      "장마",
+      "장미",
+      "장아찌",
+      "장조림",
+      "재킷",
+      "잼",
+      "저울",
+      "전나무",
+      "전복",
+      "접시",
+      "정류장",
+      "젖소",
+      "조끼",
+      "졸업장",
+      "주름",
+      "주사",
+      "죽",
+      "직원",
+      "진드기",
+      "징",
+      "쫄면",
+      "참깨",
+      "참치",
+      "책상",
+      "천문대",
+      "천장",
+      "철봉",
+      "체육관",
+      "체크인",
+      "초밥",
+      "취나물",
+      "치약",
+      "침팬지",
+      "칫솔",
+      "카레",
+      "카레라이스",
+      "캐릭터",
+      "케첩",
+      "코코넛",
+      "콩나물",
+      "쿠키",
+      "타이어",
+      "탈",
+      "태풍",
+      "탬버린",
+      "터널",
+      "터미널",
+      "토끼",
+      "토마토",
+      "트럼펫",
+      "티셔츠",
+      "파스타",
+      "파이",
+      "파인애플",
+      "파출소",
+      "팩스",
+      "평균대",
+      "폭포",
+      "표범",
+      "푸딩",
+      "풋고추",
+      "프라이팬",
+      "플루트",
+      "하키",
+      "핫도그",
+      "항아리",
+      "해수욕장",
+      "해파리",
+      "햄",
+      "행진",
+      "혀",
+      "현미경",
+      "화가",
+      "화분",
+      "환갑",
+      "환승"
+     ]
+    }
+   },
+   "inputs": {
+    "broadcast-holdout": "333b988f858149eeea25d471554b785deba663fdc584fa5a763fda2e49dff7ee",
+    "broadcast-scores": "9e08af1a93a0c4d4f91afea8332b87e27019aceac19e9fce294a9fc3e86f6a9c",
+    "observed": "3f3ea0d36bdb1924df197131d2a31ffdde185f8d7501ded358f444ff0c868b29",
+    "ws353": "1a2d9048dfde1a63e864c59f292db42ebe62b63469900d08bb87b074cc96306e"
+   },
+   "pairs": [
+    {
+     "baseline": 93.5,
+     "candidate": 94.0,
+     "hint": "활",
+     "reverse": {
+      "baseline": 94.0,
+      "candidate": 95.0
+     },
+     "role": "direct",
+     "target": "양궁"
+    },
+    {
+     "baseline": 87.0,
+     "candidate": 86.5,
+     "hint": "화살",
+     "reverse": {
+      "baseline": 89.0,
+      "candidate": 90.5
+     },
+     "role": "direct",
+     "target": "양궁"
+    },
+    {
+     "baseline": 95.0,
+     "candidate": 95.0,
+     "hint": "농구",
+     "reverse": {
+      "baseline": 94.5,
+      "candidate": 93.0
+     },
+     "role": "rival",
+     "target": "양궁"
+    },
+    {
+     "baseline": 95.0,
+     "candidate": 95.0,
+     "hint": "탁구",
+     "reverse": {
+      "baseline": 95.0,
+      "candidate": 94.0
+     },
+     "role": "rival",
+     "target": "양궁"
+    },
+    {
+     "baseline": 85.0,
+     "candidate": 88.0,
+     "hint": "석궁",
+     "reverse": {
+      "baseline": null,
+      "candidate": null
+     },
+     "role": "report",
+     "target": "양궁"
+    },
+    {
+     "baseline": 52.5,
+     "candidate": 69.5,
+     "hint": "주몽",
+     "reverse": {
+      "baseline": null,
+      "candidate": null
+     },
+     "role": "report",
+     "target": "양궁"
+    },
+    {
+     "baseline": 95.5,
+     "candidate": 96.5,
+     "hint": "국궁",
+     "reverse": {
+      "baseline": null,
+      "candidate": null
+     },
+     "role": "report",
+     "target": "양궁"
+    },
+    {
+     "baseline": 89.0,
+     "candidate": 85.0,
+     "hint": "주몽",
+     "reverse": {
+      "baseline": null,
+      "candidate": null
+     },
+     "role": "report",
+     "target": "활"
+    },
+    {
+     "baseline": 92.5,
+     "candidate": 92.5,
+     "hint": "천연고무",
+     "reverse": {
+      "baseline": null,
+      "candidate": null
+     },
+     "role": "direct",
+     "target": "고무"
+    },
+    {
+     "baseline": 95.5,
+     "candidate": 93.0,
+     "hint": "플라스틱",
+     "reverse": {
+      "baseline": 95.5,
+      "candidate": 94.5
+     },
+     "role": "rival",
+     "target": "고무"
+    },
+    {
+     "baseline": 95.0,
+     "candidate": 91.0,
+     "hint": "라텍스",
+     "reverse": {
+      "baseline": null,
+      "candidate": null
+     },
+     "role": "report",
+     "target": "고무"
+    },
+    {
+     "baseline": 95.0,
+     "candidate": 90.5,
+     "hint": "탄력",
+     "reverse": {
+      "baseline": null,
+      "candidate": null
+     },
+     "role": "report",
+     "target": "고무"
+    },
+    {
+     "baseline": 96.5,
+     "candidate": 95.0,
+     "hint": "생고무",
+     "reverse": {
+      "baseline": null,
+      "candidate": null
+     },
+     "role": "report",
+     "target": "고무"
+    },
+    {
+     "baseline": 97.5,
+     "candidate": 97.0,
+     "hint": "고무나무",
+     "reverse": {
+      "baseline": null,
+      "candidate": null
+     },
+     "role": "report",
+     "target": "고무"
+    },
+    {
+     "baseline": 94.5,
+     "candidate": 87.5,
+     "hint": "탄성",
+     "reverse": {
+      "baseline": null,
+      "candidate": null
+     },
+     "role": "report",
+     "target": "고무"
+    },
+    {
+     "baseline": 93.0,
+     "candidate": 87.5,
+     "hint": "타이어",
+     "reverse": {
+      "baseline": 92.0,
+      "candidate": 86.0
+     },
+     "role": "report",
+     "target": "고무"
+    }
+   ],
+   "references": {
+    "고무": {
+     "baseline": {
+      "hints": [
+       [
+        "고무나무",
+        97.5
+       ],
+       [
+        "생고무",
+        96.5
+       ],
+       [
+        "플라스틱",
+        95.5
+       ],
+       [
+        "라텍스",
+        95.0
+       ],
+       [
+        "탄력",
+        95.0
+       ]
+      ],
+      "qualifying": 5
+     },
+     "candidate": {
+      "hints": [
+       [
+        "고무나무",
+        97.0
+       ],
+       [
+        "생고무",
+        95.0
+       ]
+      ],
+      "qualifying": 2
+     }
+    },
+    "양궁": {
+     "baseline": {
+      "hints": [
+       [
+        "국궁",
+        95.5
+       ],
+       [
+        "경기",
+        95.0
+       ],
+       [
+        "농구",
+        95.0
+       ],
+       [
+        "탁구",
+        95.0
+       ],
+       [
+        "펜싱",
+        95.0
+       ]
+      ],
+      "qualifying": 5
+     },
+     "candidate": {
+      "hints": [
+       [
+        "국궁",
+        96.5
+       ],
+       [
+        "경기",
+        95.0
+       ],
+       [
+        "농구",
+        95.0
+       ],
+       [
+        "배구",
+        95.0
+       ],
+       [
+        "탁구",
+        95.0
+       ],
+       [
+        "펜싱",
+        95.0
+       ]
+      ],
+      "qualifying": 6
+     }
+    }
+   },
+   "rows": 165038,
+   "width": 2012
+  }
+ },
+ "promote": false,
+ "unmeasured": [
+  "independent-test"
+ ],
+ "verdict": "fail"
+}
