@@ -5711,10 +5711,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-hw16-afeeccab",
-      "head": "2ca6ccc659efe1b058e2157e60e2a6bdbd235019",
+      "head": "92cedaecdc0f4fa1643038b2979a1b43b8ea4f0b",
       "land": "main",
-      "status": "landed",
-      "at": "2026-12-16T04:15:40.140Z",
+      "status": "working",
+      "at": "2026-12-16T04:26:43.991Z",
       "agentChecks": [],
       "verificationCommands": [],
       "landed": "2ca6ccc659efe1b058e2157e60e2a6bdbd235019"
