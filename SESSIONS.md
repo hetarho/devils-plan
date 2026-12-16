@@ -241,6 +241,7 @@
 - 261216 decided T440: 추가 힌트 중 대명사·수사·구의 한국어기초사전 뜻을 근거로 읽을까 → 읽지 않는다. 기존 단어와 같은 읽기 규칙(명사 항목만)을 그대로 써서 너·누구·버스기사 등은 뜻 근거가 비어 있다 (alt: 추가 단어만 대명사·수사 항목까지 읽기) ← 같은 출처·같은 규칙이라는 GAMES-30 약속을 지키고, 규칙을 바꾸면 GAMES-31 비교가 필요하다
 - 261216 decided GAMES-30 T441: 배포 폴더 한도(STAGED_BYTES_LIMIT)를 얼마로 둘까 → 1,200,000,000바이트. 새 판 하나와 원래 표로 1,076,661,625바이트라 추가 힌트 68,234개를 하나도 자르지 않는다. 이전보다 약 324MB 늘어난다 (alt: 1GB로 두고 드문 단어부터 약 1만 8천 개를 뺀다 | 한도 없음) ← 저장소의 파일 100MiB, push 2GiB 한도까지 여유가 있고 요청이 최대한 많이 넣기다. VPS 여유 디스크는 기록이 없어 배포 전에 확인해야 한다
 - 261216 suggest ARCH-3 T205: The batch gate (pnpm test) failed twice on 261216 (09:19 and 17:54) only on the wall-clock guard at packages/engine/src/games/loop-fence/fence-puzzle.test.ts:232 (10x10 deal p95 under 1000 ms): 1072 ms, then 1146 ms with the load average near 8 while another session was building; 890-975 ms in the five passing runs of the day, 165 ms alone (T205). A failed gate cannot be rechecked without a change, so each failure costs an abandon and a second full run. Candidate task: take the timing out of the parallel suite (measure it alone or assert on node counts) and keep the puzzle assertions.
+- 261216 decided T443: 새 판의 약한 추가 힌트(좌동→우동, 가정의학과→치과 등)를 점수 규칙 위반으로 볼까? → 위반으로 보지 않고 switch 판정: 같은 출처·가중치·곡선의 느슨한 연상이고 컴퓨터는 말하지 않으며 쌍별 보정은 GAMES-30이 금지 (alt: stop — 추가어가 95에서 추측을 열지 못하게 하거나 사전 표제어 기준을 좁힌 뒤 재구축, /gusta sketch 몫)
 
 ## unlanded
 | id | tag | branch | commit | at |
