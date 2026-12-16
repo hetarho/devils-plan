@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "tag": "hint16",
+  "branch": "gusta-session-start-hint16-74e6738b",
+  "host": "hq-dev1-pve2-vm2",
+  "report": "spec/reports/261216-hint16.md",
+  "priorityTask": null,
+  "recovery": null,
+  "stalled": {},
+  "specRepairs": {},
+  "specRejected": {},
+  "gateRepair": null,
+  "scope": [
+    "T436",
+    "T437",
+    "T438",
+    "T439",
+    "T440",
+    "T441",
+    "T442",
+    "T443",
+    "T444"
+  ],
+  "request": {
+    "digest": "e7d500456345b9a9",
+    "planned": true
+  },
+  "requiredVerificationTiers": true
+}
