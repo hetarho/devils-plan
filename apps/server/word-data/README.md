@@ -436,6 +436,8 @@ Hints above 95.0 per answer, words that contain the answer included: least 0, me
 
 New games use **`expanded-2012-v2-tenths`** with word-compass engine version 8. The practice, submitted hints, the automatic clue, computer seats and the shown percentage all read its 0.1 scores. A hint at 95.0 or more starts the guessing. Games on the original 500-answer table keep their half-point scores and their whole bank.
 
+**Play on this edition.** [The play record](editions/expanded-2012-v2-tenths-play.md) (T435) has the hint counts of every dealable answer, the pace and level of computer players, a guessability stand-in and what a stricter deal rule would cost.
+
 **Deal rule (GAMES-22).** A new game deals only answers that at least ten hints score above 95.0 for. The answer itself, a word that contains it and a hint at exactly 95.0 do not count. **435 of the 2,012 answers** qualify; under v2 it was 972, with five words at 95% or more. `word-compass.test.ts` checks the engine's list answer by answer against every cell of the table. 고무, 양궁 and 모내기 are not dealt. Six deals in a row need 180 different words, so a room always has enough; a start with fewer than 30 unused words left is refused.
 
 **v2 is removed.** A stored game of it is never rescored: its room closes as a failed room at the first timed step that needs a score (ARCH-8). The research tools above (`association_check.py`, `association_report.py`, `fine_scale.py`) still compare against v2. To run them, bring it back and do not commit it:
