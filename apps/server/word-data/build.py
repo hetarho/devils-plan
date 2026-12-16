@@ -3,6 +3,7 @@
 import argparse
 import csv
 import gzip
+import importlib.metadata
 import json
 import os
 import sys
@@ -11,12 +12,14 @@ from pathlib import Path
 
 import numpy as np
 
+import association_build
 import library  # noqa: F401  (finds word_similarity)
 from bot_clues import BotClues
 from calibration import (BASELINE_CURVE, BENCHMARK, R33_FIGURES, half_point_scores, read_benchmark, read_examples,
                          read_orderings, transitions)
 from word_similarity import PROFILE, Channels, ClozeSource, Scorer, load_profile, read_sources, read_vocabulary
 from word_similarity import profile as profiles, sources as source_files
+from word_similarity.associations import ASSOCIATION_CHANNELS, Lexicon
 from word_similarity.closest_sense import SIGNALS
 from word_similarity.fitting import collect_samples, fit_with_holdout, global_scale
 
@@ -279,27 +282,54 @@ def build_columns(scorer, answers, bot_hints, nearest_count, progress=None, keep
     return lookup, matrix
 
 
-def build_directional_lookup(sources, args):
-    """Directional scores: the shipped profile, the five channels and the presenters' hints, one path per secret."""
-    bot_clues = presenters(sources)
-    words, profile, spec = sources.words, load_profile(PROFILE), source_files.manifest()
+def check_directional_inputs(profile, args):
+    """Refuse prepared files, graphs or a masked-word cache other than the pinned ones, before anything slow is read.
+    Returns the reference vocabulary that they follow."""
+    spec = source_files.manifest()
     if (DATA_DIR / "source-versions.json").read_bytes() != source_files.MANIFEST.read_bytes():
         raise SystemExit("source-versions.json ships with the tables and must equal the library's: copy it before a build")
     source_files.verify_inputs(args.directional, spec)
-    if words != source_files.vocabulary(DATA_DIR / "association.json.gz", spec):
-        raise SystemExit("the directional graphs and evidence follow the reference vocabulary, which this build does not match")
+    words = source_files.vocabulary(DATA_DIR / "association.json.gz", spec)
     verify_cloze_cache(profile, args.directional, args.cloze_cache, words)
-    sources.channels = Channels(args.directional, len(words), ClozeSource(args.cloze_cache, args.cloze_model, words))
+    return words
+
+
+def attach_channels(sources, profile, args, words):
+    """Give the sources the directional channels, and the dictionary lexicon when the profile weighs an association."""
+    if sources.words != words:
+        raise SystemExit("the directional graphs and evidence follow the reference vocabulary, which this build does not match")
+    lexicon = None
+    if set(profile["channel_weights"]) & set(ASSOCIATION_CHANNELS):
+        lexicon = Lexicon(sources.words, sources.definitions, sources.signals.relations)
+    sources.channels = Channels(args.directional, len(words), ClozeSource(args.cloze_cache, args.cloze_model, words),
+                                lexicon=lexicon)
+
+
+def column_builder(sources, profile):
+    """`score(answers, progress=None, keep=None)`: `build_columns` with the presenters' logic, for any part of the
+    bank. A column does not depend on which other answers are scored with it."""
+    bot_clues = presenters(sources)
     reviewed = read_reviewed_clues(sources.signals.indices)
-    _, nearest = rank_lookup(len(words) - 1)
+    scorer = Scorer(profile, sources)
+    _, nearest = rank_lookup(len(sources.words) - 1)
+
+    def bot_hints(column):
+        return bot_clues.for_answer(column.target, column.scores, column.evidence, reviewed.get(column.target, []))
+
+    return lambda answers, progress=None, keep=None: build_columns(
+        scorer, answers, bot_hints, len(nearest), progress=progress, keep=keep)
+
+
+def build_directional_lookup(sources, args):
+    """Directional scores: the shipped profile, the five channels and the presenters' hints, one path per secret."""
+    words, profile = sources.words, load_profile(PROFILE)
+    attach_channels(sources, profile, args, check_directional_inputs(profile, args))
     kept = None
     if args.similarity_out:
         kept = np.lib.format.open_memmap(args.similarity_out, mode="w+", dtype=np.float32,
                                          shape=(len(words), len(ANSWERS)))
-    answers, scores = build_columns(
-        Scorer(profile, sources), ANSWERS,
-        lambda column: bot_clues.for_answer(column.target, column.scores, column.evidence, reviewed.get(column.target, [])),
-        len(nearest), progress=lambda done, total: print(f"Scored {done} of {total} answers", flush=True),
+    answers, scores = column_builder(sources, profile)(
+        ANSWERS, progress=lambda done, total: print(f"Scored {done} of {total} answers", flush=True),
         keep=None if kept is None else lambda number, similarity: kept.__setitem__((slice(None), number), similarity))
     if kept is not None:
         kept.flush()
@@ -307,6 +337,52 @@ def build_directional_lookup(sources, args):
     print(f"Hints at 95% or more per answer: least {close.min()}, median {int(np.median(close))}, "
           f"most {close.max()}, answers with none {int(np.sum(close == 0))}")
     return words, answers, scores
+
+
+def candidate_files(args):
+    """Every file that can move a byte of a candidate. The prepared files, the graphs and the masked-word table are
+    checked against digests that `source-versions.json`, the profile and the cache manifest hold."""
+    here, package = Path(__file__).parent, Path(source_files.__file__).parent
+    files = {
+        "vectors": args.vectors, "dictionary": args.dictionary, "gloss-model": args.gloss_model,
+        "gloss-tokenizer": args.gloss_tokenizer, "profile": args.candidate_profile,
+        "cloze-cache-manifest": Path(args.cloze_cache) / "cloze-cache.manifest.json",
+        "reference": DATA_DIR / "association.json.gz", "answers.txt": DATA_DIR / "answers.txt",
+        "source-versions.json": DATA_DIR / "source-versions.json", "reviewed-clues.tsv": DATA_DIR / "reviewed-clues.tsv",
+    }
+    files.update({f"nouns/{number}": path for number, path in enumerate(args.nouns)})
+    files.update({f"corpus/{number}": path for number, path in enumerate(args.corpus)})
+    code = [here / "build.py", here / "bot_clues.py", here / "association_build.py", *sorted(package.glob("*.py"))]
+    files.update({f"code/{path.parent.name}/{path.name}": path for path in code})
+    return files
+
+
+def build_candidate_edition(args):
+    """A candidate from a frozen offline profile in its own work folder. Every answer takes the one directional path,
+    and no released table is read for a column or written."""
+    association_build.check_work_folder(args.work, DATA_DIR)
+    profile = load_profile(args.candidate_profile)
+    if profile["inputs"] != load_profile(PROFILE)["inputs"]:
+        raise SystemExit("입력 지문 불일치: the candidate profile pins other inputs than the shipped profile")
+    words = check_directional_inputs(profile, args)
+    unknown = sorted(set(args.slice or ()) - set(ANSWERS))
+    if unknown:
+        raise SystemExit(f"not answers of the bank: {', '.join(unknown)}")
+    answers = [answer for answer in ANSWERS if answer in args.slice] if args.slice else ANSWERS
+
+    def load_scorer():
+        vectors, compounds = read_vocabulary(args.vectors, args.nouns)
+        sources = read_sources(vectors, compounds, set(answers), args.dictionary, args.corpus,
+                               args.gloss_model, args.gloss_tokenizer)
+        attach_channels(sources, profile, args, words)
+        return column_builder(sources, profile)
+
+    facts = {name: importlib.metadata.version(name)
+             for name in ("numpy", "scipy", "onnxruntime", "tokenizers", "pyarrow")}
+    facts["nearest"] = len(rank_lookup(len(words) - 1)[1])
+    return association_build.build_candidate(
+        args.work, DATA_DIR, candidate_files(args), facts, words, answers, load_scorer, write_lookup,
+        complete=not args.slice, batch_answers=args.batch_answers, max_batches=args.max_batches)
 
 
 def merge_study_columns(words, answers, scores, study_scores_path, study_association_path):
@@ -457,13 +533,31 @@ def main(argv=None):
     parser.add_argument("--study-scores", help="pinned study scores.bin for the original 500 answers")
     parser.add_argument("--study-association", help="pinned study association table for answer-name mapping")
     parser.add_argument("--similarity-out", help="optional .npy for the hints × answers similarity before encoding")
-    parser.add_argument("--out", default=str(DATA_DIR), help="folder for scores.bin and association.json.gz")
+    parser.add_argument("--out", help="folder for scores.bin and association.json.gz (default: this folder)")
+    parser.add_argument("--candidate-profile", help="frozen offline profile for a candidate edition; needs --work")
+    parser.add_argument("--work", metavar="DIR", help="isolated folder for the candidate's checkpoints and output")
+    parser.add_argument("--slice", nargs="+", metavar="ANSWER", help="candidate only: score just these answers")
+    parser.add_argument("--batch-answers", type=int, default=association_build.BATCH_ANSWERS,
+                        help="candidate only: answers per checkpoint")
+    parser.add_argument("--max-batches", type=int, help="candidate only: stop after this many new checkpoints")
     args = parser.parse_args(argv)
     full = (args.dictionary, args.corpus, args.gloss_model, args.gloss_tokenizer)
     if any(full) and not all(full):
         parser.error("--dictionary, --corpus, --gloss-model and --gloss-tokenizer go together")
     if bool(args.study_scores) != bool(args.study_association):
         parser.error("--study-scores and --study-association go together")
+    if bool(args.candidate_profile) != bool(args.work):
+        parser.error("--candidate-profile and --work go together")
+    if args.work:
+        if not (args.dictionary and args.directional and args.cloze_cache):
+            parser.error("a candidate needs the full sources, --directional and --cloze-cache")
+        if args.out or args.study_scores or args.similarity_out or args.cloze_model or args.benchmark:
+            parser.error("a candidate takes no --out, study table, similarity file, cloze model or benchmark")
+        build_candidate_edition(args)
+        return
+    if args.slice or args.max_batches is not None or args.batch_answers != association_build.BATCH_ANSWERS:
+        parser.error("--slice, --batch-answers and --max-batches belong to a candidate build")
+    args.out = args.out or str(DATA_DIR)
     vectors, compounds = read_vocabulary(args.vectors, args.nouns)
     if not args.dictionary:
         write_lookup(*build_lookup(vectors), args.out)

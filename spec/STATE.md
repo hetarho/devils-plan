@@ -60,7 +60,7 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T424 | Take browser E2E out of CI until production | ARCH | - | todo | - |
-| T428 | Build a separate reproducible Hidden Word score edition | ARCH GAMES | T427 | todo | - |
+| T428 | Build a separate reproducible Hidden Word score edition | ARCH GAMES | T427 | doing@261216.hw16 | - |
 | T429 | Verify the complete candidate against people and seeded play | ARCH GAMES | T428 | todo | - |
 | T430 | Use the verified Hidden Word edition only after a passing result | ARCH GAMES | T429 | todo | - |
 

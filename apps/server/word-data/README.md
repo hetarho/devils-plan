@@ -307,3 +307,67 @@ Measured 261210 against the raw v1 table of the T289 release build (same vocabul
 
 `expanded-2012-v1` is removed from the tree with T346; a stored game of it closes as a failed room (ARCH-8). The engine version is 6, and the golden fixture keeps its four original-table records byte-equal and re-records the four current-edition ones on v2.
 
+
+## Candidate edition from a frozen offline profile (T428)
+
+`build.py --candidate-profile FILE --work DIR` builds `expanded-2012-v3` in a work folder of its own. It never touches the edition that games use: a work folder inside this folder, or inside any folder that holds a released table (`scores.bin` or `scores.manifest.json`), is refused. All 2,012 answers, the original 500 included, take the one directional path, so the study table, `--out`, `--similarity-out` and `--cloze-model` are refused too. The profile must pin the same graphs and masked-word table as the shipped `profile.json`. A profile that weighs `in-direct` or `in-role` is given the dictionary lexicon; the default path is unchanged.
+
+```sh
+python3 apps/server/word-data/build.py cc.ko.300.vec.gz \
+  NNG.csv Foreign.csv NNP.csv Group.csv Place.csv Wikipedia.csv Person.csv \
+  --dictionary krdict.zip --corpus wiki/train-0.parquet wiki/train-1.parquet wiki/train-2.parquet \
+  --gloss-model e5.onnx --gloss-tokenizer tokenizer.json \
+  --directional <prepared dir> --cloze-cache <assembled cache> \
+  --candidate-profile word-similarity/association-profile.json --work <work folder>
+python3 apps/server/word-data/test_association_build.py   # invented words, no download, a few seconds
+```
+
+`--slice 양궁 고무` scores only those answers, with the whole bank still behind the presenter hints, so each column equals the full build's. A slice writes `slice/` and can never become an edition.
+
+### Resume
+
+Run the same command again. Finished batches (`--batch-answers`, 50 by default) are checked and kept, and the rest are scored; each run reads the sources again before it scores. `--max-batches N` stops after N new batches. Once every batch is there, a run only assembles and compares, without reading the sources.
+
+The key of a build covers every input file below, the code of `build.py`, `bot_clues.py`, `association_build.py` and the library, the package versions, the vocabulary order, the answer order and the batch size. Any change gives another key and another folder, so nothing is reused. A batch from another key or a damaged one stops the run, and so does a missing batch at assembly or a cloze cache whose manifest does not name all 13 partitions.
+
+### Output
+
+```text
+<work>/<key>/identity.json                      every input digest and setting behind the key
+<work>/<key>/batches/batch-NNNN.npz             checkpoints
+<work>/<key>/scores/                            scores.bin and association.json.gz (words; nearest and botHints per answer)
+<work>/<key>/editions/expanded-2012-v3/         shards and scores.manifest.json, written by score_shards.py
+<work>/<key>/output.manifest.json               written last: key, size, SHA-256 of scores, table and edition manifest, shards
+```
+
+A folder without `output.manifest.json` is not finished. `score_shards.py verify <work>/<key>/editions/expanded-2012-v3` checks the edition on its own. Raw evidence, the work folder and model files stay out of Git.
+
+### Inputs by version and digest
+
+The sources are those of the library's README ([real data](../../../word-similarity/README.md)). SHA-256 as recorded on 2026-12-16:
+
+| input | version | SHA-256 |
+|---|---|---|
+| `cc.ko.300.vec.gz` | fastText Korean CC and Wikipedia vectors | `9d71f0ae144e0f89dd233bfa7eca421be26bd1e5dd18e2cc56888a04be982d97` |
+| noun files, in the order above | MeCab-Ko-Dic `seed` at `df15a487` | `f3b6be8d…`, `6634260d…`, `48bbb165…`, `3ad1e76d…`, `3f205556…`, `c46f81b6…`, `df12ef91…` |
+| `krdict.zip` | Korean Basic Dictionary JSON, 2026-11-19 | `347fe2d225ff2adb48e4ca04fc7ad2004ff4b051b16925b3f43f4d8ce9584adc` |
+| three Wikipedia files | `20231101.ko` | `28ff69a4…81bb03`, `60795ca3…8dd14`, `5e16f59e…e2be64` |
+| `e5.onnx`, `tokenizer.json` | multilingual E5 small, quantized, `614241f6` | `dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88`, `0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39` |
+| prepared dir | commit `60f0f56f`, `research/hidden-word/data` | pinned file by file in `source-versions.json` (`b2d93d4a…3fe1a`); graphs in the profile |
+| assembled cache | T289, `klue/roberta-base@02f94ba5` | its `cloze-cache.manifest.json` is `0c88ab7b12e818861b7220886be75ab1d5f4ae6aa1d93886575914f93bb6d350` and lists its own files |
+| reference vocabulary | `association.json.gz` of this folder | `994348ed98dddcf87864e7c562ee0f2d9e6f87a959affaf9f47d68ab3467860b` |
+| answers | `answers.txt`, 2,012 | `d393f71449c5176354907be1f7012bdf5eeeafb75099def47f35b149166329ab` |
+| profile | `association-profile.json` (T427) | `4a858cec478f056f17981f5ccc43ef90af9930374cc8ec27c5692e3462bda7dc` |
+
+The run used Python 3.10 with NumPy 1.26.4, SciPy 1.15.3, onnxruntime 1.23.2, tokenizers 0.23.3 and pyarrow 25.0.1. The assembled cache was only in a temporary folder of the build machine. If it is gone, make it again with `build.py cloze` and `cloze-assemble` above (about 8 GPU hours); the prepared dir cannot be made from this repository.
+
+### Real slice (2026-12-16)
+
+`--slice 양궁 고무 --batch-answers 1` with `association-profile.json` over the inputs above: 12 min 20 s wall clock and 4.1 GB peak memory, almost all of it reading the sources; key `0d03e153963d14bc`, 165,038 × 2, `scores` `8057cba5…7a`, `table` `a370c4cf…4e`. A second run of the finished folder took 16 s. A copy with its second batch and output manifest removed scored that batch again in 11 min 54 s and gave byte-identical scores, table and output manifest. Each column has one 100%.
+
+| answer | entered hint and percentage | other words at 95% or more |
+|---|---|---:|
+| 양궁 | 활 94.0, 화살 86.5, 농구 95.0, 탁구 95.0, 석궁 88.0, 주몽 69.5, 국궁 96.5 | 6 |
+| 고무 | 천연고무 92.5, 플라스틱 93.0, 라텍스 91.0, 탄력 90.5, 생고무 95.0, 고무나무 97.0, 탄성 87.5, 타이어 87.5 | 2 |
+
+The fifteen percentages equal those of the T427 trial. With this profile 고무 has fewer than the five words at 95% that a game needs to deal it. This is a build check and no verdict on the candidate, which T429 builds in full and compares.
