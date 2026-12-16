@@ -30,7 +30,9 @@ import {
   data,
   dealableWords,
   editionOf,
+  scoreGap,
   similarity,
+  stepsOf,
   THRESHOLD,
 } from './word-compass/words.ts';
 
@@ -57,7 +59,10 @@ export type { WordData, WordTable } from './word-compass/words.ts';
 // 6: new games deal from `expanded-2012-v2`, whose display scale rises evenly above 94% instead of in one wide step, so
 // more close words reach 95% (972 dealable answers instead of 691): other scores, envelopes and bot choices.
 // 7: a shared practice precedes the envelope pick and replaces the private envelope probe (GAMES-29).
-export const ENGINE_VERSION = 7;
+// 8: new games deal from `expanded-2012-v2-tenths`, which scores in steps of 0.1, and only its answers with ten or more
+// hints above 95.0 that do not contain them (435 instead of 972): other scores, envelopes and bot choices for the same
+// seed.
+export const ENGINE_VERSION = 8;
 
 export type {
   WordCompassAction,
@@ -86,6 +91,7 @@ const GUESS_BREADTH = levelTable({ beginner: 14, easy: 9, normal: 2, hard: 1, ex
 // Share of guesses where the bot writes the best fit outright instead of picking within its breadth. Only normal uses it:
 // its breadth of 2 and of 1 sit far on either side of an even guesser (GAMES-20 calibration).
 const GUESS_FOCUS = levelTable({ beginner: 0, easy: 0, normal: 0.7, hard: 0, expert: 0 });
+/** Percentage points between two scores that still look alike to a computer presenter. */
 const CLUE_SCORE_WINDOW = 10;
 const KOREAN_WORD = /^[가-힣]{1,15}$/;
 
@@ -231,20 +237,18 @@ function pickBotHint(game: WordCompassState, speaker: WordSeat): string | undefi
   if (opening || !game.hints.length || pool.length < 2) return draw(game, pool.slice(0, 3));
 
   // Break close choices in favor of a clue that narrows the possibilities left by the visible scores.
+  const scoreWindow = CLUE_SCORE_WINDOW * stepsOf(source);
   const contenders = answerWords.filter(
     (answer) =>
       !used.has(answer) &&
-      game.hints.every(
-        ({ word, score }) => Math.abs(similarity(game, answer, word) - score) <= CLUE_SCORE_WINDOW,
-      ),
+      game.hints.every(({ word, score }) => scoreGap(game, answer, word, score) <= scoreWindow),
   );
   const ranked = pool
     .slice(0, 6)
     .map((word, index) => {
       const score = similarity(game, secret, word);
       const remaining = contenders.filter(
-        (answer) =>
-          answer !== word && Math.abs(similarity(game, answer, word) - score) <= CLUE_SCORE_WINDOW,
+        (answer) => answer !== word && scoreGap(game, answer, word, score) <= scoreWindow,
       ).length;
       return { word, cost: remaining + (index * contenders.length) / 15 };
     })
@@ -399,7 +403,7 @@ function playBotGuess(game: WordCompassState, seat: WordSeat, now: Millis): void
     .map((word) => ({
       word,
       error: game.hints.reduce(
-        (total, hint) => total + Math.abs(similarity(game, word, hint.word) - hint.score),
+        (total, hint) => total + scoreGap(game, word, hint.word, hint.score),
         0,
       ),
     }))

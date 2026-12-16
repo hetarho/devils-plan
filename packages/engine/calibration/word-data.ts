@@ -23,7 +23,8 @@ export const WORD_DATA_DIR = fileURLToPath(
   new URL('../../../apps/server/word-data/', import.meta.url),
 );
 const MANIFEST_FORMAT = 'hidden-word-scores';
-const MANIFEST_VERSION = 1;
+/** Bytes and cells per point of each manifest version: one-byte half points, or little-endian two-byte tenths. */
+const CELLS = { 1: { bytes: 1, steps: 2 }, 2: { bytes: 2, steps: 10 } } as const;
 const ROW_CACHE = 128;
 const HASH_CHUNK = 1024 * 1024;
 
@@ -83,6 +84,8 @@ function loadEditionFolder(edition: string, folder: string, checksums: boolean):
   const manifest = JSON.parse(source) as {
     format?: unknown;
     version?: unknown;
+    cell?: unknown;
+    steps?: unknown;
     edition?: unknown;
     rows: number;
     width: number;
@@ -92,9 +95,14 @@ function loadEditionFolder(edition: string, folder: string, checksums: boolean):
     table: string;
     shards: ShardEntry[];
   };
-  if (manifest.format !== MANIFEST_FORMAT || manifest.version !== MANIFEST_VERSION) {
-    throw new Error('Unknown Hidden Word manifest format or version');
+  if (
+    manifest.format !== MANIFEST_FORMAT ||
+    (manifest.version !== 1 && manifest.version !== 2) ||
+    (manifest.version === 2 && (manifest.cell !== 'u16le' || manifest.steps !== CELLS[2].steps))
+  ) {
+    throw new Error('Unknown Hidden Word manifest format, version or score cell');
   }
+  const cell = CELLS[manifest.version];
   if (manifest.edition !== edition) {
     throw new Error(
       `Hidden Word edition folder holds ${String(manifest.edition)}, not the requested ${edition}`,
@@ -112,6 +120,7 @@ function loadEditionFolder(edition: string, folder: string, checksums: boolean):
     throw new Error(`Hidden Word table of edition ${edition} does not match its score manifest`);
   }
   const { width } = manifest;
+  const rowBytes = width * cell.bytes;
   const files: number[] = [];
   const close = () => {
     for (const file of files.splice(0)) closeSync(file);
@@ -119,7 +128,7 @@ function loadEditionFolder(edition: string, folder: string, checksums: boolean):
   try {
     let next = 0;
     for (const shard of manifest.shards) {
-      if (shard.first !== next || shard.bytes !== shard.rows * width) {
+      if (shard.first !== next || shard.bytes !== shard.rows * rowBytes) {
         throw new Error(`Hidden Word shard ${shard.path} does not continue the score matrix`);
       }
       next += shard.rows;
@@ -143,6 +152,7 @@ function loadEditionFolder(edition: string, folder: string, checksums: boolean):
   const cache = new Map<number, Buffer>();
   const data: WordData = {
     ...table,
+    steps: cell.steps,
     byte(hint, column) {
       let row = cache.get(hint);
       if (!row) {
@@ -153,15 +163,16 @@ function loadEditionFolder(edition: string, folder: string, checksums: boolean):
         const file = files[index];
         if (!shard || file === undefined)
           throw new Error(`Hidden Word row ${String(hint)} is outside the score matrix`);
-        row = Buffer.alloc(width);
-        if (readSync(file, row, 0, width, (hint - shard.first) * width) !== width) {
+        row = Buffer.alloc(rowBytes);
+        if (readSync(file, row, 0, rowBytes, (hint - shard.first) * rowBytes) !== rowBytes) {
           throw new Error('Incomplete Hidden Word score row');
         }
         const oldest = cache.keys().next();
         if (cache.size >= ROW_CACHE && !oldest.done) cache.delete(oldest.value);
         cache.set(hint, row);
       }
-      return row[column] ?? 0;
+      if (cell.bytes === 1) return row[column] ?? 0;
+      return column < width ? row.readUInt16LE(column * cell.bytes) : 0;
     },
   };
   return { edition, table, data, close };

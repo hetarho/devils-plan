@@ -85,6 +85,37 @@ describe('word score edition reader', () => {
     }
   });
 
+  it('reads the two-byte tenths of a version-2 edition and refuses an unknown cell', () => {
+    const folder = write(root, 'tenths', [4, 5]);
+    const tenths = (hint: number, column: number) => 700 + hint * 31 + column * 7;
+    const path = join(folder, 'scores.manifest.json');
+    const manifest = JSON.parse(readFileSync(path, 'utf8')) as {
+      shards: { first: number; rows: number; path: string; bytes: number; sha256: string }[];
+    };
+    for (const shard of manifest.shards) {
+      const bytes = Buffer.alloc(shard.rows * WIDTH * 2);
+      for (let at = 0; at < shard.rows * WIDTH; at += 1)
+        bytes.writeUInt16LE(tenths(shard.first + Math.floor(at / WIDTH), at % WIDTH), at * 2);
+      writeFileSync(join(folder, shard.path), bytes);
+      Object.assign(shard, { bytes: bytes.length, sha256: sha(bytes) });
+    }
+    const save = (extra: object) => {
+      writeFileSync(path, JSON.stringify({ ...manifest, version: 2, steps: 10, ...extra }));
+    };
+    save({ cell: 'u16le' });
+    const loaded = readWordEdition('tenths', { dir: root });
+    try {
+      expect(loaded.data.steps).toBe(10);
+      for (let hint = 0; hint < ROWS; hint++)
+        for (let column = 0; column < WIDTH; column++)
+          expect(loaded.data.byte(hint, column)).toBe(tenths(hint, column));
+    } finally {
+      loaded.close();
+    }
+    save({ cell: 'u16be' });
+    expect(() => readWordEdition('tenths', { dir: root })).toThrow(/score cell/);
+  });
+
   it('refuses an edition that is not there and one whose folder holds another', () => {
     expect(() => readWordEdition('nothing', { dir: root })).toThrow(/not available/);
     expect(() => readWordEdition('../trial', { dir: root })).toThrow(/not valid/);

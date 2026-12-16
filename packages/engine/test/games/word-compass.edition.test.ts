@@ -8,6 +8,7 @@ import engine, {
 } from '../../src/games/word-compass.ts';
 import {
   dealableAnswers,
+  scoreGap,
   similarity,
   thresholdCell,
   wordDataFrom,
@@ -43,14 +44,14 @@ function edition(
   };
 }
 
-// The original never reaches 95%, so its hints run to the automatic clue; the expanded one scores the first five
-// neighbors at 96%, so its hints end in the guess stage at once and every answer may be dealt (five words at 95%,
+// The original never reaches 95%, so its hints run to the automatic clue; the expanded one scores the first ten
+// neighbors at 96%, so its hints end in the guess stage at once and every answer may be dealt (ten hints above 95.0,
 // GAMES-22).
 const original = edition(ORIGINAL, (hint, column) => (hint * 13 + column * 7) % 150);
 const expanded = edition(EXPANDED, (hint, column) => {
   const after =
     (hint - VOCABULARY.indexOf(EXPANDED[column] ?? '') + VOCABULARY.length) % VOCABULARY.length;
-  return after >= 1 && after <= 5 ? 192 : (hint * 5 + column * 11 + 3) % 150;
+  return after >= 1 && after <= 10 ? 192 : (hint * 5 + column * 11 + 3) % 150;
 });
 
 const seats = [0, 1, 2].map((index) => ({ name: `bot${String(index)}`, bot: true }));
@@ -123,15 +124,135 @@ describe('word-compass score steps', () => {
     expect(thresholdCell({})).toBe(190);
   });
 
-  it('counts the words that start guessing in the steps of the edition', () => {
-    const deal = (id: string, fifth: number) => {
-      const words = VOCABULARY.slice(0, 6);
-      const cells = Uint16Array.of(1000, 990, 980, 970, 960, fifth);
-      const answers = { [words[0] ?? '']: { nearest: [0, 1, 2, 3, 4, 5] } };
-      setWordData(wordDataFrom({ words, answers }, cells, 10), id);
-      return dealableAnswers(id).length;
+  it('deals an answer with ten hints above 95.0, not counting the answer, a word containing it or an exact 95.0', () => {
+    const nine = VOCABULARY.slice(1, 10);
+    const deal = (id: string, ...rest: (readonly [word: string, cell: number])[]) => {
+      const words = ['고무', ...nine, ...rest.map(([word]) => word)];
+      const cells = [1000, ...nine.map(() => 960), ...rest.map(([, cell]) => cell)];
+      const nearest = words
+        .map((_, index) => index)
+        .sort((a, b) => (cells[b] ?? 0) - (cells[a] ?? 0));
+      const table = { words, answers: { 고무: { nearest } } };
+      setWordData(wordDataFrom(table, Uint16Array.from(cells), 10), id);
+      return dealableAnswers(id);
     };
-    expect([deal('steps-at', 950), deal('steps-under', 949)]).toEqual([1, 0]);
+    expect(deal('deal-above', ['타이어', 951])).toEqual(['고무']);
+    expect(deal('deal-at', ['타이어', 950])).toEqual([]);
+    expect(deal('deal-containing', ['고무나무', 990], ['생고무', 980])).toEqual([]);
+    expect(deal('deal-past-containing', ['고무나무', 990], ['타이어', 951])).toEqual(['고무']);
+  });
+});
+
+describe('word-compass on a tenths edition', () => {
+  // For every answer: ten neighbors at 96.1–97.0, the eleventh at 94.9, the twelfth at exactly 95.0, itself at 100.
+  const TENTHS_ID = 'test-tenths';
+  const size = VOCABULARY.length;
+  const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 11];
+  const cell = (after: number) =>
+    after === 0
+      ? 1000
+      : after <= 10
+        ? 971 - after
+        : after === 11
+          ? 949
+          : after === 12
+            ? 950
+            : after;
+  const word = (index: number) => VOCABULARY[index % size] ?? '';
+  const at = (secret: string, after: number) => word(VOCABULARY.indexOf(secret) + after);
+
+  beforeAll(() => {
+    const scores = Uint16Array.from({ length: size * size }, (_, index) =>
+      cell((Math.floor(index / size) - (index % size) + size) % size),
+    );
+    const answers = Object.fromEntries(
+      VOCABULARY.map((answer, index) => [
+        answer,
+        { nearest: steps.map((after) => (index + after) % size) },
+      ]),
+    );
+    setWordData(wordDataFrom({ words: VOCABULARY, answers }, scores, 10), TENTHS_ID);
+  });
+
+  const act = (state: WordCompassState, seat: number, action: object, now: number) => {
+    const next = engine.act(state, seat, action as Parameters<typeof engine.act>[2], now);
+    if (isRejection(next)) throw new Error(next.reason);
+    return next;
+  };
+
+  /** A match whose first presenter is seat 0, at its first hint, after it looked up `looked` in the practice. */
+  function presenting(looked: readonly number[]) {
+    const table = [
+      { name: 'one', bot: false },
+      { name: 'two', bot: false },
+      { name: 'computer', bot: true, botDifficulty: 'hard' as const },
+    ];
+    let seed = 1;
+    let step = engine.create({ edition: TENTHS_ID }, seed, table, 0);
+    while (step.state.order[0] !== 'p0')
+      step = engine.create({ edition: TENTHS_ID }, (seed += 1), table, 0);
+    const secret = step.state.envelopes[0]?.[0] ?? '';
+    for (const after of looked)
+      step = act(step.state, 0, { type: 'practice', answer: secret, hint: at(secret, after) }, 1);
+    const practice = step.state.seats[0]?.practice?.map((row) => row.score);
+    const shown = engine
+      .view(step.state, 0)
+      .boards.find(({ style }) => style === 'word-practice')
+      ?.cells.map((entry) => entry.detail);
+    for (const seat of [0, 1]) step = act(step.state, seat, { type: 'practice-done' }, 2);
+    for (const seat of [0, 1]) step = act(step.state, seat, { type: 'envelope', index: seat }, 3);
+    while (step.state.phase === 'envelopes')
+      step = engine.advance(step.state, step.deadline ?? Infinity);
+    step = act(step.state, 0, { type: 'choose', value: secret }, 4000);
+    const other = step.state.envelopes[1]?.[0];
+    step = act(step.state, 1, { type: 'choose', value: other }, 4000);
+    while (step.state.phase === 'choose')
+      step = engine.advance(step.state, step.deadline ?? Infinity);
+    expect(step.state).toMatchObject({ phase: 'hints', speaker: 'p0', secret });
+    return { step, secret, practice, shown };
+  }
+
+  it('scores a pair the same in the practice, as a hint, as the automatic clue and for a computer', () => {
+    const { step, secret, practice, shown } = presenting([11, 12, 1]);
+    expect(practice).toEqual([94.9, 95, 97]);
+    for (const detail of ['94.9%', '95.0%', '97.0%']) expect(shown).toContain(detail);
+    const now = 5000;
+
+    // 94.9 is not a transition: the presenter goes on, and the time running out shows the closest word.
+    const under = act(step.state, 0, { type: 'hint', value: at(secret, 11) }, now + 1);
+    expect(under.state.phase).toBe('hints');
+    const timedOut = engine.advance(under.state, under.state.dueAt ?? Infinity);
+    expect(timedOut.state.phase).toBe('guesses');
+    expect(timedOut.state.hints.map(({ score, automatic }) => [score, automatic])).toEqual([
+      [94.9, false],
+      [97, true],
+    ]);
+
+    // 95.0 starts the guessing at once.
+    const exact = act(under.state, 0, { type: 'hint', value: at(secret, 12) }, now + 2);
+    expect(exact.state.phase).toBe('guesses');
+    expect(exact.state.hints.map(({ score }) => score)).toEqual([94.9, 95]);
+    const details = engine
+      .view(exact.state, 'spectator')
+      .boards.flatMap((board) => board.cells.map((entry) => entry.detail));
+    expect(details).toEqual(expect.arrayContaining(['94.9%', '95.0%']));
+
+    // Read in tenths only the secret fits both scores, and a hard computer takes the best fit.
+    const guessed = engine.advance(exact.state, exact.deadline ?? Infinity);
+    expect(guessed.state.guesses.p2).toEqual([secret]);
+  });
+
+  it('reads 100 for the exact word only', () => {
+    const game = { edition: TENTHS_ID };
+    for (const secret of VOCABULARY)
+      expect(VOCABULARY.filter((hint) => similarity(game, secret, hint) === 100)).toEqual([secret]);
+  });
+
+  it('measures a score gap in whole cells, where a difference of percentages would not be exact', () => {
+    const game = { edition: TENTHS_ID };
+    const [secret, hint] = [word(0), word(11)];
+    expect(Math.abs(95.1 - similarity(game, secret, hint))).not.toBe(0.2);
+    expect(scoreGap(game, secret, hint, 95.1)).toBe(2);
   });
 });
 

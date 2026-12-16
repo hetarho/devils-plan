@@ -22,7 +22,7 @@ export interface WordData extends WordTable {
 }
 
 const HALF_POINTS = 2;
-const stepsOf = (source: Pick<WordData, 'steps'>): number => source.steps ?? HALF_POINTS;
+export const stepsOf = (source: Pick<WordData, 'steps'>): number => source.steps ?? HALF_POINTS;
 
 /** THRESHOLD in the table's own integer cells, so a threshold test compares cells and never a fraction. */
 export const thresholdCell = (source: Pick<WordData, 'steps'>): number =>
@@ -40,8 +40,8 @@ interface WordIndex {
 /** The edition of the original 500-answer table: a game dealt before editions existed has no edition field. */
 export const LEGACY_WORD_EDITION = 'legacy-500';
 
-/** The edition every new game is dealt from once its data, versioning and replay checks passed (T272). */
-export const CURRENT_WORD_EDITION = 'expanded-2012-v2';
+/** The edition every new game is dealt from once its data, versioning and replay checks passed (T272, T433). */
+export const CURRENT_WORD_EDITION = 'expanded-2012-v2-tenths';
 
 // Each loaded edition is kept beside the others by id; a match names its edition once, at its deal, and every later
 // read goes through that id. Nothing here is "the active edition", so matches of two editions can run side by side.
@@ -61,21 +61,21 @@ export function setWordData(data: WordData, edition: string = LEGACY_WORD_EDITIO
   });
 }
 
-// A new game on an edition after the original deals only answers with at least this many other vocabulary words at
-// THRESHOLD or more, so a presenter has clues that start the guessing (GAMES-22, owner 261210). The original table
-// keeps its whole bank, so the version-4 records still replay.
-const DEALABLE_WORDS = 5;
+// A new game on an edition after the original deals only answers that at least this many hints score above THRESHOLD
+// for, so a presenter has enough to give (GAMES-22, owner 261216). The answer itself, a hint that contains it and a
+// hint at exactly THRESHOLD do not count. The original table keeps its whole bank, so the version-4 records still replay.
+const DEALABLE_WORDS = 10;
 
 export function dealableWords(edition: string, index: WordIndex): readonly string[] {
   if (edition === LEGACY_WORD_EDITION) return index.answerWords;
-  const threshold = thresholdCell(index.data);
-  // `nearest` runs from the closest word down, so it is read only until the first word under the threshold.
+  const { data: source } = index;
+  const threshold = thresholdCell(source);
+  // `nearest` runs from the closest word down, so it is read only until the first word that is not above the threshold.
   index.dealable ??= index.answerWords.filter((answer, column) => {
-    const own = index.wordIndex.get(answer);
     let count = 0;
-    for (const hint of required(index.data.answers[answer], 'answer').nearest) {
-      if (hint === own) continue;
-      if (index.data.byte(hint, column) < threshold) return false;
+    for (const hint of required(source.answers[answer], 'answer').nearest) {
+      if (required(source.words[hint], 'word').includes(answer)) continue;
+      if (source.byte(hint, column) <= threshold) return false;
       count += 1;
       if (count >= DEALABLE_WORDS) return true;
     }
@@ -116,17 +116,29 @@ export const data = (game: { edition?: string | undefined }): WordIndex => {
   return found;
 };
 
+/** The raw cell of a hint against the hidden word, an integer in the steps of the match's edition. */
+function cellOf(game: { edition?: string | undefined }, secret: string, hint: string): number {
+  const { data: source, wordIndex, answerColumns } = data(game);
+  return source.byte(
+    required(wordIndex.get(hint), 'hint word'),
+    required(answerColumns.get(secret), 'answer word'),
+  );
+}
+
 /** The similarity of a hint to the hidden word, 0–100 in the steps of the match's edition. */
-export function similarity(
+export const similarity = (
   game: { edition?: string | undefined },
   secret: string,
   hint: string,
-): number {
-  const { data: source, wordIndex, answerColumns } = data(game);
-  return (
-    source.byte(
-      required(wordIndex.get(hint), 'hint word'),
-      required(answerColumns.get(secret), 'answer word'),
-    ) / stepsOf(source)
-  );
-}
+): number => cellOf(game, secret, hint) / stepsOf(data(game).data);
+
+/**
+ * How far a shown score is from the one the hint would have for `answer`, in the edition's integer cells: tenths have
+ * no exact binary fraction, so a difference or a sum of percentages could miss a limit or a tie by a rounding error.
+ */
+export const scoreGap = (
+  game: { edition?: string | undefined },
+  answer: string,
+  hint: string,
+  score: number,
+): number => Math.abs(cellOf(game, answer, hint) - Math.round(score * stepsOf(data(game).data)));

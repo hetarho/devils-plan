@@ -10,7 +10,7 @@ import {
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { pgStore } from '../db/store.ts';
 import { dealtWords, WORD_GAME, WORD_WINDOW } from '../match/model.ts';
 import { manualTimerClock } from '../match/testing.ts';
@@ -63,7 +63,9 @@ function recording() {
   return { excluded, engine };
 }
 
-function build(options: { store?: ReturnType<typeof memoryStore>; on?: boolean } = {}) {
+function build(
+  options: { store?: ReturnType<typeof memoryStore>; on?: boolean; edition?: string } = {},
+) {
   const clock = manualTimerClock(START);
   const { excluded, engine } = recording();
   let seeds = 3;
@@ -80,6 +82,7 @@ function build(options: { store?: ReturnType<typeof memoryStore>; on?: boolean }
     random: () => seeds++,
     matchId: () => `match-${String(++matchIds)}`,
     excludeWordDeals: options.on ?? true,
+    ...(options.edition !== undefined && { wordEdition: options.edition }),
   });
 
   function connect(deviceId: string, resume?: { room: string; token: string }) {
@@ -147,6 +150,35 @@ describe('Hidden Word deal history per room (GAMES-22)', () => {
     expect(deals[0]?.some((word) => barred.has(word))).toBe(false);
     expect(dealOf(room).some((word) => barred.has(word))).toBe(false);
     expect(room.wordDeals).toEqual([...deals.slice(2), dealOf(room)]);
+  });
+
+  it('refuses the start that would need a word of the last five deals, and relaxes nothing', () => {
+    // 179 answers, each with more than ten hints at 96%: five deals leave 29, one short of a sixth.
+    const bank = words.slice(0, 179);
+    const nearest = Array.from({ length: 12 }, (_, index) => index);
+    setWordData(
+      wordDataFrom(
+        { words: bank, answers: Object.fromEntries(bank.map((word) => [word, { nearest }])) },
+        new Uint8Array(bank.length ** 2).fill(192),
+      ),
+      'short-bank',
+    );
+    const { casual } = build({ edition: 'short-bank' });
+    const { room, a } = casual();
+    for (let start = 0; start < WORD_WINDOW; start += 1) {
+      a.send({ type: 'room.start', game: WORD_GAME });
+      expect(room.stage).toBe('question');
+      finish(room);
+      a.send({ type: 'room.rematch' });
+    }
+    const window = structuredClone(room.wordDeals);
+    expect(new Set(window?.flat()).size).toBe(150);
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    a.send({ type: 'room.start', game: WORD_GAME });
+    expect(a.error()).toMatchObject({ request: 'room.start' });
+    expect(room.stage).toBe('lobby');
+    expect(room.wordDeals).toEqual(window);
+    errors.mockRestore();
   });
 
   it('keeps the window across practice starts and 한 판 더', () => {

@@ -180,6 +180,7 @@ class Reproducible(Fixture):
         self.assertEqual([], check.read_tsv(self.root / "rest" / "blind-sheet.tsv", check.SHEET_COLUMNS))
 
 
+@unittest.skipUnless(EDITION.is_dir(), "expanded-2012-v2 left the tree with T433; README says how to restore it")
 class PublicEditions(unittest.TestCase):
     def test_the_current_edition_against_itself_is_refused(self):
         found = check.report(EDITION, EDITION)

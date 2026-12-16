@@ -36,6 +36,7 @@
 //   word from the same remaining candidates. It never spends a piece for a second answer. 20–60 s.
 
 import type { WordData, WordTable } from '../src/games/word-compass.ts';
+import { stepsOf } from '../src/games/word-compass/words.ts';
 import { registerWordEdition } from './word-data.ts';
 import { required } from '../src/games/shared/required.ts';
 import type { Millis } from '../src/types.ts';
@@ -248,7 +249,7 @@ export function createWordReference(
   const columns = new Map(possible.map((word, column) => [word, column]));
   const wordIndex = new Map(table.words.map((word, index) => [word, index]));
   const similarity = (secret: string, hint: string): number =>
-    data.byte(wordIndex.get(hint) ?? 0, columns.get(secret) ?? 0) / 2;
+    data.byte(wordIndex.get(hint) ?? 0, columns.get(secret) ?? 0) / stepsOf(data);
   const nearestClues = (word: string): string[] =>
     (table.answers[word]?.nearest ?? [])
       .map((index) => table.words[index] ?? '')

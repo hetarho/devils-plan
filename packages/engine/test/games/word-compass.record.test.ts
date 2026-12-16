@@ -5,6 +5,7 @@ import engine, {
   type WordCompassState,
   type WordData,
 } from '../../src/games/word-compass.ts';
+import { thresholdCell } from '../../src/games/word-compass/words.ts';
 import { registerWordEdition } from '../../calibration/word-data.ts';
 import type { SeatInfo } from '../../src/types.ts';
 import { recordGolden, writeGolden, type GoldenScriptInput } from '../golden-record.ts';
@@ -35,7 +36,11 @@ function closeHint(secret: string): string | undefined {
   const column = Object.keys(current.answers).indexOf(secret);
   return (current.answers[secret]?.nearest ?? [])
     .map((index) => current.words[index] ?? '')
-    .find((word) => word !== secret && current.byte(current.words.indexOf(word), column) >= 190);
+    .find(
+      (word) =>
+        word !== secret &&
+        current.byte(current.words.indexOf(word), column) >= thresholdCell(current),
+    );
 }
 
 const table = (bots: number, botDifficulty: 'easy' | 'hard'): SeatInfo[] => [

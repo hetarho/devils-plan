@@ -8,7 +8,7 @@ import {
   loadEngine,
   setWordData,
 } from '@archive/engine';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { WORD_GAME, WORD_WINDOW, dealtWords } from '../match/model.ts';
 import { manualTimerClock } from '../match/testing.ts';
 import { type WordEditions, openWordEditions } from '../match/word-data.ts';
@@ -16,8 +16,8 @@ import { memoryStore } from '../rooms/index.ts';
 import { sequenceIds } from '../rooms/testing.ts';
 import { type ModeRoom, composeServer } from './index.ts';
 
-// T272: the edition that new Hidden Word games are dealt from, read through the shipped reader (the committed
-// `editions/expanded-2012-v2` shards, not a fixture), played by two seats through the room's own messages: prep, the
+// T272, T433: the edition that new Hidden Word games are dealt from, read through the shipped reader (the committed
+// `editions/expanded-2012-v2-tenths` shards, not a fixture), played by two seats through the room's own messages: prep, the
 // 95% transition or the automatic clue, the guess and the scoring, from a new game and from one restored mid-way.
 
 /** The fields of the match state the test reads; the engine's state type is not part of its public exports. */
@@ -92,7 +92,8 @@ function build(store = memoryStore(), seed = 3, edition: string | null = CURRENT
     const views = (): RoomView[] =>
       inbox.flatMap((message) => (message.type === 'view' ? [message.view] : []));
     const rejected = () => inbox.filter((message) => message.type === 'rejected');
-    return { send, views, rejected };
+    const closed = () => inbox.filter((message) => message.type === 'closed');
+    return { send, views, rejected, closed };
   }
   /** A room of two human seats; `first` and `second` are their connections. */
   function room(firstDevice = 1, secondDevice = 2) {
@@ -116,8 +117,24 @@ function sendMove(room: ModeRoom, peer: Peer, action: Record<string, unknown>): 
   expect(peer.rejected()).toHaveLength(before);
 }
 
-const percentIn = (data: WordData, hint: string, secret: string) =>
-  data.byte(data.words.indexOf(hint), Object.keys(data.answers).indexOf(secret)) / 2;
+// Row and column by word, kept per table: a search of 165,038 words for every score took half a minute a test.
+const indexes = new WeakMap<
+  WordData,
+  { rows: Map<string, number>; columns: Map<string, number> }
+>();
+function indexOf(data: WordData) {
+  let found = indexes.get(data);
+  if (!found) {
+    const places = (words: readonly string[]) => new Map(words.map((word, at) => [word, at]));
+    found = { rows: places(data.words), columns: places(Object.keys(data.answers)) };
+    indexes.set(data, found);
+  }
+  return found;
+}
+const percentIn = (data: WordData, hint: string, secret: string) => {
+  const { rows, columns } = indexOf(data);
+  return data.byte(rows.get(hint) ?? -1, columns.get(secret) ?? -1) / (data.steps ?? 2);
+};
 /** The words in the answer's nearest list that score at least 95% without being the answer itself. */
 const highIn = (data: WordData, secret: string) =>
   (data.answers[secret]?.nearest ?? [])
@@ -139,8 +156,8 @@ interface Trace {
 
 /**
  * Plays the open match to its end through `game.act`. `automatic` marks the seats that give only hints under 95%,
- * from the far end of their word's nearest list, so their stages run to the automatic clue: since the owner's filter of
- * 261210 every dealt word has five hints at 95% (GAMES-22). The other seats give the closest hints. Stops at `stopAt` calls to let a
+ * from the far end of their word's nearest list, so their stages run to the automatic clue: since the owner's rule of
+ * 261216 every dealt word has ten hints above 95.0 (GAMES-22). The other seats give the closest hints. Stops at `stopAt` calls to let a
  * test restore the room midway.
  */
 function play(
@@ -280,7 +297,7 @@ describe(
       expect(room.stage).toBe('question');
       const start = room.match?.state as WordState;
       expect(start.edition).toBe(CURRENT_WORD_EDITION);
-      expect(room.match?.version).toBe(7);
+      expect(room.match?.version).toBe(8);
       expect(first.views().at(-1)?.match).toMatchObject({
         phase: 'practice',
         dueAt: START + 300000,
@@ -326,7 +343,7 @@ describe(
       expect(end.phase).toBe('finished');
       expect(trace.hints.some((hint) => hint.phase === 'guesses')).toBe(true);
       // Every typed hint stays under 95%, so each stage ends on the tenth hint with the closest word shown
-      // automatically; that word has 95% or more, as every dealt answer has five such words (GAMES-22, 261210).
+      // automatically; that word has 95% or more, as every dealt answer has ten above it (GAMES-22, 261216).
       for (const hint of trace.hints) expect(hint.given).toBeLessThan(95);
       for (const hint of trace.hints.filter((entry) => entry.phase === 'guesses')) {
         expect(hint.automatic).toBe(true);
@@ -367,6 +384,74 @@ describe(
       const restored = run(1);
       expect(restored.trace.actions).toEqual(whole.trace.actions);
       expect(restored.room.match?.state).toEqual(whole.room.match?.state);
+    });
+
+    it('keeps the edition and the shown scores when both seats reconnect to a restored game mid-way', () => {
+      const first = build();
+      const { room, first: a, second: b } = first.room();
+      a.send({ type: 'room.start', game: WORD_GAME });
+      // Both seats give only low hints, so after these moves several are on the table and none has closed the stage.
+      play({ room, clock: first.clock }, [a, b], [true, true], 11);
+      const live = room.match?.state as WordState;
+      expect(live.phase).toBe('hints');
+      expect(live.hints.length).toBeGreaterThan(2);
+      const shown = a.views().at(-1)?.match?.boards;
+
+      const store = memoryStore();
+      store.set(JSON.parse(JSON.stringify(room)) as ModeRoom);
+      const second = build(store);
+      const restored = second.server.store.get(room.code) as ModeRoom;
+      const [host, guest] = restored.players;
+      const pa = second.connect(device(1), { room: room.code, token: host?.token ?? '' });
+      second.connect(device(2), { room: room.code, token: guest?.token ?? '' });
+      const state = restored.match?.state as WordState;
+      expect(state.edition).toBe(CURRENT_WORD_EDITION);
+      expect(state.hints).toEqual(live.hints);
+      for (const { word, score } of state.hints)
+        expect(score).toBe(percentIn(current, word, state.secret ?? ''));
+      expect(pa.views().at(-1)?.match?.boards).toEqual(shown);
+    });
+
+    it('closes a stored game of the removed edition as a failed room, never rescored, and keeps the others (ARCH-8)', () => {
+      const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+      const before = build();
+      const gone = before.room(1, 2);
+      const kept = before.room(3, 4);
+      for (const entry of [gone, kept]) {
+        entry.first.send({ type: 'room.start', game: WORD_GAME });
+        play(
+          { room: entry.room, clock: before.clock },
+          [entry.first, entry.second],
+          [true, true],
+          8,
+        );
+      }
+      const store = memoryStore();
+      for (const { room } of [gone, kept]) {
+        const saved = JSON.parse(JSON.stringify(room)) as ModeRoom;
+        if (room === gone.room) (saved.match?.state as WordState).edition = 'expanded-2012-v2';
+        store.set(saved);
+      }
+      expect(editions.editions.has('expanded-2012-v2')).toBe(false);
+      const after = build(store);
+      const [host] = gone.room.players;
+      const back = after.connect(device(1), { room: gone.room.code, token: host?.token ?? '' });
+      const stored = after.server.store.get(gone.room.code) as ModeRoom;
+      const { hints } = gone.room.match?.state as WordState;
+      expect((stored.match?.state as WordState).hints).toEqual(hints);
+      // The first step that needs a score cannot run on another edition: the room ends when its hint time does.
+      after.clock.advance(15 * 60_000);
+      expect(after.server.store.get(gone.room.code)).toBeUndefined();
+      expect(back.closed()).toEqual([{ type: 'closed', room: gone.room.code, reason: 'fault' }]);
+      expect((stored.match?.state as WordState).hints).toEqual(hints);
+      expect(errors).toHaveBeenCalledWith(
+        'room failed',
+        { room: gone.room.code },
+        expect.any(Error),
+      );
+      const other = after.server.store.get(kept.room.code) as ModeRoom;
+      expect((other.match?.state as WordState).phase).toBe('guesses');
+      errors.mockRestore();
     });
 
     it('keeps a game dealt before the switch on the original table when the server restarts on the new default', () => {

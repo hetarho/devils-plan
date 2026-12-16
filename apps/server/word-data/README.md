@@ -2,7 +2,7 @@
 
 This folder holds the game's side of Hidden Word: the answers, the clues, the built score tables and the scripts that build and check them. The scoring algorithm, its coefficients and its sources are in the library [`word-similarity`](../../../word-similarity/README.md) at the repository root. The scripts here find it through `library.py`, so there is nothing to install beyond the packages in `word-similarity/requirements.txt`.
 
-The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v2` holds all 2,012 columns and is the one new games use (see Score shards and [Selected release](#selected-release-v2-after-the-v3-trial-t430)). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
+The answer pool in `answers.txt` lists 2,012 distinct envelope answers: the original 500 in their stable order, then 1,512 curated everyday nouns. `scores.bin` and `association.json.gz` hold the original 500 answer columns, which only games dealt before the switch still play. The edition `editions/expanded-2012-v2-tenths` holds all 2,012 columns in steps of 0.1 and is the one new games use (see Score shards and [Selected release](#selected-release-expanded-2012-v2-tenths-t433)). The builder reads the full Korean fastText vocabulary and keeps the 165,038 supported common and proper nouns listed by MeCab-Ko-Dic. When a noun lacks a vector and appears as a marked constituent of compounds with vectors, the builder averages those compound vectors. The constituent `차렵` uses the vector for `차렵이불`.
 
 `association.json.gz` stores the vocabulary, each answer's closest hints, and a separate ranked shortlist for computer presenters. The builder stores each half-point percentage as a byte from 0 to 200 in `scores.bin`. The server reads each hint's row on demand and reuses a fixed set of buffers; the matrix is never resident whole.
 
@@ -285,7 +285,7 @@ Normal presenters: on the original bank the selected table gives 3.25 [3.15–3.
 
 ### Rollout
 
-From T272 until T346 new games were dealt from `expanded-2012-v1`; T346 replaced it with `expanded-2012-v2` and removed v1 (see the last section). New games are dealt from the current edition and from the room's last five deals' exclusion: `main.ts` passes `wordEdition: CURRENT_WORD_EDITION` and `excludeWordDeals`, the server does not start when that edition is not in `word-data`, and a game saved without an edition field still plays the original table. The word-compass engine version is 5 and the golden fixture holds the four earlier shapes on the original table (byte-equal to the version-4 records) followed by the same four on the current edition, with seat 0 giving a real 95% hint and a real guess. `src/modes/word-release.test.ts` plays two seats through the room's messages on the committed shards: six starts in one room and in a second room share no word within a room (180 words each, the seventh start avoids deals two to six), a new game reaches the guess stage on a 95% hint, one runs to the automatic closest word, a game restored after its prep plays on to the same scores as the uninterrupted one, and a version-4 snapshot restored under the new default keeps the original table while the room's next game uses the new edition.
+From T272 until T346 new games were dealt from `expanded-2012-v1`; T346 replaced it with `expanded-2012-v2` and removed v1, and T433 replaced that with `expanded-2012-v2-tenths` and removed v2 (see [Selected release](#selected-release-expanded-2012-v2-tenths-t433)). The versions and counts below are those of T272. New games are dealt from the current edition and from the room's last five deals' exclusion: `main.ts` passes `wordEdition: CURRENT_WORD_EDITION` and `excludeWordDeals`, the server does not start when that edition is not in `word-data`, and a game saved without an edition field still plays the original table. The word-compass engine version is 5 and the golden fixture holds the four earlier shapes on the original table (byte-equal to the version-4 records) followed by the same four on the current edition, with seat 0 giving a real 95% hint and a real guess. `src/modes/word-release.test.ts` plays two seats through the room's messages on the committed shards: six starts in one room and in a second room share no word within a room (180 words each, the seventh start avoids deals two to six), a new game reaches the guess stage on a 95% hint, one runs to the automatic closest word, a game restored after its prep plays on to the same scores as the uninterrupted one, and a version-4 snapshot restored under the new default keeps the original table while the room's next game uses the new edition.
 
 ### Extra hint ranks against the enlarged bank (T273, measured 261210)
 
@@ -383,7 +383,7 @@ The fifteen percentages equal those of the T427 trial. With this profile 고무 
 
 ## Tenths of a point: `expanded-2012-v2-tenths` (T432)
 
-This edition holds every pair of `expanded-2012-v2` in steps of 0.1 (manifest version 2). No game uses it yet. The sources, weights, evidence and curve are unchanged, so it is checked against v2 cell by cell and is not a candidate under GAMES-31.
+This edition holds every pair of `expanded-2012-v2` in steps of 0.1 (manifest version 2). The sources, weights, evidence and curve are unchanged, so it is checked against v2 cell by cell and is not a candidate under GAMES-31.
 
 **Scale.** Each half-point step covers a range `[lo, hi)` of the association before rounding. `fine_scale.py` cuts that range into five equal parts: `tenths = 5 × v2 cell + clip(floor(5 × (s − lo) / (hi − lo)), 0, 4)`. The half-point part is v2's own cell, so rounding down to the half point always gives the v2 score and the same hints start guessing. The edges come from bisecting `word_similarity.scorer.encode` with the shipped profile, in float32, and are kept in the edition's `scale.json`. The curve gives 197 steps, 0.0 to 98.0. The highest, 98.0, has no upper edge in the profile and ends at the largest association of the matrix, 0.8253598, so the highest non-exact score is 98.4.
 
@@ -429,11 +429,27 @@ Hints above 95.0 per answer, words that contain the answer included: least 0, me
 | 모내기 | 7 | 벼 벼농사 못자리 볍씨 이앙기 김매기 논매기 |
 | 안방 | 13 | 방 사랑방 부엌 마루 안채 작은방 큰방 건넌방 골방 대청마루 뒷방 웃방 윗방 |
 
-**Size.** The scores are 664,112,912 bytes in ten shards of at most 67,108,248 bytes, and the whole folder is 668,456,036 bytes tracked. `pnpm stage:data` copies 1,089,066,444 bytes into `dist/word-data` while both editions are tracked (summed from the files it copies), and 752,685,875 once v2 is removed.
+**Size.** The scores are 664,112,912 bytes in ten shards of at most 67,108,248 bytes, and the whole folder is 668,456,036 bytes tracked. The staged size is under [Selected release](#selected-release-expanded-2012-v2-tenths-t433).
 
-## Selected release: v2 after the v3 trial (T430)
+## Selected release: `expanded-2012-v2-tenths` (T433)
 
-New games use **`expanded-2012-v2`** with word-compass engine version 7. The candidate `expanded-2012-v3` is rejected, and nothing in the game changed: no edition folder, engine file or golden record.
+New games use **`expanded-2012-v2-tenths`** with word-compass engine version 8. The practice, submitted hints, the automatic clue, computer seats and the shown percentage all read its 0.1 scores. A hint at 95.0 or more starts the guessing. Games on the original 500-answer table keep their half-point scores and their whole bank.
+
+**Deal rule (GAMES-22).** A new game deals only answers that at least ten hints score above 95.0 for. The answer itself, a word that contains it and a hint at exactly 95.0 do not count. **435 of the 2,012 answers** qualify; under v2 it was 972, with five words at 95% or more. `word-compass.test.ts` checks the engine's list answer by answer against every cell of the table. 고무, 양궁 and 모내기 are not dealt. Six deals in a row need 180 different words, so a room always has enough; a start with fewer than 30 unused words left is refused.
+
+**v2 is removed.** A stored game of it is never rescored: its room closes as a failed room at the first timed step that needs a score (ARCH-8). The research tools above (`association_check.py`, `association_report.py`, `fine_scale.py`) still compare against v2. To run them, bring it back and do not commit it:
+
+```sh
+git restore --source=e984686a --worktree -- apps/server/word-data/editions/expanded-2012-v2
+```
+
+Without it `test_association_check.py` skips its one test on the public edition.
+
+**Size.** `pnpm stage:data` puts 752,685,875 bytes into `dist/word-data` (measured 261216). Before, with v2 alone, it was 420,610,408, so the api image grows by 332,075,467 bytes, about 332 MB.
+
+## Earlier decision: v2 after the v3 trial (T430)
+
+The candidate `expanded-2012-v3` was rejected and the game kept `expanded-2012-v2` with engine version 7. Nothing in the game changed: no edition folder, engine file or golden record.
 
 **Why.** T429's [verdict](association-results.md) is fail. The candidate misses the public examples, reverses one everyday ordering (도마: 칼 below 접시) and leaves 고무 not dealable. Its independent human test has no judgement.
 

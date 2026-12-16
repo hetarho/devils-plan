@@ -300,39 +300,97 @@ describe('word-compass golden records', () => {
     });
   });
 
-  // Owner 261210 (GAMES-22): the current edition deals only answers with five or more other words at 95%.
-  describe('the current edition deals only answers with five words at 95%', () => {
+  // Owner 261216 (GAMES-22): the current edition deals only answers with ten or more hints above 95.0.
+  describe('the current edition deals only answers with ten hints above 95.0', () => {
     const seats = [0, 1, 2].map((index) => ({ name: `s${String(index)}`, bot: false }));
 
     it(
-      'counts five other words at 95% or more for every dealable answer and none of the rest',
-      { timeout: 30_000 },
+      'agrees answer by answer with a scan of every cell of the table',
+      { timeout: 120_000 },
       () => {
         const { table, data } = registerWordEdition(CURRENT_WORD_EDITION);
-        const dealable = new Set(dealableAnswers(CURRENT_WORD_EDITION));
-        // 972 of 2,012 in `expanded-2012-v2`: the count a scan of every score row gave on 261210 (691 in v1).
-        expect(dealable.size).toBe(972);
-        const rows = new Map(table.words.map((word, row) => [word, row]));
-        Object.keys(table.answers).forEach((answer, column) => {
-          const own = rows.get(answer);
-          // `nearest` runs from the closest word down; its first six hold the answer itself at most once.
-          const high = defined(table.answers[answer])
-            .nearest.slice(0, 6)
-            .filter((hint) => hint !== own && data.byte(hint, column) >= 190).length;
-          expect([answer, high >= 5]).toEqual([answer, dealable.has(answer)]);
+        const answers = Object.keys(table.answers);
+        const counts = answers.map(() => 0);
+        const exact: string[] = [];
+        table.words.forEach((hint, row) => {
+          for (let column = 0; column < answers.length; column += 1) {
+            const cell = data.byte(row, column);
+            if (cell <= 950) continue;
+            const answer = defined(answers[column]);
+            if (cell === 1000) exact.push(`${hint}/${answer}`);
+            if (!hint.includes(answer)) counts[column] = defined(counts[column]) + 1;
+          }
         });
+        const dealable = dealableAnswers(CURRENT_WORD_EDITION);
+        expect(dealable).toEqual(answers.filter((_, column) => defined(counts[column]) >= 10));
+        // The count T432 measured with its own script, and the one GAMES-22 names.
+        expect(dealable).toHaveLength(435);
+        for (const answer of ['고무', '양궁', '모내기']) expect(dealable).not.toContain(answer);
+        expect(dealable).toContain('안방');
+        // Only the exact word reads 100.
+        expect(exact.sort()).toEqual(answers.map((answer) => `${answer}/${answer}`).sort());
       },
     );
 
-    it('deals every envelope word from them over many seeds, the original table from its whole bank', () => {
+    it('deals 180 different dealable words over six deals of a room, for 200 seeds', () => {
       const dealable = new Set(dealableAnswers(CURRENT_WORD_EDITION));
       for (let seed = 1; seed <= 200; seed += 1) {
-        const words = engine
-          .create({ edition: CURRENT_WORD_EDITION }, seed, seats, 0)
-          .state.envelopes.flat();
+        const deals: string[][] = [];
+        for (let deal = 0; deal < 6; deal += 1) {
+          const options = { edition: CURRENT_WORD_EDITION, exclude: deals.flat() };
+          deals.push(engine.create(options, seed * 10 + deal, seats, 0).state.envelopes.flat());
+        }
+        const words = deals.flat();
+        expect(words).toHaveLength(180);
+        expect(new Set(words).size).toBe(180);
         expect(words.filter((word) => !dealable.has(word))).toEqual([]);
       }
       expect(dealableAnswers(LEGACY_WORD_EDITION)).toHaveLength(500);
+    });
+
+    it('refuses a deal with fewer than 30 dealable words left, though other answers remain', () => {
+      const dealable = dealableAnswers(CURRENT_WORD_EDITION);
+      const deal = (left: number) =>
+        engine.create(
+          { edition: CURRENT_WORD_EDITION, exclude: dealable.slice(left) },
+          7,
+          seats,
+          0,
+        );
+      expect(() => deal(29)).toThrow(/not enough unused words/);
+      expect(deal(30).state.envelopes.flat().sort()).toEqual(dealable.slice(0, 30).sort());
+    });
+
+    it('gives a shipped pair one score in tenths in the practice and as a hint', () => {
+      const { table, data } = registerWordEdition(CURRENT_WORD_EDITION);
+      const answers = Object.keys(table.answers);
+      let step = engine.create({ edition: CURRENT_WORD_EDITION }, 3, seats, 0);
+      const play = (seat: number, action: Parameters<typeof engine.act>[2]) => {
+        const next = engine.act(step.state, seat, action, 1);
+        if (isRejection(next)) throw new Error(next.reason);
+        step = next;
+      };
+      const speaker = Number(step.state.order[0]?.slice(1));
+      const secret = defined(step.state.envelopes[speaker]?.[0]);
+      const cellOf = (row: number) => data.byte(row, answers.indexOf(secret));
+      // A close word whose score has no half-point form, so a half-point reading could not show it.
+      const row = defined(
+        defined(table.answers[secret]).nearest.find(
+          (index) => table.words[index] !== secret && cellOf(index) % 5 !== 0,
+        ),
+      );
+      const hint = table.words[row];
+      const score = cellOf(row) / 10;
+      play(speaker, { type: 'practice', answer: secret, hint });
+      expect(step.state.seats[speaker]?.practice).toEqual([{ answer: secret, hint, score }]);
+      for (const seat of [0, 1, 2]) play(seat, { type: 'practice-done' });
+      for (const seat of [0, 1, 2]) play(seat, { type: 'envelope', index: seat });
+      for (const seat of [0, 1, 2])
+        play(seat, { type: 'choose', value: step.state.envelopes[seat]?.[0] });
+      play(speaker, { type: 'hint', value: hint });
+      expect(step.state.hints).toMatchObject([{ word: hint, score }]);
+      const shown = engine.view(step.state, 'spectator').boards.flatMap((board) => board.cells);
+      expect(shown).toContainEqual(expect.objectContaining({ detail: `${score.toFixed(1)}%` }));
     });
   });
 });
