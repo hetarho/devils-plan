@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| hint16 | hq-dev1-pve2-vm2 | autopilot | 2026-12-16T06:42Z | 2026-12-16T07:04Z | T436 | gusta-session-start-hint16-74e6738b | 7d51a2d01c65 | aab45d1c06cf4d9193f302b8 |
+| hint16 | hq-dev1-pve2-vm2 | autopilot | 2026-12-16T06:42Z | 2026-12-16T07:05Z | - | gusta-session-start-hint16-74e6738b | 7d51a2d01c65 | aab45d1c06cf4d9193f302b8 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -252,8 +252,10 @@
 | T409 | work | gusta-session-self-improve-slots13-27740df7 | c4da3f6e7efe | 2026-12-13T19:43Z |
 | T422 | work | gusta-session-self-improve-slots13-27740df7 | f7d076e06a4e | 2026-12-13T21:46Z |
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
+| T436 | hint16 | gusta-session-start-hint16-74e6738b | 7d51a2d01c65 | 2026-12-16T07:05Z |
 
 ## log
+- 261216 T436 done
 - 261216 gusta-create-task GAMES r57 → T437 T438 T439 T440 T441 T442 T443 T444 (T436 base bumped); order T436/T437/T438 → T439/T440 → T441 → T442 → T443 → T444
 - 261216 gusta-update-ssot GAMES r57: GAMES-22✎ GAMES-29✎ GAMES-30✎ GAMES-31✎ (2,112 answers, dictionary headword hints, spaced forms)
 - 261216 gusta-update-ssot GAMES start
@@ -273,4 +275,3 @@
 - 261216 gusta-update-ssot GAMES r55: GAMES-22 ten hints above 95.0 without the answer in them, GAMES-30 0.1 steps and everyday presenter words, GAMES-31 reference answers compared only
 - 261216 gusta-update-ssot GAMES start (hidden word: playable secrets, 0.1 scores, familiar hints)
 - 261216 T424 done
-- 261216 T430 done
