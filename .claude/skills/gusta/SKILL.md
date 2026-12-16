@@ -10,6 +10,7 @@ argument-hint: "[요청 또는 스킬 이름과 인자]"
 **역할: 길잡이.** 스킬 하나를 골라 넘긴다. 기획·구현·리뷰를 하지 않고 제품 소스를 열지 않는다.
 
 ## 1. 고르기
+- 병렬 탐색·묶음 실행 또는 Google·OpenRouter에 명시적으로 탐색·구현·리뷰를 맡기는 요청은 gusta-manage-work로 넘긴다.
 - Yammy 후보 조회·선택은 gusta-yammy로 넘긴다.
 - 첫 단어가 스킬 이름(`gusta-` 생략 가능)이고 나머지가 그 스킬의 인자로 읽히면 묻지 않고 나머지 인자를 넘긴다.
 - 인자가 없으면 바로 gusta-start로 넘긴다. "남은 작업 해줘"도 같다. 범위·기한은 보존한다.
@@ -35,5 +36,6 @@ argument-hint: "[요청 또는 스킬 이름과 인자]"
 - 목적이 갈릴 때만 `npx @haeram/gusta vibe status --section route --json`을 보고 원하는 결과를 한 번 묻는다(추천과 대안, 선택지형 질문 도구 우선). 내부 스킬은 추천하지 않는다.
 
 ## 2. 넘기기
-- Skill 도구로 `gusta-<name>`에 요청을 넘긴다. 없으면 이 파일 기준 `../gusta-<name>/SKILL.md`를 읽고 따른다.
-- gusta-start로 넘겼으면 이 대화가 시작 대화다.
+- Codex에서 Yammy는 [gusta-yammy](../gusta-yammy/SKILL.md)를, 내부 스킬은 프로젝트의 `.codex/gusta/gusta-<name>/SKILL.md`를 읽고 따른다. 다른 세션에 맡길 때도 해당 경로를 넘긴다.
+- 그 밖에는 Skill 도구로 `gusta-<name>`에 요청을 넘긴다. 없으면 이 파일 기준 `../gusta-<name>/SKILL.md`를 읽고 따른다.
+- 이 스킬을 부른 대화가 조정자다. 별도 조정자를 띄우지 않는다. gusta-start로 넘겼으면 이 대화가 시작 대화다.
