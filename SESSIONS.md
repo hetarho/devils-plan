@@ -221,6 +221,7 @@
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 
 ## log
+- 261216 gusta-create-task GAMES start
 - 261216 GAMES r54 GAMES-16 amended and GAMES-30 added for offline associations. word-association remains ready for other engines and ratings.
 - 261216 gusta-update-ssot GAMES start
 - 261216 sketch word-association start
@@ -240,4 +241,3 @@
 - 261213 T420 integrated
 - 261213 T412 integrated
 - 261213 T415 T416 T417 T418 integrated
-- 261213 T405 integrated
