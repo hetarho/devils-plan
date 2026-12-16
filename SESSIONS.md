@@ -225,6 +225,7 @@
 - 261216 suggest T433: A stored Hidden Word game whose score edition was removed closes only at its next timed step (up to 15 minutes in a hint stage); until then its players see the old table and their hints are refused. Closing it at restore with the engine hasWordEdition check in apps/server would end it at once (ARCH-8, GAMES-22).
 - 261216 decided T434: EVERYDAY_RANK 값은? → 40,000: 출제되는 435개 정답 모두가 95.0 초과의 평소 단어를 3개 이상 갖는 가장 낮은 시험값 (alt: 시작값 30,000 — 깍두기·별자리가 2개뿐 | 50,000 — 예시는 맞지만 더 드문 단어가 앞섬). 95.0 정각 단어도 추측을 시작하므로 같은 묶음으로 정렬
 - 261216 suggest GAMES-30: 히든워드 규칙 안내(word-compass/view.ts)는 자동 공개를 '가장 가까운 단어'라고 적지만 이제 평소 단어를 먼저 공개한다. 문구를 '가까운 단어'로 고치려면 legacy 골든 화면 기록도 함께 바뀐다
+- 261216 suggest GAMES-22: T435 측정: 히든워드 출제 조건의 힌트 10개를 평소 쓰는 단어(빈도 순위 40,000 미만 또는 정답 단어)만으로 세면 출제 가능 정답이 435개에서 377개(58개 감소), 컴퓨터 힌트 목록 안의 평소 단어만 세면 347개(88개 감소)가 된다. 둘 다 6연속 배분 180개는 넘는다. 컴퓨터 진행·normal 승률(49.7%)은 지금도 정상이라 바꿀 필요는 사람 출제자 체감에 달렸고, 규칙은 바꾸지 않았다 (apps/server/word-data/editions/expanded-2012-v2-tenths-play.md)
 
 ## unlanded
 | id | tag | branch | commit | at |
