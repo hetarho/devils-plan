@@ -5747,7 +5747,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 2518004
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "7669a5254c42d8fa2adf1ae99c6e1d8b195dedb7",
     "cohort": [
@@ -5885,14 +5885,97 @@
     "at": "2026-12-16T06:03:07.494Z",
     "deadline": "2026-12-16T09:32:03.432Z",
     "candidate": "7568f1aca183fcb9481e68c0c9d3d15803fea7b9",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": true,
+        "stale": false,
+        "ms": 20023,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "7669a5254c42d8fa2adf1ae99c6e1d8b195dedb7",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "stage": "beta",
+        "commit": "7568f1aca183fcb9481e68c0c9d3d15803fea7b9",
+        "tree": "0f90093a1ca7779316067c68097f0284fabbe008",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-8df8e999-691c-47d2-bd50-ee75a91a0c7c.log",
+        "tail": [
+          "> pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test:workspace",
+          "",
+          "",
+          "> archive-room@ typecheck /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-a5729188-fcdb-4690-822d-fbd4ca5d81c2",
+          "> tsc -b",
+          "",
+          " ELIFECYCLE  Command failed.",
+          " ELIFECYCLE  Test failed. See above for more details."
+        ],
+        "failedTests": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": true,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "7568f1aca183fcb9481e68c0c9d3d15803fea7b9",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": true,
+            "stale": false,
+            "ms": 20023,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "7669a5254c42d8fa2adf1ae99c6e1d8b195dedb7",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "stage": "beta",
+            "commit": "7568f1aca183fcb9481e68c0c9d3d15803fea7b9",
+            "tree": "0f90093a1ca7779316067c68097f0284fabbe008",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-8df8e999-691c-47d2-bd50-ee75a91a0c7c.log",
+            "tail": [
+              "> pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test:workspace",
+              "",
+              "",
+              "> archive-room@ typecheck /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-a5729188-fcdb-4690-822d-fbd4ca5d81c2",
+              "> tsc -b",
+              "",
+              " ELIFECYCLE  Command failed.",
+              " ELIFECYCLE  Test failed. See above for more details."
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": true,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-16T06:03:50.264Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-a5729188-fcdb-4690-822d-fbd4ca5d81c2",
     "branch": "integration/a5729188-fcdb-4690-822d-fbd4ca5d81c2",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
