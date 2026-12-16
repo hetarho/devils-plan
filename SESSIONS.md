@@ -232,6 +232,7 @@
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 
 ## log
+- 261216 gusta-update-ssot GAMES start (hidden word: playable secrets, 0.1 scores, familiar hints)
 - 261216 T424 done
 - 261216 T430 done
 - 261216 T429 done
@@ -251,4 +252,3 @@
 - 261214 gusta-update 0.20.0 → 0.21.0 landed on main e2be40dd (install, FORMAT migration, ARCH r17, T424, /gusta naming in project docs)
 - 261214 ARCH r16..r17 ARCH-3✎ ARCH-11✎ no automated E2E before production; T424 created (remove the E2E workflow, README and deploy.yml notes)
 - 261214 gusta-update-ssot ARCH start (gusta 0.21.0 rule alignment: no automated E2E before production)
-- 261214 T421 integrated
