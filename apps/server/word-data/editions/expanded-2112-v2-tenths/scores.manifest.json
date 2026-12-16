@@ -1,0 +1,120 @@
+{
+ "format": "hidden-word-scores",
+ "version": 2,
+ "cell": "u16le",
+ "steps": 10,
+ "edition": "expanded-2112-v2-tenths",
+ "rows": 233272,
+ "width": 2112,
+ "bytes": 985340928,
+ "vocabulary": "275be0dfd1d5117ad2a6cc0a38ffb72a5bfc147140023096a778e91d49ca07c6",
+ "answers": "b4ce746de6fb05077abec9c58b90ee3b79af9c7249a27613d77b883af2c39286",
+ "table": "e7385aca82b1258bea9ef6162246c5b56a351643b5c9886c4af2978c0e1117e0",
+ "shards": [
+  {
+   "first": 0,
+   "rows": 15887,
+   "path": "scores-0000.bin",
+   "bytes": 67106688,
+   "sha256": "60f8978a4280b6f1751b29dbe76492332ede77c6787ab2b82fc6d6c135d2346b"
+  },
+  {
+   "first": 15887,
+   "rows": 15887,
+   "path": "scores-0001.bin",
+   "bytes": 67106688,
+   "sha256": "7bed2c7e6229d18a3e2ba0cdac76e513a206bf7e9d19d92f26b22d94dba32436"
+  },
+  {
+   "first": 31774,
+   "rows": 15887,
+   "path": "scores-0002.bin",
+   "bytes": 67106688,
+   "sha256": "0dc5070fdf8947980b0706161cae97d8ca8f74ea81442e8f5737621547074009"
+  },
+  {
+   "first": 47661,
+   "rows": 15887,
+   "path": "scores-0003.bin",
+   "bytes": 67106688,
+   "sha256": "f54e03c15db41904c9438b5769b32547b9446aa5e5c2c9ca455677565d0f4df8"
+  },
+  {
+   "first": 63548,
+   "rows": 15887,
+   "path": "scores-0004.bin",
+   "bytes": 67106688,
+   "sha256": "b6391e243a44b995094a3c68a9a2acf159a87639c752f21816365a2fbe0b7a4a"
+  },
+  {
+   "first": 79435,
+   "rows": 15887,
+   "path": "scores-0005.bin",
+   "bytes": 67106688,
+   "sha256": "037f0266e29fb7cf729c7128bd2d364bbdbb559b5f9df6166cff201efb7ba6bf"
+  },
+  {
+   "first": 95322,
+   "rows": 15887,
+   "path": "scores-0006.bin",
+   "bytes": 67106688,
+   "sha256": "6d9148652d1a5c0f48a1f8dbb4c7a8e33eb6c020852e5a2e610a28019898c12c"
+  },
+  {
+   "first": 111209,
+   "rows": 15887,
+   "path": "scores-0007.bin",
+   "bytes": 67106688,
+   "sha256": "372d6375cfacf3439ab274e5b1343c6e916ba1b620ab98954b8252bb1f335564"
+  },
+  {
+   "first": 127096,
+   "rows": 15887,
+   "path": "scores-0008.bin",
+   "bytes": 67106688,
+   "sha256": "a8a06dcfe12f4324415ed14e97a4e1a74879a00f0736b704974a2c3263bb50d2"
+  },
+  {
+   "first": 142983,
+   "rows": 15887,
+   "path": "scores-0009.bin",
+   "bytes": 67106688,
+   "sha256": "2705087b9b0037883d3075ab9b6477f3d9c1512d6aeda2848d3e50a4c85d8e81"
+  },
+  {
+   "first": 158870,
+   "rows": 15887,
+   "path": "scores-0010.bin",
+   "bytes": 67106688,
+   "sha256": "19672b19a7c69db57bbf542c51a4d368685f1fef9e29d362ef4a0898129b4321"
+  },
+  {
+   "first": 174757,
+   "rows": 15887,
+   "path": "scores-0011.bin",
+   "bytes": 67106688,
+   "sha256": "9e6d9b56bd858c728070112a58f49ffe8c16cc7d093664796d683deb38549920"
+  },
+  {
+   "first": 190644,
+   "rows": 15887,
+   "path": "scores-0012.bin",
+   "bytes": 67106688,
+   "sha256": "e397a3795c3a421c408e406123ab9deea01ddeebe40b7470e2fc6a29721b6b46"
+  },
+  {
+   "first": 206531,
+   "rows": 15887,
+   "path": "scores-0013.bin",
+   "bytes": 67106688,
+   "sha256": "46aba4ee88894abaab09b8ff8711655503abf44e2d69d59c2a67a26b4e458312"
+  },
+  {
+   "first": 222418,
+   "rows": 10854,
+   "path": "scores-0014.bin",
+   "bytes": 45847296,
+   "sha256": "30fdb90f4c6dc5d9e7eb9783d20be253fa68db6fadf22a65746cad7914e4c078"
+  }
+ ]
+}
