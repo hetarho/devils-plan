@@ -221,6 +221,7 @@
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 
 ## log
+- 261216 gusta-doc-review GAMES reviewed, no revision. GAMES-16 combines Hidden Word with unrelated game rules. Separate its scoring in the planned r54 change. ARCH-14 pulls all of ADMIN for offline tasks.
 - 261216 gusta-doc-review GAMES start
 - 261216 gusta-create-task GAMES start
 - 261216 GAMES r54 GAMES-16 amended and GAMES-30 added for offline associations. word-association remains ready for other engines and ratings.
@@ -240,4 +241,3 @@
 - 261213 T406 integrated
 - 261213 T419 integrated
 - 261213 T420 integrated
-- 261213 T412 integrated
