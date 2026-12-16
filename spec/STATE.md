@@ -20,7 +20,7 @@
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 17 | 17 | - | 0 |
 | DESIGN | 20 | 20 | - | 0 |
-| GAMES | 56 | 56 | - | 0 |
+| GAMES | 57 | 57 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## review
@@ -60,6 +60,14 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T436 | Recheck new Hidden Word answers against the everyday hint preference | ARCH GAMES | T435 | todo | - |
+| T437 | List the dictionary headwords that can join the Hidden Word hints | ARCH GAMES | - | todo | - |
+| T438 | Score added hint words without moving any existing score | ARCH GAMES | - | todo | - |
+| T439 | Add the 100 reviewed answers to the Hidden Word catalogue | ARCH GAMES | T436 | todo | - |
+| T440 | Prepare the evidence of the added hint words from the edition's own sources | ARCH GAMES | T437 T438 | todo | - |
+| T441 | Build `expanded-2112-v2-tenths`: 100 answer columns and the added hint rows | ARCH GAMES | T439 T440 | todo | - |
+| T442 | Read a typed spaced headword as its hint and load the 2,112-answer edition | ARCH GAMES | T441 | todo | - |
+| T443 | Measure play on `expanded-2112-v2-tenths` before games use it | ARCH GAMES | T442 | todo | - |
+| T444 | Deal new Hidden Word games from `expanded-2112-v2-tenths` | ARCH GAMES | T443 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
