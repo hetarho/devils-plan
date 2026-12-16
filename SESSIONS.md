@@ -230,13 +230,6 @@
 | T409 | work | gusta-session-self-improve-slots13-27740df7 | c4da3f6e7efe | 2026-12-13T19:43Z |
 | T422 | work | gusta-session-self-improve-slots13-27740df7 | f7d076e06a4e | 2026-12-13T21:46Z |
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
-| T425 | hw16 | gusta-session-start-hw16-afeeccab | da50081a21e5 | 2026-12-16T01:40Z |
-| T426 | hw16 | gusta-session-start-hw16-afeeccab | 6dd205fb4463 | 2026-12-16T01:48Z |
-| T427 | hw16 | gusta-session-start-hw16-afeeccab | 31dbb60e33fc | 2026-12-16T02:45Z |
-| T428 | hw16 | gusta-session-start-hw16-afeeccab | 34b6f05292be | 2026-12-16T03:14Z |
-| T429 | hw16 | gusta-session-start-hw16-afeeccab | 2582a8c99692 | 2026-12-16T04:09Z |
-| T430 | hw16 | gusta-session-start-hw16-afeeccab | 580732a41ddd | 2026-12-16T04:13Z |
-| T424 | hw16 | gusta-session-start-hw16-afeeccab | 0e2f96c50aca | 2026-12-16T04:14Z |
 
 ## log
 - 261216 T424 done
