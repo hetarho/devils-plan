@@ -12,7 +12,7 @@
 |---|---|
 | match-records | open@261207 |
 | legend-more-games | open@261209 |
-| word-association | open@261213 |
+| word-association | ready@261216 |
 
 ## ssot
 | id | rev | tasked | pending | [?] |
@@ -20,7 +20,7 @@
 | ADMIN | 7 | 7 | - | 0 |
 | ARCH | 17 | 17 | - | 0 |
 | DESIGN | 20 | 20 | - | 0 |
-| GAMES | 53 | 53 | - | 0 |
+| GAMES | 54 | 54 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
 ## review
@@ -60,6 +60,12 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T424 | Take browser E2E out of CI until production | ARCH | - | todo | - |
+| T425 | Freeze the Korean association comparisons for Hidden Word | ARCH GAMES | - | todo | - |
+| T426 | Measure direct associations and corroborated indirect links offline | ARCH GAMES | T425 | todo | - |
+| T427 | Compare statistical and trained scores on unseen development answers | ARCH GAMES | T426 | todo | - |
+| T428 | Build a separate reproducible Hidden Word score edition | ARCH GAMES | T427 | todo | - |
+| T429 | Verify the complete candidate against people and seeded play | ARCH GAMES | T428 | todo | - |
+| T430 | Use the verified Hidden Word edition only after a passing result | ARCH GAMES | T429 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -73,6 +79,8 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
+- gusta-implement-task T425
+- gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T424
 - gusta-implement-task T405
 - inspect work board for remaining tasks

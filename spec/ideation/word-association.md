@@ -1,5 +1,5 @@
 # IDEATION word-association
-> st:open@261213 | stage:1 | A Korean word-association library with three interchangeable ways to score, used by Hidden Word
+> st:ready@261216 | stage:1 | A Korean word-association library with three interchangeable ways to score, used by Hidden Word
 
 ## vision
 - Rebuild the scoring from zero instead of patching it, and leave something that lasts: a library and data that others can use.
@@ -7,6 +7,7 @@
 - Scores should feel right to Korean speakers and still make a good game.
 
 ## explored
+- [o] Improve the offline scores first. Prefer direct associations and give a strong score to an indirect one only with specific corroboration. Apply a new table to the game only if it passes the comparison ← owner 261216, “직접 연상을 우선하고, 간접 연상도 뚜렷할 때만 높이기”
 - [o] One library, one interface, three engines that can be swapped ← the owner wants to choose how a game is scored
 - [o] Engine 1, statistics: the current signals and coefficient profile, already separated as word-similarity ← explainable, needs no key, and catches compounds such as 대기 ← 열 that a language model misses
 - [o] Engine 2, live AI: one call per hint to a small model ← 0.34 s at the median with Gemma 4 31B and 0.62 s with Claude Haiku 5.5; $0.023 and $0.034 per 1,000 hints
@@ -19,6 +20,8 @@
 - [x] Port the statistics engine to Go or Rust now ← a live lookup already takes about 1 µs, and a better method gained more than another language
 
 ## shape
+- First delivery: compare the existing table, improved offline statistics and a locally trained candidate on the same examples. Use one common scale. Leave room settings, live calls and collecting ratings for the wider library plan below.
+- Reference cases measured 261216 on `expanded-2012-v2` (hint → answer). For 양궁, 활 93.5, 화살 87, 석궁 85 and 주몽 52.5 trail 농구 and 탁구 at 95. For 고무, 천연고무 92.5 trails 플라스틱 95.5. Both answers have exactly five non-exact clues reaching 95. Both targets occur in the pilot training split. Track them openly and measure generalisation on different answers.
 - flow: hint + target → engine(statistics | live AI | trained) → raw association → display scale → game percentage
 - library: the same call for every engine; each result names its engine and version; a batch call fills a table for a fixed answer list
 - live AI: the first answer for a pair is kept for the whole match, so the same hint never scores twice; on a timeout or error another engine answers ← the same question to Haiku gave the same score only 36% of the time, 4 points apart on average and 80 at most
@@ -48,6 +51,7 @@ Measured 261213. Pairs whose answers are in human tests were kept out of trainin
 - -
 
 ## domains
+- [o] GAMES: priorities for direct and indirect associations, fixed offline scoring and the comparison required to change editions →GAMES
 - [o] ARCH: the library's engines, its model file, and the rule that a paid call runs only on the server
 - [o] GAMES: how Hidden Word scores a hint, the display scale, the dealable answers, and what computer seats use when a room is scored by AI
 - [o] PLAY: choosing the engine for a room, and rating a score after a match
