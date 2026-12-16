@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .signals import COOCCURRENCE_WEIGHT, GENERIC_HEADS, HEAD_STRENGTH, WORD, noun_lookup
+from .signals import COOCCURRENCE_WEIGHT, GENERIC_HEADS, HEAD_STRENGTH, WORD, words_lookup
 
 
 WORD_SIGNALS = ("fastText", "co-occurrence", "shared articles", "indirect concept", "compound head")
@@ -28,17 +28,17 @@ def members(values):
     return np.fromiter(values, dtype=np.intp)
 
 
-def definition_mentions(definitions, indices):
+def definition_mentions(definitions, indices, reference=None):
     """The nouns each dictionary sense names, and for each word the words whose senses name it."""
-    lookup = noun_lookup(indices)
+    lookup = words_lookup(indices, reference)
     named = {}
     naming = defaultdict(set)
     for word, senses in definitions.items():
         index = indices[word]
         named[index] = []
         for definition in senses:
-            terms = {lookup(token) for token in WORD.findall(definition)}
-            sense = {indices[term] for term in terms if term and term not in GENERIC_HEADS and term != word}
+            terms = {term for token in WORD.findall(definition) for term in lookup(token)}
+            sense = {indices[term] for term in terms if term not in GENERIC_HEADS and term != word}
             named[index].append(sense)
             for other in sense:
                 naming[other].add(index)
@@ -76,7 +76,7 @@ class SignalEvidence:
         self.signals = signals
         self.articles = articles
         self.glosses = glosses
-        self.named, self.naming = definition_mentions(definitions, signals.indices)
+        self.named, self.naming = definition_mentions(definitions, signals.indices, signals.reference)
 
     def for_target(self, target):
         signals = self.signals

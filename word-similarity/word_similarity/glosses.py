@@ -2,6 +2,8 @@
 
 import numpy as np
 
+from .signals import reference_size, split_product
+
 
 def encode_glosses(definitions, model_path, tokenizer_path):
     import onnxruntime as ort
@@ -30,9 +32,22 @@ def encode_glosses(definitions, model_path, tokenizer_path):
     return dict(zip(texts, vectors))
 
 
+def encode_definitions(encode, definitions, reference_words):
+    """`encode` for the definitions of the reference words, then for the other definitions that they do not share.
+    The encoder pads and quantizes a batch as a whole, so a text's vector depends on the texts beside it."""
+    known = {word: texts for word, texts in definitions.items() if word in reference_words}
+    vectors = encode(known)
+    other = {word: [text for text in texts if text not in vectors]
+             for word, texts in definitions.items() if word not in known}
+    return {**encode(other), **vectors} if any(other.values()) else vectors
+
+
 class GlossNeighbors:
-    def __init__(self, definitions, indices, embeddings):
+    def __init__(self, definitions, indices, embeddings, reference=None):
+        self.reference = reference_size(reference, len(indices))
         senses = [(indices[word], embeddings[text]) for word, texts in definitions.items() for text in texts]
+        senses.sort(key=lambda sense: sense[0] >= self.reference)  # added words last, the order otherwise kept
+        self.reference_senses = sum(owner < self.reference for owner, _ in senses)
         self.owners = np.asarray([owner for owner, _ in senses])
         self.embeddings = np.stack([vector for _, vector in senses])
         self.size = len(indices)
@@ -44,7 +59,7 @@ class GlossNeighbors:
         best = np.zeros(self.size, dtype=np.float32)
         if self.covered[index]:
             query = self.senses[index] if sense is None else self.senses[index][sense:sense + 1]
-            cosine = self.embeddings @ query.T
+            cosine = split_product(self.embeddings, query.T, self.reference_senses)
             np.maximum.at(best, self.owners, cosine.max(axis=1))
         best[index] = 0
         return best
@@ -54,7 +69,7 @@ class GlossNeighbors:
         if senses is None or len(senses) == 1:
             return None
         nearby = [(senses @ self.senses[peer].T).max(axis=1)
-                  for peer in peers if peer != index and self.covered[peer]]
+                  for peer in peers if peer != index and peer < self.reference and self.covered[peer]]
         if not nearby:
             return None
         support = np.sort(nearby, axis=0)[-3:].mean(axis=0)

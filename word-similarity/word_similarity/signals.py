@@ -5,6 +5,7 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import chain
 from zipfile import ZipFile
 
 import numpy as np
@@ -118,10 +119,47 @@ def noun_lookup(vocabulary):
     return lookup
 
 
-def count_sentences(paths, vocabulary, targets):
+def reference_size(reference, size):
+    """How many of `size` words, counted from the first, are reference words: all of them unless `reference` says
+    otherwise. The words after them are added hint words (README.md, "Add hint words")."""
+    if reference is None:
+        return size
+    if not 0 < reference <= size:
+        raise ValueError(f"reference is {reference} for a vocabulary of {size} words")
+    return reference
+
+
+def words_lookup(vocabulary, reference=None):
+    """For a token, the words it stands for: none, one, or a reference word and an added one.
+
+    The reference words are looked up among themselves, so that an added word never takes a token from one of them:
+    with 사과 in the reference and 사과나 added, the token 사과나 stands for both."""
+    words = list(vocabulary)
+    every = noun_lookup(vocabulary)
+    known = noun_lookup(set(words[:reference])) if reference_size(reference, len(words)) < len(words) else every
+
+    @lru_cache(maxsize=200_000)
+    def lookup(token):
+        return tuple(dict.fromkeys(word for word in (known(token), every(token)) if word))
+
+    return lookup
+
+
+def split_product(matrix, other, split):
+    """`matrix @ other`, with the rows from `split` on multiplied on their own. BLAS works through the rows in blocks
+    and shares them among threads, so rows added below can change the last digit of the rows above."""
+    return np.concatenate([matrix[:split] @ other, matrix[split:] @ other])
+
+
+def count_sentences(paths, vocabulary, targets, reference=None):
+    """(sentences of each word, words beside each target, sentences in all). Only a sentence that holds a reference
+    word exists: one with added words alone is counted nowhere."""
     from pyarrow.parquet import ParquetFile
 
-    lookup = noun_lookup(vocabulary)
+    added = set(list(vocabulary)[reference_size(reference, len(vocabulary)):])
+    if not added.isdisjoint(targets):
+        raise ValueError(f"added hint words cannot be targets: {', '.join(sorted(added.intersection(targets)))}")
+    lookup = words_lookup(vocabulary, reference)
     frequencies = Counter()
     pairs = {word: Counter() for word in targets}
     sentence_count = 0
@@ -129,9 +167,8 @@ def count_sentences(paths, vocabulary, targets):
         for batch in ParquetFile(path).iter_batches(columns=["text"], batch_size=512):
             for article in batch.column(0).to_pylist():
                 for sentence in SENTENCE_END.split(article):
-                    nouns = set(map(lookup, WORD.findall(sentence)))
-                    nouns.discard(None)
-                    if not nouns:
+                    nouns = set(chain.from_iterable(map(lookup, WORD.findall(sentence))))
+                    if nouns <= added:
                         continue
                     sentence_count += 1
                     frequencies.update(nouns)
@@ -140,8 +177,9 @@ def count_sentences(paths, vocabulary, targets):
     return frequencies, pairs, sentence_count
 
 
-def meaning_vectors(words, vectors, definitions, frequencies, relations):
-    lookup = noun_lookup(vectors)
+def meaning_vectors(words, vectors, definitions, frequencies, relations, reference=None):
+    """A vector per definition, from the reference words in it. Adds the links that a definition's wording gives."""
+    lookup = noun_lookup(set(words[:reference]))
     senses = []
     owners = []
     slots = []
@@ -181,15 +219,19 @@ class Association:
 
 
 class AssociationSignals:
-    def __init__(self, vectors, definitions, relations, compounds, corpus):
+    def __init__(self, vectors, definitions, relations, compounds, corpus, reference=None):
+        """`corpus` is what `count_sentences` gives. The words from `reference` on are added hint words: they get a
+        row for every target, and are never a target."""
         self.words = list(vectors)
+        self.reference = reference_size(reference, len(self.words))
         self.indices = {word: index for index, word in enumerate(self.words)}
         self.vectors = np.stack(list(vectors.values()))
         frequencies, self.pairs, self.sentence_count = corpus
         self.frequencies = np.asarray([frequencies[word] for word in self.words], dtype=np.float32)
         self.definitions, self.owners, self.slots = meaning_vectors(
-            self.words, vectors, definitions, frequencies, relations,
+            self.words, vectors, definitions, frequencies, relations, self.reference,
         )
+        self.reference_senses = int(np.count_nonzero(self.owners < self.reference))  # they come first
         self.sense_indices = defaultdict(list)
         for index, owner in enumerate(self.owners):
             self.sense_indices[owner].append(index)
@@ -206,11 +248,13 @@ class AssociationSignals:
                 self.compounds_of[self.indices[head]].append(self.indices[word])
 
     def for_target(self, target):
+        if self.indices.get(target, 0) >= self.reference:
+            raise LookupError(f"{target} is an added hint word and cannot be a target")
         if target not in self.pairs:
             raise LookupError(f"{target} was not among the targets whose sentences were counted")
         index = self.indices[target]
         size = len(self.words)
-        cosine = self.vectors @ self.vectors[index]
+        cosine = split_product(self.vectors, self.vectors[index], self.reference)
 
         # The corpus corroborates the fastText signal. Discount scarce observations.
         cooccurrence = np.zeros(size, dtype=np.float32)
@@ -233,7 +277,7 @@ class AssociationSignals:
         relation = np.zeros((count, size), dtype=np.float32)
         owned = self.sense_indices.get(index)
         if owned:
-            pairs = self.definitions @ self.definitions[owned].T
+            pairs = split_product(self.definitions, self.definitions[owned].T, self.reference_senses)
             for column, sense in enumerate(owned):
                 best = np.zeros(size, dtype=np.float32)
                 np.maximum.at(best, self.owners, pairs[:, column])

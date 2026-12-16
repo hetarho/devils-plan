@@ -7,13 +7,14 @@ full. Missing evidence is 0.
 """
 
 import re
+from itertools import chain
 from typing import NamedTuple
 
 import numpy as np
 from scipy import sparse
 
 from .closest_sense import definition_mentions
-from .signals import GENERIC_HEADS, USES, noun_lookup
+from .signals import GENERIC_HEADS, USES, reference_size, words_lookup
 
 ASSOCIATION_CHANNELS = ("in-direct", "in-role", "in-bridge")
 # Grammar that says what a thing is made of, holds or is used with. The word before it fills that role.
@@ -47,17 +48,18 @@ def add_link(links, a, b, strength):
             links[pair] = max(strength, links.get(pair, 0))
 
 
-def link_matrix(size, links):
+def link_matrix(shape, links):
     pairs = np.array(list(links), np.int64).reshape(-1, 2)
     strengths = np.fromiter(links.values(), np.float32, len(links))
-    return sparse.csr_matrix((strengths, (pairs[:, 0], pairs[:, 1])), shape=(size, size))
+    return sparse.csr_matrix((strengths, (pairs[:, 0], pairs[:, 1])), shape=shape)
 
 
-def lexical_links(lexicon):
-    """(every link the dictionary gives, the links through a role frame), each as {(cue, response): strength}."""
+def lexical_links(lexicon, reference=None):
+    """(every link the dictionary gives, the links through a role frame), each as {(cue, response): strength}. A word
+    from `reference` on is never a response, so it takes no share from the links of a reference word."""
     indices = {word: index for index, word in enumerate(lexicon.words)}
     links, roles = {}, {}
-    named, _ = definition_mentions(lexicon.definitions, indices)
+    named, _ = definition_mentions(lexicon.definitions, indices, reference)
     for index, senses in named.items():
         for sense in senses:
             for other in sense:
@@ -69,40 +71,47 @@ def lexical_links(lexicon):
     for word, others in lexicon.relations.shared.items():
         for other, strength in others.items():
             add_link(links, indices[word], indices[other], strength)
-    lookup = noun_lookup(indices)
+    lookup = words_lookup(indices, reference)
     for word, senses in lexicon.definitions.items():
         for definition in senses:
             for frame in ROLE_FRAMES:
-                for noun in map(lookup, frame.findall(definition)):
-                    if noun and noun not in GENERIC_HEADS:
+                for noun in chain.from_iterable(map(lookup, frame.findall(definition))):
+                    if noun not in GENERIC_HEADS:
                         add_link(roles, indices[word], indices[noun], 1)
-    return links, roles
+    responses = reference_size(reference, len(indices))
+    return tuple({pair: strength for pair, strength in found.items() if pair[1] < responses}
+                 for found in (links, roles))
 
 
 class Associations:
     """The association rows of one target at a time, over every possible hint."""
 
-    def __init__(self, lexicon, graph):
-        """`graph` holds the weights of the directed dictionary edges, cue × response."""
+    def __init__(self, lexicon, graph, reference=None):
+        """`graph` holds the weights of the directed dictionary edges, cue × response. The responses are the reference
+        words alone."""
         size = len(lexicon.words)
-        if graph.shape != (size, size):
-            raise ValueError(f"the graph is {graph.shape} for a vocabulary of {size} words")
-        links, roles = lexical_links(lexicon)
+        shape = size, reference_size(reference, size)
+        if graph.shape != shape:
+            raise ValueError(f"the graph is {graph.shape} for a vocabulary of {size} words, "
+                             f"{shape[1]} of them reference words")
+        links, roles = lexical_links(lexicon, reference)
         edges = graph.tocoo()
         other = edges.row != edges.col
         graph = sparse.csr_matrix((edges.data[other], (edges.row[other], edges.col[other])), shape=graph.shape)
         # The dictionary and the graphs can hold the same link. The maximum counts it once. The edges of a cue are
         # first brought to a total of at most 1, so that their weights compare with a dictionary link.
-        self.links_in = normalized(link_matrix(size, links).maximum(normalized(graph))).T.tocsr().astype(np.float32)
-        self.roles_in = normalized(link_matrix(size, roles)).T.tocsr().astype(np.float32)
+        self.links_in = normalized(link_matrix(shape, links).maximum(normalized(graph))).T.tocsr().astype(np.float32)
+        self.roles_in = normalized(link_matrix(shape, roles)).T.tocsr().astype(np.float32)
 
     def paths(self, index):
         """For every hint, the best (hint selects the middle word) × (middle word selects the target). Neither end can
         be the middle word, because no word links to itself. One path counts, however many there are."""
         start, end = self.links_in.indptr[index:index + 2]
         middles, onward = self.links_in.indices[start:end], self.links_in.data[start:end]
+        responses = middles < self.links_in.shape[0]  # nothing selects an added word, so it is never in the middle
+        middles, onward = middles[responses], onward[responses]
         into = self.links_in[middles]  # one row per middle word, over the hints that select it
-        out = np.zeros(self.links_in.shape[0], np.float32)
+        out = np.zeros(self.links_in.shape[1], np.float32)
         np.maximum.at(out, into.indices, into.data * np.repeat(onward, np.diff(into.indptr)))
         out[index] = 0
         return out

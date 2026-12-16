@@ -122,7 +122,7 @@ It prints:
 - `load_profile(path)` reads a profile and refuses a malformed one with a `ValueError` that names the broken rule.
 - `scorer.score(hint, target)` computes the target's whole column and keeps the last one, so ask for the pairs of one target together.
 - `scorer.column(target)` gives `scores` and `similarity`, one value per word in the order of `scorer.sources.words`. `similarity` is the value before the curve. Use it to rank hints, because many share a score.
-- A word outside the vocabulary gives a `LookupError`. So does a target that was not named when the sources were read.
+- A word outside the vocabulary gives a `LookupError`. So does a target that was not named when the sources were read, and an added hint word as a target.
 
 With real files, only the sources differ:
 
@@ -137,6 +137,55 @@ sources.channels = Channels("prepared", len(sources.words), ClozeSource("cloze")
 `targets` lists the words to score as a target, because the sentences of these alone are counted. Any word of the vocabulary can be a hint. `prepared` is the folder with the sentence lists and link graphs. They number the words, so the vocabulary has to be the one they were made for. `cloze` is the folder with the masked-word table. For a target that it lacks, `ClozeSource` can run the language model: pass it the model folder and `sources.words`.
 
 `Channels` keeps the sentence lists twice: the sentences of each word, and the words of each sentence. The second list lets a target read its own sentences only, instead of the whole text. At the size of the reference vocabulary (165,038 words and 79 million entries) it is built in a few seconds and both lists together take 0.7 GB, measured with made-up lists of that size.
+
+## Add hint words
+
+A vocabulary can grow by words that are scored as hints only, and no existing score moves. The words come in two parts, in this order:
+
+- The **reference words** are the vocabulary that the sources and the profile were made for: 165,038 nouns for the shipped profile. They can be hints and targets.
+- The **added hint words** follow them. Each gets a score for every target through the same signals, channels, weights and curve. Asking for one as a target gives a `LookupError`.
+
+One number, `reference`, says how many words from the first are reference words. Leave it out and all of them are. Give the same number to `read_sources`, `Channels` and, if it runs the language model, `ClozeSource`. A `Scorer` refuses sources whose parts were given different numbers.
+
+```py
+from word_similarity.vocabulary import read_vectors
+
+vectors, compounds = read_vocabulary("cc.ko.300.vec.gz", noun_files)  # the reference words only
+reference = len(vectors)                                              # 165,038
+found = read_vectors("cc.ko.300.vec.gz", set(added_words) - vectors.keys())
+vectors |= {word: found[word] for word in added_words if word in found}
+compounds |= {"버스기사": {"버스", "기사"}}                             # for added words only
+
+sources = read_sources(vectors, compounds, targets, "dictionary.zip", wikipedia_files, "model.onnx", "tokenizer.json",
+                       reference=reference)
+sources.channels = Channels("prepared-added", len(vectors), ClozeSource("cloze-added"), reference=reference)
+```
+
+Do not add the words to the noun files: a reference noun without a vector takes the mean of the compounds that hold it, and a new compound would change that mean.
+
+**What stays as it was.** Everything that is counted or shared out reads the reference words alone:
+
+| what | how it is kept |
+| --- | --- |
+| which word a token stands for | the reference words are looked up among themselves first. If 사과나 is added, the token 사과나 still counts for 사과, and for 사과나 too |
+| number of sentences, in the co-occurrence signal and in `in-cond0.5k5` | only sentences that hold a reference word. An added word has its own count of them |
+| length of an article, which lowers its weight | its number of reference words. The number of articles counts every article |
+| concepts between two words (indirect concept) | reference words only, and how rare one is uses the reference size |
+| definition vectors | the mean over the reference words that the definition names |
+| links of a word (`in-walk2`, `in-wikilinks`, `in-linkwalk`, the association channels) | only links to reference words exist. An added word has links out, is never a step on the way, and takes no share from a reference word |
+| senses of other words that pick the intended sense | reference words only |
+
+The last digits stay too. BLAS rounds a row of a matrix product by its place, and the sentence encoder and the language model move a text a little with the others in its batch. So the reference rows are multiplied, and the reference texts encoded, apart from the added ones.
+
+**Evidence made elsewhere** has to keep the same rules, because the library cannot see that it does not. This concerns the `corpus` counts given to `AssociationSignals`, the article table given to `ArticleAssociations`, the gloss vectors, and these prepared files:
+
+- `prepared` holds the sentence lists of all words, the added ones numbered from `reference` on. The lists of the reference words are the old ones. An added word lists the old numbers of the sentences it is in. A sentence without a reference word has no number and is left out.
+- Each graph has a row for every word. Its columns are the reference words, or all words: the columns of added words are not read.
+- `cloze` has a column for every word, the added ones last.
+
+Fit a new profile, or rank hints by counts of your own, on sources without added words. `fitting.py` reads every row it is given.
+
+`fixture.made_up_sources_with_added(folder)` gives the made-up language with and without 25 added words. The checks compare the two: every similarity, score, signal and channel value among the 384 reference words is the same, to the last bit.
 
 ## The profile
 
@@ -236,7 +285,7 @@ python3 -m word_similarity.evaluate --table old=<folder> --table new=<folder> --
 | `word_similarity/evaluate.py` | measures scores against human judgements |
 | `word_similarity/fitting.py` | derives signal tables, signal weights and a curve from pairs with known percentages |
 | `word_similarity/sources.py`, `evidence.py` | a searchable index of the dictionaries and links, to see why two words are close |
-| `word_similarity/fixture.py` | a made-up language of 384 words that needs no download |
+| `word_similarity/fixture.py` | a made-up language of 384 words that needs no download, and 25 hint words to add to it |
 | `tests/` | the checks |
 | `pilot/` | a small experiment that you can repeat: a fine-tuned model trained on pairs labelled by two language models. The library does not use it (see its README) |
 

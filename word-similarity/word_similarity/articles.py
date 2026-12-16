@@ -2,25 +2,26 @@
 
 from array import array
 from collections import Counter
+from itertools import chain
 
 import numpy as np
 from scipy import sparse
 
-from .signals import GENERIC_HEADS, WORD, noun_lookup
+from .signals import GENERIC_HEADS, WORD, noun_lookup, words_lookup
 
 
-def article_terms(paths, words):
+def article_terms(paths, words, reference=None):
+    """Which words each article holds, as ones: articles × words."""
     from pyarrow.parquet import ParquetFile
 
     indices = {word: i for i, word in enumerate(words)}
-    lookup = noun_lookup(indices)
+    lookup = words_lookup(indices, reference)
     columns = array("i")
     offsets = array("i", [0])
     for path in sorted(paths):
         for batch in ParquetFile(path).iter_batches(columns=["text"], batch_size=512):
             for article in batch.column(0).to_pylist():
-                nouns = set(map(lookup, WORD.findall(article[:10000])))
-                nouns.discard(None)
+                nouns = set(chain.from_iterable(map(lookup, WORD.findall(article[:10000]))))
                 columns.extend(sorted(indices[noun] for noun in nouns))
                 offsets.append(len(columns))
     return sparse.csr_matrix((np.ones(len(columns), dtype=np.float32),
@@ -33,12 +34,15 @@ class ArticleAssociations:
         self.articles = articles
         self.by_word = articles.T.tocsr()
         self.frequency = np.diff(self.by_word.indptr).astype(np.float32)
-        # A long article gives weaker evidence that two of its subjects are connected.
-        weights = np.minimum(1, 45 / np.maximum(1, np.diff(articles.indptr))).astype(np.float32)
+        # A long article gives weaker evidence that two of its subjects are connected. Its length is its number of
+        # reference words.
+        self.reference = signals.reference
+        sizes = (articles @ (np.arange(articles.shape[1]) < self.reference).astype(np.float32)).astype(np.int64)
+        weights = np.minimum(1, 45 / np.maximum(1, sizes)).astype(np.float32)
         self.weighted = articles.multiply(weights[:, None]).tocsr()
         self.signals = signals
         self.definitions = definitions
-        self.lookup = noun_lookup(signals.indices)
+        self.lookup = noun_lookup(set(signals.words[:self.reference]))  # an added word is never a concept between two
 
     def evidence(self, indices):
         pages = self.by_word[indices]
@@ -60,7 +64,7 @@ class ArticleAssociations:
         def priority(word):
             other = signals.indices[word]
             alignment = signals.vectors[index] @ signals.vectors[other]
-            rarity = np.log1p(len(self.frequency) / max(4, self.frequency[other]))
+            rarity = np.log1p(self.reference / max(4, self.frequency[other]))
             return (alignment + .2) * rarity * (1 + .2 * np.log(terms[word]))
 
         supported = (word for word in terms if self.frequency[signals.indices[word]] >= 10)

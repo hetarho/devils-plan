@@ -14,6 +14,7 @@ import numpy as np
 from scipy import sparse
 
 from .associations import Associations, normalized
+from .signals import reference_size
 
 CHANNELS = ("in-cond0.5k5", "in-walk2", "in-wikilinks", "in-linkwalk", "cloze-0.5")
 GRAPHS = ("basic", "standard", "wiktionary", "wikilinks")
@@ -33,9 +34,9 @@ class Postings:
     `sentences[starts[w]:starts[w + 1]]` lists the sentences of word w, and `words[first[s]:first[s + 1]]` the words
     of sentence s. The second list is the first one turned around."""
 
-    def __init__(self, pieces):
+    def __init__(self, pieces, reference=None):
         """`pieces` holds one list per word: its sentences in rising order, each once. A repeated sentence would be
-        counted twice, so it is refused."""
+        counted twice, so it is refused. The words from `reference` on are added hint words."""
         pieces = [np.asarray(piece, np.int32) for piece in pieces]
         for word, piece in enumerate(pieces):
             if np.any(piece[1:] <= piece[:-1]):
@@ -49,11 +50,14 @@ class Postings:
         members = np.ones(len(self.sentences), np.int8)
         by_sentence = sparse.csr_matrix((members, self.sentences, self.starts), shape=shape).tocsc()
         self.words, self.first = by_sentence.indices, by_sentence.indptr
-        # The study's total counts the sentences that hold a supported noun.
-        self.total = int(np.count_nonzero(np.diff(self.first)))
+        # The study's total counts the sentences that hold a supported noun, which an added word is not.
+        self.reference = reference_size(reference, len(pieces))
+        known = np.zeros(shape[1], bool)
+        known[self.sentences[:self.starts[self.reference]]] = True
+        self.total = int(np.count_nonzero(known))
 
     @classmethod
-    def read(cls, inputs, size):
+    def read(cls, inputs, size, reference=None):
         """From the prepared evidence shards (word ID modulo 4)."""
         pieces = [None] * size
         for shard in range(4):
@@ -65,7 +69,7 @@ class Postings:
                     if len(docs) != count:
                         raise ValueError(f"evidence shard {shard}: word {ident} lists {len(docs)} of {count} sentences")
                     pieces[ident] = docs
-        return cls(pieces)
+        return cls(pieces, reference)
 
     def shared(self, index):
         """For every word, the number of sentences it shares with word `index`. Reads that word's sentences only."""
@@ -93,25 +97,35 @@ class Postings:
 class Channels:
     """The directional rows of one target, each over every possible hint. `inputs` is the folder of prepared
     files, `size` the number of vocabulary words and `cloze` the source of masked-word rows. A `lexicon`
-    (`associations.Lexicon`) adds the optional association rows."""
+    (`associations.Lexicon`) adds the optional association rows. The words from `reference` on are added hint words.
+    The graphs are cue × response and only a reference word is a response, so an added word is never a step on the way
+    and takes no share of a cue's links."""
 
-    def __init__(self, inputs, size, cloze, postings=None, lexicon=None):
-        graphs = {name: sparse.load_npz(Path(inputs) / "graphs" / f"{name}.npz") for name in GRAPHS}
+    def __init__(self, inputs, size, cloze, postings=None, lexicon=None, reference=None):
+        self.reference = reference_size(reference, size)
+        graphs = {name: sparse.load_npz(Path(inputs) / "graphs" / f"{name}.npz").tocsr()[:, :self.reference]
+                  for name in GRAPHS}
         dictionary = graphs["basic"].maximum(graphs["standard"]).maximum(graphs["wiktionary"])
         walk = normalized(dictionary)
         self.walk_in = walk.T.tocsr()
         links = normalized(graphs["wikilinks"])
         self.links_in = links.T.tocsr()
-        self.postings = postings or Postings.read(inputs, size)
+        self.postings = postings or Postings.read(inputs, size, reference)
+        if self.postings.reference != self.reference:
+            raise ValueError(f"the sentence lists have {self.postings.reference} reference words, not {self.reference}")
         self.cloze = cloze
-        self.associations = Associations(lexicon, dictionary) if lexicon else None
+        self.associations = Associations(lexicon, dictionary, reference) if lexicon else None
+
+    def two_steps(self, links_in, index):
+        """For every hint, its share of links to each middle word times the middle word's share to the target."""
+        return (links_in.getrow(index)[:, :self.reference] @ links_in).toarray().ravel()
 
     def rows(self, target, index):
         rows = {
             "in-cond0.5k5": self.postings.condition(index),
-            "in-walk2": (self.walk_in.getrow(index) @ self.walk_in).toarray().ravel(),
+            "in-walk2": self.two_steps(self.walk_in, index),
             "in-wikilinks": self.links_in.getrow(index).toarray().ravel(),
-            "in-linkwalk": (self.links_in.getrow(index) @ self.links_in).toarray().ravel(),
+            "in-linkwalk": self.two_steps(self.links_in, index),
             "cloze-0.5": self.cloze.row(target),
         }
         if self.associations:
@@ -159,15 +173,20 @@ class KlueCloze:
 
     `predict(rows, token_ids)` is the model call: for every sequence in `rows` it returns the log
     probability of each id of `token_ids` at the matching mask. It is injected so that tests can use a
-    fake; `torch_predict` is the real one."""
+    fake; `torch_predict` is the real one. A batch is padded to its longest row, which can move the last digits of the
+    others, so the added hint words from `reference` on go in batches of their own."""
 
-    def __init__(self, tokenizer, predict, hints):
+    def __init__(self, tokenizer, predict, hints, reference=None):
         self.tokenizer, self.predict = tokenizer, predict
         self.left = tokenizer(CLOZE_TEMPLATE[1], add_special_tokens=False)["input_ids"]
         self.right = tokenizer(CLOZE_TEMPLATE[2], add_special_tokens=False)["input_ids"]
         self.cues = tokenizer(hints, add_special_tokens=False)["input_ids"]
         self.neutral_cue = tokenizer(NEUTRAL_CUE, add_special_tokens=False)["input_ids"]
         self.priors = {}
+        size = len(self.cues)
+        split = reference_size(reference, size)
+        self.batches = [slice(start, min(start + 256, stop)) for first, stop in ((0, split), (split, size))
+                        for start in range(first, stop, 256)]
 
     def sequence(self, cue, length):
         t = self.tokenizer
@@ -183,9 +202,9 @@ class KlueCloze:
         neutral = float(np.asarray(self.predict([self.sequence(self.neutral_cue, n)], tokens), np.float32).mean())
         self.priors[target] = neutral
         out = np.empty(len(self.cues), np.float32)
-        for start in range(0, len(self.cues), 256):
-            rows = [self.sequence(c, n) for c in self.cues[start:start + 256]]
-            out[start:start + len(rows)] = cloze_value(self.predict(rows, tokens), neutral)
+        for batch in self.batches:
+            rows = [self.sequence(cue, n) for cue in self.cues[batch]]
+            out[batch] = cloze_value(self.predict(rows, tokens), neutral)
         return out
 
     def prior(self, target):
@@ -224,12 +243,12 @@ def torch_predict(folder, device="cuda"):
 class ClozeSource:
     """A finished table for the targets it names; the model for any other target."""
 
-    def __init__(self, cache, model=None, hints=None):
+    def __init__(self, cache, model=None, hints=None, reference=None):
         self.cache = CachedCloze(cache) if cache else None
         self.model = None
         if model:
             tokenizer, predict = torch_predict(model)
-            self.model = KlueCloze(tokenizer, predict, hints)
+            self.model = KlueCloze(tokenizer, predict, hints, reference)
 
     def source(self, target):
         if self.cache and target in self.cache.names:

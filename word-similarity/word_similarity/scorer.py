@@ -9,13 +9,14 @@ import numpy as np
 from .articles import ArticleAssociations, article_terms
 from .closest_sense import DEPTHS, Evidence, SignalEvidence, combine, scaled
 from .directional import Channels
-from .glosses import GlossNeighbors, encode_glosses
+from .glosses import GlossNeighbors, encode_definitions, encode_glosses
 from .signals import AssociationSignals, count_sentences, read_dictionary
 
 
 @dataclass
 class Sources:
-    """Everything a score is computed from. Its vocabulary holds every hint and target that can be scored."""
+    """Everything a score is computed from. Its vocabulary holds every hint and target that can be scored. The first
+    `reference` words are the reference words; the rest are added hint words, which no statistic counts."""
 
     signals: AssociationSignals
     articles: ArticleAssociations
@@ -35,21 +36,30 @@ class Sources:
         return self.signals.words
 
     @property
+    def reference(self):
+        """How many words, from the first, are reference words."""
+        return self.signals.reference
+
+    @property
     def targets(self):
         """The words whose sentences were counted, so that they can be scored as a target."""
         return list(self.signals.pairs)
 
 
-def read_sources(vectors, compounds, targets, dictionary, corpus, gloss_model, gloss_tokenizer, channels=None):
+def read_sources(vectors, compounds, targets, dictionary, corpus, gloss_model, gloss_tokenizer, channels=None,
+                 reference=None):
     """Read the dictionary and the Wikipedia text for a vocabulary (`vocabulary.read_vocabulary`).
 
     Only words in `targets` can be scored as a target, because sentences are counted for them alone. Any word of the
-    vocabulary can be a hint. This pass over the text takes minutes."""
-    counted = count_sentences(corpus, vectors, targets)
+    vocabulary can be a hint. The first `reference` words of `vectors` (all, unless given) are the reference words, and
+    the words after them are added hint words. This pass over the text takes minutes."""
+    counted = count_sentences(corpus, vectors, targets, reference)
     definitions, relations, categories = read_dictionary(dictionary, vectors)
-    signals = AssociationSignals(vectors, definitions, relations, compounds, counted)
-    articles = ArticleAssociations(article_terms(corpus, signals.words), signals, definitions)
-    glosses = GlossNeighbors(definitions, signals.indices, encode_glosses(definitions, gloss_model, gloss_tokenizer))
+    signals = AssociationSignals(vectors, definitions, relations, compounds, counted, reference)
+    articles = ArticleAssociations(article_terms(corpus, signals.words, reference), signals, definitions)
+    embeddings = encode_definitions(lambda part: encode_glosses(part, gloss_model, gloss_tokenizer), definitions,
+                                    set(signals.words[:signals.reference]))
+    glosses = GlossNeighbors(definitions, signals.indices, embeddings, reference)
     return Sources(signals, articles, glosses, definitions, categories, compounds, channels)
 
 
@@ -90,6 +100,10 @@ class Scorer:
     def __init__(self, profile, sources):
         if sources.channels is None:
             raise ValueError("the sources have no directional channels; set sources.channels first")
+        for name, part in (("glosses", sources.glosses), ("channels", sources.channels)):
+            if part.reference != sources.reference:
+                raise ValueError(f"the {name} were read with {part.reference} reference words, the signals with "
+                                 f"{sources.reference}")
         self.profile = profile
         self.sources = sources
         self.recent = None
@@ -104,7 +118,11 @@ class Scorer:
     def column(self, target):
         index = self.row(target)
         evidence = self.sources.evidence.for_target(target)
-        similarity = total_similarity(self.profile, evidence, self.sources.channels.rows(target, index))
+        channels = self.sources.channels.rows(target, index)
+        # Apart for the same reason as in `signals.split_product`.
+        similarity = np.concatenate([
+            total_similarity(self.profile, evidence.take(part), {name: row[part] for name, row in channels.items()})
+            for part in (slice(self.sources.reference), slice(self.sources.reference, None))])
         return Column(target, encode(self.profile, similarity), similarity, evidence)
 
     def score(self, hint, target):

@@ -59,7 +59,7 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T438 | Score added hint words without moving any existing score | ARCH GAMES | - | todo | - |
+| T438 | Score added hint words without moving any existing score | ARCH GAMES | - | doing@261216.hint16 | - |
 | T440 | Prepare the evidence of the added hint words from the edition's own sources | ARCH GAMES | T437 T438 | todo | - |
 | T441 | Build `expanded-2112-v2-tenths`: 100 answer columns and the added hint rows | ARCH GAMES | T439 T440 | todo | - |
 | T442 | Read a typed spaced headword as its hint and load the 2,112-answer edition | ARCH GAMES | T441 | todo | - |
