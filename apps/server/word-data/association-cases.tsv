@@ -1,0 +1,65 @@
+set	group	target	hint	other	role	v2	kind	bridge
+public		양궁	활		direct	93.5		
+public		양궁	화살		direct	87		
+public		양궁	농구		rival	95		
+public		양궁	탁구		rival	95		
+public		양궁	석궁		report	85		
+public		양궁	주몽		report	52.5		
+public		양궁	국궁		report	95.5		
+public		활	주몽		report	89	intermediate	
+public		고무	천연고무		direct	92.5		
+public		고무	플라스틱		rival	95.5		
+public		고무	라텍스		report	95		
+public		고무	탄력		report	95		
+public		고무	생고무		report	96.5		
+public		고무	고무나무		report	97.5		
+public		고무	탄성		report	94.5		
+public		고무	타이어		report	93		
+independent	direct	선풍기	날개	에어컨			part	
+independent	direct	낚싯대	갯벌	미끼			use	
+independent	direct	목발	깁스	휠체어			use	
+independent	direct	달력	날짜	수첩			use	
+independent	direct	온도계	날씨	수은			material	
+independent	direct	벌집	곤충	육각형			shape	
+independent	direct	기와	벽돌	지붕			place	
+independent	direct	눈사람	당근	스키장			part	
+independent	direct	부케	신부	장미			pairing	
+independent	direct	송편	추석	한과			pairing	
+independent	direct	주걱	국자	밥솥			pairing	
+independent	direct	뚝배기	찌개	항아리			use	
+independent	direct	고드름	눈보라	처마			place	
+independent	direct	목수	건축	대패			tool	
+independent	direct	어부	그물	항구			tool	
+independent	direct	판사	경찰	판결			action	
+independent	direct	철봉	운동장	턱걸이			action	
+independent	direct	역도	바벨	체육관			tool	
+independent	direct	윷놀이	말판	연날리기			part	
+independent	direct	거미줄	거미	먼지			source	
+independent	direct	가습기	건조	여름			action	
+independent	direct	소화기	안전	화재			use	
+independent	direct	붕대	병원	상처			use	
+independent	direct	돋보기안경	노안	도서관			use	
+independent	indirect	국자	배식	해장			shared-concept	국
+independent	indirect	면도기	턱	할아버지			shared-concept	수염
+independent	indirect	수영장	올림픽	튜브			shared-concept	수영
+independent	indirect	소방차	방화	캠핑			shared-concept	불
+independent	indirect	소화제	과식	명절			shared-concept	체
+independent	indirect	선글라스	광합성	해변			shared-concept	햇빛
+independent	indirect	모기장	말라리아	피			shared-concept	모기
+independent	indirect	비옷	무지개	장마			shared-concept	비
+independent	indirect	텀블러	원두	카페			shared-concept	커피
+independent	indirect	케이크	나이	촛불			shared-concept	생일
+independent	indirect	우주비행사	블랙홀	아폴로			shared-concept	우주
+independent	indirect	택배	우편	홈쇼핑			shared-concept	배송
+independent	indirect	등산화	단풍	정상			shared-concept	등산
+independent	indirect	사우나	수건	운동			shared-concept	땀
+independent	indirect	빨래집게	건조대	세제			shared-concept	빨래
+independent	indirect	리모컨	소파	아나운서			shared-concept	텔레비전
+independent	indirect	미용사	샴푸	염색			shared-concept	머리
+independent	indirect	세탁소	와이셔츠	패션			shared-concept	옷
+independent	indirect	낙엽	등산	빗자루			shared-concept	가을
+independent	indirect	캐리어	여권	휴양지			shared-concept	여행
+independent	indirect	트로피	결승전	환호			shared-concept	우승
+independent	indirect	침낭	야영	장작			shared-concept	캠핑
+independent	indirect	마이크	가수	소음			shared-concept	소리
+independent	indirect	다리미	주름	화상			shared-concept	열
