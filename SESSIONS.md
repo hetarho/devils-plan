@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| wd16 | hq-dev1-pve2-vm2 | autopilot | 2026-12-16T04:28Z | 2026-12-16T04:56Z | T433 | gusta-session-start-wd16-5d08080d | b198817db466 | 5d0c7967ab98227cef8414ec |
+| wd16 | hq-dev1-pve2-vm2 | autopilot | 2026-12-16T04:28Z | 2026-12-16T05:08Z | - | gusta-session-start-wd16-5d08080d | 993077971c41 | 5d0c7967ab98227cef8414ec |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -241,8 +241,10 @@
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 | T431 | wd16 | gusta-session-start-wd16-5d08080d | 9c944df40655 | 2026-12-16T04:44Z |
 | T432 | wd16 | gusta-session-start-wd16-5d08080d | 6d793ee00bd7 | 2026-12-16T04:56Z |
+| T433 | wd16 | gusta-session-start-wd16-5d08080d | 993077971c41 | 2026-12-16T05:08Z |
 
 ## log
+- 261216 T433 done
 - 261216 T432 done
 - 261216 T431 done
 - 261216 gusta-create-task GAMES r55: T431 tenths format, T432 edition data, T433 deal rule and switch, T434 everyday hints, T435 play measurement
@@ -262,4 +264,3 @@
 - 261216 gusta-create-task GAMES start
 - 261216 GAMES r54 GAMES-16 amended and GAMES-30 added for offline associations. word-association remains ready for other engines and ratings.
 - 261216 gusta-update-ssot GAMES start
-- 261216 sketch word-association start
