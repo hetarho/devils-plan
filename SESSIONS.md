@@ -212,6 +212,7 @@
 - 261216 decided T426: T426: 연관 채널을 어떻게 나눌까? → in-direct, in-role(재료·구성·용도 문형 링크), in-bridge 세 개로 두고 역할 비중은 코드가 아니라 프로필 가중치가 정한다. 간접 경로 뒷받침은 힌트 문서의 위키 링크(있으면 1) 또는 중립 단서 대비 빈칸 예측 상승(1−1/배율) (alt: 직접 채널 하나에 문형 가산 계수를 코드로 고정 | 빈칸 표의 중앙값 대비 상승으로 뒷받침)
 - 261216 decided T427: T427: 점수 비교의 입력과 선택 규칙은? → 로컬 연구 캐시의 실제 원자료(지문 일치)를 쓰고, 개발 정답 300개의 교사 선호 일치로만 고른다. 방송·순서·WS-353·공개 사례는 고른 뒤 보고만 한다 (대안: 만든 자료로만 비교하고 후보 없음으로 넘기기, 공개 사례를 선택에 반영하기). 이유: 실제 비교가 가능하고 점검 자료를 선택에 쓰면 독립성이 없어진다
 - 261216 suggest T427: T427 후보(association-profile.json)는 그대로 쓰면 안 된다: 양궁·고무 기준 사례 실패, 도마 순서 1건 뒤집힘, 캐시된 개발 정답 58개에서 95% 이상 힌트 중앙값 7→3(5개 미만 22→37개). 곡선을 고정한 채 가중치만 바꾸면 출제 가능한 답이 줄어드니 T429 전에 곡선·승격 조건을 어떻게 할지 /gusta sketch로 정할 것. 원자료 캐시는 커밋에 없고 research 작업 트리 .local에만 있다
+- 261216 decided T428: T428: what invalidates a candidate checkpoint → every input file, the builder and library code, numeric package versions, vocabulary and answer order and batch size, so any edit restarts from nothing; a slice writes slice/ and never an edition (alt: key on data and profile only, which lets a code change mix columns)
 
 ## unlanded
 | id | tag | branch | commit | at |
