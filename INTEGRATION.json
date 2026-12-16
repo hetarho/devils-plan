@@ -5712,7 +5712,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 2751800
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "df24fcc0039aa096d509daebc46b8da471963a72",
     "cohort": [
@@ -5841,14 +5841,113 @@
     "at": "2026-12-16T00:14:51.199Z",
     "deadline": "2026-12-16T01:14:40.122Z",
     "candidate": "f0960b7e74dca1b07d17885cdf7c1ddbf4fb8e37",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 263183,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "df24fcc0039aa096d509daebc46b8da471963a72",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "stage": "beta",
+        "commit": "f0960b7e74dca1b07d17885cdf7c1ddbf4fb8e37",
+        "tree": "c667ba524a4babb45cfc4115aa9229d02a79c36e",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-cb536c8b-a0dc-4f9f-a683-e5e1767e5c3c.log",
+        "tail": [
+          "",
+          " Test Files  3 failed | 130 passed | 16 skipped (149)",
+          "      Tests  3 failed | 1588 passed | 20 skipped (1611)",
+          "   Start at  09:16:55",
+          "   Duration  153.71s (tests 85%, import 11%, transform 3%)",
+          "",
+          " ELIFECYCLE  Command failed with exit code 1.",
+          " ELIFECYCLE  Test failed. See above for more details."
+        ],
+        "failedTests": [
+          "× leaves exactly one fitting set at step 3 over 300 seeds 6284ms",
+          "× deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues 127350ms",
+          "× draws goals with the shortest route in range at step 5 over 300 seeds, towers carried between rounds 83003ms",
+          "FAIL  |engine| packages/engine/test/games/code-steps.test.ts > secret-code steps (GAMES-10) > leaves exactly one fitting set at step 3 over 300 seeds",
+          "FAIL  |engine| packages/engine/test/games/tower-steps.test.ts > equation-tower step goals > draws goals with the shortest route in range at step 5 over 300 seeds, towers carried between rounds",
+          "FAIL  |engine| packages/engine/src/games/loop-fence/fence-puzzle.test.ts > dealFence > deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues"
+        ],
+        "failure": "assertion",
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "f0960b7e74dca1b07d17885cdf7c1ddbf4fb8e37",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 263183,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "df24fcc0039aa096d509daebc46b8da471963a72",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "stage": "beta",
+            "commit": "f0960b7e74dca1b07d17885cdf7c1ddbf4fb8e37",
+            "tree": "c667ba524a4babb45cfc4115aa9229d02a79c36e",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-cb536c8b-a0dc-4f9f-a683-e5e1767e5c3c.log",
+            "tail": [
+              "",
+              " Test Files  3 failed | 130 passed | 16 skipped (149)",
+              "      Tests  3 failed | 1588 passed | 20 skipped (1611)",
+              "   Start at  09:16:55",
+              "   Duration  153.71s (tests 85%, import 11%, transform 3%)",
+              "",
+              " ELIFECYCLE  Command failed with exit code 1.",
+              " ELIFECYCLE  Test failed. See above for more details."
+            ],
+            "failedTests": [
+              "× leaves exactly one fitting set at step 3 over 300 seeds 6284ms",
+              "× deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues 127350ms",
+              "× draws goals with the shortest route in range at step 5 over 300 seeds, towers carried between rounds 83003ms",
+              "FAIL  |engine| packages/engine/test/games/code-steps.test.ts > secret-code steps (GAMES-10) > leaves exactly one fitting set at step 3 over 300 seeds",
+              "FAIL  |engine| packages/engine/test/games/tower-steps.test.ts > equation-tower step goals > draws goals with the shortest route in range at step 5 over 300 seeds, towers carried between rounds",
+              "FAIL  |engine| packages/engine/src/games/loop-fence/fence-puzzle.test.ts > dealFence > deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues"
+            ],
+            "failure": "assertion",
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-16T00:19:31.752Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-f4f981d3-9758-4fa6-8aac-1ec2bdded5bc",
     "branch": "integration/f4f981d3-9758-4fa6-8aac-1ec2bdded5bc",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
