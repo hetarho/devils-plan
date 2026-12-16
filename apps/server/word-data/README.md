@@ -605,6 +605,105 @@ A game form with a passing entry and a vector of its own in the source vectors i
 
 **Pronouns of MeCab-Ko-Dic, a cross-check.** Of the 342 words of `NP.csv`, 177 were already supported, 47 are added, 71 are in a dictionary but left out (걔, 그게, 너거, 쟤 …) and 47 are in neither (걔네, 너네, 누구나, 자기자신 …). `NP.csv` admits nothing by itself.
 
+## Evidence of the added hint words (T440)
+
+`added_cues.py` prepares everything the shipped profile reads for the 68,234 `added` words of `hint-headwords.tsv.gz`, from the files that the 165,038 reference words came from. It changes no score, edition or prepared file. The result is a work folder outside the repository, the input of the next edition.
+
+```sh
+python3 apps/server/word-data/added_cues.py make --work <work folder> \
+  --vectors cc.ko.300.vec.gz \
+  --nouns NNG.csv Foreign.csv NNP.csv Group.csv Place.csv Wikipedia.csv Person.csv \
+  --dictionary krdict.zip --gloss-model e5.onnx --gloss-tokenizer tokenizer.json \
+  --prepared <prepared dir> --stdict <표준국어대사전 XML folder> --wiktionary kowikt.jsonl.gz \
+  --links <folder of the kowiki-20261201 dumps> \
+  --corpus wiki/train-0.parquet wiki/train-1.parquet wiki/train-2.parquet \
+  --cloze-model <KLUE RoBERTa folder> --cloze-cache <assembled cache>
+python3 apps/server/word-data/added_cues.py report --work <work folder>   # checks every digest, prints the tables below
+python3 apps/server/word-data/test_added_cues.py                          # a small made-up corpus, under a second
+```
+
+`--stage` picks from `vectors`, `dictionary`, `glosses`, `graphs`, `text` and `cloze`; all run by default. Use it when one Python has pyarrow and onnxruntime and another has torch. Run the stages one after another, because they share one manifest. A finished stage is kept while its sources and outputs have the recorded digests, so the same command continues an interrupted run. Another list, vocabulary or set of answers needs a new folder.
+
+**The folder** is 1.7 GB. Its vocabulary is the reference words, then the added words in list order. Each file has both parts, so `added_cues.read_sources(folder, targets)` gives it to the library as one `Sources` with `reference = 165038`. `added-cues.manifest.json` has the digest of the list, of every source and of every output:
+
+> `8d1d9adeeb5608013466f287b5b283168c9fa18d97059d9b9b16d9872675cd97`
+
+That is the SHA-256 of the manifest. A second full run in another folder gave the same manifest byte for byte, so every output can be made again.
+
+**How each input is made.** The rules are those of the reference words ([library README, "Add hint words"](../../../word-similarity/README.md#add-hint-words)):
+
+| input | source | rule for an added word |
+|---|---|---|
+| word vector | fastText | its own line of the file, as a unit vector |
+| definitions, relations, categories, gloss vectors | Korean Basic Dictionary (`krdict.zip`), E5 | 명사 entries only, as for the reference words. Added texts are encoded apart from the reference ones |
+| sentence lists, articles | Korean Wikipedia `20231101.ko` | the token stands for it, whatever reference word the token also stands for. A sentence keeps the reference's number, and one without a reference word has none |
+| dictionary links | Korean Basic Dictionary, 표준국어대사전, Korean Wiktionary | from its noun entries to reference words |
+| page links | Wikipedia dumps of 2026-12-01 | from the articles titled with it to reference words; nothing links to it |
+| masked-word rows | `klue/roberta-base`, template and neutral cue of `word_similarity.directional` | one value for each of the 2,112 answers, in batches without reference words |
+
+**The reference words' evidence did not move.** Each stage makes the reference part again and stops when it differs from the prepared one (measured 261216):
+
+| compared with | equal | different |
+|---|---:|---:|
+| vocabulary of the edition, in order | 165,038 words | 0 |
+| sentence lists and counts of the prepared shards | 165,038 words, 17,320,234 sentences, 79,018,501 memberships | 0 |
+| prepared graphs: basic, standard, wiktionary, wikilinks | 137,300 + 961,645 + 113,078 + 3,615,710 links | 0 |
+| gloss vectors of the earlier search (T436), not a check of the script | 34,007 senses | 0 |
+| masked-word cache, the 11 control answers | 11 × 165,038 = 1,815,418 cells | 0 |
+| masked-word cache, all its 2,012 answers | 332,056,456 cells | 0 |
+
+As a check of the whole folder, 53 answers (the 11 controls, 40 drawn at random, 버스 and 택시) were scored through `read_sources`: 0 of their 8,747,014 reference cells differ from `expanded-2012-v2-tenths`.
+
+Two details of the masked-word rows were needed for that. The study multiplied a sum of token values by 1 / tokens, while the library divides it, and for three tokens the last digit can differ; the first 500 answers follow the study, the later ones the library. The model has no tokens for 19 answers (튤립, 펭귄, 스낵, 꽈배기 …). All their hints have one flat value, so an added hint gets that value too and this channel ranks nothing for them.
+
+### Coverage of the added words
+
+| evidence | added words that have it | share | median among them |
+|---|---:|---:|---:|
+| word vector | 68,234 | 100% | |
+| masked-word row | 68,234 | 100% | 2,112 answers |
+| sentences | 62,223 | 91.2% | 14 sentences |
+| articles (first 10,000 characters) | 62,248 | 91.2% | 10 articles |
+| page links | 14,193 | 20.8% | 9 links |
+| dictionary links | 3,332 | 4.9% | 5 links |
+| definition and gloss vector | 1,066 | 1.6% | 1 sense |
+| dictionary relation | 107 | 0.2% | 1 relation |
+| **vector and masked-word row alone** | **5,613** | 8.2% | |
+
+| word | definitions | relations | sentences | articles | dictionary links | page links | masked-word rows |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 버스기사 | 0 | 0 | 119 | 94 | 0 | 0 | 2,112 |
+| 버스터미널 | 0 | 0 | 244 | 203 | 0 | 0 | 2,112 |
+| 버스정류장 | 0 | 0 | 169 | 145 | 0 | 0 | 2,112 |
+| 택시기사 | 0 | 0 | 534 | 447 | 0 | 0 | 2,112 |
+| 너 | 0 | 0 | 8,197 | 5,340 | 0 | 5 | 2,112 |
+| 그녀 | 0 | 0 | 45,791 | 15,135 | 0 | 9 | 2,112 |
+| 누구 | 0 | 0 | 4,984 | 3,821 | 0 | 9 | 2,112 |
+| 무엇 | 0 | 0 | 3,847 | 2,983 | 0 | 0 | 2,112 |
+| 이것 | 0 | 0 | 42,575 | 24,562 | 0 | 0 | 2,112 |
+
+- No input is missing for all added words. One signal has nothing for them: **compound head**, because MeCab-Ko-Dic lists the parts of none of the 68,234 (`compounds.json` holds the reference words' alone).
+- The dictionary readers take 명사 entries. A pronoun, a numeral or a phrase therefore has no definition and no dictionary link, even where the dictionary has an entry for it. 우리말샘 is not among the profile's sources and was not read.
+- Only the joined spelling counts in the text: a sentence with `버스 기사` counts for 버스 and 기사 as before, not for 버스기사.
+- 250,582 sentences hold added words alone. They have no number and count nowhere.
+
+### Inputs and run times
+
+The vectors, noun files, `krdict.zip`, E5 files, three Wikipedia files, prepared dir, 표준국어대사전 and the cache are the files [listed for the candidate build](#inputs-by-version-and-digest) and in `source-versions.json`; their digests came out the same. The others:
+
+| input | version | SHA-256 |
+|---|---|---|
+| `hint-headwords.tsv.gz` | T437 | `2d9bb055c1e8e936a0866408e70e06cf2d65cc885a340ae3af9843bef8d1d2fb` |
+| `answers.txt`, 2,112 answers | T439; the table's 2,012 first, then the new ones | word order `b4ce746de6fb05077abec9c58b90ee3b79af9c7249a27613d77b883af2c39286` |
+| `kowikt.jsonl.gz` | Korean Wiktionary, 2026-11-01 dump | `09d515e5f601058d0548c5cc712bf8c20b13ea6d68e5a075476ae43eb24de250` |
+| `kowiki-20261201-page.sql.gz` | Wikipedia dump | `a63892eb028e0b4609fb68b2b628eb7b367768ecb656bd9996419b6ad8d3c610` |
+| `kowiki-20261201-redirect.sql.gz` | Wikipedia dump | `c434915d12bcea0870bee400f7cb4e4c2820969f6e6e0fb0f189deb232375adf` |
+| `kowiki-20261201-linktarget.sql.gz` | Wikipedia dump | `a21709e92321ee92982360f7c1f17f28e104ccfac05f7626577149e948ee57e3` |
+| `kowiki-20261201-pagelinks.sql.gz` | Wikipedia dump | `c284a55f6d49975978acfea3fcec298b3cb55a4678defa3b694627d707fb106a` |
+| `model.safetensors`, `tokenizer.json` | `klue/roberta-base@02f94ba5` | `0833ea5b78f6d45cc713d097ebd8206d30c892ddbb46ae6c6122aae2efcb7c59`, `66ac6204e18a45fa724fca7d44bc5f450881aa4c34f6352ddf27ada2294f07d3` |
+
+Run times on 12 CPU threads and one RTX 2080 Ti (measured 261216): `vectors` 53 s, `dictionary` 44 s, `glosses` 100 s, `graphs` 216 s, `text` 97 s on 10 processes, `cloze` 189 s, 12 minutes in all. A run with everything finished takes 23 s. The CPU stages used Python 3.10 with NumPy 1.26.4, SciPy 1.15.3, onnxruntime 1.23.2 and pyarrow 25.0.1, and `cloze` Python 3.11 with NumPy 2.4.6, SciPy 1.17.1, torch 2.6.0+cu124 and transformers 4.57.6.
+
 ## Earlier decision: v2 after the v3 trial (T430)
 
 The candidate `expanded-2012-v3` was rejected and the game kept `expanded-2012-v2` with engine version 7. Nothing in the game changed: no edition folder, engine file or golden record.
