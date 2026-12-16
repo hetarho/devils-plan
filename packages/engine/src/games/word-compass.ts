@@ -30,10 +30,12 @@ import {
   data,
   dealableWords,
   editionOf,
+  hintForm,
   scoreGap,
   similarity,
   stepsOf,
   THRESHOLD,
+  WORD_LENGTH,
 } from './word-compass/words.ts';
 
 export {
@@ -95,7 +97,7 @@ const GUESS_BREADTH = levelTable({ beginner: 14, easy: 9, normal: 2, hard: 1, ex
 const GUESS_FOCUS = levelTable({ beginner: 0, easy: 0, normal: 0.7, hard: 0, expert: 0 });
 /** Percentage points between two scores that still look alike to a computer presenter. */
 const CLUE_SCORE_WINDOW = 10;
-const KOREAN_WORD = /^[가-힣]{1,15}$/;
+const KOREAN_WORD = new RegExp(`^[가-힣]{1,${String(WORD_LENGTH)}}$`);
 
 // ---- helpers ------------------------------------------------------------------------------------------------------
 
@@ -104,6 +106,9 @@ const ENVELOPE_SIZE = 5;
 
 const noun = (value: unknown): string =>
   typeof value === 'string' ? value.normalize('NFC').trim() : '';
+/** A typed hint or practice 문제 as its hint word; text that is no single word is empty, which `hintWordError` refuses. */
+const typedHint = (game: WordCompassState, value: unknown): string =>
+  hintForm(game, noun(value)) ?? '';
 const dueOf = (game: WordCompassState, seat: WordSeat): number => botDueAt(game, seat) ?? Infinity;
 
 /** One element of a list; an empty list draws once and gives nothing, as the legacy source did. */
@@ -519,7 +524,7 @@ function act(
   if (game.phase === 'practice') {
     if (own.bot || own.practiced) return false;
     if (move.type === 'practice')
-      return practiceScore(game, own, noun(move.answer), noun(move.hint));
+      return practiceScore(game, own, noun(move.answer), typedHint(game, move.hint));
     if (move.type !== 'practice-done') return false;
     own.practiced = true;
     if (practiceComplete(game)) startEnvelopes(game, now);
@@ -537,7 +542,7 @@ function act(
     );
   }
   if (game.phase === 'hints' && id === game.speaker && move.type === 'hint') {
-    const word = noun(move.value);
+    const word = typedHint(game, move.value);
     return submitHint(game, word, now) || (hintError(game, word) ?? false);
   }
   if (game.phase === 'guesses' && id !== game.speaker) return submitGuess(game, id, move, now);

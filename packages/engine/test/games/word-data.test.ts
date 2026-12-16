@@ -131,6 +131,20 @@ describe('word score edition reader', () => {
     );
   });
 
+  it('hands on the optional table fields and refuses a table changed after its manifest', () => {
+    const folder = write(root, 'spaced', [4, 5]);
+    const path = join(folder, 'scores.manifest.json');
+    const manifest = JSON.parse(readFileSync(path, 'utf8')) as object;
+    const extra = { spaced: { [words[8] ?? '']: ['가 나'] }, added: { first: 7, everyday: 1 } };
+    const bytes = gzipSync(JSON.stringify({ ...table, ...extra }));
+    writeFileSync(join(folder, 'association.json.gz'), bytes);
+    expect(() => readWordEdition('spaced', { dir: root })).toThrow(/does not match its score/);
+    writeFileSync(path, JSON.stringify({ ...manifest, table: sha(bytes) }));
+    const loaded = readWordEdition('spaced', { dir: root });
+    expect(loaded.data).toMatchObject(extra);
+    loaded.close();
+  });
+
   it('rejects a truncated shard and a changed one', () => {
     const folder = write(root, 'short', [4, 5]);
     truncateSync(join(folder, 'scores-0001.bin'), 3);

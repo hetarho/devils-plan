@@ -1,6 +1,8 @@
 import { required } from '../shared/required.ts';
 
 export const THRESHOLD = 95;
+/** Syllables of the longest hint or answer, its spaces not counted. */
+export const WORD_LENGTH = 15;
 
 // ---- the word data ------------------------------------------------------------------------------------------------
 
@@ -8,6 +10,10 @@ export const THRESHOLD = 95;
 export interface WordTable {
   words: readonly string[];
   answers: Readonly<Record<string, { nearest: readonly number[]; botHints?: readonly number[] }>>;
+  /** The spacings the dictionary allows in a word: 버스기사 to ['버스 기사']. A table without it takes no spaced hint. */
+  spaced?: Readonly<Record<string, readonly string[]>>;
+  /** Where the added hint words start in `words`, and how many of them, from there, are everyday words. */
+  added?: { first: number; everyday: number };
 }
 
 /** A word table with its score rows, in half points or in tenths of a point. */
@@ -33,6 +39,8 @@ interface WordIndex {
   wordIndex: Map<string, number>;
   answerWords: string[];
   answerColumns: Map<string, number>;
+  /** The listed spacings of a word by its index, each as `breaksOf` reads it. */
+  spacings: Map<number, number[]>;
   /** The answers a new game may deal, worked out at the first deal on the edition. */
   dealable?: readonly string[];
 }
@@ -42,6 +50,29 @@ export const LEGACY_WORD_EDITION = 'legacy-500';
 
 /** The edition every new game is dealt from once its data, versioning and replay checks passed (T272, T433). */
 export const CURRENT_WORD_EDITION = 'expanded-2012-v2-tenths';
+
+/** Where the spaces of a word stand, its parts given: bit n is set when a space follows its first n syllables. */
+function breaksOf(parts: readonly string[]): number {
+  let breaks = 0;
+  let length = 0;
+  for (const part of parts.slice(0, -1)) {
+    length += part.length;
+    breaks |= 1 << length;
+  }
+  return breaks;
+}
+
+function spacingsOf(table: WordTable, wordIndex: ReadonlyMap<string, number>) {
+  const spacings = new Map<number, number[]>();
+  for (const [word, patterns] of Object.entries(table.spaced ?? {})) {
+    const index = required(wordIndex.get(word), 'spaced word');
+    spacings.set(
+      index,
+      patterns.map((pattern) => breaksOf(pattern.split(' '))),
+    );
+  }
+  return spacings;
+}
 
 // Each loaded edition is kept beside the others by id; a match names its edition once, at its deal, and every later
 // read goes through that id. Nothing here is "the active edition", so matches of two editions can run side by side.
@@ -53,11 +84,13 @@ const editions = new Map<string, WordIndex>();
  */
 export function setWordData(data: WordData, edition: string = LEGACY_WORD_EDITION): void {
   const answerWords = Object.keys(data.answers);
+  const wordIndex = new Map(data.words.map((word, index) => [word, index]));
   editions.set(edition, {
     data,
-    wordIndex: new Map(data.words.map((word, index) => [word, index])),
+    wordIndex,
     answerWords,
     answerColumns: new Map(answerWords.map((word, column) => [word, column])),
+    spacings: spacingsOf(data, wordIndex),
   });
 }
 
@@ -115,6 +148,31 @@ export const data = (game: { edition?: string | undefined }): WordIndex => {
   if (!found) throw new Error(`Hidden Word score edition ${edition} is not loaded`);
   return found;
 };
+
+/**
+ * The hint word a typed text stands for (GAMES-30). Text without a space is itself, supported or not. Text with spaces
+ * is the joined word when the edition lists a spacing of it that has every typed space, and nothing otherwise.
+ */
+export function hintForm(
+  game: { edition?: string | undefined },
+  value: string,
+): string | undefined {
+  const parts = value.normalize('NFC').trim().split(/\s+/);
+  const word = parts.join('');
+  if (parts.length === 1) return word;
+  const { wordIndex, spacings } = data(game);
+  const index = wordIndex.get(word);
+  if (index === undefined) return undefined;
+  const typed = breaksOf(parts);
+  return spacings.get(index)?.some((listed) => (typed & ~listed) === 0) ? word : undefined;
+}
+
+/**
+ * Characters a hint field takes: room for a space between all syllables when the match's edition lists spacings. An
+ * edition that is not loaded lists none here: drawing the field needs no score, and only a scored step fails the match.
+ */
+export const hintFieldLength = (game: { edition?: string | undefined }): number =>
+  editions.get(editionOf(game))?.spacings.size ? WORD_LENGTH * 2 - 1 : WORD_LENGTH;
 
 /** The raw cell of a hint against the hidden word, an integer in the steps of the match's edition. */
 function cellOf(game: { edition?: string | undefined }, secret: string, hint: string): number {

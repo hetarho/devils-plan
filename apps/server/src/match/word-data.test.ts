@@ -15,7 +15,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { isRejection, LEGACY_WORD_EDITION, loadEngine, setWordData } from '@archive/engine';
+import {
+  CURRENT_WORD_EDITION,
+  isRejection,
+  LEGACY_WORD_EDITION,
+  loadEngine,
+  setWordData,
+} from '@archive/engine';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   ASSOCIATION_FILE,
@@ -439,6 +445,9 @@ describe('Hidden Word with registered data', () => {
 });
 
 describe('openWordEditions', () => {
+  const SHIPPED = fileURLToPath(new URL('../../word-data/', import.meta.url));
+  const EXTENDED = 'expanded-2112-v2-tenths';
+
   /** The original data folder with a sharded edition copied under editions/<id>/. */
   function withEdition(id: string, folderName = id, layout: Layout = 'halves'): string {
     const dir = fixture();
@@ -493,4 +502,32 @@ describe('openWordEditions', () => {
     expect(() => openWordEditions(dir)).toThrow(/e3 holds edition e2/);
     expect(openFiles()).toBe(before);
   });
+
+  it(
+    'opens the shipped editions side by side with every digest checked, the 2,112-answer one included',
+    { timeout: 120_000 },
+    () => {
+      const open = openWordEditions(SHIPPED);
+      try {
+        expect([...open.editions.keys()]).toEqual(
+          expect.arrayContaining([LEGACY_WORD_EDITION, CURRENT_WORD_EDITION, EXTENDED]),
+        );
+        const data = open.editions.get(EXTENDED);
+        if (!data) throw new Error(`${EXTENDED} is not shipped`);
+        const answers = Object.keys(data.answers);
+        expect([data.steps, data.words.length, answers.length]).toEqual([10, 233_272, 2112]);
+        expect(data.spaced?.버스기사).toEqual(['버스 기사']);
+        // Each answer's own cell is 100.0: the row cache, the shard search and the column width fit the larger table.
+        const rowOf = new Map(data.words.map((word, index) => [word, index]));
+        expect(
+          answers.filter((answer, column) => data.byte(rowOf.get(answer) ?? -1, column) !== 1000),
+        ).toEqual([]);
+        // The last row is in the last shard; a row past it is refused.
+        expect(data.byte(data.words.length - 1, answers.length - 1)).toBeLessThan(1000);
+        expect(() => data.byte(data.words.length, 0)).toThrow(/outside the score matrix/);
+      } finally {
+        open.close();
+      }
+    },
+  );
 });

@@ -14,7 +14,7 @@ import {
   type WordCompassView,
   type WordSeat,
 } from './model.ts';
-import { THRESHOLD } from './words.ts';
+import { hintFieldLength, THRESHOLD, WORD_LENGTH } from './words.ts';
 
 const control = (
   label: string,
@@ -339,8 +339,8 @@ export function view(game: WordCompassState, id: string | undefined): WordCompas
         type: 'text',
         action: { type: 'practice' },
         fields: [
-          { field: 'answer', label: '테스트할 정답', maxLength: 15 },
-          { field: 'hint', label: '테스트할 문제', maxLength: 15 },
+          { field: 'answer', label: '테스트할 정답', maxLength: WORD_LENGTH },
+          { field: 'hint', label: '테스트할 문제', maxLength: hintFieldLength(game) },
         ],
         submitLabel: '점수 확인',
       };
@@ -369,7 +369,7 @@ export function view(game: WordCompassState, id: string | undefined): WordCompas
     ];
   }
   if (phase === 'hints' && isPresenter)
-    result.entry = textEntry('힌트 단어', 'hint', '유사도 공개', 15);
+    result.entry = textEntry('힌트 단어', 'hint', '유사도 공개', hintFieldLength(game));
   if (phase === 'guesses' && !isPresenter && !has(game.guesses, own.id)) {
     Object.assign(result, guessControls(game, own.id));
   }
