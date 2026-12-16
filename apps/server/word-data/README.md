@@ -398,6 +398,7 @@ cp <work>/tenths/scale.json apps/server/word-data/editions/expanded-2012-v2-tent
 python3 apps/server/word-data/fine_scale.py check --similarity <work>/similarity.npy --base apps/server/word-data/editions/expanded-2012-v2 --edition apps/server/word-data/editions/expanded-2012-v2-tenths
 python3 apps/server/word-data/fine_scale.py counts --edition apps/server/word-data/editions/expanded-2012-v2-tenths --words 고무,안방,모내기,양궁
 python3 apps/server/word-data/test_fine_scale.py
+python3 apps/server/word-data/presenter_hints.py apply apps/server/word-data/editions/expanded-2012-v2-tenths   # last: see Everyday words
 ```
 
 | input | SHA-256 |
@@ -405,12 +406,12 @@ python3 apps/server/word-data/test_fine_scale.py
 | `similarity.npy` (T346 build) | `efe14296e1e1967b54bc71146e8e3e68b8f2b4a7ccd3d1535d92c908cca7d4db` |
 | `word-similarity/profile.json` | `de38a0d6c284ca7b01cc9375619d392f84d73cfab8b3e981af915ff209684ca6` |
 | v2 `scores.manifest.json` | `675a4cc12bc7e3fbd586fd428f033a433565061107e4df1caecbd588a3eeed32` |
-| v2 and tenths `association.json.gz` (the same file) | `b04c2c82f678fbb112f36b2a7db0b2deffc3feb4e3989cdd2f1e42ee82dae760` |
-| tenths `scores.manifest.json` (result) | `eb0968ca231c35108f9b6ef548e505898428ec666b267532f00eaf5bf0a4b66c` |
+| v2 and tenths `association.json.gz` (the same file until `presenter_hints.py`) | `b04c2c82f678fbb112f36b2a7db0b2deffc3feb4e3989cdd2f1e42ee82dae760` |
+| tenths `scores.manifest.json` (result, before `presenter_hints.py`) | `eb0968ca231c35108f9b6ef548e505898428ec666b267532f00eaf5bf0a4b66c` |
 
 **Is the matrix v2's own association?** `build` refuses it unless the vocabulary and answer order match v2's manifest and at most 1 cell in 100,000 differs from v2 when encoded again, each by one half-point step. Measured 261216 over all 332,056,456 cells: 66 differ, each by 0.5, and none crosses 95.0. They are float32 rounding at a step edge; the same 66 cells lie just outside their v2 step and take its nearest part. `scale.json` lists them.
 
-**Checks on the finished edition (261216).** Over the whole matrix, 0 cells round down to anything but their v2 cell, 0 differ from a rebuild, and only each answer's own cell is 100.0. In all 2,012 columns the tenths never fall as the association rises, the 66 edge cells left out. The closest hints are sorted by tenths and then by association; that order is v2's, so the word table is byte for byte the same file, `botHints` included.
+**Checks on the finished edition (261216).** Over the whole matrix, 0 cells round down to anything but their v2 cell, 0 differ from a rebuild, and only each answer's own cell is 100.0. In all 2,012 columns the tenths never fall as the association rises, the 66 edge cells left out. The closest hints are sorted by tenths and then by association; that order is v2's, so the word table was byte for byte the same file, `botHints` included. T434 then reordered `botHints` ([Everyday words](#everyday-words-for-computer-presenters-t434)), so `fine_scale.py check` now passes only on the table from before: `git show ba896972:apps/server/word-data/editions/expanded-2012-v2-tenths/association.json.gz`, with its manifest.
 
 Cells per tenth around 95.0:
 
@@ -446,6 +447,51 @@ git restore --source=e984686a --worktree -- apps/server/word-data/editions/expan
 Without it `test_association_check.py` skips its one test on the public edition.
 
 **Size.** `pnpm stage:data` puts 752,685,875 bytes into `dist/word-data` (measured 261216). Before, with v2 alone, it was 420,610,408, so the api image grows by 332,075,467 bytes, about 332 MB.
+
+## Everyday words for computer presenters (T434)
+
+A computer presenter and the automatic clue never give a word that contains the answer, and they put an everyday word that starts guessing before a rarer one with a higher score (GAMES-30). A person may still enter any supported word, 고무나무 for 고무 included.
+
+`presenter_hints.py` orders the presenter shortlists (`botHints`) of an edition from its own table and scores: everyday words from 95.0, then rarer words from 95.0, then the words below 95.0, each part in the order `bot_clues.py` gave it. Words containing the answer are taken out and none is added. The scores, `nearest` and the deal rule do not change. It rewrites the manifest's `table` digest too.
+
+```sh
+python3 apps/server/word-data/presenter_hints.py apply apps/server/word-data/editions/expanded-2012-v2-tenths    # standard library only, about 7 seconds
+python3 apps/server/word-data/presenter_hints.py check apps/server/word-data/editions/expanded-2012-v2-tenths
+python3 apps/server/word-data/presenter_hints.py report apps/server/word-data/editions/expanded-2012-v2-tenths --words 안방,모내기,바다,김치
+python3 apps/server/word-data/test_presenter_hints.py
+```
+
+**What counts as everyday.** The vocabulary is in the frequency order of the source word vectors. A word is everyday when its place is under `EVERYDAY_RANK`, or when it is one of the 2,012 answers. The examples need a value above 28,932 (벼농사) and at most 52,099 (건넌방). Values tried on the 435 dealable answers, counting shortlist words above 95.0 that do not contain the answer (measured 261216):
+
+| `EVERYDAY_RANK` | answers with none | fewer than three | fewer than six |
+| ---: | ---: | --- | ---: |
+| 15,000 | 0 | 2: 깍두기, 별자리 | 37 |
+| 20,000 | 0 | 2: 깍두기, 별자리 | 20 |
+| 30,000 | 0 | 2: 깍두기 (김치 동치미), 별자리 (점성술 항성) | 13 |
+| 35,000 | 0 | 2: 깍두기, 별자리 | 7 |
+| 38,000 | 0 | 1: 별자리 | 4 |
+| **40,000** | 0 | 0 | 4 |
+| 45,000 | 0 | 0 | 3 |
+| 50,000 | 0 | 0 | 3 |
+
+**40,000** is the lowest value tried that leaves every dealable answer three everyday words, one for each stage. Words it adds over 30,000 are still ordinary ones, such as 냅킨, 맨발, 해장국 and 배추김치.
+
+**Result.** 712 of the 2,012 lists changed and 1,229 words containing their answer were removed; the shortest list still has 30 words. **No dealable answer keeps fewer than three everyday words above 95.0**, so there is none to name; the two lowest have exactly three and the most have 16. Among the answers that are not dealt, 396 have no everyday shortlist word above 95.0. 372 of those have no shortlist word above 95.0 at all once words containing the answer are left out.
+
+Shortlist words at 95.0 or more, before and after. The words below 95.0 keep their order, apart from 피바다, which leaves the list of 바다.
+
+| answer | before | after |
+| --- | --- | --- |
+| 안방 | 방 큰방 건넌방 사랑방 마루 안채 부엌 작은방 골방 대청마루 | 방 사랑방 마루 안채 부엌 큰방 건넌방 작은방 골방 대청마루 |
+| 모내기 | 벼 벼농사 볍씨 | 벼 벼농사 볍씨 |
+| 바다 | 육지 짠물 동해 대양 서해 해양 해협 앞바다 근해 지중해 원양 연해 심해 먼바다 인도양 다도해 | 육지 동해 대양 서해 해양 해협 근해 지중해 원양 연해 심해 인도양 다도해 짠물 |
+| 김치 | 배추 김장 반찬 고춧가루 음식 양념 깍두기 동치미 채소 배추김치 피클 절임 나물 찌개 찜 장아찌 | 배추 김장 반찬 고춧가루 음식 양념 깍두기 동치미 채소 피클 절임 나물 찌개 찜 장아찌 |
+
+이앙기 and 논매기 were never on the shortlist of 모내기. They came from the automatic clue, which used to show the closest unused word of `nearest`.
+
+**Automatic clue.** The engine now takes the first unused shortlist word at 95.0 or more. With none left it takes the highest-scoring unused shortlist word, then the closest unused word that does not contain the answer. Games on the original 500-answer table still show the closest word, so their golden records replay unchanged. The engine knows the everyday words only by the order of the list: a computer presenter past its first hint picks among the first six that fit, so it can still give a rarer one where fewer than six everyday words are left unused, as for 4 dealable answers from the start.
+
+**Digests after T434.** `association.json.gz` `fc1ebde2b1acc37ef12fec3b210f6c2a950504148b3d30bbdc4c60d247580d05`, `scores.manifest.json` `0e4eb4e7efd39dc014a963aadad0c4530460a704f05f3d47444ae1eb39f81d23`. To try another `EVERYDAY_RANK`, first restore both files from `ba896972`, because `apply` keeps the order it finds inside each part.
 
 ## Earlier decision: v2 after the v3 trial (T430)
 

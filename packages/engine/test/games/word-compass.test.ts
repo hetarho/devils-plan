@@ -4,9 +4,12 @@ import engine, {
   CURRENT_WORD_EDITION,
   dealableAnswers,
   LEGACY_WORD_EDITION,
+  setWordData,
+  wordDataFrom,
 } from '../../src/games/word-compass.ts';
 import { registerWordEdition } from '../../calibration/word-data.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
+import { BOT_LEVELS } from '../../src/bots.ts';
 import { isRejection } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
 import {
@@ -391,6 +394,175 @@ describe('word-compass golden records', () => {
       expect(step.state.hints).toMatchObject([{ word: hint, score }]);
       const shown = engine.view(step.state, 'spectator').boards.flatMap((board) => board.cells);
       expect(shown).toContainEqual(expect.objectContaining({ detail: `${score.toFixed(1)}%` }));
+    });
+  });
+});
+
+// GAMES-30: a computer presenter and the automatic clue give everyday words that do not contain the hidden word.
+describe('word-compass words given for a presenter', () => {
+  const act = (state: State, seat: number, action: Parameters<typeof engine.act>[2]) => {
+    const next = engine.act(state, seat, action, defined(state.dueAt ?? undefined) - 1);
+    if (isRejection(next)) throw new Error(next.reason);
+    return next.state;
+  };
+
+  describe('the automatic clue on a fixture table', () => {
+    const FIXTURE = 'test-everyday-clues';
+    const syllable = (index: number) => String.fromCodePoint(0xac00 + index * 28);
+    const ANSWERS = Array.from({ length: 30 }, (_, index) => `${syllable(index)}답`);
+    // What a presenter types: thirty words a round below 95.0, outside every shortlist.
+    const TYPED = Array.from({ length: 30 }, (_, index) => `${syllable(index)}멀`);
+    // The shortlist of every answer, as presenter_hints.py orders it: everyday, rarer, then below 95.0.
+    const SHORTLIST = { 흔한말: 950, 드문말: 980, 먼말: 600, 덜먼말: 800 };
+    // Closer than the shortlist's everyday word but never in it; ten of them make every answer dealable.
+    const NEAREST = Object.fromEntries(
+      Array.from({ length: 10 }, (_, index) => [`${syllable(index)}옆`, 979 - index] as const),
+    );
+    const containing = (answer: string) => `${answer}나무`;
+
+    beforeAll(() => {
+      const shared = {
+        ...SHORTLIST,
+        ...NEAREST,
+        ...Object.fromEntries(TYPED.map((word, index) => [word, 500 + index])),
+      };
+      const words = [...Object.keys(shared), ...ANSWERS, ...ANSWERS.map(containing)];
+      const cell = (hint: string, answer: string) => {
+        if (hint === answer) return 1000;
+        return hint === containing(answer) ? 990 : ((shared as Record<string, number>)[hint] ?? 10);
+      };
+      const rows = words.map((_, index) => index);
+      const answers = Object.fromEntries(
+        ANSWERS.map((answer) => [
+          answer,
+          {
+            nearest: rows
+              .filter((row) => words[row] !== answer)
+              .sort((a, b) => cell(defined(words[b]), answer) - cell(defined(words[a]), answer)),
+            botHints: Object.keys(SHORTLIST).map((word) => words.indexOf(word)),
+          },
+        ]),
+      );
+      const scores = words.flatMap((hint) => ANSWERS.map((answer) => cell(hint, answer)));
+      setWordData(wordDataFrom({ words, answers }, Uint16Array.from(scores), 10), FIXTURE);
+    });
+
+    /** Two people play on; every presenter types `typed`, ten a stage, and nobody guesses right. */
+    function playLow(typed: (round: number) => readonly string[]) {
+      const seats = ['one', 'two'].map((name) => ({ name, bot: false }));
+      let { state } = engine.create({ edition: FIXTURE }, 5, seats, 0);
+      for (const seat of [0, 1]) state = act(state, seat, { type: 'practice-done' });
+      for (const seat of [0, 1]) state = act(state, seat, { type: 'envelope', index: seat });
+      const clues: string[][] = [];
+      while (state.phase !== 'finished') {
+        if (state.phase === 'choose') {
+          for (const [index, seat] of state.seats.entries()) {
+            const value = state.envelopes[index]?.find((word) => word !== seat.firstWord);
+            state = act(state, index, { type: 'choose', value });
+          }
+        } else if (state.phase === 'hints') {
+          const speaker = Number(state.speaker?.slice(1));
+          const { round, stage } = state;
+          for (const value of typed(round).slice((stage - 1) * 10, stage * 10))
+            state = act(state, speaker, { type: 'hint', value });
+          // Ten low hints always end the stage, with one clue that was not shown before.
+          expect(state).toMatchObject({ phase: 'guesses', round, stage });
+          const shown = state.hints.map((hint) => hint.word);
+          expect(new Set(shown).size).toBe(stage * 11);
+          expect(shown.filter((word) => word.includes(state.secret ?? ''))).toEqual([]);
+          if (stage === 1) clues.push([]);
+          clues.at(-1)?.push(
+            ...state.hints
+              .filter((hint) => hint.automatic)
+              .slice(-1)
+              .map((hint) => hint.word),
+          );
+        } else if (state.phase === 'guesses') {
+          state = act(state, state.speaker === 'p0' ? 1 : 0, { type: 'guess', value: '틀린말' });
+        } else state = engine.advance(state, state.dueAt ?? Infinity).state;
+      }
+      return clues;
+    }
+
+    it('takes the first listed word that starts guessing, then the highest-scoring listed word', () => {
+      // 흔한말 at exactly 95.0 comes before 드문말 at 98.0, and 덜먼말 at 80.0 before 먼말 at 60.0.
+      const clues = ['흔한말', '드문말', '덜먼말'];
+      expect(playLow(() => TYPED)).toEqual([clues, clues, clues, clues]);
+    });
+
+    it('takes the closest word without the answer once the shortlist is used up', () => {
+      const typed = ['먼말', '덜먼말', ...TYPED.slice(2)];
+      const usedUp = ['흔한말', '드문말', `${syllable(0)}옆`];
+      const listed = ['흔한말', '드문말', '덜먼말'];
+      expect(playLow((round) => (round === 1 ? TYPED : typed))).toEqual([
+        listed,
+        listed,
+        usedUp,
+        usedUp,
+      ]);
+    });
+
+    it('leaves a person free to give a word that contains the answer', () => {
+      const seats = ['one', 'two'].map((name) => ({ name, bot: false }));
+      let { state } = engine.create({ edition: FIXTURE }, 5, seats, 0);
+      for (const seat of [0, 1]) state = act(state, seat, { type: 'practice-done' });
+      for (const seat of [0, 1]) state = act(state, seat, { type: 'envelope', index: seat });
+      for (const seat of [0, 1])
+        state = act(state, seat, { type: 'choose', value: state.envelopes[seat]?.[0] });
+      const value = containing(state.secret ?? '');
+      state = act(state, Number(state.speaker?.slice(1)), { type: 'hint', value });
+      expect(state.hints).toMatchObject([{ word: value, score: 99, automatic: false }]);
+      expect(state.phase).toBe('guesses');
+    });
+  });
+
+  describe('on the shipped edition', () => {
+    it.each(BOT_LEVELS.map(({ id }) => id))(
+      'never repeats a word or gives one containing the answer at %s, in its 40 of 200 matches',
+      { timeout: 120_000 },
+      (botDifficulty) => {
+        const seats = [0, 1, 2].map((index) => ({ name: `bot${String(index)}`, bot: true }));
+        const wrong: string[] = [];
+        let given = 0;
+        for (let seed = 1; seed <= 40; seed += 1) {
+          let step = engine.create(
+            { edition: CURRENT_WORD_EDITION, botDifficulty },
+            seed,
+            seats,
+            0,
+          );
+          while (step.deadline !== null) {
+            step = engine.advance(step.state, step.deadline);
+            const { hints, secret, phase } = step.state;
+            if (phase !== 'guesses' || !secret) continue;
+            const shown = hints.map((hint) => hint.word);
+            given += 1;
+            if (new Set(shown).size !== shown.length || shown.some((word) => word.includes(secret)))
+              wrong.push(`${String(seed)} ${secret}: ${shown.join(' ')}`);
+          }
+          expect(step.state.phase).toBe('finished');
+        }
+        expect(wrong).toEqual([]);
+        // Three presenters in two rounds, each reaching a guess at least once.
+        expect(given).toBeGreaterThanOrEqual(40 * 6);
+      },
+    );
+
+    it('scores 고무나무 for 고무 in the practice and as a hint', () => {
+      const { table, data } = registerWordEdition(CURRENT_WORD_EDITION);
+      const score =
+        data.byte(table.words.indexOf('고무나무'), Object.keys(table.answers).indexOf('고무')) / 10;
+      const seats = ['one', 'two'].map((name) => ({ name, bot: false }));
+      let { state } = engine.create({ edition: CURRENT_WORD_EDITION }, 5, seats, 0);
+      state = act(state, 0, { type: 'practice', answer: '고무', hint: '고무나무' });
+      expect(state.seats[0]?.practice).toEqual([{ answer: '고무', hint: '고무나무', score }]);
+      // New games no longer deal 고무, so it is put into the envelopes by hand.
+      state = { ...state, envelopes: state.envelopes.map((words) => ['고무', ...words.slice(1)]) };
+      for (const seat of [0, 1]) state = act(state, seat, { type: 'practice-done' });
+      for (const seat of [0, 1]) state = act(state, seat, { type: 'envelope', index: seat });
+      for (const seat of [0, 1]) state = act(state, seat, { type: 'choose', value: '고무' });
+      state = act(state, Number(state.speaker?.slice(1)), { type: 'hint', value: '고무나무' });
+      expect(state.hints).toMatchObject([{ word: '고무나무', score }]);
     });
   });
 });

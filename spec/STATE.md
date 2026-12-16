@@ -59,7 +59,7 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T434 | Everyday words for computer presenters and the automatic clue | ARCH GAMES | T433 | todo | - |
+| T434 | Everyday words for computer presenters and the automatic clue | ARCH GAMES | T433 | doing@261216.wd16 | - |
 | T435 | Measure play on the 0.1-step edition: hints, pace, levels and guessability | ARCH GAMES | T434 | todo | - |
 
 ## work

@@ -61,7 +61,9 @@ export type { WordData, WordTable } from './word-compass/words.ts';
 // 7: a shared practice precedes the envelope pick and replaces the private envelope probe (GAMES-29).
 // 8: new games deal from `expanded-2012-v2-tenths`, which scores in steps of 0.1, and only its answers with ten or more
 // hints above 95.0 that do not contain them (435 instead of 972): other scores, envelopes and bot choices for the same
-// seed.
+// seed. A computer presenter and the automatic clue never give a word that contains the hidden word, and the automatic
+// clue takes an everyday word that starts guessing before a rarer one with a higher score (GAMES-30). The original table
+// keeps its earlier choices.
 export const ENGINE_VERSION = 8;
 
 export type {
@@ -207,15 +209,39 @@ function chooseWord(game: WordCompassState, seat: WordSeat, word: string, now: M
   return true;
 }
 
-const nearest = (game: WordCompassState): readonly number[] =>
-  required(data(game).data.answers[required(game.secret, 'secret')], 'answer').nearest;
-
-function unusedNeighbors(game: WordCompassState): string[] {
-  const used = new Set(game.hints.map((hint) => hint.word));
+/**
+ * The unused words among `hints` that a computer presenter or the automatic clue may give for the hidden word, in order:
+ * none that contains it, except on the original table, whose stored games replay as they were played.
+ */
+function givable(game: WordCompassState, hints: readonly number[]): string[] {
+  const secret = required(game.secret, 'secret');
   const { words } = data(game).data;
-  return nearest(game)
+  const legacy = editionOf(game) === LEGACY_WORD_EDITION;
+  const used = new Set(game.hints.map((hint) => hint.word));
+  return hints
     .map((index) => required(words[index], 'word'))
-    .filter((word) => !used.has(word));
+    .filter((word) => !used.has(word) && (legacy || !word.includes(secret)));
+}
+
+/**
+ * The clue shown when a stage's hints end below THRESHOLD. The presenter shortlist runs from everyday words to rarer ones
+ * among those that start guessing (word-data/presenter_hints.py), so its first such word is taken, then its
+ * highest-scoring word, then the closest word of all. The original table always shows the closest word.
+ */
+function automaticClue(game: WordCompassState): string {
+  const secret = required(game.secret, 'secret');
+  const { nearest, botHints = [] } = required(data(game).data.answers[secret], 'answer');
+  if (editionOf(game) !== LEGACY_WORD_EDITION) {
+    const listed = givable(game, botHints).map((word) => ({
+      word,
+      score: similarity(game, secret, word),
+    }));
+    const clue =
+      listed.find(({ score }) => score >= THRESHOLD) ??
+      listed.sort((a, b) => b.score - a.score).at(0);
+    if (clue) return clue.word;
+  }
+  return required(givable(game, nearest)[0], 'closest word');
 }
 
 function pickBotHint(game: WordCompassState, speaker: WordSeat): string | undefined {
@@ -223,10 +249,7 @@ function pickBotHint(game: WordCompassState, speaker: WordSeat): string | undefi
   const { data: source, answerWords } = data(game);
   const used = new Set(game.hints.map((hint) => hint.word));
   const entry = required(source.answers[secret], 'answer');
-  const shortlist = entry.botHints ?? entry.nearest;
-  const candidates = shortlist
-    .map((index) => required(source.words[index], 'word'))
-    .filter((word) => !used.has(word));
+  const candidates = givable(game, entry.botHints ?? entry.nearest);
   const level = botLevel(speaker, game.botDifficulty);
   const stageHints = game.hints.filter((hint) => hint.stage === game.stage).length;
   const opening = stageHints < OPENING_HINTS[level] - (game.stage - 1);
@@ -262,8 +285,8 @@ function addHint(game: WordCompassState, word: string, automatic = false): numbe
   return score;
 }
 
-function startGuessing(game: WordCompassState, now: Millis, revealClosest = false): void {
-  if (revealClosest) addHint(game, required(unusedNeighbors(game)[0], 'closest word'), true);
+function startGuessing(game: WordCompassState, now: Millis, automatic = false): void {
+  if (automatic) addHint(game, automaticClue(game), true);
   step(game, 'guesses', now, GUESS_TIME, botDelay(game));
 }
 
