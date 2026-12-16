@@ -797,6 +797,8 @@ No word was cut: all 68,234 fit the staged limit. They have **392 cells above 95
 
 **버스기사 does not count for 버스**: it contains the answer, and it scores 87.8. The 22 hints that count for 버스 are 자동차 교통 운행 노선 트럭 터미널 전철 택시 급행 리무진 대중교통 환승 승객 기차 정류장 승용차 운임 노선도 정거장 교통수단 정류소 승합차. 좌동 ("the same as at left") for 우동 is noise of the text evidence that the rule counts all the same.
 
+**Play on this edition.** [The play record](editions/expanded-2112-v2-tenths-play.md) (T443) repeats every table of the earlier edition's record beside the earlier figures, adds the 100 new answers and the added hint words that start guessing, and ends with the verdict `switch`.
+
 ### Size
 
 | | bytes |

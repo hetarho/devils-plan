@@ -7,7 +7,12 @@
 //     [--dir <folder with scores.bin and association.json.gz>] [--bank original] [--everyday <rank>]
 //
 // `--everyday <rank>` also reports the share of computer hints, and of automatic clues, that are everyday words: a word
-// whose place in the vocabulary is under the rank, or an answer (`EVERYDAY_RANK` in word-data/presenter_hints.py).
+// whose place in the vocabulary is under the rank, an answer (`EVERYDAY_RANK` in word-data/presenter_hints.py), or one of
+// the everyday added words the edition's table names (GAMES-30).
+//
+// `--answers <file>` presents each word of the file (one per line) instead of playing matches: computer presenters and
+// guessers of the level take it through its stages, `--matches` times with other seeds (T443). It reports, per word and
+// stage, the hints until guessing starts, how often only the automatic clue starts it, and the stage the word is solved.
 //
 // `--dir` plays another 500-answer table (the directional-only study table) under its own edition id. `--bank original`
 // keeps the envelopes to the first 500 answers of the edition, so a 2,012-answer edition is read on the original bank.
@@ -17,7 +22,7 @@
 // pairs the matches. The interval is a 95% percentile bootstrap over matches (10,000 draws, fixed seed).
 
 import { pathToFileURL } from 'node:url';
-import { realpathSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import engine, {
   type WordCompassOptions,
   type WordCompassState,
@@ -169,7 +174,12 @@ export function hintReport(
   const exclude = bank === 'original' ? answers.slice(500) : [];
   let everyday: ((word: string) => boolean) | undefined;
   if (everydayRank !== undefined) {
-    const common = new Set([...loaded.table.words.slice(0, everydayRank), ...answers]);
+    const { words, added } = loaded.table;
+    const common = new Set([
+      ...words.slice(0, everydayRank),
+      ...(added ? words.slice(added.first, added.first + added.everyday) : []),
+      ...answers,
+    ]);
     everyday = (word) => common.has(word);
   }
   const rows: Row[] = [];
@@ -196,6 +206,88 @@ export function hintReport(
   };
 }
 
+export interface AnswerStages {
+  answer: string;
+  /** Mean hints until guessing starts, by stage, over the plays that reached the stage. */
+  hints: number[];
+  /** Plays, by stage, whose guessing only the automatic clue started. */
+  fallbacks: number[];
+  /** Plays that ended at each stage: solved there, or shown after the last one. */
+  solved: number[];
+  unsolved: number;
+}
+
+/**
+ * Presents `answer` through its stages to computer seats, whatever the envelopes held: a match is played to its first
+ * hint stage, the hidden word is replaced, and it goes on until that word is shown.
+ */
+export function playAnswer(
+  answer: string,
+  level: BotLevel,
+  plays: number,
+  seed: number,
+  seats: number,
+  edition: string | undefined,
+): AnswerStages {
+  const hints: number[][] = [[], [], []];
+  const fallbacks = [0, 0, 0];
+  const solved = [0, 0, 0];
+  let unsolved = 0;
+  const players: SeatInfo[] = Array.from({ length: seats }, (_, index) => ({
+    name: `bot${String(index)}`,
+    bot: true,
+    botDifficulty: level,
+  }));
+  for (let play = 0; play < plays; play += 1) {
+    let { state, deadline } = engine.create(
+      {
+        difficulty: '3',
+        botDifficulty: level,
+        ...(edition !== undefined && { edition }),
+      },
+      seed + play,
+      players,
+      0,
+    );
+    let now = 0;
+    let replaced = false;
+    let done = false;
+    for (let step = 0; step < STEP_CAP && !done; step += 1) {
+      if (!replaced && state.phase === 'hints') {
+        state = { ...state, secret: answer };
+        replaced = true;
+      }
+      now = deadline ?? now + 1000;
+      const before = state.phase;
+      ({ state, deadline } = engine.advance(state, now));
+      const game: WordCompassState = state;
+      if (!replaced) continue;
+      if (before === 'hints' && game.phase === 'guesses') {
+        const shown = game.hints.filter((hint) => hint.stage === game.stage);
+        hints[game.stage - 1]?.push(shown.length);
+        if (shown.at(-1)?.automatic)
+          fallbacks[game.stage - 1] = (fallbacks[game.stage - 1] ?? 0) + 1;
+      }
+      if (game.phase === 'scored' && game.showSecret) {
+        if (game.history.at(-1)?.presenterPoints === 0)
+          solved[game.stage - 1] = (solved[game.stage - 1] ?? 0) + 1;
+        else unsolved += 1;
+        done = true;
+      }
+    }
+    if (!done) throw new Error(`the word ${answer} was not shown`);
+  }
+  return {
+    answer,
+    hints: hints.map((values) =>
+      values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0,
+    ),
+    fallbacks,
+    solved,
+    unsolved,
+  };
+}
+
 const given = (value: string | undefined): string | undefined =>
   value === undefined || value === '' ? undefined : value;
 
@@ -209,6 +301,7 @@ if (entry && import.meta.url === pathToFileURL(realpathSync(entry)).href) {
     dir: '',
     bank: '',
     everyday: '',
+    answers: '',
   };
   const argv = process.argv.slice(2);
   for (let index = 0; index < argv.length; index += 2) {
@@ -218,8 +311,29 @@ if (entry && import.meta.url === pathToFileURL(realpathSync(entry)).href) {
   }
   const levels = (flags.levels ?? '').split(',');
   if (!levels.every(isBotLevel)) throw new Error(`levels are ${BOT_LEVEL_IDS.join(', ')}`);
-  const reports = levels.map((level) =>
-    hintReport(
+  const listed = given(flags.answers);
+  const reports = levels.map((level) => {
+    if (listed !== undefined) {
+      const edition = wordEditionFromEnv();
+      registerWordEdition(edition);
+      return {
+        level,
+        answers: readFileSync(listed, 'utf8')
+          .split('\n')
+          .filter(Boolean)
+          .map((answer) =>
+            playAnswer(
+              answer,
+              level,
+              Number(flags.matches),
+              Number(flags.seed),
+              Number(flags.seats),
+              edition,
+            ),
+          ),
+      };
+    }
+    return hintReport(
       wordEditionFromEnv(),
       level,
       Number(flags.matches),
@@ -230,7 +344,7 @@ if (entry && import.meta.url === pathToFileURL(realpathSync(entry)).href) {
         bank: given(flags.bank),
         everydayRank: flags.everyday ? Number(flags.everyday) : undefined,
       },
-    ),
-  );
+    );
+  });
   console.log(JSON.stringify(reports, null, 1));
 }
