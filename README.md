@@ -16,7 +16,6 @@ pnpm install --frozen-lockfile
 pnpm --filter @archive/server dev   # http://127.0.0.1:8787 (DATABASE_URL 이 없으면 방을 DB 에 저장하지 않습니다)
 pnpm --filter @archive/web dev      # http://localhost:5173, /api 와 /ws 는 위 서버로 전달됩니다
 pnpm test
-pnpm e2e                            # Playwright (Chromium), 빌드된 웹과 서버를 띄워 확인합니다
 ```
 
 ## 배포 구조
@@ -41,7 +40,7 @@ cosimosi, postpilot 과 같은 AWS Lightsail VPS(`43.203.82.239`)를 함께 사�
 
 `.github/workflows/deploy.yml` 이 다음 순서로 동작합니다.
 
-1. **test**: 배포 대상 push 와 모든 PR 에서 `pnpm install --frozen-lockfile && pnpm test` 를 실행합니다. 출시 전까지 Playwright e2e 는 배포 조건에서 빠져 `.github/workflows/e2e.yml`(E2E)이 Chromium 과 WebKit 을 따로, 동시에 돌립니다. e2e 가 실패해도 배포는 진행됩니다.
+1. **test**: 배포 대상 push 와 모든 PR 에서 `pnpm install --frozen-lockfile && pnpm test` 를 실행합니다. `pnpm test` 가 통과해야 배포가 진행됩니다. 출시 전까지는 브라우저 e2e 를 돌리지 않으며, 제품 단계가 production 이 되면 CI 에서만 최소 범위를 돌립니다(ARCH-3).
 2. **build**: main 에 push 하면 api 와 static 이미지를 GHCR 에 올립니다. api 이미지는 `apps/server` 나 `packages/` 를 마지막으로 바꾼 커밋 SHA 로 태그하고, 그 태그가 이미 있으면 다시 빌드하지 않습니다.
 3. **rollout**: SSH 로 서버에 접속해 `deploy/next/rollout.sh` 를 실행합니다. 메모리 확인, db, 마이그레이션, api 와 `/api/health` 확인, static 순서이고 실패하면 이전 태그로 되돌립니다.
 4. **Verify the site**: repo variable `NEXT_SITE_ORIGIN` 이 있을 때만 `${NEXT_SITE_ORIGIN}/` 과 `/api/health` 를 확인합니다.

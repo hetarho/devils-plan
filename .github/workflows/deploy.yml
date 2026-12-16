@@ -3,7 +3,7 @@
 # On main, build the api and static images, push them to GHCR and roll them out over SSH to
 # /srv/devils-plan-next on the shared VPS. Migrate and roll out the api first, then roll out
 # static after the api health check. Only changes to apps/server or packages/ restart the api.
-# Until launch, browser e2e runs separately in e2e.yml so it never holds a deploy back.
+# Browser e2e does not run before production (ARCH-3); from production it runs in CI only.
 name: CI/CD
 
 on:
