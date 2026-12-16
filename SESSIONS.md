@@ -223,6 +223,7 @@
 - 261216 suggest T433: 히든워드 0.1 단위 판 반영 전 VPS 디스크 여유를 확인하면 좋다: api 이미지의 word-data가 약 332MB 늘고(664MB 추가, v2 332MB 제거) 저장소 기록에는 664MB가 더해진다. T433이 staged 크기를 기록한다
 - 261216 suggest T433: T433 before the switch to `expanded-2012-v2-tenths`: `packages/engine/calibration/word-data.ts` accepts only manifest version 1 (one-byte cells), and the engine and contracts Hidden Word tests and word-hints.ts load the current edition through it; `calibration/reference-bluff-word.ts:251` divides the raw cell by 2. Neither file is in the touches of T431–T435. Add both to T433's touches and read `steps` there (layout in apps/server/word-data/README.md, Score shards).
 - 261216 suggest T433: A stored Hidden Word game whose score edition was removed closes only at its next timed step (up to 15 minutes in a hint stage); until then its players see the old table and their hints are refused. Closing it at restore with the engine hasWordEdition check in apps/server would end it at once (ARCH-8, GAMES-22).
+- 261216 decided T434: EVERYDAY_RANK 값은? → 40,000: 출제되는 435개 정답 모두가 95.0 초과의 평소 단어를 3개 이상 갖는 가장 낮은 시험값 (alt: 시작값 30,000 — 깍두기·별자리가 2개뿐 | 50,000 — 예시는 맞지만 더 드문 단어가 앞섬). 95.0 정각 단어도 추측을 시작하므로 같은 묶음으로 정렬
 
 ## unlanded
 | id | tag | branch | commit | at |
