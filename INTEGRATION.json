@@ -5713,11 +5713,12 @@
       "branch": "gusta-session-start-hw16-afeeccab",
       "head": "92cedaecdc0f4fa1643038b2979a1b43b8ea4f0b",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-16T04:26:43.991Z",
+      "status": "paused",
+      "at": "2026-12-16T04:26:46.551Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "landed": "2ca6ccc659efe1b058e2157e60e2a6bdbd235019"
+      "landed": "2ca6ccc659efe1b058e2157e60e2a6bdbd235019",
+      "reason": "session-ended"
     }
   },
   "gate": null,
