@@ -239,6 +239,7 @@
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 
 ## log
+- 261216 ideation word-expansion converted
 - 261216 GAMES r56 prioritizes ten familiar hints for new Hidden Word candidates, same deal and scores
 - 261216 gusta-update-ssot GAMES start for word-expansion
 - 261216 sketch word-expansion start
@@ -258,4 +259,3 @@
 - 261216 T426 done
 - 261216 T425 done
 - 261216 sketch word-association offline scope planned T425–T430. Keep room AI and rating questions open.
-- 261216 gusta-create-task GAMES r54 T425–T430: scoring GAMES-30, release criteria GAMES-31. No runtime changes.
