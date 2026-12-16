@@ -5731,10 +5731,17 @@
       "branch": "gusta-session-start-wd16-5d08080d",
       "head": "7568f1aca183fcb9481e68c0c9d3d15803fea7b9",
       "land": "main",
-      "status": "ready",
-      "at": "2026-12-16T06:03:02.749Z",
+      "status": "landed",
+      "at": "2026-12-16T06:06:59.706Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "d82d93a6856b822e96e83a1bfa415fb680f3195a",
+      "reconciled": {
+        "at": "2026-12-16T06:06:59.706Z",
+        "from": "ready",
+        "reason": "Owner requested main push first and post-push tests. Cancelled pre-push verification. wd16 including 7568f1ac landed directly on main at d82d93a6. Post-push CI https://github.com/hetarho/devils-plan/actions/runs/49731640269.",
+        "verified": false
+      }
     }
   },
   "gate": null,
