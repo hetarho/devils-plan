@@ -59,7 +59,7 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T437 | List the dictionary headwords that can join the Hidden Word hints | ARCH GAMES | - | todo | - |
+| T437 | List the dictionary headwords that can join the Hidden Word hints | ARCH GAMES | - | doing@261216.hint16 | - |
 | T438 | Score added hint words without moving any existing score | ARCH GAMES | - | todo | - |
 | T439 | Add the 100 reviewed answers to the Hidden Word catalogue | ARCH GAMES | T436 | todo | - |
 | T440 | Prepare the evidence of the added hint words from the edition's own sources | ARCH GAMES | T437 T438 | todo | - |

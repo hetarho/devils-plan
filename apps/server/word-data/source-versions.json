@@ -74,6 +74,35 @@
       "url": "https://dumps.wikimedia.org/kowiki/20261201/"
     }
   ],
+  "headwords": {
+    "file": "hint-headwords.tsv.gz",
+    "use": "words, spaced forms and entry numbers of the headwords that can join the Hidden Word hints; no definition or example",
+    "digest": "SHA-256 of the sha256sum lines (digest, two spaces, name) of the XML files in name order",
+    "dictionaries": [
+      {
+        "id": "opendict",
+        "source": "urimalsaem",
+        "name": "National Institute of Korean Language, 우리말샘",
+        "edition": "XML export dated 2026-06-02",
+        "files": 25,
+        "entries": 1204559,
+        "sha256": "54c1525ee0ecc62bb958240b42ad4dc44c566e296e3dc979f85f0a79dddbc45e",
+        "terms": "CC BY-SA 2.0 KR; attribution and share-alike",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/kr/"
+      },
+      {
+        "id": "stdict",
+        "source": "standard",
+        "name": "National Institute of Korean Language, Standard Korean Dictionary (표준국어대사전)",
+        "edition": "XML export dated 2019-06-25, spellcheck-ko/korean-dict-nikl-stdict commit 3bac283568a6a2ef5e2645a752fd011de56893a2",
+        "files": 87,
+        "entries": 434240,
+        "sha256": "36432c8b96ce7836b79c4209a472f399f672bb280f1d84ad688f7a4fea070e6c",
+        "terms": "CC BY-SA 2.0 KR; attribution and share-alike",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/kr/"
+      }
+    ]
+  },
   "excluded": [
     "NamuWiki is not an input: it was used only to cross-check episode facts."
   ],

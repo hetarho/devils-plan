@@ -525,6 +525,66 @@ python3 apps/server/word-data/screen_answers.py screen --columns <work>/new-colu
 
 The repository has no command that scores a new target in tenths from the sources; the edition build supplies those columns. An edition with added hint words has another vocabulary and is refused here: pass the rows of the earlier words to `screen()` instead. Once the current edition is removed, restore its `association.json.gz` from Git into a folder outside this one and pass it as `--current`.
 
+## Dictionary headwords for new hints (T437)
+
+`hint-headwords.tsv.gz` lists the headwords of 우리말샘 and 표준국어대사전 that can become hint words under GAMES-30. It is an input of the next edition: no game reads it, and it changes no score.
+
+```sh
+python3 apps/server/word-data/headwords.py build --opendict <우리말샘 XML folder> --stdict <표준국어대사전 XML folder> \
+  --vectors cc.ko.300.vec.gz --table apps/server/word-data/editions/expanded-2012-v2-tenths/association.json.gz \
+  --pronouns <MeCab-Ko-Dic>/NP.csv
+python3 apps/server/word-data/test_headwords.py   # small inline XML, under a second
+```
+
+Standard library only. The run took 4 minutes and 1.5 GB (measured 261216), and a second run gave the same bytes (`2d9bb055…d2fb`). It prints every number below.
+
+**Sources.** 우리말샘 (National Institute of Korean Language), XML export of 2026-06-02, and 표준국어대사전 (National Institute of Korean Language), XML export of 2019-06-25 from `spellcheck-ko/korean-dict-nikl-stdict` commit `3bac2835`. Both are [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/). `source-versions.json` has a digest of each file list. The list holds words, spaced forms and entry numbers only, never a definition or an example. An entry number opens its 우리말샘 page at `https://opendict.korean.go.kr/dictionary/view?sense_no=<number>`.
+
+**Rules.** An entry passes when all of these hold:
+
+1. It is a single word or a phrase (구), not a proverb or idiom.
+2. Its label names a noun, pronoun or numeral, mixed labels such as `관·명` included, or it is a 구 without a part of speech. Bound nouns (의존 명사) and single words without a part of speech, which are roots, do not pass.
+3. A sense with such a label is general, so not dialect, North Korean or archaic.
+4. Its game form is 1 to 15 Hangul syllables. The game form drops spaces, hyphens, `^` and the homonym number. A headword with `·`, brackets or a letter does not pass.
+
+A game form with a passing entry and a vector of its own in the source vectors is a row.
+
+**Several entries, one row.** Homonyms, the separate senses of 우리말샘 and the two dictionaries often give one game form. They become one row with the numbers of every passing entry, all their parts of speech and each different spaced form. An entry that does not pass is not listed, even beside one that does. One form has two spaced forms: 과속방지턱, as `과속 방지 턱` and `과속 방지턱`.
+
+| column | content |
+|---|---|
+| `form` | the game form |
+| `status` | `added`, or `supported` for a word of the current vocabulary that is listed only for its spaced form |
+| `spaced` | the fully spaced forms, `\|` between different ones; a space or `^` of the headword is a space, a hyphen is nothing |
+| `sources` | `opendict:<target_code>` and `stdict:<target_code>` of every passing entry |
+| `pos` | 명사, 대명사, 수사 and 구 |
+| `place` | 0-based line of the form in the vectors file after its header; the rows are in this order |
+| `everyday` | 1 when `place` is under 205,719, the place of 양조위, the last everyday word of the current vocabulary (`EVERYDAY_RANK`) |
+
+### Counts (measured 261216)
+
+1,204,559 entries of 우리말샘 and 434,240 of 표준국어대사전 give 978,793 distinct game forms, 169,210 of them with a vector. Each form is counted once:
+
+| game forms | count | ten examples |
+|---|---:|---|
+| already supported | 91,800 | 2,951 of them have a spaced form and a `supported` row: 증권거래소, 가정폭력, 추수감사절, 하프타임, 경제예측, 상업은행, 의료행위, 임의동행, 중재조항, 외화예금 |
+| **added** | **68,234** | 너, 그녀, 누구, 무엇, 이것, 버스정류장, 택시기사, 버스터미널, 버스기사, 자기소개서 |
+| proverb or idiom | 14,277 | 말 그대로, 군침(이) 돋다, 눈(에) 띄다, 떡심(이) 좋다, 바다(와) 같다, 사람(을) 잡다, 숙향전이 고담(古談)이라, 오금(이) 뜨다, 적삼 벗고 은가락지 낀다, 촌놈에 관장(官長) 들었다 |
+| other part of speech | 119,913 | 있다, 는, 모든, 다른, 또는, 를, 또한, 함께, 그리고, 따라 |
+| only dialect, North Korean or archaic senses | 107,741 | 및, 또, 떨어짐, 즉, 전에, 어느, 되지, 늘, 쉬운, 딱 |
+| not Hangul or over 15 syllables | 2,176 | ㅣ, 공무원^노동조합^관련^해직^공무원^등의^복직^등에^관한^특별법에^의한^인사^사무^처리^규칙, 당신의 질문에 전생은 이렇게 대답합니다, 릴레이셔널^데이터베이스^관리^시스템, 보부아지의 클레르몽 백작 영지의 관습법, 수카르노·하타^국제공항, 약식^절차에서의^전자^문서^이용^등에^관한^법률, 이화^여자^대학교^사범^대학^부속^중학교, 캐츠·무디^대수, 폰타나·마손^염색 |
+| no vector | 574,652 | 가가대소, 구조주의미술, 대소중, 문의마을에가서, 비효시험, 스탠드앤드다운포지션, 옆걸음, 자궁경질상부, 지형류, 파아지변화 |
+
+- A form that is left out counts under the last of the checks that any of its entries reached. 및 is an adverb, but 우리말샘 also has it as a dialect noun and numeral, so it counts under the dialect reason.
+- Examples of the two reasons about part of speech and senses are the most common words. The others are spread over the list.
+- Of the added words, **9,113 are everyday** and **39,127 have a spaced form**. 39,106 are only phrases and 28,985 only nouns; the other 143 have a pronoun, a numeral or a mix. 57,353 are only in 우리말샘, 1 only in 표준국어대사전 and 10,880 in both.
+
+**Against the planning probe.** The probe counted 39,893 new noun-like forms, 37,730 with a general sense. This list has 68,234, 81% more than the second number. The difference is phrases. 우리말샘 gives a 구 no part-of-speech element at all, while 표준국어대사전 writes `품사 없음`, and 29,657 added phrases are only in 우리말샘. Without them the list has 38,577 words, 2% more than the probe, and its 9,449 remaining phrases match the probe's 9,501 forms with a space or `^`. GAMES-30 admits a phrase of either dictionary, so they stay. The places of the nine example words equal the probe's.
+
+**Known effect of the rules.** Some rare nouns are spelled like a common word of another kind: 그래서 is a flaw in leather (*grasser*), and 두고, 말고 and 모여 are nouns too. They pass, but their vector describes the common word. 그대로, 여기에 and 좀더 also pass as listed headwords.
+
+**Pronouns of MeCab-Ko-Dic, a cross-check.** Of the 342 words of `NP.csv`, 177 were already supported, 47 are added, 71 are in a dictionary but left out (걔, 그게, 너거, 쟤 …) and 47 are in neither (걔네, 너네, 누구나, 자기자신 …). `NP.csv` admits nothing by itself.
+
 ## Earlier decision: v2 after the v3 trial (T430)
 
 The candidate `expanded-2012-v3` was rejected and the game kept `expanded-2012-v2` with engine version 7. Nothing in the game changed: no edition folder, engine file or golden record.
