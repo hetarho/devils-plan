@@ -5786,7 +5786,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 648415
     },
-    "phase": "checking",
+    "phase": "verified",
     "land": "main",
     "base": "22ed79a5610f4db0d30cea08a0a14d2b1e137500",
     "cohort": [
@@ -5933,14 +5933,121 @@
     "at": "2026-12-16T08:56:01.130Z",
     "deadline": "2026-12-16T09:55:49.218Z",
     "candidate": "8017b34be5bb5b31ca0345563ed8616a8a2cfa57",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 530635,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "22ed79a5610f4db0d30cea08a0a14d2b1e137500",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "stage": "beta",
+        "commit": "8017b34be5bb5b31ca0345563ed8616a8a2cfa57",
+        "tree": "61b4b84a2e401dc424676b1a75a2feae6dfb6be8",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-47396550-cefa-437c-b6bb-317071f4a565.log",
+        "tail": [
+          "",
+          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-0aed975d-749f-4e58-b83d-8bd0c12d10d5",
+          "",
+          "",
+          " Test Files  133 passed | 16 skipped (149)",
+          "      Tests  1632 passed | 20 skipped (1652)",
+          "   Start at  18:02:59",
+          "   Duration  135.56s (tests 83%, import 13%, transform 4%)"
+        ],
+        "failedTests": [],
+        "flaky": [
+          {
+            "command": "pnpm test",
+            "kind": "timeout",
+            "failedTests": [
+              "× deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues 123934ms",
+              "FAIL  |engine| packages/engine/src/games/loop-fence/fence-puzzle.test.ts > dealFence > deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues"
+            ],
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-4230cb02-65a3-45aa-8d29-6d94c1d3ef73.log",
+            "ms": 315561
+          }
+        ],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "8017b34be5bb5b31ca0345563ed8616a8a2cfa57",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 530635,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "22ed79a5610f4db0d30cea08a0a14d2b1e137500",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "stage": "beta",
+            "commit": "8017b34be5bb5b31ca0345563ed8616a8a2cfa57",
+            "tree": "61b4b84a2e401dc424676b1a75a2feae6dfb6be8",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-47396550-cefa-437c-b6bb-317071f4a565.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-0aed975d-749f-4e58-b83d-8bd0c12d10d5",
+              "",
+              "",
+              " Test Files  133 passed | 16 skipped (149)",
+              "      Tests  1632 passed | 20 skipped (1652)",
+              "   Start at  18:02:59",
+              "   Duration  135.56s (tests 83%, import 13%, transform 4%)"
+            ],
+            "failedTests": [],
+            "flaky": [
+              {
+                "command": "pnpm test",
+                "kind": "timeout",
+                "failedTests": [
+                  "× deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues 123934ms",
+                  "FAIL  |engine| packages/engine/src/games/loop-fence/fence-puzzle.test.ts > dealFence > deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues"
+                ],
+                "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-4230cb02-65a3-45aa-8d29-6d94c1d3ef73.log",
+                "ms": 315561
+              }
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-16T09:05:16.543Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-0aed975d-749f-4e58-b83d-8bd0c12d10d5",
     "branch": "integration/0aed975d-749f-4e58-b83d-8bd0c12d10d5",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
