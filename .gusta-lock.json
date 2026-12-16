@@ -1,12 +1,16 @@
 {
   "schemaVersion": 1,
   "packageName": "@haeram/gusta",
-  "packageVersion": "0.22.2",
-  "installedAt": "2026-12-15T07:05:07.595Z",
+  "packageVersion": "0.22.3",
+  "installedAt": "2026-12-16T00:13:57.837Z",
   "agents": [
     "claude",
     "codex"
   ],
+  "agentVersions": {
+    "claude": "0.22.3",
+    "codex": "0.22.3"
+  },
   "files": {
     ".claude/skills/gusta-create-architecture/assets/FORMAT.md": {
       "sha256": "f665698fa1f49e76f3b90f01544987b1720ab0765e2ac0cf487eda15ea97bb27"
