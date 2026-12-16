@@ -381,6 +381,56 @@ The run used Python 3.10 with NumPy 1.26.4, SciPy 1.15.3, onnxruntime 1.23.2, to
 
 The fifteen percentages equal those of the T427 trial. With this profile 고무 has fewer than the five words at 95% that a game needs to deal it. This is a build check and no verdict on the candidate, which T429 builds in full and compares.
 
+## Tenths of a point: `expanded-2012-v2-tenths` (T432)
+
+This edition holds every pair of `expanded-2012-v2` in steps of 0.1 (manifest version 2). No game uses it yet. The sources, weights, evidence and curve are unchanged, so it is checked against v2 cell by cell and is not a candidate under GAMES-31.
+
+**Scale.** Each half-point step covers a range `[lo, hi)` of the association before rounding. `fine_scale.py` cuts that range into five equal parts: `tenths = 5 × v2 cell + clip(floor(5 × (s − lo) / (hi − lo)), 0, 4)`. The half-point part is v2's own cell, so rounding down to the half point always gives the v2 score and the same hints start guessing. The edges come from bisecting `word_similarity.scorer.encode` with the shipped profile, in float32, and are kept in the edition's `scale.json`. The curve gives 197 steps, 0.0 to 98.0. The highest, 98.0, has no upper edge in the profile and ends at the largest association of the matrix, 0.8253598, so the highest non-exact score is 98.4.
+
+**Make it again.** `similarity.npy` is the unrounded matrix (float32, 1,328,225,952 bytes) that `build.py` writes beside the table with `--similarity-out`; scoring it takes about 70 minutes. Use a Python with the packages of `word-similarity/requirements.txt`. `build` and `check` took about 3.5 and 3 minutes and hold the matrices in memory, about 2.7 GB.
+
+```sh
+python3 apps/server/word-data/build.py <build inputs and cloze cache as above> --directional <prepared dir> --out <work>/scores --similarity-out <work>/similarity.npy
+python3 apps/server/word-data/fine_scale.py build --similarity <work>/similarity.npy --table <work>/scores/association.json.gz \
+  --base apps/server/word-data/editions/expanded-2012-v2 --out <work>/tenths
+python3 apps/server/word-data/score_shards.py shard --data <work>/tenths --out apps/server/word-data/editions/expanded-2012-v2-tenths --edition expanded-2012-v2-tenths --cell u16
+cp <work>/tenths/scale.json apps/server/word-data/editions/expanded-2012-v2-tenths/
+python3 apps/server/word-data/fine_scale.py check --similarity <work>/similarity.npy --base apps/server/word-data/editions/expanded-2012-v2 --edition apps/server/word-data/editions/expanded-2012-v2-tenths
+python3 apps/server/word-data/fine_scale.py counts --edition apps/server/word-data/editions/expanded-2012-v2-tenths --words 고무,안방,모내기,양궁
+python3 apps/server/word-data/test_fine_scale.py
+```
+
+| input | SHA-256 |
+| --- | --- |
+| `similarity.npy` (T346 build) | `efe14296e1e1967b54bc71146e8e3e68b8f2b4a7ccd3d1535d92c908cca7d4db` |
+| `word-similarity/profile.json` | `de38a0d6c284ca7b01cc9375619d392f84d73cfab8b3e981af915ff209684ca6` |
+| v2 `scores.manifest.json` | `675a4cc12bc7e3fbd586fd428f033a433565061107e4df1caecbd588a3eeed32` |
+| v2 and tenths `association.json.gz` (the same file) | `b04c2c82f678fbb112f36b2a7db0b2deffc3feb4e3989cdd2f1e42ee82dae760` |
+| tenths `scores.manifest.json` (result) | `eb0968ca231c35108f9b6ef548e505898428ec666b267532f00eaf5bf0a4b66c` |
+
+**Is the matrix v2's own association?** `build` refuses it unless the vocabulary and answer order match v2's manifest and at most 1 cell in 100,000 differs from v2 when encoded again, each by one half-point step. Measured 261216 over all 332,056,456 cells: 66 differ, each by 0.5, and none crosses 95.0. They are float32 rounding at a step edge; the same 66 cells lie just outside their v2 step and take its nearest part. `scale.json` lists them.
+
+**Checks on the finished edition (261216).** Over the whole matrix, 0 cells round down to anything but their v2 cell, 0 differ from a rebuild, and only each answer's own cell is 100.0. In all 2,012 columns the tenths never fall as the association rises, the 66 edge cells left out. The closest hints are sorted by tenths and then by association; that order is v2's, so the word table is byte for byte the same file, `botHints` included.
+
+Cells per tenth around 95.0:
+
+| 94.5 | 94.6 | 94.7 | 94.8 | 94.9 | 95.0 | 95.1 | 95.2 | 95.3 | 95.4 | 95.5 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 659 | 614 | 633 | 598 | 579 | 1,546 | 1,392 | 1,259 | 1,139 | 1,093 | 735 |
+
+Hints above 95.0 per answer, words that contain the answer included: least 0, median 4, mean 7.34, most 118; 345 answers have none.
+
+**Answers that can be dealt (GAMES-22).** 435 of the 2,012 answers have at least ten hints above 95.0 that do not contain them.
+
+| answer | hints that count | words |
+| --- | ---: | --- |
+| 고무 | 2 | 플라스틱 탄력 |
+| 양궁 | 5 | 경기 농구 펜싱 탁구 국궁 |
+| 모내기 | 7 | 벼 벼농사 못자리 볍씨 이앙기 김매기 논매기 |
+| 안방 | 13 | 방 사랑방 부엌 마루 안채 작은방 큰방 건넌방 골방 대청마루 뒷방 웃방 윗방 |
+
+**Size.** The scores are 664,112,912 bytes in ten shards of at most 67,108,248 bytes, and the whole folder is 668,456,036 bytes tracked. `pnpm stage:data` copies 1,089,066,444 bytes into `dist/word-data` while both editions are tracked (summed from the files it copies), and 752,685,875 once v2 is removed.
+
 ## Selected release: v2 after the v3 trial (T430)
 
 New games use **`expanded-2012-v2`** with word-compass engine version 7. The candidate `expanded-2012-v3` is rejected, and nothing in the game changed: no edition folder, engine file or golden record.
