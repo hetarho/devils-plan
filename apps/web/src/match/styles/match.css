@@ -109,8 +109,8 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 }
 .match-janggi-seat .match-token-label { font-family: var(--font-display); }
 .match-janggi-seat .match-token-detail { color: var(--ink-muted); }
-.match-tone-red { --janggi-row: 65.92%; --janggi-piece: var(--wall-piece-red); --janggi-shadow: var(--wall-piece-red-shadow); }
-.match-tone-blue { --janggi-row: 34.08%; --janggi-piece: var(--wall-piece-blue); --janggi-shadow: var(--wall-piece-blue-shadow); }
+.match-tone-red { --janggi-row: 65.92%; --janggi-king-x: 6.164%; --janggi-piece: var(--wall-piece-red); --janggi-shadow: var(--wall-piece-red-shadow); }
+.match-tone-blue { --janggi-row: 34.08%; --janggi-king-x: 93.836%; --janggi-piece: var(--wall-piece-blue); --janggi-shadow: var(--wall-piece-blue-shadow); }
 
 [data-match-style="janggi-board"] {
   padding: 0;
@@ -170,6 +170,15 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   text-shadow: 0 1px 2px var(--janggi-shadow);
 }
 .match-janggi-royal .match-token-label { background-position-x: 2.239%; width: 74%; border-radius: 10%; font: 650 clamp(17px, 4cqw, 29px)/1 var(--font-display); }
+:root[data-theme]:not([data-image-free]) .match-janggi-royal .match-token-label {
+  width: 78%;
+  border-radius: 0;
+  background: var(--theme-asset-image, url("/assets/matches/janggi-kings.webp")) var(--janggi-king-x) 50% / 232.727% 116.364% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 1px var(--janggi-shadow)) drop-shadow(0 5px 5px #362c2159);
+  color: transparent;
+  text-shadow: none;
+}
 @media (hover: hover) { .match-draggable:hover:is(.match-janggi-royal, .match-janggi-soldier) > span { translate: 0 -7%; } }
 .match-holding [data-match-style="janggi-board"] .match-drop-ready::after {
   content: "";
