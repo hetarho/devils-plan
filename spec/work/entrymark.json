@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T10:29:21.621Z",
-  "sourceCommit": "7fa93c2ef5cfc6440f49b8e13705831d8b63e42d",
+  "snapshotAt": "2026-12-22T10:40:07.472Z",
+  "sourceCommit": "efe19faa0a1b3d7fcbf1aefe43fa78ec7f69eab7",
   "group": {
     "id": "entrymark",
     "branch": "yammy/dsnart5h/3",
@@ -12,12 +12,31 @@
       "reviewers": 1,
       "maxPending": 8
     },
+    "ready": {
+      "commit": "efe19faa0a1b3d7fcbf1aefe43fa78ec7f69eab7",
+      "at": "2026-12-22T10:39:48.841Z",
+      "verified": false,
+      "owner": {
+        "tag": "dsnart5h",
+        "branch": "yammy/dsnart5h/3"
+      },
+      "checks": [
+        "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
     "push": null,
     "review": "all",
     "taskScope": [
       "T510"
     ],
-    "runner": {
+    "lastRun": {
       "id": "5022e590-3d55-4861-8d3d-c0ff785d1b1e",
       "adapter": "builtin",
       "providers": {
@@ -40,42 +59,10 @@
         }
       ],
       "startedAt": "2026-12-22T10:21:08.091Z",
-      "autopilot": true,
-      "decisionWaitMs": 900000
-    },
-    "lastRun": {
-      "id": "98fb761b-bb0c-47df-8c28-fc654809657c",
-      "adapter": "builtin",
-      "providers": {
-        "worker": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        },
-        "reviewer": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      },
-      "workers": [
-        {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      ],
-      "startedAt": "2026-12-22T10:20:03.687Z",
-      "stoppedAt": "2026-12-22T10:20:04.889Z",
-      "dispatched": 0,
-      "outcome": "needs-attention",
-      "failures": [
-        {
-          "attempt": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
-          "role": "worker",
-          "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
-        }
-      ],
+      "stoppedAt": "2026-12-22T10:39:51.148Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -113,6 +100,9 @@
       "submittedBase": "7fa93c2ef5cfc6440f49b8e13705831d8b63e42d",
       "submissionId": "7518520b-32e7-41db-9b7e-735d265205d3",
       "submittedAt": "2026-12-22T10:22:34.231Z",
+      "integratedCommit": "efe19faa0a1b3d7fcbf1aefe43fa78ec7f69eab7",
+      "integratedAt": "2026-12-22T10:39:47.516Z",
+      "cleanedAt": "2026-12-22T10:39:51.121Z",
       "risk": null,
       "dispatch": {
         "id": "7e2d5bb5-10b5-418d-b4a5-76392b0037f0",
@@ -170,6 +160,13 @@
           "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
           "startedAt": "2026-12-22T10:22:12.256Z",
           "finishedAt": "2026-12-22T10:22:33.485Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T10:36:38.129Z",
+          "finishedAt": "2026-12-22T10:39:46.942Z"
         }
       ]
     }
@@ -910,6 +907,137 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 389,
+      "at": "2026-12-22T10:39:47.276Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T10:36:38.129Z",
+            "finishedAt": "2026-12-22T10:39:46.942Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 390,
+      "at": "2026-12-22T10:39:47.516Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "efe19faa0a1b3d7fcbf1aefe43fa78ec7f69eab7",
+        "integratedAt": "2026-12-22T10:39:47.516Z"
+      }
+    },
+    {
+      "sequence": 391,
+      "at": "2026-12-22T10:39:48.849Z",
+      "type": "group",
+      "group": "entrymark",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "efe19faa0a1b3d7fcbf1aefe43fa78ec7f69eab7",
+          "at": "2026-12-22T10:39:48.841Z",
+          "verified": false,
+          "owner": {
+            "tag": "dsnart5h",
+            "branch": "yammy/dsnart5h/3"
+          },
+          "checks": [
+            "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 392,
+      "at": "2026-12-22T10:39:49.070Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 393,
+      "at": "2026-12-22T10:39:51.121Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-22T10:39:51.121Z"
+      }
+    },
+    {
+      "sequence": 394,
+      "at": "2026-12-22T10:39:51.148Z",
+      "type": "group",
+      "group": "entrymark",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "5022e590-3d55-4861-8d3d-c0ff785d1b1e",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:21:08.091Z",
+          "stoppedAt": "2026-12-22T10:39:51.148Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
