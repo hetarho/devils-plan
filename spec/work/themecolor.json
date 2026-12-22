@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T10:15:44.443Z",
+  "sourceCommit": "e34e5c8fd19cb279b71eb506835806500ac4c552",
+  "group": {
+    "id": "themecolor",
+    "branch": "yammy/dsnux5h1/4",
+    "status": "active",
+    "createdAt": "2026-12-22T10:06:13.195Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T509"
+    ],
+    "runner": {
+      "id": "22f01b4a-0c90-4894-a650-728d6e6d44ec",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T10:06:23.194Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "group": "themecolor",
+      "taskId": "T509",
+      "tasks": [
+        "T509"
+      ],
+      "lane": null,
+      "owner": "22f01b4a-0c90-4894-a650-728d6e6d44ec/worker-1",
+      "contributors": [
+        "22f01b4a-0c90-4894-a650-728d6e6d44ec/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T10:06:23.778Z",
+      "startCommit": "e34e5c8fd19cb279b71eb506835806500ac4c552",
+      "verifiedCommit": "cf178d08736b33ae3938d1d0b7a6c3e82789ed5b",
+      "submittedBase": "e34e5c8fd19cb279b71eb506835806500ac4c552",
+      "submissionId": "99199142-17cb-4433-a08f-061d4602a853",
+      "submittedAt": "2026-12-22T10:14:36.228Z",
+      "risk": null,
+      "dispatch": {
+        "id": "51232541-d980-4153-86c2-20586e183ef8",
+        "runner": "22f01b4a-0c90-4894-a650-728d6e6d44ec",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T10:15:07.250Z",
+        "finishedAt": "2026-12-22T10:15:21.748Z",
+        "error": null,
+        "summary": "T509 at cf178d08736b33ae3938d1d0b7a6c3e82789ed5b meets the acceptance criteria: the browser bar color follows the applied theme and the page declares a dark color scheme. Worker evidence reports typecheck and web tests passed. Device behavior remains unverified, and the final gate is deferred to the coordinator host."
+      },
+      "review": {
+        "id": "e600b403-e94f-48e5-8cea-7584a275d4b7",
+        "owner": "22f01b4a-0c90-4894-a650-728d6e6d44ec/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T509 at cf178d08736b33ae3938d1d0b7a6c3e82789ed5b meets the acceptance criteria: the browser bar color follows the applied theme and the page declares a dark color scheme. Worker evidence reports typecheck and web tests passed. Device behavior remains unverified, and the final gate is deferred to the coordinator host.",
+        "findings": [],
+        "commit": "cf178d08736b33ae3938d1d0b7a6c3e82789ed5b",
+        "baseCommit": "e34e5c8fd19cb279b71eb506835806500ac4c552",
+        "submissionId": "99199142-17cb-4433-a08f-061d4602a853",
+        "createdAt": "2026-12-22T10:14:37.404Z",
+        "finishedAt": "2026-12-22T10:15:21.728Z"
+      },
+      "steps": [
+        {
+          "taskId": "T509",
+          "commit": "cf178d08736b33ae3938d1d0b7a6c3e82789ed5b",
+          "at": "2026-12-22T10:14:36.214Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T10:14:14.747Z",
+              "finishedAt": "2026-12-22T10:14:35.610Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T10:14:14.747Z",
+          "finishedAt": "2026-12-22T10:14:35.610Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 321,
+      "at": "2026-12-22T10:06:13.378Z",
+      "type": "group",
+      "group": "themecolor",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "themecolor",
+        "branch": "yammy/dsnux5h1/4",
+        "status": "preparing",
+        "createdAt": "2026-12-22T10:06:13.195Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T509"
+        ]
+      }
+    },
+    {
+      "sequence": 322,
+      "at": "2026-12-22T10:06:13.661Z",
+      "type": "group",
+      "group": "themecolor",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 323,
+      "at": "2026-12-22T10:06:23.209Z",
+      "type": "group",
+      "group": "themecolor",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "22f01b4a-0c90-4894-a650-728d6e6d44ec",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:06:23.194Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 324,
+      "at": "2026-12-22T10:06:23.778Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+        "group": "themecolor",
+        "taskId": "T509",
+        "tasks": [
+          "T509"
+        ],
+        "lane": null,
+        "owner": "22f01b4a-0c90-4894-a650-728d6e6d44ec/worker-1",
+        "contributors": [
+          "22f01b4a-0c90-4894-a650-728d6e6d44ec/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T10:06:23.778Z",
+        "startCommit": "e34e5c8fd19cb279b71eb506835806500ac4c552"
+      }
+    },
+    {
+      "sequence": 325,
+      "at": "2026-12-22T10:07:15.724Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 326,
+      "at": "2026-12-22T10:07:23.147Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "887520a2-ce19-4987-b37e-39559057d356",
+          "runner": "22f01b4a-0c90-4894-a650-728d6e6d44ec",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:07:23.147Z"
+        }
+      }
+    },
+    {
+      "sequence": 327,
+      "at": "2026-12-22T10:07:23.226Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "887520a2-ce19-4987-b37e-39559057d356",
+          "runner": "22f01b4a-0c90-4894-a650-728d6e6d44ec",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T10:07:23.147Z"
+        }
+      }
+    },
+    {
+      "sequence": 352,
+      "at": "2026-12-22T10:14:12.881Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 353,
+      "at": "2026-12-22T10:14:14.190Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 354,
+      "at": "2026-12-22T10:14:14.303Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 355,
+      "at": "2026-12-22T10:14:36.228Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "cf178d08736b33ae3938d1d0b7a6c3e82789ed5b",
+        "submittedBase": "e34e5c8fd19cb279b71eb506835806500ac4c552",
+        "submissionId": "99199142-17cb-4433-a08f-061d4602a853",
+        "submittedAt": "2026-12-22T10:14:36.228Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T509",
+            "commit": "cf178d08736b33ae3938d1d0b7a6c3e82789ed5b",
+            "at": "2026-12-22T10:14:36.214Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T10:14:14.747Z",
+                "finishedAt": "2026-12-22T10:14:35.610Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T10:14:14.747Z",
+            "finishedAt": "2026-12-22T10:14:35.610Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 356,
+      "at": "2026-12-22T10:14:36.280Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "887520a2-ce19-4987-b37e-39559057d356",
+          "runner": "22f01b4a-0c90-4894-a650-728d6e6d44ec",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:07:23.147Z",
+          "finishedAt": "2026-12-22T10:14:36.280Z",
+          "error": null,
+          "summary": "T509 구현을 마쳤고 완료기준 4개를 모두 [v]로 체크했습니다.\n\n- `catalog.ts`의 `barColor(theme)`가 색을 정합니다. 워크스페이스 테마는 `--workspace-canvas`, 나머지는 `#12100e`입니다.\n- `preference.ts`의 `applyTheme`가 테마를 적용할 때마다 `writeBarColor`로 `theme-color` 메타에 씁니다. 메타가 없으면 아무것도 하지 않습니다.\n- `index.html`에 `color-scheme` `dark` 메타를 추가했습니다.\n- 테스트는 새 파일 `theme-color.test.ts`에 있습니다.\n\n검증: `vibe check --tier task`가 통과했습니다(typecheck, prettier, web Vitest 28개 파일 319개 테스트). 첫 실행은 새 테스트의 lint 오류 1건으로 실패해 고쳤고, 재실행에서는 ESLint를 `apps/web/src/themes`에만 돌렸습니다.\n\n한계:\n- 브라우저는 실행하지 않았습니다. 바뀐 `theme-color`를 어느 브라우저가 반영하는지(Safari, Android Chrome, 설치한 앱)는 실기기에서만 확인됩니다.\n- 저장된 워크스페이스 테마는 앱이 테마를 적용하기 전까지 기본 색으로 보입니다.\n- `pnpm test`는 최종 관문에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 357,
+      "at": "2026-12-22T10:14:37.404Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "e600b403-e94f-48e5-8cea-7584a275d4b7",
+          "owner": "22f01b4a-0c90-4894-a650-728d6e6d44ec/reviewer-1",
+          "status": "reviewing",
+          "commit": "cf178d08736b33ae3938d1d0b7a6c3e82789ed5b",
+          "baseCommit": "e34e5c8fd19cb279b71eb506835806500ac4c552",
+          "submissionId": "99199142-17cb-4433-a08f-061d4602a853",
+          "createdAt": "2026-12-22T10:14:37.404Z"
+        }
+      }
+    },
+    {
+      "sequence": 358,
+      "at": "2026-12-22T10:15:07.250Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "51232541-d980-4153-86c2-20586e183ef8",
+          "runner": "22f01b4a-0c90-4894-a650-728d6e6d44ec",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:15:07.250Z"
+        }
+      }
+    },
+    {
+      "sequence": 359,
+      "at": "2026-12-22T10:15:07.369Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "51232541-d980-4153-86c2-20586e183ef8",
+          "runner": "22f01b4a-0c90-4894-a650-728d6e6d44ec",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T10:15:07.250Z"
+        }
+      }
+    },
+    {
+      "sequence": 360,
+      "at": "2026-12-22T10:15:21.728Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "e600b403-e94f-48e5-8cea-7584a275d4b7",
+          "owner": "22f01b4a-0c90-4894-a650-728d6e6d44ec/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T509 at cf178d08736b33ae3938d1d0b7a6c3e82789ed5b meets the acceptance criteria: the browser bar color follows the applied theme and the page declares a dark color scheme. Worker evidence reports typecheck and web tests passed. Device behavior remains unverified, and the final gate is deferred to the coordinator host.",
+          "findings": [],
+          "commit": "cf178d08736b33ae3938d1d0b7a6c3e82789ed5b",
+          "baseCommit": "e34e5c8fd19cb279b71eb506835806500ac4c552",
+          "submissionId": "99199142-17cb-4433-a08f-061d4602a853",
+          "createdAt": "2026-12-22T10:14:37.404Z",
+          "finishedAt": "2026-12-22T10:15:21.728Z"
+        }
+      }
+    },
+    {
+      "sequence": 361,
+      "at": "2026-12-22T10:15:21.748Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "51232541-d980-4153-86c2-20586e183ef8",
+          "runner": "22f01b4a-0c90-4894-a650-728d6e6d44ec",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:15:07.250Z",
+          "finishedAt": "2026-12-22T10:15:21.748Z",
+          "error": null,
+          "summary": "T509 at cf178d08736b33ae3938d1d0b7a6c3e82789ed5b meets the acceptance criteria: the browser bar color follows the applied theme and the page declares a dark color scheme. Worker evidence reports typecheck and web tests passed. Device behavior remains unverified, and the final gate is deferred to the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 362,
+      "at": "2026-12-22T10:15:21.881Z",
+      "type": "attempt",
+      "group": "themecolor",
+      "attemptId": "5b9d0365-e13f-448d-87c4-27ee2e9f4051",
+      "taskId": "T509",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
