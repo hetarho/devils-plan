@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T09:42:42.614Z",
-  "sourceCommit": "6c3b3c8d67465c966fe37f4018ebb04c562d8ae2",
+  "snapshotAt": "2026-12-22T09:56:04.151Z",
+  "sourceCommit": "19dd0e38c768d3f1006ac28bbcb6991022a5fce8",
   "group": {
     "id": "sheetmotion",
     "branch": "yammy/dsnux5h1/3",
@@ -17,6 +17,32 @@
     "taskScope": [
       "T505"
     ],
+    "runner": {
+      "id": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T09:42:47.672Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "002d9014-6023-46a4-8dd9-8d50bc6693cc",
       "adapter": "builtin",
@@ -56,21 +82,14 @@
   },
   "summary": {
     "total": 1,
-    "completed": 0,
-    "remaining": 1,
+    "completed": 1,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T505",
-      "title": "The sheet leaves with motion and its backdrop fades",
-      "dep": [],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "22bacc3b-7328-48b6-810a-d474dc665f37",
@@ -80,33 +99,48 @@
         "T505"
       ],
       "lane": null,
-      "owner": "002d9014-6023-46a4-8dd9-8d50bc6693cc/worker-1",
+      "owner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38/worker-1",
       "contributors": [
         "dee52a2c-c983-4e83-beb1-62118f2d4d2d/worker-1",
         "1d66774d-36b8-499d-9553-e67c0b702992/worker-1",
         "58fee556-af41-45e0-b221-5d2d327f6fb0/worker-1",
-        "002d9014-6023-46a4-8dd9-8d50bc6693cc/worker-1"
+        "002d9014-6023-46a4-8dd9-8d50bc6693cc/worker-1",
+        "3a20b275-3f6f-466e-8dcb-6b8848db1a38/worker-1"
       ],
-      "status": "blocked",
-      "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-22T09:10:34.858Z",
       "startCommit": "a3c17cc6d049469249848747c40029218f5deeea",
-      "submittedBase": "93146fd5b199033a570c1876afd1034c1f18e5b2",
-      "submissionId": "6716ea04-9674-4aa4-98ca-cabfc48c64f0",
-      "submittedAt": "2026-12-22T09:36:09.998Z",
+      "verifiedCommit": "0b6003bfb754e6af758368c3ed53c38f5009820a",
+      "submittedBase": "19dd0e38c768d3f1006ac28bbcb6991022a5fce8",
+      "submissionId": "54baf835-9865-4225-8f1a-9a24ce68a412",
+      "submittedAt": "2026-12-22T09:51:09.240Z",
       "risk": null,
       "dispatch": {
-        "id": "40a37c68-21c5-41a6-b996-ce8ddb17f4c8",
-        "runner": "58fee556-af41-45e0-b221-5d2d327f6fb0",
-        "role": "worker",
+        "id": "e2106e8d-0a0d-4703-b847-ddc31461f254",
+        "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "claude",
-        "model": "opus",
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
         "status": "finished",
-        "startedAt": "2026-12-22T09:40:44.063Z",
-        "finishedAt": "2026-12-22T09:41:03.535Z",
-        "error": "T505: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
-        "summary": "조정자 결정대로 T505의 내용 유지 완료기준을 지정된 문장으로 좁히고 체크했습니다. 이번에 바꾼 것은 태스크 문서뿐이고 코드는 8cca6b2 그대로입니다.\n\n- 완료기준: 사용자가 닫거나 호출부가 닫으면서 내용을 비운 경우, 시트는 사라질 때까지 제목과 내용을 유지하고 누름을 받지 않습니다. 열리는 도중 닫아도 더 진해지거나 튀지 않게 상승을 그 자리에서 멈춥니다. 기존 테스트가 이 동작의 각 부분을 확인합니다.\n- 구현 메모: 렌더러가 내용을 먼저 옮긴 뒤 닫는 경우는 이 태스크 밖이라는 결정을 한 줄 추가했습니다.\n- 소유자에게 남은 문제: 접어 둔 판을 시트로 보는 중 화면이 넓어지거나 그 판이 없어지면, 내용이 빠진 시트가 0.2초 동안 내려갑니다. 고칠 곳은 match-view.ts이며, 열린 태스크 T409·T419·T483이 이 파일을 다룹니다.\n- 검사: 코드가 같아 이번에는 다시 돌리지 않았습니다. 같은 코드에서 vibe check --tier task(typecheck와 web 테스트 322개), 바뀐 파일의 eslint·prettier가 통과했습니다.\n- 한계: 테스트에 DOM이 없어 실제로 떠 있는 시트를 닫는 전체 과정은 검사하지 않았고, 화면으로도 보지 않았습니다. 전체 pnpm test는 최종 관문에 맡깁니다."
+        "startedAt": "2026-12-22T09:51:52.298Z",
+        "finishedAt": "2026-12-22T09:54:54.900Z",
+        "error": null,
+        "summary": "T505의 커밋 0b6003bf를 승인합니다. 시트가 닫힐 때 내용을 유지하며 내려가고 배경이 서서히 사라집니다. 워커의 타입 검사와 웹 테스트 325개가 통과했습니다. 렌더러가 닫기 전에 내용을 옮기는 경우는 합의된 제외 범위입니다. 화면 확인은 하지 않았으며, 최종 게이트는 코디네이터 호스트에 맡깁니다."
+      },
+      "review": {
+        "id": "7e117eb2-9a8c-4515-bfd8-3fa5650295b9",
+        "owner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T505의 커밋 0b6003bf를 승인합니다. 시트가 닫힐 때 내용을 유지하며 내려가고 배경이 서서히 사라집니다. 워커의 타입 검사와 웹 테스트 325개가 통과했습니다. 렌더러가 닫기 전에 내용을 옮기는 경우는 합의된 제외 범위입니다. 화면 확인은 하지 않았으며, 최종 게이트는 코디네이터 호스트에 맡깁니다.",
+        "findings": [],
+        "commit": "0b6003bfb754e6af758368c3ed53c38f5009820a",
+        "baseCommit": "19dd0e38c768d3f1006ac28bbcb6991022a5fce8",
+        "submissionId": "54baf835-9865-4225-8f1a-9a24ce68a412",
+        "createdAt": "2026-12-22T09:51:09.995Z",
+        "finishedAt": "2026-12-22T09:54:54.881Z"
       },
       "reviewHistory": [
         {
@@ -155,18 +189,39 @@
           "finishedAt": "2026-12-22T09:39:05.288Z",
           "invalidatedAt": "2026-12-22T09:39:05.423Z",
           "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "7f42adac-3af6-4cc1-9605-c950297b9af1",
+          "owner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T505의 14ec529는 시트 퇴장 효과를 추가했지만, 실제 닫힘 전환에서 내용 유지와 상승 중단이 연결되는지 검증한 근거가 부족합니다. 워커의 타입 검사와 웹 테스트 322개는 통과했습니다. 최종 게이트는 코디네이터 호스트에 맡깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/sheet-motion.test.ts:133 (T505)",
+              "message": "호출자가 시트를 닫으며 제목과 본문을 지우는 경우, 현재 검사는 sheetContent 함수를 따로 호출하고 Sheet는 매번 새 인스턴스로 정적 렌더링합니다. 상승 중단 검사도 stopRise를 직접 호출하므로, Sheet에서 내용 보관 연결을 빼거나 RisingDiv에서 닫힐 때 stopRise 호출을 빼도 통과합니다. T505가 요구한 동작을 확인할 수 있도록 브라우저 없는 빠른 컴포넌트 단위 검사에서 같은 시트를 열었다가 닫으며 기존 내용과 inert 상태를 확인하고, 상승 중 닫을 때 실제 연결된 모션이 중단되는지도 검증해 주세요."
+            }
+          ],
+          "commit": "14ec52915873e3880f2ba258d83b2ccb7c3afa97",
+          "baseCommit": "19dd0e38c768d3f1006ac28bbcb6991022a5fce8",
+          "submissionId": "ecca1fb7-d157-4042-832d-9fce5f9dcefd",
+          "createdAt": "2026-12-22T09:43:30.858Z",
+          "finishedAt": "2026-12-22T09:47:19.545Z",
+          "invalidatedAt": "2026-12-22T09:47:19.585Z",
+          "invalidationReason": "correction assigned"
         }
       ],
       "steps": [
         {
           "taskId": "T505",
-          "commit": "8cca6b2c976dea8c9103549742a9ada624923a34",
-          "at": "2026-12-22T09:36:09.985Z",
+          "commit": "0b6003bfb754e6af758368c3ed53c38f5009820a",
+          "at": "2026-12-22T09:51:09.164Z",
           "verification": [
             {
               "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
-              "startedAt": "2026-12-22T09:36:00.288Z",
-              "finishedAt": "2026-12-22T09:36:09.759Z"
+              "startedAt": "2026-12-22T09:50:43.518Z",
+              "finishedAt": "2026-12-22T09:51:08.338Z"
             }
           ]
         }
@@ -174,8 +229,8 @@
       "verification": [
         {
           "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
-          "startedAt": "2026-12-22T09:36:00.288Z",
-          "finishedAt": "2026-12-22T09:36:09.759Z"
+          "startedAt": "2026-12-22T09:50:43.518Z",
+          "finishedAt": "2026-12-22T09:51:08.338Z"
         }
       ]
     }
@@ -1887,6 +1942,707 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 257,
+      "at": "2026-12-22T09:42:45.039Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 258,
+      "at": "2026-12-22T09:42:47.700Z",
+      "type": "group",
+      "group": "sheetmotion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:42:47.672Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 259,
+      "at": "2026-12-22T09:42:47.719Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38/worker-1",
+        "contributors": [
+          "dee52a2c-c983-4e83-beb1-62118f2d4d2d/worker-1",
+          "1d66774d-36b8-499d-9553-e67c0b702992/worker-1",
+          "58fee556-af41-45e0-b221-5d2d327f6fb0/worker-1",
+          "002d9014-6023-46a4-8dd9-8d50bc6693cc/worker-1",
+          "3a20b275-3f6f-466e-8dcb-6b8848db1a38/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 260,
+      "at": "2026-12-22T09:42:52.302Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "f70c63bc-aece-48b0-9c02-12456a5bfdbe",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:42:52.302Z"
+        }
+      }
+    },
+    {
+      "sequence": 261,
+      "at": "2026-12-22T09:42:52.327Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "f70c63bc-aece-48b0-9c02-12456a5bfdbe",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T09:42:52.302Z"
+        }
+      }
+    },
+    {
+      "sequence": 262,
+      "at": "2026-12-22T09:43:19.275Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 263,
+      "at": "2026-12-22T09:43:19.742Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 264,
+      "at": "2026-12-22T09:43:19.813Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 265,
+      "at": "2026-12-22T09:43:30.539Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "19dd0e38c768d3f1006ac28bbcb6991022a5fce8",
+        "submissionId": "ecca1fb7-d157-4042-832d-9fce5f9dcefd",
+        "submittedAt": "2026-12-22T09:43:30.539Z",
+        "steps": [
+          {
+            "taskId": "T505",
+            "commit": "14ec52915873e3880f2ba258d83b2ccb7c3afa97",
+            "at": "2026-12-22T09:43:30.521Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T09:43:20.050Z",
+                "finishedAt": "2026-12-22T09:43:30.237Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T09:43:20.050Z",
+            "finishedAt": "2026-12-22T09:43:30.237Z"
+          }
+        ],
+        "verifiedCommit": "14ec52915873e3880f2ba258d83b2ccb7c3afa97"
+      }
+    },
+    {
+      "sequence": 266,
+      "at": "2026-12-22T09:43:30.552Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "f70c63bc-aece-48b0-9c02-12456a5bfdbe",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:42:52.302Z",
+          "finishedAt": "2026-12-22T09:43:30.552Z",
+          "error": null,
+          "summary": "T505를 마무리했습니다. 시트를 닫으면 0.2초 동안 흐려지며 28px 내려가고, 뒤 어둠도 0.2초로 나타나고 사라집니다. 닫히는 동안 제목과 본문은 그대로 보이지만 눌리지 않습니다.\n\n- 이번 세션: 코드는 검토받은 8cca6b2c와 같아 고치지 않았고, 태스크 result의 `at` 줄만 34f55a88로 갱신했습니다. 완료기준은 모두 [v]입니다.\n- 검사: 34f55a88에서 `vibe check --tier task`로 타입 검사와 웹 테스트 28개 파일, 322개가 통과했습니다.\n- 수정 요청 583ced08(P2): 고치지 않았습니다. 접어 둔 판을 시트로 연 채 창을 넓히면 렌더러가 본문을 먼저 빼서, 빈 시트가 0.2초 동안 내려갑니다. 조정자 결정으로 이 태스크 범위 밖이며, 수정은 렌더러(`match/match-view.ts`) 쪽 일이라 result limits에 남겼습니다.\n- 남은 확인: 화면에서 본 적은 없습니다. 퇴장 모습, 올라오는 중 닫기, 닫힌 뒤 포커스, 퇴장 중 다시 열기는 화면으로만 확인할 수 있습니다. 전체 `pnpm test`는 최종 관문에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 267,
+      "at": "2026-12-22T09:43:30.858Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "7f42adac-3af6-4cc1-9605-c950297b9af1",
+          "owner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38/reviewer-1",
+          "status": "reviewing",
+          "commit": "14ec52915873e3880f2ba258d83b2ccb7c3afa97",
+          "baseCommit": "19dd0e38c768d3f1006ac28bbcb6991022a5fce8",
+          "submissionId": "ecca1fb7-d157-4042-832d-9fce5f9dcefd",
+          "createdAt": "2026-12-22T09:43:30.858Z"
+        }
+      }
+    },
+    {
+      "sequence": 268,
+      "at": "2026-12-22T09:43:44.126Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5c2a6313-dd9b-4c99-9a24-88092adc55c4",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:43:44.126Z"
+        }
+      }
+    },
+    {
+      "sequence": 269,
+      "at": "2026-12-22T09:43:44.165Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5c2a6313-dd9b-4c99-9a24-88092adc55c4",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T09:43:44.126Z"
+        }
+      }
+    },
+    {
+      "sequence": 278,
+      "at": "2026-12-22T09:47:19.545Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T505의 14ec529는 시트 퇴장 효과를 추가했지만, 실제 닫힘 전환에서 내용 유지와 상승 중단이 연결되는지 검증한 근거가 부족합니다. 워커의 타입 검사와 웹 테스트 322개는 통과했습니다. 최종 게이트는 코디네이터 호스트에 맡깁니다.",
+        "review": {
+          "id": "7f42adac-3af6-4cc1-9605-c950297b9af1",
+          "owner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T505의 14ec529는 시트 퇴장 효과를 추가했지만, 실제 닫힘 전환에서 내용 유지와 상승 중단이 연결되는지 검증한 근거가 부족합니다. 워커의 타입 검사와 웹 테스트 322개는 통과했습니다. 최종 게이트는 코디네이터 호스트에 맡깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/sheet-motion.test.ts:133 (T505)",
+              "message": "호출자가 시트를 닫으며 제목과 본문을 지우는 경우, 현재 검사는 sheetContent 함수를 따로 호출하고 Sheet는 매번 새 인스턴스로 정적 렌더링합니다. 상승 중단 검사도 stopRise를 직접 호출하므로, Sheet에서 내용 보관 연결을 빼거나 RisingDiv에서 닫힐 때 stopRise 호출을 빼도 통과합니다. T505가 요구한 동작을 확인할 수 있도록 브라우저 없는 빠른 컴포넌트 단위 검사에서 같은 시트를 열었다가 닫으며 기존 내용과 inert 상태를 확인하고, 상승 중 닫을 때 실제 연결된 모션이 중단되는지도 검증해 주세요."
+            }
+          ],
+          "commit": "14ec52915873e3880f2ba258d83b2ccb7c3afa97",
+          "baseCommit": "19dd0e38c768d3f1006ac28bbcb6991022a5fce8",
+          "submissionId": "ecca1fb7-d157-4042-832d-9fce5f9dcefd",
+          "createdAt": "2026-12-22T09:43:30.858Z",
+          "finishedAt": "2026-12-22T09:47:19.545Z"
+        }
+      }
+    },
+    {
+      "sequence": 279,
+      "at": "2026-12-22T09:47:19.556Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "5c2a6313-dd9b-4c99-9a24-88092adc55c4",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:43:44.126Z",
+          "finishedAt": "2026-12-22T09:47:19.556Z",
+          "error": null,
+          "summary": "T505의 14ec529는 시트 퇴장 효과를 추가했지만, 실제 닫힘 전환에서 내용 유지와 상승 중단이 연결되는지 검증한 근거가 부족합니다. 워커의 타입 검사와 웹 테스트 322개는 통과했습니다. 최종 게이트는 코디네이터 호스트에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 280,
+      "at": "2026-12-22T09:47:19.585Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "f2264373-9181-4100-901e-0b9cfca1c7dc",
+            "owner": "dee52a2c-c983-4e83-beb1-62118f2d4d2d/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T505의 c63ed49는 시트와 배경에 퇴장 효과를 추가했지만, 일부 시트의 내용이 먼저 사라지고 열리는 중 닫으면 시트가 처음에는 위로 움직입니다. 워커의 타입 검사와 웹 테스트 318개는 통과했습니다. 화면 확인은 하지 않았으며 최종 게이트는 코디네이터가 담당합니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/sheet-motion.css:17 (T505)",
+                "message": "게임의 규칙 시트를 닫으면 MatchTable.tsx:73에서 sheet를 즉시 null로 만들어 제목과 본문이 사라집니다. Rooms.tsx:223의 방 종료 시트도 본문을 즉시 제거합니다. Base UI는 팝업을 애니메이션이 끝날 때까지 남기므로, 내용이 사라지고 높이가 줄어든 빈 틀만 내려갑니다. 종료가 끝날 때까지 표시 내용과 크기를 유지해 주세요. T505의 TSX 변경 금지 조건과 충돌하므로 수정 범위는 코디네이터에게 인계해야 합니다."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/sheet-motion.css:18 (T505)",
+                "message": "시트가 올라오는 도중 닫히면 기존 Motion의 위쪽 transform이 계속되는 동안 새 translate가 아래쪽으로 적용됩니다. 열기 시작 50ms 후 닫는 경우 곡선을 계산하면 위치가 약 17.4px에서 50ms 뒤 11.4px로 바뀌어, 내려가기 전에 먼저 올라갑니다. 이는 닫을 때 내려가야 하는 T505 동작과 다릅니다. 진행 중인 상승을 멈추거나 두 움직임을 합친 결과가 아래로 향하도록 이징을 조정하고, 브라우저 없이 해당 경계를 검증해 주세요."
+              }
+            ],
+            "commit": "c63ed491d9b529ce18df1fd3e497baf0c5ebf32c",
+            "baseCommit": "a3c17cc6d049469249848747c40029218f5deeea",
+            "submissionId": "5422834d-b075-4a52-86ea-271f48f0e63e",
+            "createdAt": "2026-12-22T09:12:54.736Z",
+            "finishedAt": "2026-12-22T09:16:02.581Z",
+            "invalidatedAt": "2026-12-22T09:16:02.615Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "583ced08-977a-43d3-bdbb-2f2fa6b3c5b0",
+            "owner": "58fee556-af41-45e0-b221-5d2d327f6fb0/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T505의 8cca6b2는 일반적인 시트 닫기에 퇴장 효과를 추가했지만, 게임 화면 크기 변경으로 자동 종료되는 일부 시트는 본문이 먼저 사라집니다. 워커의 타입 검사와 웹 테스트 322개는 통과했습니다. 화면 확인은 하지 않았으며 최종 게이트는 코디네이터 호스트에 맡깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/ui/Sheet.tsx:67 (T505)",
+                "message": "게임에서 접어 둔 판을 시트로 연 뒤 화면을 넓혀 판이 테이블에 다시 들어가면, match-view.ts의 fit()이 시트를 닫으면서 표시 중인 holder DOM을 제거합니다. 여기서는 SheetSlot React 요소만 보관하므로 실제 본문은 퇴장 전에 사라지고 빈 시트가 내려갑니다. 실제 표시 내용을 퇴장 완료까지 유지하고 이 경계를 빠른 결정적 검사로 검증해 주세요. 렌더러 수정이 필요하다면 현재 허용된 touches 밖이므로 범위 결정을 코디네이터에게 인계해 주세요."
+              }
+            ],
+            "commit": "8cca6b2c976dea8c9103549742a9ada624923a34",
+            "baseCommit": "93146fd5b199033a570c1876afd1034c1f18e5b2",
+            "submissionId": "6716ea04-9674-4aa4-98ca-cabfc48c64f0",
+            "createdAt": "2026-12-22T09:36:10.317Z",
+            "finishedAt": "2026-12-22T09:39:05.288Z",
+            "invalidatedAt": "2026-12-22T09:39:05.423Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "7f42adac-3af6-4cc1-9605-c950297b9af1",
+            "owner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T505의 14ec529는 시트 퇴장 효과를 추가했지만, 실제 닫힘 전환에서 내용 유지와 상승 중단이 연결되는지 검증한 근거가 부족합니다. 워커의 타입 검사와 웹 테스트 322개는 통과했습니다. 최종 게이트는 코디네이터 호스트에 맡깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/sheet-motion.test.ts:133 (T505)",
+                "message": "호출자가 시트를 닫으며 제목과 본문을 지우는 경우, 현재 검사는 sheetContent 함수를 따로 호출하고 Sheet는 매번 새 인스턴스로 정적 렌더링합니다. 상승 중단 검사도 stopRise를 직접 호출하므로, Sheet에서 내용 보관 연결을 빼거나 RisingDiv에서 닫힐 때 stopRise 호출을 빼도 통과합니다. T505가 요구한 동작을 확인할 수 있도록 브라우저 없는 빠른 컴포넌트 단위 검사에서 같은 시트를 열었다가 닫으며 기존 내용과 inert 상태를 확인하고, 상승 중 닫을 때 실제 연결된 모션이 중단되는지도 검증해 주세요."
+              }
+            ],
+            "commit": "14ec52915873e3880f2ba258d83b2ccb7c3afa97",
+            "baseCommit": "19dd0e38c768d3f1006ac28bbcb6991022a5fce8",
+            "submissionId": "ecca1fb7-d157-4042-832d-9fce5f9dcefd",
+            "createdAt": "2026-12-22T09:43:30.858Z",
+            "finishedAt": "2026-12-22T09:47:19.545Z",
+            "invalidatedAt": "2026-12-22T09:47:19.585Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 281,
+      "at": "2026-12-22T09:47:19.750Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "a4c7641e-c9d0-45ca-b3d4-1cd5b5ec9abd",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:47:19.750Z"
+        }
+      }
+    },
+    {
+      "sequence": 282,
+      "at": "2026-12-22T09:47:19.801Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "a4c7641e-c9d0-45ca-b3d4-1cd5b5ec9abd",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T09:47:19.750Z"
+        }
+      }
+    },
+    {
+      "sequence": 283,
+      "at": "2026-12-22T09:50:41.380Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 284,
+      "at": "2026-12-22T09:50:42.750Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 285,
+      "at": "2026-12-22T09:50:42.929Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 286,
+      "at": "2026-12-22T09:51:09.240Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "54baf835-9865-4225-8f1a-9a24ce68a412",
+        "submittedAt": "2026-12-22T09:51:09.240Z",
+        "steps": [
+          {
+            "taskId": "T505",
+            "commit": "0b6003bfb754e6af758368c3ed53c38f5009820a",
+            "at": "2026-12-22T09:51:09.164Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T09:50:43.518Z",
+                "finishedAt": "2026-12-22T09:51:08.338Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T09:50:43.518Z",
+            "finishedAt": "2026-12-22T09:51:08.338Z"
+          }
+        ],
+        "verifiedCommit": "0b6003bfb754e6af758368c3ed53c38f5009820a"
+      }
+    },
+    {
+      "sequence": 287,
+      "at": "2026-12-22T09:51:09.262Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "a4c7641e-c9d0-45ca-b3d4-1cd5b5ec9abd",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:47:19.750Z",
+          "finishedAt": "2026-12-22T09:51:09.262Z",
+          "error": null,
+          "summary": "수정 요청 7f42adac를 반영했습니다. 이제 테스트가 실제 `Sheet`를 띄워 놓고 닫힘 전환을 확인합니다. 제품 코드는 바꾸지 않았고 `sheet-motion.test.ts`와 태스크 result만 고쳤습니다.\n\n- 방법: 브라우저나 새 의존성 없이, 테스트 안의 작은 가짜 문서와 손으로 움직이는 시계 위에서 React와 Motion을 그대로 돌립니다.\n- 내용 유지: 같은 시트를 빈 채로 닫힌 상태에서 열고, 호출자가 제목과 본문을 지우며 닫은 뒤 다시 엽니다. 닫힌 동안 이전 제목과 본문이 남고 inert인지, 다시 열면 새 내용으로 바뀌고 inert가 풀리는지 확인합니다.\n- 상승 중단: 올라오기 시작한 지 80ms에 닫으면 투명도와 위치가 그 자리에 멈추는지, 닫지 않으면 끝까지 올라오는지 확인합니다.\n- 연결 확인: `Sheet.tsx`에서 내용 유지, 내용 저장, 닫힐 때의 `stopRise` 호출, `inert`를 하나씩 빼 보니 매번 새 테스트가 실패했습니다. 확인 뒤 모두 원래대로 돌렸습니다.\n- 검사: `vibe check --tier task`로 타입 검사, 바뀐 파일의 eslint·prettier, 웹 테스트 28개 파일 325개가 통과했습니다.\n\n남은 한계: 새 테스트는 Base UI 대화상자를 단순한 요소로 바꿔 쓰고 CSS는 실행하지 않습니다. 퇴장이 끝난 뒤 시트가 사라지는 동작은 Base UI 소스로만 확인했습니다. 화면에서 본 적은 없고, 전체 `pnpm test`는 최종 관문에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 288,
+      "at": "2026-12-22T09:51:09.995Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "7e117eb2-9a8c-4515-bfd8-3fa5650295b9",
+          "owner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38/reviewer-1",
+          "status": "reviewing",
+          "commit": "0b6003bfb754e6af758368c3ed53c38f5009820a",
+          "baseCommit": "19dd0e38c768d3f1006ac28bbcb6991022a5fce8",
+          "submissionId": "54baf835-9865-4225-8f1a-9a24ce68a412",
+          "createdAt": "2026-12-22T09:51:09.995Z"
+        }
+      }
+    },
+    {
+      "sequence": 294,
+      "at": "2026-12-22T09:51:52.298Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "e2106e8d-0a0d-4703-b847-ddc31461f254",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:51:52.298Z"
+        }
+      }
+    },
+    {
+      "sequence": 295,
+      "at": "2026-12-22T09:51:52.342Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "e2106e8d-0a0d-4703-b847-ddc31461f254",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T09:51:52.298Z"
+        }
+      }
+    },
+    {
+      "sequence": 302,
+      "at": "2026-12-22T09:54:54.881Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "7e117eb2-9a8c-4515-bfd8-3fa5650295b9",
+          "owner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T505의 커밋 0b6003bf를 승인합니다. 시트가 닫힐 때 내용을 유지하며 내려가고 배경이 서서히 사라집니다. 워커의 타입 검사와 웹 테스트 325개가 통과했습니다. 렌더러가 닫기 전에 내용을 옮기는 경우는 합의된 제외 범위입니다. 화면 확인은 하지 않았으며, 최종 게이트는 코디네이터 호스트에 맡깁니다.",
+          "findings": [],
+          "commit": "0b6003bfb754e6af758368c3ed53c38f5009820a",
+          "baseCommit": "19dd0e38c768d3f1006ac28bbcb6991022a5fce8",
+          "submissionId": "54baf835-9865-4225-8f1a-9a24ce68a412",
+          "createdAt": "2026-12-22T09:51:09.995Z",
+          "finishedAt": "2026-12-22T09:54:54.881Z"
+        }
+      }
+    },
+    {
+      "sequence": 303,
+      "at": "2026-12-22T09:54:54.900Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "e2106e8d-0a0d-4703-b847-ddc31461f254",
+          "runner": "3a20b275-3f6f-466e-8dcb-6b8848db1a38",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:51:52.298Z",
+          "finishedAt": "2026-12-22T09:54:54.900Z",
+          "error": null,
+          "summary": "T505의 커밋 0b6003bf를 승인합니다. 시트가 닫힐 때 내용을 유지하며 내려가고 배경이 서서히 사라집니다. 워커의 타입 검사와 웹 테스트 325개가 통과했습니다. 렌더러가 닫기 전에 내용을 옮기는 경우는 합의된 제외 범위입니다. 화면 확인은 하지 않았으며, 최종 게이트는 코디네이터 호스트에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 304,
+      "at": "2026-12-22T09:54:56.381Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]

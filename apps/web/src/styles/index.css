@@ -9,6 +9,7 @@
 @import './modes.css';
 @import './effects.css';
 @import './sheet.css';
+@import './sheet-motion.css';
 @import '../themes/workspace.css';
 @import '../themes/image-free.css';
 @import '../themes/monochrome.css';
