@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T12:07:03.728Z",
-  "sourceCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+  "snapshotAt": "2026-12-22T12:33:48.386Z",
+  "sourceCommit": "b48357056273d25583846de45b837e0b415c29ce",
   "group": {
     "id": "dragcues",
     "branch": "yammy/dsnui5h3/6",
@@ -18,7 +18,7 @@
       "T520"
     ],
     "lastRun": {
-      "id": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+      "id": "889acafe-4460-4842-a4cd-9b2532f9ec02",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,9 +39,9 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-22T11:49:21.011Z",
-      "stoppedAt": "2026-12-22T12:06:53.216Z",
-      "dispatched": 6,
+      "startedAt": "2026-12-22T12:07:59.280Z",
+      "stoppedAt": "2026-12-22T12:33:28.532Z",
+      "dispatched": 8,
       "outcome": "dispatch-limit",
       "failures": [],
       "autopilot": true,
@@ -74,50 +74,51 @@
         "T520"
       ],
       "lane": null,
-      "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/worker-1",
+      "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/worker-1",
       "contributors": [
-        "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/worker-1"
+        "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/worker-1",
+        "889acafe-4460-4842-a4cd-9b2532f9ec02/worker-1"
       ],
       "status": "changes_requested",
-      "reason": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+      "reason": "T520 커밋 10398b63은 드래그 출발점과 도착점을 표시하지만, 일부 작은 숫자의 대비가 낮아집니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
       "createdAt": "2026-12-22T11:49:21.484Z",
       "startCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
-      "verifiedCommit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
-      "submittedBase": "359c1b295a13d69a69eaa336891e3c18cdefe614",
-      "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
-      "submittedAt": "2026-12-22T12:04:19.771Z",
+      "verifiedCommit": "10398b630d18fbfd647e62ae01b3f2250b880833",
+      "submittedBase": "b48357056273d25583846de45b837e0b415c29ce",
+      "submissionId": "c324e65d-5e4b-4612-9fd5-a4f354889885",
+      "submittedAt": "2026-12-22T12:28:14.304Z",
       "risk": null,
       "dispatch": {
-        "id": "1dce4a92-a71f-4dac-9a2e-83adc5b58c85",
-        "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+        "id": "eda30020-4b80-48c7-b420-ed1fc8f2b681",
+        "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
         "role": "reviewer",
         "slot": 1,
         "provider": "codex",
         "model": "gpt-6.1-terra",
         "status": "finished",
-        "startedAt": "2026-12-22T12:04:32.480Z",
-        "finishedAt": "2026-12-22T12:06:53.039Z",
+        "startedAt": "2026-12-22T12:28:35.794Z",
+        "finishedAt": "2026-12-22T12:33:28.028Z",
         "error": null,
-        "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다."
+        "summary": "T520 커밋 10398b63은 드래그 출발점과 도착점을 표시하지만, 일부 작은 숫자의 대비가 낮아집니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다."
       },
       "review": {
-        "id": "2524ad0a-f2ba-4ef8-8d99-edb1d1b5c2f6",
-        "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+        "id": "aed233cf-e760-4a8a-b4c4-1844d06a5e1e",
+        "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
         "status": "changes_requested",
         "verdict": "changes_requested",
-        "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+        "summary": "T520 커밋 10398b63은 드래그 출발점과 도착점을 표시하지만, 일부 작은 숫자의 대비가 낮아집니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
         "findings": [
           {
             "priority": "P2",
-            "where": "apps/web/src/match/styles/match-drag.css:15 (T520)",
-            "message": "터미널 테마의 신의 시험에서 놓인 숫자 타일을 빈 칸 위로 끌면 드래그 이미지 전체의 불투명도가 .88에서 .4로 낮아집니다. 타일의 글자색과 배경색을 빈 칸의 어두운 배경에 합성하면 숫자의 대비가 약 6.8:1에서 2.6:1로 떨어져, 이동 중인 숫자를 식별하기 어려워집니다. 현재 검사는 도착 윤곽선과 그림자의 대비만 계산합니다. 도착 표시를 유지하면서 드래그 이미지의 숫자도 읽을 수 있게 조정하고, 실제 타일과 빈 칸 색상을 이용한 브라우저 없는 집중 검증을 추가해 주세요."
+            "where": "apps/web/src/match/styles/match-drag.css:5 (T520)",
+            "message": "코드 편집기 테마의 320px 화면에서 피스 퍼즐의 이미 놓인 1번 조각을 끌면, 출발 칸의 10px 숫자와 황토색 배경이 함께 불투명도 .8로 낮아집니다. 실제 글자색과 배경 그라데이션의 중앙색을 합성하면 대비가 약 5.3:1에서 4.3:1로 떨어져 작은 글자의 4.5:1 기준에 못 미칩니다. 현재 검사는 아이보리 타일만 확인합니다. 출발점이 어두워지면서도 숫자를 읽을 수 있게 조정하고, 해당 색상과 테마 배경을 이용해 브라우저 없이 검증해 주세요."
           }
         ],
-        "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
-        "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
-        "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
-        "createdAt": "2026-12-22T12:04:20.292Z",
-        "finishedAt": "2026-12-22T12:06:52.990Z"
+        "commit": "10398b630d18fbfd647e62ae01b3f2250b880833",
+        "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+        "submissionId": "c324e65d-5e4b-4612-9fd5-a4f354889885",
+        "createdAt": "2026-12-22T12:28:15.524Z",
+        "finishedAt": "2026-12-22T12:33:27.913Z"
       },
       "reviewHistory": [
         {
@@ -161,18 +162,112 @@
           "finishedAt": "2026-12-22T12:02:28.473Z",
           "invalidatedAt": "2026-12-22T12:02:28.671Z",
           "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "2524ad0a-f2ba-4ef8-8d99-edb1d1b5c2f6",
+          "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:15 (T520)",
+              "message": "터미널 테마의 신의 시험에서 놓인 숫자 타일을 빈 칸 위로 끌면 드래그 이미지 전체의 불투명도가 .88에서 .4로 낮아집니다. 타일의 글자색과 배경색을 빈 칸의 어두운 배경에 합성하면 숫자의 대비가 약 6.8:1에서 2.6:1로 떨어져, 이동 중인 숫자를 식별하기 어려워집니다. 현재 검사는 도착 윤곽선과 그림자의 대비만 계산합니다. 도착 표시를 유지하면서 드래그 이미지의 숫자도 읽을 수 있게 조정하고, 실제 타일과 빈 칸 색상을 이용한 브라우저 없는 집중 검증을 추가해 주세요."
+            }
+          ],
+          "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+          "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+          "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
+          "createdAt": "2026-12-22T12:04:20.292Z",
+          "finishedAt": "2026-12-22T12:06:52.990Z",
+          "invalidatedAt": "2026-12-22T12:07:59.390Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "46f41541-60f8-4f98-bf35-ed96100d7517",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 6acaa96d는 드래그 표시를 추가했지만, 출발점 숫자의 가독성과 도착 칸의 식별에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 322개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:4 (T520)",
+              "message": "터미널 테마의 신의 시험에서 이미 놓인 숫자 타일을 끌면 출발점 전체에 불투명도 .55가 적용됩니다. 실제 타일 색과 검은 판을 합성하면 중앙 숫자의 대비가 약 8.3:1에서 3.5:1로 떨어져 작은 숫자를 읽기 어렵습니다. 현재 원본 검사에서는 불투명도의 하한만 확인하고, 새 대비 검사는 이동 이미지에만 적용합니다. 출발점은 어두워지면서도 숫자는 읽을 수 있도록 조정하고 실제 원본 색을 이용한 집중 검증을 추가해 주세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:16 (T520)",
+              "message": "기억 포커의 좁은 네 열 카드판에서 카드보다 큰 말을 카드 중앙으로 끌면, 불투명도 .88인 이동 이미지가 도착 카드의 윤곽선을 덮습니다. 터미널 테마의 말 배경 위로 합성한 도착 윤곽선과 검은 테두리의 대비는 약 1.5:1입니다. 새 윤곽선은 이동 이미지 둘레를 따라가므로 인접한 여러 카드 중 어느 카드가 대상인지 표시하지 못합니다. 이동 이미지가 더 큰 경우에도 실제 도착 칸을 구분할 수 있게 하고, 실제 크기와 색의 겹침을 브라우저 없이 집중 검증해 주세요. 기존 CSS 제약으로 해결할 수 없다면 코디네이터에게 제약 조정을 인계해 주세요."
+            }
+          ],
+          "commit": "6acaa96dfdfa83603ec14c0f2d82e02fd614fe2e",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "e899598b-4cf8-4b24-94cd-40b3416e94f1",
+          "createdAt": "2026-12-22T12:09:31.556Z",
+          "finishedAt": "2026-12-22T12:11:53.973Z",
+          "invalidatedAt": "2026-12-22T12:11:54.093Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "af5b4a8c-5a1b-46e6-bff3-ca0519debef0",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 5c591025는 출발점 숫자와 기억 포커 표시를 개선했지만, 피스 퍼즐에서는 이동 이미지가 도착 칸 표시를 가립니다. 작업자의 타입 검사와 웹 테스트 323개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:21 (T520)",
+              "message": "320px 화면의 피스 퍼즐 4~5단계에서 받침대 조각을 일곱 열 조립판의 빈 칸 중앙으로 끌면, 최소 48px 너비의 조각 이미지가 더 작은 도착 칸과 그 윤곽선을 덮습니다. 터미널 테마에서 금색 이미지의 불투명도 .88을 합성하면 가려진 윤곽선과 안쪽 링의 대비는 약 1.5:1입니다. 새 윤곽선은 조각 둘레를 따라가므로 인접한 칸 중 실제 도착 칸을 식별하기 어렵습니다. 조각의 값과 모양을 읽을 수 있게 유지하면서 실제 도착 칸을 표시하고, 받침대에서 작은 칸으로 끄는 경우를 실제 치수와 색으로 브라우저 없이 검증해 주세요. 현재 CSS 제약으로 해결할 수 없다면 코디네이터에게 제약 조정을 인계해 주세요."
+            }
+          ],
+          "commit": "5c59102532e62b755844e99f9afb0c7aa3687c34",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "e3228627-792e-4309-8ec8-69a38141415f",
+          "createdAt": "2026-12-22T12:14:02.807Z",
+          "finishedAt": "2026-12-22T12:16:42.954Z",
+          "invalidatedAt": "2026-12-22T12:16:43.436Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "5e9d9643-29a2-4d47-9322-eb839dee0cac",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 9739f5ee는 피스 퍼즐의 겹침 처리를 개선했지만, 신의 시험의 도착 칸 표시와 컬러 링크의 말 색상에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:21 (T520)",
+              "message": "코드 편집기 테마의 320px 화면에서 신의 시험 4~5단계의 받침대 숫자를 7열 판의 빈 칸 중앙으로 끌면, body로 옮겨진 이동 이미지는 최소 47×36px이지만 도착 칸은 최대 약 37px입니다. 이 이미지는 넓은 피스 처리에서 빠져 불투명도 .88로 남고 도착 칸의 윤곽선과 안쪽 링을 덮습니다. 실제 색을 합성하면 가려진 표시의 대비는 약 1.3:1이며, 이미지 둘레의 새 윤곽선은 여러 칸에 걸쳐 실제 도착 칸을 가리키지 못합니다. 숫자의 가독성을 유지하면서 실제 도착 칸을 구분하도록 하고, 받침대 이미지와 칸의 크기·색을 이용해 브라우저 없이 겹침을 검증해 주세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:32 (T520)",
+              "message": "코드 편집기 테마의 컬러 링크에서 색 말을 빈 칸 위로 끌면 검은 안쪽 그림자가 말의 색상 배경을 덮고 글자가 흰색으로 바뀝니다. 따라서 이동 중인 빨간 말과 파란 말은 같은 반투명 검은 바탕으로 보입니다. 색상은 짝을 찾는 게임의 시각 단서이며 DESIGN-16은 의미 있는 색상을 유지하도록 합니다. 이동 중에도 말의 색상을 알아볼 수 있게 하면서 글자와 도착 칸 표시를 유지해 주세요. 허용된 CSS 속성으로 모두 유지할 수 없다면 제약 조정을 코디네이터에게 인계해 주세요."
+            }
+          ],
+          "commit": "9739f5eef06c15f15174d88747f5e23753a5c080",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "9ba62df8-4906-4a50-8547-e30c322705c8",
+          "createdAt": "2026-12-22T12:21:02.451Z",
+          "finishedAt": "2026-12-22T12:24:38.780Z",
+          "invalidatedAt": "2026-12-22T12:24:39.085Z",
+          "invalidationReason": "correction assigned"
         }
       ],
       "steps": [
         {
           "taskId": "T520",
-          "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
-          "at": "2026-12-22T12:04:19.730Z",
+          "commit": "10398b630d18fbfd647e62ae01b3f2250b880833",
+          "at": "2026-12-22T12:28:14.100Z",
           "verification": [
             {
               "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
-              "startedAt": "2026-12-22T12:04:08.269Z",
-              "finishedAt": "2026-12-22T12:04:19.551Z"
+              "startedAt": "2026-12-22T12:27:59.876Z",
+              "finishedAt": "2026-12-22T12:28:13.473Z"
             }
           ]
         }
@@ -180,8 +275,8 @@
       "verification": [
         {
           "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
-          "startedAt": "2026-12-22T12:04:08.269Z",
-          "finishedAt": "2026-12-22T12:04:19.551Z"
+          "startedAt": "2026-12-22T12:27:59.876Z",
+          "finishedAt": "2026-12-22T12:28:13.473Z"
         }
       ]
     }
@@ -1240,6 +1335,1645 @@
           "startedAt": "2026-12-22T11:49:21.011Z",
           "stoppedAt": "2026-12-22T12:06:53.216Z",
           "dispatched": 6,
+          "outcome": "dispatch-limit",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 912,
+      "at": "2026-12-22T12:07:59.308Z",
+      "type": "group",
+      "group": "dragcues",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:07:59.280Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 913,
+      "at": "2026-12-22T12:07:59.390Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/worker-1",
+        "contributors": [
+          "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/worker-1",
+          "889acafe-4460-4842-a4cd-9b2532f9ec02/worker-1"
+        ],
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "07145d2d-ed7a-4d36-8452-ecd3a3073a1e",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 7b898eb9를 기준 커밋 359c1b29와 비교한 결과, 기존 선택 표시가 새 드래그 도착 표시를 가리는 경우가 있습니다. 작업자의 타입 검사와 웹 테스트 319개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:6 (T520)",
+                "message": "외로운 숫자에서 카드 A를 탭해 선택한 뒤 카드 B를 A로 드래그하면, A는 드래그 중에도 aria-pressed=true를 유지합니다. 기존 match.css:2539의 선택 윤곽선이 새 윤곽선보다 우선하고, match.css:2529의 box-shadow:none이 새 그림자를 제거합니다. 따라서 A 위에 포인터가 올라와도 카드 모습이 바뀌지 않아 도착 표시가 드러나지 않습니다. 선택된 카드가 놓기 대상일 때도 새 표시가 적용되도록 우선순위를 조정하고, 이 조합을 브라우저 없는 집중 검사로 확인해 주세요."
+              }
+            ],
+            "commit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "11769ea9-5c9f-4e71-bc80-1c293be70ee9",
+            "createdAt": "2026-12-22T11:54:06.200Z",
+            "finishedAt": "2026-12-22T11:56:28.356Z",
+            "invalidatedAt": "2026-12-22T11:56:28.650Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "f11ee49f-d02b-4e9f-af50-bf76e8a26149",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 21d795cd에서 선택된 카드의 표시 우선순위는 수정됐지만, 일부 타일 드래그에서는 새 도착 표시가 드래그 이미지에 가려집니다. 작업자의 타입 검사와 웹 테스트 320개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:8 (T520)",
+                "message": "신의 시험에서 놓인 타일을 같은 크기의 빈 칸 중앙으로 끌면, match-view.ts:904–917이 원본과 비슷한 크기의 드래그 이미지를 포인터 중앙에 띄웁니다. 이 이미지는 불투명도 .88로 표시되는데, 새 윤곽선과 대비용 그림자는 모두 대상 칸 안쪽에 있어 대부분 그 뒤에 가려집니다. 터미널 테마의 밝은 타일 색으로 계산하면 가려진 윤곽선의 대비는 약 1.3:1에 그칩니다. 도착 표시가 드래그 이미지와 겹쳐도 보이도록 조정하되, 카드 장기 제외와 레이아웃 크기 불변 조건을 유지해 주세요."
+              }
+            ],
+            "commit": "21d795cd59a6e9522a41c5b096516069b86158dc",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "593e5b68-9971-49e8-94cf-4e0fd7a27011",
+            "createdAt": "2026-12-22T11:59:13.641Z",
+            "finishedAt": "2026-12-22T12:02:28.473Z",
+            "invalidatedAt": "2026-12-22T12:02:28.671Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "2524ad0a-f2ba-4ef8-8d99-edb1d1b5c2f6",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:15 (T520)",
+                "message": "터미널 테마의 신의 시험에서 놓인 숫자 타일을 빈 칸 위로 끌면 드래그 이미지 전체의 불투명도가 .88에서 .4로 낮아집니다. 타일의 글자색과 배경색을 빈 칸의 어두운 배경에 합성하면 숫자의 대비가 약 6.8:1에서 2.6:1로 떨어져, 이동 중인 숫자를 식별하기 어려워집니다. 현재 검사는 도착 윤곽선과 그림자의 대비만 계산합니다. 도착 표시를 유지하면서 드래그 이미지의 숫자도 읽을 수 있게 조정하고, 실제 타일과 빈 칸 색상을 이용한 브라우저 없는 집중 검증을 추가해 주세요."
+              }
+            ],
+            "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
+            "createdAt": "2026-12-22T12:04:20.292Z",
+            "finishedAt": "2026-12-22T12:06:52.990Z",
+            "invalidatedAt": "2026-12-22T12:07:59.390Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 914,
+      "at": "2026-12-22T12:08:04.212Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "6e81b274-69ca-481d-9a69-c7f6d110e47e",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:08:04.212Z"
+        }
+      }
+    },
+    {
+      "sequence": 915,
+      "at": "2026-12-22T12:08:04.269Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "6e81b274-69ca-481d-9a69-c7f6d110e47e",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T12:08:04.212Z"
+        }
+      }
+    },
+    {
+      "sequence": 918,
+      "at": "2026-12-22T12:09:24.222Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 919,
+      "at": "2026-12-22T12:09:24.491Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 920,
+      "at": "2026-12-22T12:09:24.575Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 924,
+      "at": "2026-12-22T12:09:30.986Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "b48357056273d25583846de45b837e0b415c29ce",
+        "submissionId": "e899598b-4cf8-4b24-94cd-40b3416e94f1",
+        "submittedAt": "2026-12-22T12:09:30.986Z",
+        "steps": [
+          {
+            "taskId": "T520",
+            "commit": "6acaa96dfdfa83603ec14c0f2d82e02fd614fe2e",
+            "at": "2026-12-22T12:09:30.950Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:09:24.699Z",
+                "finishedAt": "2026-12-22T12:09:30.789Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:09:24.699Z",
+            "finishedAt": "2026-12-22T12:09:30.789Z"
+          }
+        ],
+        "verifiedCommit": "6acaa96dfdfa83603ec14c0f2d82e02fd614fe2e"
+      }
+    },
+    {
+      "sequence": 925,
+      "at": "2026-12-22T12:09:31.050Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "6e81b274-69ca-481d-9a69-c7f6d110e47e",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:08:04.212Z",
+          "finishedAt": "2026-12-22T12:09:31.050Z",
+          "error": null,
+          "summary": "검수 지적을 고쳤습니다. 끌고 있는 타일을 더는 옅게 만들지 않아, 숫자가 원래 불투명도 .88 그대로 보입니다.\n\n- **원인:** 불투명도 하나로는 숫자와 도착 표시를 함께 살릴 수 없었습니다. 계산해 보니 .4에서는 숫자 대비가 약 2.6:1로 떨어지고, .6에서도 일부 타일의 숫자는 4.5:1에 못 미치며 비쳐 보이는 도착 표시도 3:1 아래였습니다.\n- **수정:** 놓을 수 있는 칸 위에 오면, 끌고 있는 타일의 바깥 둘레에도 같은 `--focus` 외곽선과 어두운 링이 생깁니다. 타일이 칸보다 커도 표시가 가려지지 않고, 숫자 위를 지나지도 않습니다. 놓일 칸의 외곽선과 카드 장기 제외는 그대로입니다.\n- **테스트:** CSS에서 실제 숫자 타일과 빈 칸의 색을 읽어 .88로 합성하고, 숫자 대비가 4.5:1을 넘는지 확인합니다. 타일 둘레의 외곽선과 링 대비가 모든 테마에서 3:1을 넘는지도 확인합니다.\n- **검증:** `gusta vibe check --tier task`로 typecheck와 web 테스트 322개가 통과했고, 바뀐 폴더의 eslint와 prettier도 통과했습니다. 전체 `pnpm test`는 돌리지 않았고 최종 관문에 맡깁니다.\n- **한계:** 타일이 칸보다 크면 칸 자체의 표시는 가려질 수 있고, 이때는 타일 둘레의 표시로 놓을 수 있음을 알립니다. 울타리 판처럼 틈이 없는 곳에서는 칸 외곽선의 바깥쪽 절반이 가려질 수 있습니다.\n- **화면에서 확인할 것:** 타일이 칸보다 클 때 어느 칸에 놓이는지 분명한지, 손가락 밑에서 표시가 보이는지, 흐려진 원래 자리의 숫자가 읽히는지, 작은 칸과 터미널·에디터 테마에서 잘 보이는지입니다."
+        }
+      }
+    },
+    {
+      "sequence": 926,
+      "at": "2026-12-22T12:09:31.556Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "46f41541-60f8-4f98-bf35-ed96100d7517",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "reviewing",
+          "commit": "6acaa96dfdfa83603ec14c0f2d82e02fd614fe2e",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "e899598b-4cf8-4b24-94cd-40b3416e94f1",
+          "createdAt": "2026-12-22T12:09:31.556Z"
+        }
+      }
+    },
+    {
+      "sequence": 930,
+      "at": "2026-12-22T12:09:43.165Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "cd4d4667-637f-4fc9-8aa3-b5f988a3f2da",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:09:43.165Z"
+        }
+      }
+    },
+    {
+      "sequence": 931,
+      "at": "2026-12-22T12:09:43.218Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "cd4d4667-637f-4fc9-8aa3-b5f988a3f2da",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:09:43.165Z"
+        }
+      }
+    },
+    {
+      "sequence": 948,
+      "at": "2026-12-22T12:11:53.973Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T520 커밋 6acaa96d는 드래그 표시를 추가했지만, 출발점 숫자의 가독성과 도착 칸의 식별에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 322개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "46f41541-60f8-4f98-bf35-ed96100d7517",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 6acaa96d는 드래그 표시를 추가했지만, 출발점 숫자의 가독성과 도착 칸의 식별에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 322개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:4 (T520)",
+              "message": "터미널 테마의 신의 시험에서 이미 놓인 숫자 타일을 끌면 출발점 전체에 불투명도 .55가 적용됩니다. 실제 타일 색과 검은 판을 합성하면 중앙 숫자의 대비가 약 8.3:1에서 3.5:1로 떨어져 작은 숫자를 읽기 어렵습니다. 현재 원본 검사에서는 불투명도의 하한만 확인하고, 새 대비 검사는 이동 이미지에만 적용합니다. 출발점은 어두워지면서도 숫자는 읽을 수 있도록 조정하고 실제 원본 색을 이용한 집중 검증을 추가해 주세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:16 (T520)",
+              "message": "기억 포커의 좁은 네 열 카드판에서 카드보다 큰 말을 카드 중앙으로 끌면, 불투명도 .88인 이동 이미지가 도착 카드의 윤곽선을 덮습니다. 터미널 테마의 말 배경 위로 합성한 도착 윤곽선과 검은 테두리의 대비는 약 1.5:1입니다. 새 윤곽선은 이동 이미지 둘레를 따라가므로 인접한 여러 카드 중 어느 카드가 대상인지 표시하지 못합니다. 이동 이미지가 더 큰 경우에도 실제 도착 칸을 구분할 수 있게 하고, 실제 크기와 색의 겹침을 브라우저 없이 집중 검증해 주세요. 기존 CSS 제약으로 해결할 수 없다면 코디네이터에게 제약 조정을 인계해 주세요."
+            }
+          ],
+          "commit": "6acaa96dfdfa83603ec14c0f2d82e02fd614fe2e",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "e899598b-4cf8-4b24-94cd-40b3416e94f1",
+          "createdAt": "2026-12-22T12:09:31.556Z",
+          "finishedAt": "2026-12-22T12:11:53.973Z"
+        }
+      }
+    },
+    {
+      "sequence": 949,
+      "at": "2026-12-22T12:11:54.021Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "cd4d4667-637f-4fc9-8aa3-b5f988a3f2da",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:09:43.165Z",
+          "finishedAt": "2026-12-22T12:11:54.021Z",
+          "error": null,
+          "summary": "T520 커밋 6acaa96d는 드래그 표시를 추가했지만, 출발점 숫자의 가독성과 도착 칸의 식별에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 322개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 950,
+      "at": "2026-12-22T12:11:54.093Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "07145d2d-ed7a-4d36-8452-ecd3a3073a1e",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 7b898eb9를 기준 커밋 359c1b29와 비교한 결과, 기존 선택 표시가 새 드래그 도착 표시를 가리는 경우가 있습니다. 작업자의 타입 검사와 웹 테스트 319개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:6 (T520)",
+                "message": "외로운 숫자에서 카드 A를 탭해 선택한 뒤 카드 B를 A로 드래그하면, A는 드래그 중에도 aria-pressed=true를 유지합니다. 기존 match.css:2539의 선택 윤곽선이 새 윤곽선보다 우선하고, match.css:2529의 box-shadow:none이 새 그림자를 제거합니다. 따라서 A 위에 포인터가 올라와도 카드 모습이 바뀌지 않아 도착 표시가 드러나지 않습니다. 선택된 카드가 놓기 대상일 때도 새 표시가 적용되도록 우선순위를 조정하고, 이 조합을 브라우저 없는 집중 검사로 확인해 주세요."
+              }
+            ],
+            "commit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "11769ea9-5c9f-4e71-bc80-1c293be70ee9",
+            "createdAt": "2026-12-22T11:54:06.200Z",
+            "finishedAt": "2026-12-22T11:56:28.356Z",
+            "invalidatedAt": "2026-12-22T11:56:28.650Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "f11ee49f-d02b-4e9f-af50-bf76e8a26149",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 21d795cd에서 선택된 카드의 표시 우선순위는 수정됐지만, 일부 타일 드래그에서는 새 도착 표시가 드래그 이미지에 가려집니다. 작업자의 타입 검사와 웹 테스트 320개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:8 (T520)",
+                "message": "신의 시험에서 놓인 타일을 같은 크기의 빈 칸 중앙으로 끌면, match-view.ts:904–917이 원본과 비슷한 크기의 드래그 이미지를 포인터 중앙에 띄웁니다. 이 이미지는 불투명도 .88로 표시되는데, 새 윤곽선과 대비용 그림자는 모두 대상 칸 안쪽에 있어 대부분 그 뒤에 가려집니다. 터미널 테마의 밝은 타일 색으로 계산하면 가려진 윤곽선의 대비는 약 1.3:1에 그칩니다. 도착 표시가 드래그 이미지와 겹쳐도 보이도록 조정하되, 카드 장기 제외와 레이아웃 크기 불변 조건을 유지해 주세요."
+              }
+            ],
+            "commit": "21d795cd59a6e9522a41c5b096516069b86158dc",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "593e5b68-9971-49e8-94cf-4e0fd7a27011",
+            "createdAt": "2026-12-22T11:59:13.641Z",
+            "finishedAt": "2026-12-22T12:02:28.473Z",
+            "invalidatedAt": "2026-12-22T12:02:28.671Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "2524ad0a-f2ba-4ef8-8d99-edb1d1b5c2f6",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:15 (T520)",
+                "message": "터미널 테마의 신의 시험에서 놓인 숫자 타일을 빈 칸 위로 끌면 드래그 이미지 전체의 불투명도가 .88에서 .4로 낮아집니다. 타일의 글자색과 배경색을 빈 칸의 어두운 배경에 합성하면 숫자의 대비가 약 6.8:1에서 2.6:1로 떨어져, 이동 중인 숫자를 식별하기 어려워집니다. 현재 검사는 도착 윤곽선과 그림자의 대비만 계산합니다. 도착 표시를 유지하면서 드래그 이미지의 숫자도 읽을 수 있게 조정하고, 실제 타일과 빈 칸 색상을 이용한 브라우저 없는 집중 검증을 추가해 주세요."
+              }
+            ],
+            "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
+            "createdAt": "2026-12-22T12:04:20.292Z",
+            "finishedAt": "2026-12-22T12:06:52.990Z",
+            "invalidatedAt": "2026-12-22T12:07:59.390Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "46f41541-60f8-4f98-bf35-ed96100d7517",
+            "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 6acaa96d는 드래그 표시를 추가했지만, 출발점 숫자의 가독성과 도착 칸의 식별에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 322개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:4 (T520)",
+                "message": "터미널 테마의 신의 시험에서 이미 놓인 숫자 타일을 끌면 출발점 전체에 불투명도 .55가 적용됩니다. 실제 타일 색과 검은 판을 합성하면 중앙 숫자의 대비가 약 8.3:1에서 3.5:1로 떨어져 작은 숫자를 읽기 어렵습니다. 현재 원본 검사에서는 불투명도의 하한만 확인하고, 새 대비 검사는 이동 이미지에만 적용합니다. 출발점은 어두워지면서도 숫자는 읽을 수 있도록 조정하고 실제 원본 색을 이용한 집중 검증을 추가해 주세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:16 (T520)",
+                "message": "기억 포커의 좁은 네 열 카드판에서 카드보다 큰 말을 카드 중앙으로 끌면, 불투명도 .88인 이동 이미지가 도착 카드의 윤곽선을 덮습니다. 터미널 테마의 말 배경 위로 합성한 도착 윤곽선과 검은 테두리의 대비는 약 1.5:1입니다. 새 윤곽선은 이동 이미지 둘레를 따라가므로 인접한 여러 카드 중 어느 카드가 대상인지 표시하지 못합니다. 이동 이미지가 더 큰 경우에도 실제 도착 칸을 구분할 수 있게 하고, 실제 크기와 색의 겹침을 브라우저 없이 집중 검증해 주세요. 기존 CSS 제약으로 해결할 수 없다면 코디네이터에게 제약 조정을 인계해 주세요."
+              }
+            ],
+            "commit": "6acaa96dfdfa83603ec14c0f2d82e02fd614fe2e",
+            "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+            "submissionId": "e899598b-4cf8-4b24-94cd-40b3416e94f1",
+            "createdAt": "2026-12-22T12:09:31.556Z",
+            "finishedAt": "2026-12-22T12:11:53.973Z",
+            "invalidatedAt": "2026-12-22T12:11:54.093Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 951,
+      "at": "2026-12-22T12:11:54.319Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "82792d84-dce8-4e3a-a50d-dc2c8e189dea",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:11:54.319Z"
+        }
+      }
+    },
+    {
+      "sequence": 952,
+      "at": "2026-12-22T12:11:54.415Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "82792d84-dce8-4e3a-a50d-dc2c8e189dea",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T12:11:54.319Z"
+        }
+      }
+    },
+    {
+      "sequence": 971,
+      "at": "2026-12-22T12:13:44.702Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 972,
+      "at": "2026-12-22T12:13:45.410Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 973,
+      "at": "2026-12-22T12:13:45.595Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 974,
+      "at": "2026-12-22T12:14:01.858Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "e3228627-792e-4309-8ec8-69a38141415f",
+        "submittedAt": "2026-12-22T12:14:01.858Z",
+        "steps": [
+          {
+            "taskId": "T520",
+            "commit": "5c59102532e62b755844e99f9afb0c7aa3687c34",
+            "at": "2026-12-22T12:14:01.777Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:13:45.950Z",
+                "finishedAt": "2026-12-22T12:14:01.242Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:13:45.950Z",
+            "finishedAt": "2026-12-22T12:14:01.242Z"
+          }
+        ],
+        "verifiedCommit": "5c59102532e62b755844e99f9afb0c7aa3687c34"
+      }
+    },
+    {
+      "sequence": 975,
+      "at": "2026-12-22T12:14:01.966Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "82792d84-dce8-4e3a-a50d-dc2c8e189dea",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:11:54.319Z",
+          "finishedAt": "2026-12-22T12:14:01.965Z",
+          "error": null,
+          "summary": "검수 지적 두 건을 기존 CSS 제약 안에서 고쳤습니다.\n\n- **출발점 숫자:** 흐림을 .55에서 .8로 완화했습니다. 신의 시험 숫자 타일의 대비가 검은 판과 기본 판 위에서 모두 4.5:1을 넘습니다. 흐림이 약해진 만큼 `--ink-muted` 색 점선 외곽선을 더해, 말이 떠난 자리임을 알 수 있게 했습니다.\n- **기억 포커 도착 카드:** 이 게임의 말에는 숫자가 없습니다. 그래서 놓을 수 있는 카드 위에서는 말만 .5로 옅어지고, 말 둘레의 외곽선은 없앴습니다. 말이 카드를 완전히 덮어도 그 카드의 외곽선이 모든 테마에서 3:1 넘게 비쳐 보이는 것으로 계산됩니다. 숫자가 있는 다른 말은 .88과 둘레 외곽선을 유지합니다.\n- **테스트:** 출발점은 실제 타일 색으로 대비를 계산합니다. 기억 포커는 CSS의 말 색을 쓰고, 말이 카드를 전부 덮는 최악의 경우로 계산합니다. 말과 카드의 실제 화면 크기를 잰 것은 아닙니다.\n- **검증:** `gusta vibe check --tier task`로 typecheck와 web 테스트 323개가 통과했고, 바뀐 폴더의 eslint와 prettier도 통과했습니다. 전체 `pnpm test`는 돌리지 않았고 최종 관문에 맡깁니다.\n- **한계:** 숫자가 있는 말이 칸보다 큰 게임이 있다면, 놓을 수 있다는 표시만 보이고 어느 칸인지는 가려질 수 있습니다. 실제 크기는 화면에서만 알 수 있습니다. 그런 게임이 나오면 match-view.ts에서 크기를 비교해야 하는데, 이 태스크에서는 고칠 수 없는 파일입니다.\n- **화면에서 확인할 것:** 약해진 흐림이 충분히 눈에 띄는지, 손가락 밑에서 표시가 보이는지, 작은 칸과 터미널·에디터 테마에서 잘 보이는지입니다."
+        }
+      }
+    },
+    {
+      "sequence": 976,
+      "at": "2026-12-22T12:14:02.807Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "af5b4a8c-5a1b-46e6-bff3-ca0519debef0",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "reviewing",
+          "commit": "5c59102532e62b755844e99f9afb0c7aa3687c34",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "e3228627-792e-4309-8ec8-69a38141415f",
+          "createdAt": "2026-12-22T12:14:02.807Z"
+        }
+      }
+    },
+    {
+      "sequence": 977,
+      "at": "2026-12-22T12:14:19.805Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "2d049fde-7ad9-4301-861e-983f3ed62a57",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:14:19.805Z"
+        }
+      }
+    },
+    {
+      "sequence": 978,
+      "at": "2026-12-22T12:14:20.002Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "2d049fde-7ad9-4301-861e-983f3ed62a57",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:14:19.805Z"
+        }
+      }
+    },
+    {
+      "sequence": 989,
+      "at": "2026-12-22T12:16:42.954Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T520 커밋 5c591025는 출발점 숫자와 기억 포커 표시를 개선했지만, 피스 퍼즐에서는 이동 이미지가 도착 칸 표시를 가립니다. 작업자의 타입 검사와 웹 테스트 323개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "af5b4a8c-5a1b-46e6-bff3-ca0519debef0",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 5c591025는 출발점 숫자와 기억 포커 표시를 개선했지만, 피스 퍼즐에서는 이동 이미지가 도착 칸 표시를 가립니다. 작업자의 타입 검사와 웹 테스트 323개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:21 (T520)",
+              "message": "320px 화면의 피스 퍼즐 4~5단계에서 받침대 조각을 일곱 열 조립판의 빈 칸 중앙으로 끌면, 최소 48px 너비의 조각 이미지가 더 작은 도착 칸과 그 윤곽선을 덮습니다. 터미널 테마에서 금색 이미지의 불투명도 .88을 합성하면 가려진 윤곽선과 안쪽 링의 대비는 약 1.5:1입니다. 새 윤곽선은 조각 둘레를 따라가므로 인접한 칸 중 실제 도착 칸을 식별하기 어렵습니다. 조각의 값과 모양을 읽을 수 있게 유지하면서 실제 도착 칸을 표시하고, 받침대에서 작은 칸으로 끄는 경우를 실제 치수와 색으로 브라우저 없이 검증해 주세요. 현재 CSS 제약으로 해결할 수 없다면 코디네이터에게 제약 조정을 인계해 주세요."
+            }
+          ],
+          "commit": "5c59102532e62b755844e99f9afb0c7aa3687c34",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "e3228627-792e-4309-8ec8-69a38141415f",
+          "createdAt": "2026-12-22T12:14:02.807Z",
+          "finishedAt": "2026-12-22T12:16:42.954Z"
+        }
+      }
+    },
+    {
+      "sequence": 990,
+      "at": "2026-12-22T12:16:43.088Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "2d049fde-7ad9-4301-861e-983f3ed62a57",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:14:19.805Z",
+          "finishedAt": "2026-12-22T12:16:43.088Z",
+          "error": null,
+          "summary": "T520 커밋 5c591025는 출발점 숫자와 기억 포커 표시를 개선했지만, 피스 퍼즐에서는 이동 이미지가 도착 칸 표시를 가립니다. 작업자의 타입 검사와 웹 테스트 323개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 991,
+      "at": "2026-12-22T12:16:43.437Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "07145d2d-ed7a-4d36-8452-ecd3a3073a1e",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 7b898eb9를 기준 커밋 359c1b29와 비교한 결과, 기존 선택 표시가 새 드래그 도착 표시를 가리는 경우가 있습니다. 작업자의 타입 검사와 웹 테스트 319개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:6 (T520)",
+                "message": "외로운 숫자에서 카드 A를 탭해 선택한 뒤 카드 B를 A로 드래그하면, A는 드래그 중에도 aria-pressed=true를 유지합니다. 기존 match.css:2539의 선택 윤곽선이 새 윤곽선보다 우선하고, match.css:2529의 box-shadow:none이 새 그림자를 제거합니다. 따라서 A 위에 포인터가 올라와도 카드 모습이 바뀌지 않아 도착 표시가 드러나지 않습니다. 선택된 카드가 놓기 대상일 때도 새 표시가 적용되도록 우선순위를 조정하고, 이 조합을 브라우저 없는 집중 검사로 확인해 주세요."
+              }
+            ],
+            "commit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "11769ea9-5c9f-4e71-bc80-1c293be70ee9",
+            "createdAt": "2026-12-22T11:54:06.200Z",
+            "finishedAt": "2026-12-22T11:56:28.356Z",
+            "invalidatedAt": "2026-12-22T11:56:28.650Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "f11ee49f-d02b-4e9f-af50-bf76e8a26149",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 21d795cd에서 선택된 카드의 표시 우선순위는 수정됐지만, 일부 타일 드래그에서는 새 도착 표시가 드래그 이미지에 가려집니다. 작업자의 타입 검사와 웹 테스트 320개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:8 (T520)",
+                "message": "신의 시험에서 놓인 타일을 같은 크기의 빈 칸 중앙으로 끌면, match-view.ts:904–917이 원본과 비슷한 크기의 드래그 이미지를 포인터 중앙에 띄웁니다. 이 이미지는 불투명도 .88로 표시되는데, 새 윤곽선과 대비용 그림자는 모두 대상 칸 안쪽에 있어 대부분 그 뒤에 가려집니다. 터미널 테마의 밝은 타일 색으로 계산하면 가려진 윤곽선의 대비는 약 1.3:1에 그칩니다. 도착 표시가 드래그 이미지와 겹쳐도 보이도록 조정하되, 카드 장기 제외와 레이아웃 크기 불변 조건을 유지해 주세요."
+              }
+            ],
+            "commit": "21d795cd59a6e9522a41c5b096516069b86158dc",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "593e5b68-9971-49e8-94cf-4e0fd7a27011",
+            "createdAt": "2026-12-22T11:59:13.641Z",
+            "finishedAt": "2026-12-22T12:02:28.473Z",
+            "invalidatedAt": "2026-12-22T12:02:28.671Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "2524ad0a-f2ba-4ef8-8d99-edb1d1b5c2f6",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:15 (T520)",
+                "message": "터미널 테마의 신의 시험에서 놓인 숫자 타일을 빈 칸 위로 끌면 드래그 이미지 전체의 불투명도가 .88에서 .4로 낮아집니다. 타일의 글자색과 배경색을 빈 칸의 어두운 배경에 합성하면 숫자의 대비가 약 6.8:1에서 2.6:1로 떨어져, 이동 중인 숫자를 식별하기 어려워집니다. 현재 검사는 도착 윤곽선과 그림자의 대비만 계산합니다. 도착 표시를 유지하면서 드래그 이미지의 숫자도 읽을 수 있게 조정하고, 실제 타일과 빈 칸 색상을 이용한 브라우저 없는 집중 검증을 추가해 주세요."
+              }
+            ],
+            "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
+            "createdAt": "2026-12-22T12:04:20.292Z",
+            "finishedAt": "2026-12-22T12:06:52.990Z",
+            "invalidatedAt": "2026-12-22T12:07:59.390Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "46f41541-60f8-4f98-bf35-ed96100d7517",
+            "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 6acaa96d는 드래그 표시를 추가했지만, 출발점 숫자의 가독성과 도착 칸의 식별에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 322개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:4 (T520)",
+                "message": "터미널 테마의 신의 시험에서 이미 놓인 숫자 타일을 끌면 출발점 전체에 불투명도 .55가 적용됩니다. 실제 타일 색과 검은 판을 합성하면 중앙 숫자의 대비가 약 8.3:1에서 3.5:1로 떨어져 작은 숫자를 읽기 어렵습니다. 현재 원본 검사에서는 불투명도의 하한만 확인하고, 새 대비 검사는 이동 이미지에만 적용합니다. 출발점은 어두워지면서도 숫자는 읽을 수 있도록 조정하고 실제 원본 색을 이용한 집중 검증을 추가해 주세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:16 (T520)",
+                "message": "기억 포커의 좁은 네 열 카드판에서 카드보다 큰 말을 카드 중앙으로 끌면, 불투명도 .88인 이동 이미지가 도착 카드의 윤곽선을 덮습니다. 터미널 테마의 말 배경 위로 합성한 도착 윤곽선과 검은 테두리의 대비는 약 1.5:1입니다. 새 윤곽선은 이동 이미지 둘레를 따라가므로 인접한 여러 카드 중 어느 카드가 대상인지 표시하지 못합니다. 이동 이미지가 더 큰 경우에도 실제 도착 칸을 구분할 수 있게 하고, 실제 크기와 색의 겹침을 브라우저 없이 집중 검증해 주세요. 기존 CSS 제약으로 해결할 수 없다면 코디네이터에게 제약 조정을 인계해 주세요."
+              }
+            ],
+            "commit": "6acaa96dfdfa83603ec14c0f2d82e02fd614fe2e",
+            "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+            "submissionId": "e899598b-4cf8-4b24-94cd-40b3416e94f1",
+            "createdAt": "2026-12-22T12:09:31.556Z",
+            "finishedAt": "2026-12-22T12:11:53.973Z",
+            "invalidatedAt": "2026-12-22T12:11:54.093Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "af5b4a8c-5a1b-46e6-bff3-ca0519debef0",
+            "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 5c591025는 출발점 숫자와 기억 포커 표시를 개선했지만, 피스 퍼즐에서는 이동 이미지가 도착 칸 표시를 가립니다. 작업자의 타입 검사와 웹 테스트 323개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:21 (T520)",
+                "message": "320px 화면의 피스 퍼즐 4~5단계에서 받침대 조각을 일곱 열 조립판의 빈 칸 중앙으로 끌면, 최소 48px 너비의 조각 이미지가 더 작은 도착 칸과 그 윤곽선을 덮습니다. 터미널 테마에서 금색 이미지의 불투명도 .88을 합성하면 가려진 윤곽선과 안쪽 링의 대비는 약 1.5:1입니다. 새 윤곽선은 조각 둘레를 따라가므로 인접한 칸 중 실제 도착 칸을 식별하기 어렵습니다. 조각의 값과 모양을 읽을 수 있게 유지하면서 실제 도착 칸을 표시하고, 받침대에서 작은 칸으로 끄는 경우를 실제 치수와 색으로 브라우저 없이 검증해 주세요. 현재 CSS 제약으로 해결할 수 없다면 코디네이터에게 제약 조정을 인계해 주세요."
+              }
+            ],
+            "commit": "5c59102532e62b755844e99f9afb0c7aa3687c34",
+            "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+            "submissionId": "e3228627-792e-4309-8ec8-69a38141415f",
+            "createdAt": "2026-12-22T12:14:02.807Z",
+            "finishedAt": "2026-12-22T12:16:42.954Z",
+            "invalidatedAt": "2026-12-22T12:16:43.436Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 992,
+      "at": "2026-12-22T12:16:44.683Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d67c382a-5144-4626-8d06-8d9782067c76",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:16:44.683Z"
+        }
+      }
+    },
+    {
+      "sequence": 993,
+      "at": "2026-12-22T12:16:44.875Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d67c382a-5144-4626-8d06-8d9782067c76",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T12:16:44.683Z"
+        }
+      }
+    },
+    {
+      "sequence": 1030,
+      "at": "2026-12-22T12:20:40.124Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1031,
+      "at": "2026-12-22T12:20:41.074Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1032,
+      "at": "2026-12-22T12:20:41.263Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1033,
+      "at": "2026-12-22T12:21:00.789Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "9ba62df8-4906-4a50-8547-e30c322705c8",
+        "submittedAt": "2026-12-22T12:21:00.789Z",
+        "steps": [
+          {
+            "taskId": "T520",
+            "commit": "9739f5eef06c15f15174d88747f5e23753a5c080",
+            "at": "2026-12-22T12:21:00.685Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:20:41.811Z",
+                "finishedAt": "2026-12-22T12:21:00.104Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:20:41.811Z",
+            "finishedAt": "2026-12-22T12:21:00.104Z"
+          }
+        ],
+        "verifiedCommit": "9739f5eef06c15f15174d88747f5e23753a5c080"
+      }
+    },
+    {
+      "sequence": 1034,
+      "at": "2026-12-22T12:21:00.953Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "d67c382a-5144-4626-8d06-8d9782067c76",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:16:44.683Z",
+          "finishedAt": "2026-12-22T12:21:00.953Z",
+          "error": null,
+          "summary": "리뷰 af5b4a8c의 P2(피스 퍼즐에서 끌고 있는 조각이 도착 칸 표시를 가리는 문제)를 현재 CSS 제약 안에서 고쳤습니다. 화면으로는 확인하지 않았고, 대비 값은 모두 계산값입니다.\n\n원인: 320px 화면의 일곱 열 판에서는 칸이 44px 이하인데 받침대 조각은 48px 이상이라 칸을 완전히 덮습니다. 금고 열쇠 조각도 같은 모양 조각이고, 컬러 링크 7×7 판의 색 말(최소 47px)도 같은 문제라 함께 고쳤습니다.\n\n변경(match-drag.css): 이 조각들은 놓을 수 있는 칸 위에 있을 때 자기 둘레 윤곽선을 두르지 않습니다. 대신 검은 바탕에 불투명도 .528로 옅어져 실제 도착 칸의 윤곽선이 비쳐 보입니다. 글자는 흰색으로, 모양 칸은 더 밝게 바꿔 값과 모양을 읽을 수 있게 했습니다. 도착 칸의 안쪽 링은 모든 게임에서 순검정으로 바꿨습니다.\n\n계산 결과(세 테마 모두, 표시가 전부 가려졌다고 가정): 바탕 너머의 도착 칸 윤곽선과 링은 3:1 이상, 글자는 4.5:1 초과, 모양 칸은 3:1 초과입니다. 실제 치수와 테마 색으로 이를 검사하는 테스트를 추가했습니다.\n\n검증: vibe check --tier task로 타입 검사와 웹 테스트 324개가 통과했습니다. match 폴더의 Prettier도 통과했고, ESLint는 오류가 없었습니다(이후 CSS 불투명도 값과 주석만 수정).\n\n남은 한계: 모양 칸이 윤곽선과 겹치는 부분은 대비가 약 2.8:1로 낮아집니다. 칸 위에서는 조각의 바탕색이 숨겨집니다. 기본 테마의 결·테두리·원판 이미지는 계산에 넣지 않았습니다. 실제 화면에서의 모습은 확인이 필요하며 태스크 limits에 적었습니다. pnpm test는 공동 최종 관문에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 1035,
+      "at": "2026-12-22T12:21:02.452Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5e9d9643-29a2-4d47-9322-eb839dee0cac",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "reviewing",
+          "commit": "9739f5eef06c15f15174d88747f5e23753a5c080",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "9ba62df8-4906-4a50-8547-e30c322705c8",
+          "createdAt": "2026-12-22T12:21:02.451Z"
+        }
+      }
+    },
+    {
+      "sequence": 1036,
+      "at": "2026-12-22T12:21:21.466Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "312ee7ab-f216-4501-a47e-0fbadc2674a8",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:21:21.466Z"
+        }
+      }
+    },
+    {
+      "sequence": 1037,
+      "at": "2026-12-22T12:21:21.671Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "312ee7ab-f216-4501-a47e-0fbadc2674a8",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:21:21.466Z"
+        }
+      }
+    },
+    {
+      "sequence": 1047,
+      "at": "2026-12-22T12:24:38.780Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T520 커밋 9739f5ee는 피스 퍼즐의 겹침 처리를 개선했지만, 신의 시험의 도착 칸 표시와 컬러 링크의 말 색상에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "5e9d9643-29a2-4d47-9322-eb839dee0cac",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 9739f5ee는 피스 퍼즐의 겹침 처리를 개선했지만, 신의 시험의 도착 칸 표시와 컬러 링크의 말 색상에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:21 (T520)",
+              "message": "코드 편집기 테마의 320px 화면에서 신의 시험 4~5단계의 받침대 숫자를 7열 판의 빈 칸 중앙으로 끌면, body로 옮겨진 이동 이미지는 최소 47×36px이지만 도착 칸은 최대 약 37px입니다. 이 이미지는 넓은 피스 처리에서 빠져 불투명도 .88로 남고 도착 칸의 윤곽선과 안쪽 링을 덮습니다. 실제 색을 합성하면 가려진 표시의 대비는 약 1.3:1이며, 이미지 둘레의 새 윤곽선은 여러 칸에 걸쳐 실제 도착 칸을 가리키지 못합니다. 숫자의 가독성을 유지하면서 실제 도착 칸을 구분하도록 하고, 받침대 이미지와 칸의 크기·색을 이용해 브라우저 없이 겹침을 검증해 주세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:32 (T520)",
+              "message": "코드 편집기 테마의 컬러 링크에서 색 말을 빈 칸 위로 끌면 검은 안쪽 그림자가 말의 색상 배경을 덮고 글자가 흰색으로 바뀝니다. 따라서 이동 중인 빨간 말과 파란 말은 같은 반투명 검은 바탕으로 보입니다. 색상은 짝을 찾는 게임의 시각 단서이며 DESIGN-16은 의미 있는 색상을 유지하도록 합니다. 이동 중에도 말의 색상을 알아볼 수 있게 하면서 글자와 도착 칸 표시를 유지해 주세요. 허용된 CSS 속성으로 모두 유지할 수 없다면 제약 조정을 코디네이터에게 인계해 주세요."
+            }
+          ],
+          "commit": "9739f5eef06c15f15174d88747f5e23753a5c080",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "9ba62df8-4906-4a50-8547-e30c322705c8",
+          "createdAt": "2026-12-22T12:21:02.451Z",
+          "finishedAt": "2026-12-22T12:24:38.780Z"
+        }
+      }
+    },
+    {
+      "sequence": 1048,
+      "at": "2026-12-22T12:24:38.895Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "312ee7ab-f216-4501-a47e-0fbadc2674a8",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:21:21.466Z",
+          "finishedAt": "2026-12-22T12:24:38.895Z",
+          "error": null,
+          "summary": "T520 커밋 9739f5ee는 피스 퍼즐의 겹침 처리를 개선했지만, 신의 시험의 도착 칸 표시와 컬러 링크의 말 색상에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 1049,
+      "at": "2026-12-22T12:24:39.085Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "07145d2d-ed7a-4d36-8452-ecd3a3073a1e",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 7b898eb9를 기준 커밋 359c1b29와 비교한 결과, 기존 선택 표시가 새 드래그 도착 표시를 가리는 경우가 있습니다. 작업자의 타입 검사와 웹 테스트 319개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:6 (T520)",
+                "message": "외로운 숫자에서 카드 A를 탭해 선택한 뒤 카드 B를 A로 드래그하면, A는 드래그 중에도 aria-pressed=true를 유지합니다. 기존 match.css:2539의 선택 윤곽선이 새 윤곽선보다 우선하고, match.css:2529의 box-shadow:none이 새 그림자를 제거합니다. 따라서 A 위에 포인터가 올라와도 카드 모습이 바뀌지 않아 도착 표시가 드러나지 않습니다. 선택된 카드가 놓기 대상일 때도 새 표시가 적용되도록 우선순위를 조정하고, 이 조합을 브라우저 없는 집중 검사로 확인해 주세요."
+              }
+            ],
+            "commit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "11769ea9-5c9f-4e71-bc80-1c293be70ee9",
+            "createdAt": "2026-12-22T11:54:06.200Z",
+            "finishedAt": "2026-12-22T11:56:28.356Z",
+            "invalidatedAt": "2026-12-22T11:56:28.650Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "f11ee49f-d02b-4e9f-af50-bf76e8a26149",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 21d795cd에서 선택된 카드의 표시 우선순위는 수정됐지만, 일부 타일 드래그에서는 새 도착 표시가 드래그 이미지에 가려집니다. 작업자의 타입 검사와 웹 테스트 320개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:8 (T520)",
+                "message": "신의 시험에서 놓인 타일을 같은 크기의 빈 칸 중앙으로 끌면, match-view.ts:904–917이 원본과 비슷한 크기의 드래그 이미지를 포인터 중앙에 띄웁니다. 이 이미지는 불투명도 .88로 표시되는데, 새 윤곽선과 대비용 그림자는 모두 대상 칸 안쪽에 있어 대부분 그 뒤에 가려집니다. 터미널 테마의 밝은 타일 색으로 계산하면 가려진 윤곽선의 대비는 약 1.3:1에 그칩니다. 도착 표시가 드래그 이미지와 겹쳐도 보이도록 조정하되, 카드 장기 제외와 레이아웃 크기 불변 조건을 유지해 주세요."
+              }
+            ],
+            "commit": "21d795cd59a6e9522a41c5b096516069b86158dc",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "593e5b68-9971-49e8-94cf-4e0fd7a27011",
+            "createdAt": "2026-12-22T11:59:13.641Z",
+            "finishedAt": "2026-12-22T12:02:28.473Z",
+            "invalidatedAt": "2026-12-22T12:02:28.671Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "2524ad0a-f2ba-4ef8-8d99-edb1d1b5c2f6",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:15 (T520)",
+                "message": "터미널 테마의 신의 시험에서 놓인 숫자 타일을 빈 칸 위로 끌면 드래그 이미지 전체의 불투명도가 .88에서 .4로 낮아집니다. 타일의 글자색과 배경색을 빈 칸의 어두운 배경에 합성하면 숫자의 대비가 약 6.8:1에서 2.6:1로 떨어져, 이동 중인 숫자를 식별하기 어려워집니다. 현재 검사는 도착 윤곽선과 그림자의 대비만 계산합니다. 도착 표시를 유지하면서 드래그 이미지의 숫자도 읽을 수 있게 조정하고, 실제 타일과 빈 칸 색상을 이용한 브라우저 없는 집중 검증을 추가해 주세요."
+              }
+            ],
+            "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
+            "createdAt": "2026-12-22T12:04:20.292Z",
+            "finishedAt": "2026-12-22T12:06:52.990Z",
+            "invalidatedAt": "2026-12-22T12:07:59.390Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "46f41541-60f8-4f98-bf35-ed96100d7517",
+            "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 6acaa96d는 드래그 표시를 추가했지만, 출발점 숫자의 가독성과 도착 칸의 식별에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 322개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:4 (T520)",
+                "message": "터미널 테마의 신의 시험에서 이미 놓인 숫자 타일을 끌면 출발점 전체에 불투명도 .55가 적용됩니다. 실제 타일 색과 검은 판을 합성하면 중앙 숫자의 대비가 약 8.3:1에서 3.5:1로 떨어져 작은 숫자를 읽기 어렵습니다. 현재 원본 검사에서는 불투명도의 하한만 확인하고, 새 대비 검사는 이동 이미지에만 적용합니다. 출발점은 어두워지면서도 숫자는 읽을 수 있도록 조정하고 실제 원본 색을 이용한 집중 검증을 추가해 주세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:16 (T520)",
+                "message": "기억 포커의 좁은 네 열 카드판에서 카드보다 큰 말을 카드 중앙으로 끌면, 불투명도 .88인 이동 이미지가 도착 카드의 윤곽선을 덮습니다. 터미널 테마의 말 배경 위로 합성한 도착 윤곽선과 검은 테두리의 대비는 약 1.5:1입니다. 새 윤곽선은 이동 이미지 둘레를 따라가므로 인접한 여러 카드 중 어느 카드가 대상인지 표시하지 못합니다. 이동 이미지가 더 큰 경우에도 실제 도착 칸을 구분할 수 있게 하고, 실제 크기와 색의 겹침을 브라우저 없이 집중 검증해 주세요. 기존 CSS 제약으로 해결할 수 없다면 코디네이터에게 제약 조정을 인계해 주세요."
+              }
+            ],
+            "commit": "6acaa96dfdfa83603ec14c0f2d82e02fd614fe2e",
+            "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+            "submissionId": "e899598b-4cf8-4b24-94cd-40b3416e94f1",
+            "createdAt": "2026-12-22T12:09:31.556Z",
+            "finishedAt": "2026-12-22T12:11:53.973Z",
+            "invalidatedAt": "2026-12-22T12:11:54.093Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "af5b4a8c-5a1b-46e6-bff3-ca0519debef0",
+            "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 5c591025는 출발점 숫자와 기억 포커 표시를 개선했지만, 피스 퍼즐에서는 이동 이미지가 도착 칸 표시를 가립니다. 작업자의 타입 검사와 웹 테스트 323개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:21 (T520)",
+                "message": "320px 화면의 피스 퍼즐 4~5단계에서 받침대 조각을 일곱 열 조립판의 빈 칸 중앙으로 끌면, 최소 48px 너비의 조각 이미지가 더 작은 도착 칸과 그 윤곽선을 덮습니다. 터미널 테마에서 금색 이미지의 불투명도 .88을 합성하면 가려진 윤곽선과 안쪽 링의 대비는 약 1.5:1입니다. 새 윤곽선은 조각 둘레를 따라가므로 인접한 칸 중 실제 도착 칸을 식별하기 어렵습니다. 조각의 값과 모양을 읽을 수 있게 유지하면서 실제 도착 칸을 표시하고, 받침대에서 작은 칸으로 끄는 경우를 실제 치수와 색으로 브라우저 없이 검증해 주세요. 현재 CSS 제약으로 해결할 수 없다면 코디네이터에게 제약 조정을 인계해 주세요."
+              }
+            ],
+            "commit": "5c59102532e62b755844e99f9afb0c7aa3687c34",
+            "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+            "submissionId": "e3228627-792e-4309-8ec8-69a38141415f",
+            "createdAt": "2026-12-22T12:14:02.807Z",
+            "finishedAt": "2026-12-22T12:16:42.954Z",
+            "invalidatedAt": "2026-12-22T12:16:43.436Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "5e9d9643-29a2-4d47-9322-eb839dee0cac",
+            "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 9739f5ee는 피스 퍼즐의 겹침 처리를 개선했지만, 신의 시험의 도착 칸 표시와 컬러 링크의 말 색상에 문제가 남아 있습니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:21 (T520)",
+                "message": "코드 편집기 테마의 320px 화면에서 신의 시험 4~5단계의 받침대 숫자를 7열 판의 빈 칸 중앙으로 끌면, body로 옮겨진 이동 이미지는 최소 47×36px이지만 도착 칸은 최대 약 37px입니다. 이 이미지는 넓은 피스 처리에서 빠져 불투명도 .88로 남고 도착 칸의 윤곽선과 안쪽 링을 덮습니다. 실제 색을 합성하면 가려진 표시의 대비는 약 1.3:1이며, 이미지 둘레의 새 윤곽선은 여러 칸에 걸쳐 실제 도착 칸을 가리키지 못합니다. 숫자의 가독성을 유지하면서 실제 도착 칸을 구분하도록 하고, 받침대 이미지와 칸의 크기·색을 이용해 브라우저 없이 겹침을 검증해 주세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:32 (T520)",
+                "message": "코드 편집기 테마의 컬러 링크에서 색 말을 빈 칸 위로 끌면 검은 안쪽 그림자가 말의 색상 배경을 덮고 글자가 흰색으로 바뀝니다. 따라서 이동 중인 빨간 말과 파란 말은 같은 반투명 검은 바탕으로 보입니다. 색상은 짝을 찾는 게임의 시각 단서이며 DESIGN-16은 의미 있는 색상을 유지하도록 합니다. 이동 중에도 말의 색상을 알아볼 수 있게 하면서 글자와 도착 칸 표시를 유지해 주세요. 허용된 CSS 속성으로 모두 유지할 수 없다면 제약 조정을 코디네이터에게 인계해 주세요."
+              }
+            ],
+            "commit": "9739f5eef06c15f15174d88747f5e23753a5c080",
+            "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+            "submissionId": "9ba62df8-4906-4a50-8547-e30c322705c8",
+            "createdAt": "2026-12-22T12:21:02.451Z",
+            "finishedAt": "2026-12-22T12:24:38.780Z",
+            "invalidatedAt": "2026-12-22T12:24:39.085Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1050,
+      "at": "2026-12-22T12:24:39.974Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "dcc8cbbd-cce5-4b45-a582-4492e30064fb",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:24:39.974Z"
+        }
+      }
+    },
+    {
+      "sequence": 1051,
+      "at": "2026-12-22T12:24:40.161Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "dcc8cbbd-cce5-4b45-a582-4492e30064fb",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T12:24:39.974Z"
+        }
+      }
+    },
+    {
+      "sequence": 1077,
+      "at": "2026-12-22T12:27:58.147Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1078,
+      "at": "2026-12-22T12:27:59.213Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1079,
+      "at": "2026-12-22T12:27:59.449Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1080,
+      "at": "2026-12-22T12:28:14.304Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "c324e65d-5e4b-4612-9fd5-a4f354889885",
+        "submittedAt": "2026-12-22T12:28:14.304Z",
+        "steps": [
+          {
+            "taskId": "T520",
+            "commit": "10398b630d18fbfd647e62ae01b3f2250b880833",
+            "at": "2026-12-22T12:28:14.100Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:27:59.876Z",
+                "finishedAt": "2026-12-22T12:28:13.473Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:27:59.876Z",
+            "finishedAt": "2026-12-22T12:28:13.473Z"
+          }
+        ],
+        "verifiedCommit": "10398b630d18fbfd647e62ae01b3f2250b880833"
+      }
+    },
+    {
+      "sequence": 1081,
+      "at": "2026-12-22T12:28:14.449Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "dcc8cbbd-cce5-4b45-a582-4492e30064fb",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:24:39.974Z",
+          "finishedAt": "2026-12-22T12:28:14.449Z",
+          "error": null,
+          "summary": "리뷰 5e9d9643의 P2 두 건을 현재 CSS 제약 안에서 고쳤습니다. 화면으로는 확인하지 않았고, 대비 값은 모두 계산값입니다.\n\n1. 신의 시험 도착 칸: 게임별로 지정하던 규칙을 받침대 조각 전체에 적용되는 규칙으로 바꿨습니다. 이제 신의 시험 숫자, 피스 퍼즐과 금고 열쇠 조각, 컬러 링크 말이 모두 놓을 수 있는 칸 위에서 불투명도 .53으로 옅어지고, 실제 도착 칸의 윤곽선이 비쳐 보입니다. 기억 포커 표시는 기존 전용 규칙을, 칸과 크기가 같은 론 넘버 카드는 기존 윤곽선 규칙을 그대로 씁니다.\n\n2. 컬러 링크 말 색상: 색을 덮던 검은 바탕을 20% 검정 음영으로 바꿔 말의 색이 남습니다. 글자는 검은 테두리를 두른 흰색이라 어떤 색 위에서도 읽을 수 있습니다. 모양 칸도 더 밝게 하고 같은 테두리를 둘렀습니다.\n\n계산 결과(세 테마 모두, 도착 칸 표시가 전부 가려졌다고 가정): 도착 칸 윤곽선과 링은 모든 조각 색에서 3:1 초과, 글자는 테두리 대비 4.5:1 초과, 모양 칸은 테두리 대비 3:1 초과입니다. 컬러 링크 14색은 서로 간의 색 차이를 40% 넘게 유지합니다. 테스트는 7열 판의 칸 크기, 조각 최소 너비, 실제 CSS와 테마 색으로 이를 검사합니다.\n\n검증: vibe check --tier task로 타입 검사와 웹 테스트 324개가 통과했습니다. match 폴더의 ESLint와 Prettier도 통과했습니다.\n\n남은 한계: 옅어진 말에서 비슷한 색끼리 눈으로 구분되는지, 1px 글자 테두리가 실제로 어떻게 보이는지, 글자·모양 칸·기본 테마 이미지가 윤곽선을 얼마나 끊는지는 화면에서 확인해야 합니다. 태스크 limits에 적었습니다. pnpm test는 공동 최종 관문에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 1082,
+      "at": "2026-12-22T12:28:15.524Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "aed233cf-e760-4a8a-b4c4-1844d06a5e1e",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "reviewing",
+          "commit": "10398b630d18fbfd647e62ae01b3f2250b880833",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "c324e65d-5e4b-4612-9fd5-a4f354889885",
+          "createdAt": "2026-12-22T12:28:15.524Z"
+        }
+      }
+    },
+    {
+      "sequence": 1083,
+      "at": "2026-12-22T12:28:35.794Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "eda30020-4b80-48c7-b420-ed1fc8f2b681",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:28:35.794Z"
+        }
+      }
+    },
+    {
+      "sequence": 1084,
+      "at": "2026-12-22T12:28:35.909Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "eda30020-4b80-48c7-b420-ed1fc8f2b681",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:28:35.794Z"
+        }
+      }
+    },
+    {
+      "sequence": 1109,
+      "at": "2026-12-22T12:33:27.913Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T520 커밋 10398b63은 드래그 출발점과 도착점을 표시하지만, 일부 작은 숫자의 대비가 낮아집니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "aed233cf-e760-4a8a-b4c4-1844d06a5e1e",
+          "owner": "889acafe-4460-4842-a4cd-9b2532f9ec02/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 10398b63은 드래그 출발점과 도착점을 표시하지만, 일부 작은 숫자의 대비가 낮아집니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:5 (T520)",
+              "message": "코드 편집기 테마의 320px 화면에서 피스 퍼즐의 이미 놓인 1번 조각을 끌면, 출발 칸의 10px 숫자와 황토색 배경이 함께 불투명도 .8로 낮아집니다. 실제 글자색과 배경 그라데이션의 중앙색을 합성하면 대비가 약 5.3:1에서 4.3:1로 떨어져 작은 글자의 4.5:1 기준에 못 미칩니다. 현재 검사는 아이보리 타일만 확인합니다. 출발점이 어두워지면서도 숫자를 읽을 수 있게 조정하고, 해당 색상과 테마 배경을 이용해 브라우저 없이 검증해 주세요."
+            }
+          ],
+          "commit": "10398b630d18fbfd647e62ae01b3f2250b880833",
+          "baseCommit": "b48357056273d25583846de45b837e0b415c29ce",
+          "submissionId": "c324e65d-5e4b-4612-9fd5-a4f354889885",
+          "createdAt": "2026-12-22T12:28:15.524Z",
+          "finishedAt": "2026-12-22T12:33:27.913Z"
+        }
+      }
+    },
+    {
+      "sequence": 1110,
+      "at": "2026-12-22T12:33:28.028Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "eda30020-4b80-48c7-b420-ed1fc8f2b681",
+          "runner": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:28:35.794Z",
+          "finishedAt": "2026-12-22T12:33:28.028Z",
+          "error": null,
+          "summary": "T520 커밋 10398b63은 드래그 출발점과 도착점을 표시하지만, 일부 작은 숫자의 대비가 낮아집니다. 작업자의 타입 검사와 웹 테스트 324개는 통과했습니다. 화면 관찰은 하지 않았으며 최종 검사는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 1111,
+      "at": "2026-12-22T12:33:28.532Z",
+      "type": "group",
+      "group": "dragcues",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "889acafe-4460-4842-a4cd-9b2532f9ec02",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:07:59.280Z",
+          "stoppedAt": "2026-12-22T12:33:28.532Z",
+          "dispatched": 8,
           "outcome": "dispatch-limit",
           "failures": [],
           "autopilot": true,
