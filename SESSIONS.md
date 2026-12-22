@@ -266,6 +266,7 @@
 - 261222 suggest T461: DESIGN-20: the symmetric-puzzle buzzer mark (.sym-buzzer::before, props-atlas buzzer and buzzer-lit at 30px, visible object 22px tall) is in games/symmetric/symmetric.css, which no T447-T457 task touches. Add the file to T456 or draw the mark at 33px or more.
 - 261222 suggest T461: T453: its acceptance names the roulette swap voucher as a kit, but no code draws the roulette-atlas swap-voucher frame (swap uses tool-swap). Drop it from T453 or say where it should show.
 - 261222 suggest T238: T462의 그림 검사가 모든 공개 그림과 레이어 장면 프레임을 inventory와 대조한다. T238 touches에 apps/web/art가 없어 새 장면·표지를 넣거나 옛 그림을 지우면 pnpm test가 실패하고 고칠 수 없다. T238 touches에 apps/web/art를 더하고 inventory 갱신을 완료기준에 넣기
+- 261222 suggest T446: T462의 검사는 ui-kits.json을 키트 이름을 키로 하는 객체(값은 객체)로 읽고 키트마다 assets/ui/<name>.webp가 있어야 한다. 키트 그림도 inventory에 올려야 한다(아직 안 쓰면 uses를 비우고 unused에 이유). 다른 형식을 쓰려면 art-inventory.ts의 kitNames를 고친다(T446 touches에는 없음)
 
 ## unlanded
 | id | tag | branch | commit | at |
