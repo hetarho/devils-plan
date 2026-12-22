@@ -43,6 +43,41 @@ function specificity(selector: string) {
   return ids * 10_000 + classes * 100 + elements;
 }
 
+const bodyOf = (selector: string) => {
+  const at = matchSheet.indexOf(`\n${selector} {`);
+  if (at < 0) throw new Error(`No rule for ${selector}`);
+  return matchSheet.slice(at, matchSheet.indexOf('}', at));
+};
+const hexes = (css: string) => css.match(/#[0-9a-f]{6}\b/g) ?? [];
+/** Equation Tower's number tile: its ink, and both ends of its gradient. */
+const ivory = () => {
+  const [ink = '', ...backgrounds] = hexes(bodyOf('.match-tone-ivory, .match-tone-paper'));
+  return { ink, backgrounds };
+};
+/** Equation Tower's empty place. */
+const emptyPlace = () => hexes(bodyOf('.match-tone-mosaic-void'))[0] ?? '';
+
+type Rgb = readonly number[];
+const rgb = (hex: string): Rgb => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+/** A colour of the dragged piece over what lies under it, at the opacity match.css gives the piece. */
+const asDragged = (hex: string, under: string): Rgb => {
+  const opacity = Number(/[ ;]opacity: ([\d.]+)/.exec(bodyOf('.match-drag-ghost'))?.[1]);
+  const below = rgb(under);
+  return rgb(hex).map((value, index) => value * opacity + (below[index] ?? 0) * (1 - opacity));
+};
+const luminance = (colour: Rgb) => {
+  const [r = 0, g = 0, b = 0] = colour.map((value) => {
+    const part = value / 255;
+    return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+/** WCAG contrast ratio. */
+const contrast = (one: Rgb, other: Rgb) => {
+  const [dark = 0, light = 0] = [luminance(one), luminance(other)].sort((a, b) => a - b);
+  return (light + 0.05) / (dark + 0.05);
+};
+
 describe('drag cues', () => {
   it('loads with the match table and names the classes the view writes', () => {
     expect(read('./MatchTable.tsx')).toContain("import './styles/match-drag.css';");
@@ -72,33 +107,40 @@ describe('drag cues', () => {
     expect(Number(width)).toBeGreaterThan(outside);
   });
 
-  it('shows the outline and its ring through a pale piece held over the place, in every theme', () => {
-    const opacity = Number(ghost().declarations.get('opacity'));
-    expect(opacity).toBeGreaterThanOrEqual(0.38);
-    const token = (name: string, css: string) =>
-      new RegExp(`${name}: (#[0-9a-f]{6});`).exec(css)?.[1] ?? '';
-    const focus = token('--focus', read('../styles/design-system.css'));
-    const ring = /var\(--workspace-canvas, (#[0-9a-f]{6})\)/.exec(
-      over().declarations.get('box-shadow') ?? '',
-    )?.[1];
-    const ivory = '#eadaba';
-    expect(read('./styles/board-art.css')).toContain(`background: ${ivory};`);
-    const channels = (hex: string) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
-    /** Relative luminance of a colour seen through the ivory piece. */
-    const seen = (hex: string) => {
-      const tile = channels(ivory);
-      const [r = 0, g = 0, b = 0] = channels(hex).map((value, index) => {
-        const mixed = (value * (1 - opacity) + (tile[index] ?? 0) * opacity) / 255;
-        return mixed <= 0.04045 ? mixed / 12.92 : ((mixed + 0.055) / 1.055) ** 2.4;
-      });
-      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    };
+  it('lights the dragged piece outside its edge, in every theme', () => {
+    const { declarations } = ghost();
+    expect([...declarations.keys()].sort()).toEqual(['box-shadow', 'outline', 'outline-offset']);
+    const width = Number(
+      /^(\d+)px solid var\(--focus\)$/.exec(declarations.get('outline') ?? '')?.[1],
+    );
+    // At 0 or more nothing of the outline lies on the number, and the dark ring reaches beyond the outline.
+    expect(parseFloat(declarations.get('outline-offset') ?? '')).toBe(0);
+    const [, spread, ring = ''] =
+      /^0 0 0 (\d+)px var\(--workspace-canvas, (#[0-9a-f]{6})\)$/.exec(
+        declarations.get('box-shadow') ?? '',
+      ) ?? [];
+    expect(Number(spread)).toBeGreaterThan(width);
+
+    const focus = /--focus: (#[0-9a-f]{6});/.exec(read('../styles/design-system.css'))?.[1] ?? '';
     for (const theme of themes) {
       const tokens: Partial<Record<string, string>> = theme.workspace?.tokens ?? {};
-      const light = seen(tokens['--workspace-accent'] ?? focus);
-      const dark = seen(tokens['--workspace-canvas'] ?? ring ?? '');
-      expect((light + 0.05) / (dark + 0.05), theme.id).toBeGreaterThan(3);
+      const light = tokens['--workspace-accent'] ?? focus;
+      const dark = tokens['--workspace-canvas'] ?? ring;
+      // Both are seen at the piece's own opacity, here over a pale tile and over an empty place.
+      for (const under of [...ivory().backgrounds, emptyPlace()])
+        expect(contrast(asDragged(light, under), asDragged(dark, under)), theme.id).toBeGreaterThan(
+          3,
+        );
     }
+  });
+
+  it('keeps the number on the dragged piece readable over an empty place', () => {
+    const { ink, backgrounds } = ivory();
+    expect(backgrounds).toHaveLength(2);
+    for (const background of backgrounds)
+      expect(
+        contrast(asDragged(ink, emptyPlace()), asDragged(background, emptyPlace())),
+      ).toBeGreaterThan(4.5);
   });
 
   it('wins over the ready and hover looks in either load order', () => {
@@ -141,7 +183,7 @@ describe('drag cues', () => {
       expect(selector).toMatch(
         /^(?:#game )?\.match-panel\.match-holding:not\(\[data-match-layout="janggi"\]\) [^\s,]+$/,
       );
-    // The dragged piece hangs on `body`; the same guard decides whether it thins.
+    // The dragged piece hangs on `body`; the same guard decides whether it lights up.
     expect(ghost().selector).toBe(
       'body:has(#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-over) > .match-drag-ghost',
     );

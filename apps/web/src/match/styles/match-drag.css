@@ -10,6 +10,11 @@
   outline-offset: -2px;
   box-shadow: inset 0 0 0 4px var(--workspace-canvas, #131811), 0 2px #131811;
 }
-/* Over a place that will take it, the dragged piece thins so that the outline and the ring show through it. The piece
-   hangs on `body`, outside the panel. */
-body:has(#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-over) > .match-drag-ghost { opacity: .4; }
+/* Over a place that will take it, the dragged piece wears the same outline outside its own edge, so a piece larger than
+   the place still shows the cue. It keeps its opacity: thin enough to show the place through it, its number is lost.
+   The piece hangs on `body`, outside the panel. */
+body:has(#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-over) > .match-drag-ghost {
+  outline: 3px solid var(--focus);
+  outline-offset: 0px;
+  box-shadow: 0 0 0 5px var(--workspace-canvas, #131811);
+}
