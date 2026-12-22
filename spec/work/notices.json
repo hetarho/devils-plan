@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T09:35:53.093Z",
+  "sourceCommit": "248651b3774aff8983a38a010f9f94326168f2f9",
+  "group": {
+    "id": "notices",
+    "branch": "yammy/dsnui5h3/1",
+    "status": "active",
+    "createdAt": "2026-12-22T09:35:29.942Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T508"
+    ],
+    "lastRun": {
+      "id": "39a41a3b-d48f-4877-8d71-50c466d6c957",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T09:35:34.801Z",
+      "stoppedAt": "2026-12-22T09:35:35.848Z",
+      "dispatched": 0,
+      "outcome": "needs-attention",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 0,
+    "remaining": 1,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 1
+  },
+  "tasks": [
+    {
+      "id": "T508",
+      "title": "Page notices drawn as a plate, and the reconnect wait as a wait",
+      "dep": [],
+      "status": "todo"
+    }
+  ],
+  "attempts": [],
+  "history": [
+    {
+      "sequence": 224,
+      "at": "2026-12-22T09:35:29.990Z",
+      "type": "group",
+      "group": "notices",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "notices",
+        "branch": "yammy/dsnui5h3/1",
+        "status": "preparing",
+        "createdAt": "2026-12-22T09:35:29.942Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T508"
+        ]
+      }
+    },
+    {
+      "sequence": 225,
+      "at": "2026-12-22T09:35:30.062Z",
+      "type": "group",
+      "group": "notices",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 226,
+      "at": "2026-12-22T09:35:34.821Z",
+      "type": "group",
+      "group": "notices",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "39a41a3b-d48f-4877-8d71-50c466d6c957",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:35:34.801Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 227,
+      "at": "2026-12-22T09:35:35.848Z",
+      "type": "group",
+      "group": "notices",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "39a41a3b-d48f-4877-8d71-50c466d6c957",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:35:34.801Z",
+          "stoppedAt": "2026-12-22T09:35:35.848Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
