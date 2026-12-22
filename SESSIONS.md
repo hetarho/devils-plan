@@ -272,6 +272,7 @@
 - 261222 decided T451: 좁은 경매 칸의 표식 → 0.72배 확대율 하한에서도 원·삼각·별과 상태를 읽을 수 있도록 기존 칸 안에 평면 표식과 실제 동전 숫자를 둔다 (대안: 모든 그림을 같은 비율로 키워 좌석과 빙고판의 자리를 바꿈)
 - 261222 decided T453: Use the cup row, existing queue label and existing duel result for the rail, tag and ribbon; keep their table positions. Alternative: retain unused atlas props, which would leave the acceptance disconnected from play.
 - 261222 decided T454: 잔디 교체 파일 경로는? → 정해진 touches 안에서 기존 turf.png를 새 무경계 텍스처로 교체한다. 대안은 WebP 경로로 바꾸는 것. Garden의 CSS와 3D 로더 파일은 이 단위의 touches 밖이고 기존 두 호출자가 같은 파일을 쓴다.
+- 261222 suggest T454: ARCH-15 잔디 포맷 후속: Garden의 garden.css·garden-3d.ts와 tabletop.css가 함께 쓰는 turf.png를 WebP로 옮기는 태스크에 두 Garden 파일을 포함한다. T454는 기존 URL에 새 타일을 연결했다.
 
 ## unlanded
 | id | tag | branch | commit | at |
