@@ -59,8 +59,13 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T445 | Inventory every picture of the site and test it | DESIGN ARCH | - | doing@261222.uiart | - |
-| T446 | Build sliced kits and draw the Hidden Word set | DESIGN ARCH | T445 | todo | - |
+| T445 | Build the art inventory validation core | DESIGN ARCH | - | doing@261222.uiart | - |
+| T458 | Audit shared pictures, covers and flags | DESIGN ARCH | T445 | todo | - |
+| T459 | Audit game pictures from auction through gems | DESIGN ARCH | T458 | todo | - |
+| T460 | Audit game pictures from gradation through market | DESIGN ARCH | T459 | todo | - |
+| T461 | Audit remaining game pictures and Hidden Word | DESIGN ARCH | T460 | todo | - |
+| T462 | Enforce the complete art inventory | DESIGN ARCH | T461 | todo | - |
+| T446 | Build sliced kits and draw the Hidden Word set | DESIGN ARCH | T462 | todo | - |
 | T447 | Hidden Word on sliced kits with readable marks | DESIGN ARCH GAMES | T446 | todo | - |
 | T448 | Shared buttons, panels, fields and cards on sliced frames | DESIGN ARCH | T446 T447 | todo | - |
 | T449 | HIT, STAY seats and marks on sliced kits | DESIGN ARCH | T446 T448 | todo | - |
