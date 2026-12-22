@@ -52,11 +52,29 @@
   .muted-button:hover:disabled {
     color: var(--ink-amber);
   }
-  /* Outranks modes.css, which shortens the running float under the pointer and makes it jump. This is its resting
-     duration: the lift of the card is the hover answer. */
-  .mode-card:hover .sprite {
-    animation-duration: 3.6s;
+  /* In the workspace themes the #game rules repaint this pill and outweigh the hover above, so it is named with
+     enough weight to answer there, with the border the terminal gives its other controls. */
+  :root[data-workspace-theme] #game .muted-button.info-toggle:hover:enabled {
+    border-color: var(--ink-muted);
+    background-color: var(--state-tint);
   }
+}
+
+/* The next three put a resting value back over a hover rule of another sheet. The rules of monochrome.css and
+   modes.css apply without a hover query, so these do too: a mouse beside a touch screen meets them. */
+/* monochrome.css lights the border of a disabled close button as well. */
+:root[data-workspace-monochrome] .sheet-close:hover:disabled {
+  border-color: var(--workspace-border);
+}
+/* play.css lights a disabled pill as well; these are the resting colours it gives it. */
+#game .info-toggle:hover:disabled {
+  border-color: #dabd8560;
+  color: #ead6ae;
+}
+/* modes.css shortens the running float under the pointer, which makes it jump. This is its resting duration: the
+   lift of the card is the hover answer. */
+.mode-card:hover .sprite {
+  animation-duration: 3.6s;
 }
 
 /* Darker, not lighter: the text of these controls is already close to white. */
@@ -69,9 +87,9 @@
   filter: brightness(1.25);
 }
 
-/* Outranks the plain button:disabled fade, as design-system.css does for .primary and the fields. Image-free themes
-   keep that fade on every disabled control. */
-:root:not([data-image-free]) .mode-card:disabled {
+/* Outranks the plain button:disabled fade in every theme, with the values design-system.css gives a disabled .primary
+   and the fields. */
+.mode-card:disabled {
   opacity: 1;
   filter: saturate(0.3) brightness(0.72);
 }
