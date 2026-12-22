@@ -6,6 +6,7 @@ import {
   INSTRUCTIONS,
   LIMITS,
   WAITING,
+  benchFit,
   feedbackOf,
   handlePoint,
   keyChange,
@@ -77,7 +78,8 @@ export function SymmetricGame({
 
   const [selected, setSelected] = useState(-1);
   const [raised, setRaised] = useState(-1);
-  const [portrait, setPortrait] = useState(false);
+  const [fit, setFit] = useState({ portrait: false, units: 1 });
+  const { portrait } = fit;
   const [preview, setPreview] = useState<Placed | undefined>(undefined);
   const [pending, setPending] = useState<Pending | undefined>(undefined);
   const [dragging, setDragging] = useState(false);
@@ -89,12 +91,15 @@ export function SymmetricGame({
     setRaised(-1);
   }, [set]);
 
-  // The bench is drawn turned a quarter when the room is tall (legacy fitBoard), so it fills a phone held upright.
+  // The bench is drawn turned a quarter when the room is tall, so it fills a phone held upright.
   useLayoutEffect(() => {
     const node = table.current;
     if (!node) return;
     const measure = () => {
-      setPortrait(node.clientHeight > node.clientWidth * 1.15);
+      const size = latest.current.bench;
+      if (!size) return;
+      const next = benchFit({ width: node.clientWidth, height: node.clientHeight }, size);
+      setFit((now) => (now.portrait === next.portrait && now.units === next.units ? now : next));
     };
     measure();
     const watch = new ResizeObserver(measure);
@@ -348,6 +353,7 @@ export function SymmetricGame({
           style={
             {
               '--bench-ratio': portrait ? view.height / view.width : view.width / view.height,
+              '--sym-units': fit.units,
             } as never
           }
           {...(tone ? { 'data-tone': tone } : {})}

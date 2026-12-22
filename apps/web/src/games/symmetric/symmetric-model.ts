@@ -81,6 +81,20 @@ export const feedbackOf = (view: SymmetricView): string => {
   return help === view.rules || !help ? HINT_WORK : help;
 };
 
+/**
+ * How the bench lies in its room: turned a quarter in a tall one (legacy fitBoard), and how many bench units one
+ * screen pixel covers, so the text drawn on the bench can keep its size on screen.
+ */
+export function benchFit(
+  room: { width: number; height: number },
+  bench: { width: number; height: number },
+): { portrait: boolean; units: number } {
+  const portrait = room.height > room.width * 1.15;
+  const [across, down] = portrait ? [bench.height, bench.width] : [bench.width, bench.height];
+  const shown = room.width > 0 && room.height > 0;
+  return { portrait, units: shown ? Math.max(across / room.width, down / room.height) : 1 };
+}
+
 /** The accessible name of a piece: its colour and number (DESIGN-8). */
 export const pieceName = (label: string, piece: number): string =>
   `${label} 조각 ${String(piece + 1)}`;

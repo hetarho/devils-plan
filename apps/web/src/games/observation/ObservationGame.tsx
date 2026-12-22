@@ -84,7 +84,6 @@ function PuzzleGrids({
           <div
             className={`puzzle-grid${grid.cells.some((cell) => cell.image) ? ' flag-grid' : ''}${grid.columns === 1 ? ' is-observation' : ''}`}
             style={{ '--columns': grid.columns } as React.CSSProperties}
-            data-layout={grid.layout}
           >
             {grid.cells.map((cell, index) => {
               const image = cell.image ? (

@@ -18,8 +18,8 @@ import './spot.css';
 // Spot the Difference in the play shell (T237, T316, GAMES-10, DESIGN-7, DESIGN-11): the dealt layered scene composited
 // from its atlas into one canvas, the background and then its things front to back, the seat's X marks over it, and at the review the changed places circled with each X as a
 // hit or a miss. The board is sized once from the shown part's aspect and keeps that size through the look, the blank,
-// the marking and the review; the counter and the action button keep their rows too. The shell draws the frame, the
-// clock and the game information; this gives it the table and the rules.
+// the marking and the review; the status lines and the row of the counter and the action button are fixed too. The shell
+// draws the frame, the clock and the game information; this gives it the table and the rules.
 
 export interface SpotParts {
   table: ReactNode;
@@ -184,10 +184,6 @@ export function SpotGame({
   const tableNode = (
     <section className="match-panel spot-panel">
       <div className="match-head spot-head">
-        <p className="spot-counter" aria-live="polite">
-          <span className="spot-counter-x">{counterText(spot.marks.length, spot.limit)}</span>
-          <span className="spot-changes">{`바뀐 곳 ${String(spot.changes)}곳`}</span>
-        </p>
         <p className="spot-status" role="status">
           {status}
         </p>
@@ -265,6 +261,10 @@ export function SpotGame({
         </div>
       </div>
       <div className="match-dock spot-dock">
+        <p className="spot-counter" aria-live="polite">
+          <span className="spot-counter-x">{counterText(spot.marks.length, spot.limit)}</span>
+          <span className="spot-changes">{`바뀐 곳 ${String(spot.changes)}곳`}</span>
+        </p>
         {control && (
           <button
             type="button"

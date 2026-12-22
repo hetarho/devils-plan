@@ -4,44 +4,60 @@
   background: #171713;
   color: #f1e7cf;
 }
+/* The status takes a fixed number of lines, enough for its longest words, so the board never gives or takes room as
+   they change. */
 #game .spot-head {
-  display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  gap: 2px;
-  /* Two fixed lines, so the board never gives or takes room as the words change. */
-  height: 52px;
-  box-sizing: border-box;
-  overflow: hidden;
-  align-content: start;
+}
+#game .spot-status {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.3;
+  height: calc(var(--type-body) * 3.9);
+  color: #f2d29d;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* Two lines hold the longest words from here on. */
+@container stage (min-width: 460px) {
+  #game .spot-status {
+    height: calc(var(--type-body) * 2.6);
+  }
+}
+/* The tightest phones: the body step goes down one, and the gaps give the picture its height back. */
+@container stage (max-width: 359px) {
+  #game .match-panel.spot-panel {
+    gap: 6px;
+  }
+  #game .spot-status {
+    font-size: var(--type-note);
+    height: calc(var(--type-note) * 3.9);
+  }
+}
+/* The count sits beside the button, where the move is made. The shared dock would stretch it to a button's width and
+   wrap the row on a phone. */
+#game .spot-dock > .spot-counter {
+  flex: none;
+  min-width: 0;
+  white-space: nowrap;
 }
 .spot-counter {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  flex-direction: column;
+  align-items: center;
   margin: 0;
   line-height: 1.2;
 }
 .spot-counter-x {
-  font-size: 20px;
+  font-size: var(--type-value);
   font-weight: 750;
   font-variant-numeric: tabular-nums;
   color: #ffe0a0;
 }
 .spot-changes {
-  font-size: 13px;
+  font-size: var(--type-note);
   color: #d8cdb4;
-}
-#game .spot-status {
-  min-width: 0;
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.35;
-  min-height: 1.35em;
-  color: #f2d29d;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 #game .spot-table {
   display: grid;
@@ -88,7 +104,7 @@
   place-items: center;
   background: #14130f;
   color: #e8dfce;
-  font-size: 15px;
+  font-size: var(--type-body);
 }
 .spot-x {
   position: absolute;
@@ -167,7 +183,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* The action button's row stays whether or not a button is offered. */
+  gap: 16px;
+  /* The row stays whether or not a button is offered. */
   min-height: 48px;
 }
 .spot-button {

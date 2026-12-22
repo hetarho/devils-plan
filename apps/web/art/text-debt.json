@@ -1,47 +1,5 @@
 [
   {
-    "file": "games/spot-diff/spot.css",
-    "selector": ".spot-changes",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "games/spot-diff/spot.css",
-    "selector": "#game .spot-status",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "games/spot-diff/spot.css",
-    "selector": ".spot-curtain",
-    "kind": "size",
-    "value": "15px"
-  },
-  {
-    "file": "games/symmetric/symmetric.css",
-    "selector": ".sym-piece text",
-    "kind": "size",
-    "value": "600 12px system-ui"
-  },
-  {
-    "file": "games/symmetric/symmetric.css",
-    "selector": ":root:not([data-image-free]) .sym-piece text",
-    "kind": "size",
-    "value": "clamp(12px, 42px - 9cqmin, var(--number-limit, 30px))"
-  },
-  {
-    "file": "games/symmetric/symmetric.css",
-    "selector": ".sym-selection",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "games/symmetric/symmetric.css",
-    "selector": ".sym-feedback",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
     "file": "styles/effects.css",
     "selector": ".fx-banner span",
     "kind": "size",
@@ -133,18 +91,6 @@
   },
   {
     "file": "styles/style.css",
-    "selector": ".round-row",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".reveal-box",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "styles/style.css",
     "selector": ".replay-choice label",
     "kind": "size",
     "value": "13px"
@@ -154,30 +100,6 @@
     "selector": ".replay-choice select",
     "kind": "size",
     "value": "14px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".puzzle-grid-block h3",
-    "kind": "size",
-    "value": "650 15px/1.45 var(--font-display)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".puzzle-tile",
-    "kind": "size",
-    "value": "clamp(12px, 2vw, 16px)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".puzzle-grid[data-layout='loop'] .puzzle-tile",
-    "kind": "size",
-    "value": "clamp(11px, 1.7vw, 17px)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".puzzle-tile[data-order]::after",
-    "kind": "size",
-    "value": "10px"
   },
   {
     "file": "styles/style.css",

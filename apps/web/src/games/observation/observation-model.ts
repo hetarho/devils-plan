@@ -16,7 +16,6 @@ export interface Grid {
   columns: number;
   cells: Tile[];
   label: string;
-  layout?: string;
 }
 export interface Slide {
   duration: number;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   BENCH,
+  benchFit,
   feedbackOf,
   fitPose,
   handlePoint,
@@ -110,5 +111,16 @@ describe('words and handle', () => {
     const [x, y] = handlePoint(piece(0, 5, 5), { x: 5, y: 5, angle: 0 });
     expect(x).toBeGreaterThanOrEqual(14);
     expect(y).toBeGreaterThanOrEqual(14);
+  });
+});
+
+describe('bench fit', () => {
+  const bench = { width: 480, height: 390 };
+  it('turns the bench in a tall room and counts the units of a screen pixel', () => {
+    expect(benchFit({ width: 240, height: 195 }, bench)).toEqual({ portrait: false, units: 2 });
+    expect(benchFit({ width: 195, height: 240 }, bench)).toEqual({ portrait: true, units: 2 });
+    // The tighter side decides.
+    expect(benchFit({ width: 960, height: 195 }, bench).units).toBe(2);
+    expect(benchFit({ width: 0, height: 0 }, bench).units).toBe(1);
   });
 });
