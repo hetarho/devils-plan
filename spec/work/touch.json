@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T10:52:29.192Z",
+  "sourceCommit": "d6ff0f226da6cfc13afe114d66d85a4fdfd2d468",
+  "group": {
+    "id": "touch",
+    "branch": "yammy/dsnui5h3/2",
+    "status": "active",
+    "createdAt": "2026-12-22T10:47:22.944Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T513"
+    ],
+    "runner": {
+      "id": "9a178737-af6c-4eb0-8198-905eacc5a580",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T10:47:27.045Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "group": "touch",
+      "taskId": "T513",
+      "tasks": [
+        "T513"
+      ],
+      "lane": null,
+      "owner": "9a178737-af6c-4eb0-8198-905eacc5a580/worker-1",
+      "contributors": [
+        "9a178737-af6c-4eb0-8198-905eacc5a580/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T10:47:27.304Z",
+      "startCommit": "d6ff0f226da6cfc13afe114d66d85a4fdfd2d468",
+      "verifiedCommit": "85420b986fbceaa2eb12b5cc334e34e154c378fd",
+      "submittedBase": "d6ff0f226da6cfc13afe114d66d85a4fdfd2d468",
+      "submissionId": "61fb579d-9cca-4267-8e8c-2393dab5e858",
+      "submittedAt": "2026-12-22T10:51:34.003Z",
+      "risk": null,
+      "dispatch": {
+        "id": "b7240517-2944-45a8-8991-79a8422adbaf",
+        "runner": "9a178737-af6c-4eb0-8198-905eacc5a580",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T10:51:49.762Z",
+        "finishedAt": "2026-12-22T10:52:13.579Z",
+        "error": null,
+        "summary": "T513 at commit 85420b986fbceaa2eb12b5cc334e34e154c378fd meets the reviewed acceptance and SSOT requirements. The worker recorded passing typecheck and web tests. Device-specific touch feedback, selection contrast, scrollbar rendering and overscroll remain unobserved; the coordinator owns the final gate."
+      },
+      "review": {
+        "id": "56b176cb-cca8-4c26-802d-6843a39cebcd",
+        "owner": "9a178737-af6c-4eb0-8198-905eacc5a580/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T513 at commit 85420b986fbceaa2eb12b5cc334e34e154c378fd meets the reviewed acceptance and SSOT requirements. The worker recorded passing typecheck and web tests. Device-specific touch feedback, selection contrast, scrollbar rendering and overscroll remain unobserved; the coordinator owns the final gate.",
+        "findings": [],
+        "commit": "85420b986fbceaa2eb12b5cc334e34e154c378fd",
+        "baseCommit": "d6ff0f226da6cfc13afe114d66d85a4fdfd2d468",
+        "submissionId": "61fb579d-9cca-4267-8e8c-2393dab5e858",
+        "createdAt": "2026-12-22T10:51:34.482Z",
+        "finishedAt": "2026-12-22T10:52:13.552Z"
+      },
+      "steps": [
+        {
+          "taskId": "T513",
+          "commit": "85420b986fbceaa2eb12b5cc334e34e154c378fd",
+          "at": "2026-12-22T10:51:33.974Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T10:51:23.267Z",
+              "finishedAt": "2026-12-22T10:51:33.701Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T10:51:23.267Z",
+          "finishedAt": "2026-12-22T10:51:33.701Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 421,
+      "at": "2026-12-22T10:47:23.016Z",
+      "type": "group",
+      "group": "touch",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "touch",
+        "branch": "yammy/dsnui5h3/2",
+        "status": "preparing",
+        "createdAt": "2026-12-22T10:47:22.944Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T513"
+        ]
+      }
+    },
+    {
+      "sequence": 422,
+      "at": "2026-12-22T10:47:23.092Z",
+      "type": "group",
+      "group": "touch",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 423,
+      "at": "2026-12-22T10:47:27.072Z",
+      "type": "group",
+      "group": "touch",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "9a178737-af6c-4eb0-8198-905eacc5a580",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:47:27.045Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 424,
+      "at": "2026-12-22T10:47:27.304Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+        "group": "touch",
+        "taskId": "T513",
+        "tasks": [
+          "T513"
+        ],
+        "lane": null,
+        "owner": "9a178737-af6c-4eb0-8198-905eacc5a580/worker-1",
+        "contributors": [
+          "9a178737-af6c-4eb0-8198-905eacc5a580/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T10:47:27.304Z",
+        "startCommit": "d6ff0f226da6cfc13afe114d66d85a4fdfd2d468"
+      }
+    },
+    {
+      "sequence": 425,
+      "at": "2026-12-22T10:47:43.004Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 426,
+      "at": "2026-12-22T10:47:48.899Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d522d619-8f02-4c6b-9e7f-e14ef15b9707",
+          "runner": "9a178737-af6c-4eb0-8198-905eacc5a580",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:47:48.899Z"
+        }
+      }
+    },
+    {
+      "sequence": 427,
+      "at": "2026-12-22T10:47:48.931Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d522d619-8f02-4c6b-9e7f-e14ef15b9707",
+          "runner": "9a178737-af6c-4eb0-8198-905eacc5a580",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T10:47:48.899Z"
+        }
+      }
+    },
+    {
+      "sequence": 458,
+      "at": "2026-12-22T10:51:22.230Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 459,
+      "at": "2026-12-22T10:51:22.807Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 460,
+      "at": "2026-12-22T10:51:22.909Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 461,
+      "at": "2026-12-22T10:51:34.004Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "85420b986fbceaa2eb12b5cc334e34e154c378fd",
+        "submittedBase": "d6ff0f226da6cfc13afe114d66d85a4fdfd2d468",
+        "submissionId": "61fb579d-9cca-4267-8e8c-2393dab5e858",
+        "submittedAt": "2026-12-22T10:51:34.003Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T513",
+            "commit": "85420b986fbceaa2eb12b5cc334e34e154c378fd",
+            "at": "2026-12-22T10:51:33.974Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T10:51:23.267Z",
+                "finishedAt": "2026-12-22T10:51:33.701Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T10:51:23.267Z",
+            "finishedAt": "2026-12-22T10:51:33.701Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 462,
+      "at": "2026-12-22T10:51:34.050Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "d522d619-8f02-4c6b-9e7f-e14ef15b9707",
+          "runner": "9a178737-af6c-4eb0-8198-905eacc5a580",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:47:48.899Z",
+          "finishedAt": "2026-12-22T10:51:34.050Z",
+          "error": null,
+          "summary": "T513을 구현했고 완료기준 6개를 모두 `[v]`로 체크했습니다.\n\n- **새 시트:** `styles/browser.css`를 만들고 `index.css`의 `design-system.css` 바로 다음 줄에서 불러옵니다.\n  - 탭 강조색은 투명하게, 스크롤바와 선택 색은 테마 토큰으로 지정했습니다.\n  - 비활성이 아닌 `button`·`summary`·`a`에는 specificity 0인 눌림 효과 `brightness(.88)`를 줍니다. `aria-disabled=\"true\"`도 비활성으로 봅니다.\n  - 게임 화면에서만 루트에 `overscroll-behavior: none`을 적용합니다.\n- **테스트:** `styles/browser.test.ts`를 새로 추가했습니다.\n- **검사:** typecheck, styles eslint, 새 두 파일의 prettier 검사, web vitest(28개 파일, 318개 테스트)가 통과했습니다. spec lint에는 T513 관련 경고가 없습니다.\n- **실행하지 않은 것:** `pnpm test`는 최종 공동 검수에 넘깁니다. 브라우저 검사는 하지 않았습니다.\n- **기기에서만 확인할 수 있는 것:**\n  - 회색 탭 상자가 사라졌는지\n  - 어두운 면에서 눌림이 충분히 보이는지(iOS `:active` 포함)\n  - 세 테마의 선택 색 대비\n  - Safari의 스크롤바 색\n  - 게임 중 당겨서 새로고침이 막히는지\n- **도구 차이:** `vibe` 명령이 없고 gusta CLI에도 `check --tier`와 `observe`가 없어, 검사 명령을 직접 실행했고 observe 기록은 남기지 못했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 463,
+      "at": "2026-12-22T10:51:34.482Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "56b176cb-cca8-4c26-802d-6843a39cebcd",
+          "owner": "9a178737-af6c-4eb0-8198-905eacc5a580/reviewer-1",
+          "status": "reviewing",
+          "commit": "85420b986fbceaa2eb12b5cc334e34e154c378fd",
+          "baseCommit": "d6ff0f226da6cfc13afe114d66d85a4fdfd2d468",
+          "submissionId": "61fb579d-9cca-4267-8e8c-2393dab5e858",
+          "createdAt": "2026-12-22T10:51:34.482Z"
+        }
+      }
+    },
+    {
+      "sequence": 464,
+      "at": "2026-12-22T10:51:49.762Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "b7240517-2944-45a8-8991-79a8422adbaf",
+          "runner": "9a178737-af6c-4eb0-8198-905eacc5a580",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:51:49.762Z"
+        }
+      }
+    },
+    {
+      "sequence": 465,
+      "at": "2026-12-22T10:51:49.819Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "b7240517-2944-45a8-8991-79a8422adbaf",
+          "runner": "9a178737-af6c-4eb0-8198-905eacc5a580",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T10:51:49.762Z"
+        }
+      }
+    },
+    {
+      "sequence": 466,
+      "at": "2026-12-22T10:52:13.552Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "56b176cb-cca8-4c26-802d-6843a39cebcd",
+          "owner": "9a178737-af6c-4eb0-8198-905eacc5a580/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T513 at commit 85420b986fbceaa2eb12b5cc334e34e154c378fd meets the reviewed acceptance and SSOT requirements. The worker recorded passing typecheck and web tests. Device-specific touch feedback, selection contrast, scrollbar rendering and overscroll remain unobserved; the coordinator owns the final gate.",
+          "findings": [],
+          "commit": "85420b986fbceaa2eb12b5cc334e34e154c378fd",
+          "baseCommit": "d6ff0f226da6cfc13afe114d66d85a4fdfd2d468",
+          "submissionId": "61fb579d-9cca-4267-8e8c-2393dab5e858",
+          "createdAt": "2026-12-22T10:51:34.482Z",
+          "finishedAt": "2026-12-22T10:52:13.552Z"
+        }
+      }
+    },
+    {
+      "sequence": 467,
+      "at": "2026-12-22T10:52:13.579Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "b7240517-2944-45a8-8991-79a8422adbaf",
+          "runner": "9a178737-af6c-4eb0-8198-905eacc5a580",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:51:49.762Z",
+          "finishedAt": "2026-12-22T10:52:13.579Z",
+          "error": null,
+          "summary": "T513 at commit 85420b986fbceaa2eb12b5cc334e34e154c378fd meets the reviewed acceptance and SSOT requirements. The worker recorded passing typecheck and web tests. Device-specific touch feedback, selection contrast, scrollbar rendering and overscroll remain unobserved; the coordinator owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 468,
+      "at": "2026-12-22T10:52:13.656Z",
+      "type": "attempt",
+      "group": "touch",
+      "attemptId": "66a426fa-c79e-45a9-9e92-1d53ed3adbeb",
+      "taskId": "T513",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
