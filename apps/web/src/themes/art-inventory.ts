@@ -11,6 +11,84 @@ export const ART_LIMITS = {
 
 export type ImageSize = { width: number; height: number };
 
+export type ArtUse = {
+  location: string;
+  kind: 'whole' | 'sliced' | 'texture' | 'scene';
+  source: ImageSize;
+  largest: ImageSize;
+  smallest: ImageSize;
+  informative: boolean;
+  growing: boolean;
+  kit?: string;
+  corner?: { size: number; surface: 'panel' | 'control' };
+  verdict: 'ok' | 'fix';
+  task?: string;
+};
+
+export type ArtEntry = { file: string; uses: ArtUse[] };
+
+/** Validate the inventory against the actual public files and committed kit names. */
+export function validateArtInventory(
+  entries: ArtEntry[],
+  files: ReadonlyMap<string, ImageSize>,
+  kits: ReadonlySet<string>,
+): { errors: string[]; fixes: number } {
+  const errors: string[] = [];
+  let fixes = 0;
+  const listed = new Set<string>();
+  for (const entry of entries) {
+    if (listed.has(entry.file)) errors.push(`${entry.file}: duplicate entry`);
+    listed.add(entry.file);
+    const file = files.get(entry.file);
+    if (!file) errors.push(`${entry.file}: missing file`);
+    for (const use of entry.uses) {
+      const label = `${entry.file}: ${use.location}`;
+      if (use.verdict === 'fix') {
+        fixes++;
+        if (!/^T45[0-7]$|^T44[7-9]$/.test(use.task ?? '')) {
+          errors.push(`${label}: fix needs a task T447–T457`);
+        }
+        continue;
+      }
+      if (file && (use.source.width > file.width || use.source.height > file.height)) {
+        errors.push(`${label}: source exceeds file`);
+      }
+      const ratio =
+        use.kind === 'sliced' ||
+        Math.max(use.largest.width, use.largest.height) <= ART_LIMITS.smallMaxCss
+          ? ART_LIMITS.smallPixelsPerCss
+          : ART_LIMITS.pixelsPerCss;
+      if (
+        use.source.width < use.largest.width * ratio ||
+        use.source.height < use.largest.height * ratio
+      ) {
+        errors.push(`${label}: insufficient pixels`);
+      }
+      if (
+        use.informative &&
+        (Math.min(use.largest.width, use.largest.height) < ART_LIMITS.informativeMinCss ||
+          Math.min(use.smallest.width, use.smallest.height) < ART_LIMITS.tightInformativeMinCss)
+      ) {
+        errors.push(`${label}: informative picture too small`);
+      }
+      if ((use.growing || use.kind === 'sliced') && (!use.kit || !kits.has(use.kit))) {
+        errors.push(`${label}: growing or sliced surface has no kit`);
+      }
+      if (
+        use.corner &&
+        use.corner.size <
+          (use.corner.surface === 'panel'
+            ? ART_LIMITS.panelCornerMinCss
+            : ART_LIMITS.controlCornerMinCss)
+      ) {
+        errors.push(`${label}: corner too small`);
+      }
+    }
+  }
+  for (const file of files.keys()) if (!listed.has(file)) errors.push(`${file}: unlisted file`);
+  return { errors, fixes };
+}
+
 /** Read the encoded dimensions without decoding image pixels. Reject truncated or unknown files. */
 export function imageSize(bytes: Uint8Array): ImageSize {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
