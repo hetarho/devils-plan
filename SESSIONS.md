@@ -251,7 +251,6 @@
 - 261222 suggest T467 DESIGN-20: Legend inductee covers hi-lo, lone-number, hold-bid and boundary reach 437.5 CSS px width but have only 720, 768, 768 and 448 source px. Add larger originals or constrain card art width; T447–T457 do not cover picker covers.
 - 261222 decided T467: Split the audit into legend frame, inductee covers, then bundle covers; T468 waits for all three. Alternative: split by individual cover; these groups keep each unit bounded while retaining renderer context.
 - 261222 decided T470: How to make the inductee audit fit a unit? → Split two covers, two covers, then fallback and coverage reconciliation; serialize bundle audit after all three (alt: repeat the whole audit | split measurements from inventory). This retains every use and fixing obligation.
-- 261222 parked T470: Planning split commit d3bdea1d could not be plan-pushed: origin/main conflicts on T470 result; plan-sync reported no action and retry also failed. Preserve findings and reconcile planning branch before implementation; recovery copy origin/gusta-plan-817ac81dac16 at cbd27c285b2a.
 
 ## unlanded
 | id | tag | branch | commit | at |
@@ -271,6 +270,7 @@
 | T467 | uiart | gusta-session-start-uiart-993c33b8 | 5b5d238743f0 | 2026-12-22T01:54Z |
 
 ## log
+- 261222 T470 보류 해제: 분할 커밋 d3bdea1d는 세션 브랜치에 있고 main 반영 때 같이 들어감 — 주인 지시로 기존 순서대로 진행
 - 261222 gusta-create-task T470 T472 T473: split inductee cover audit and preserve bundle dependency
 - 261222 T467 done
 - 261222 T467 보류 해제: 막혔던 기획 분할 커밋 8d1542bd가 이미 main(8437cf04)에 들어가 충돌 원인이 없어짐 — 주인 지시로 기존 태스크 순서대로 진행
@@ -290,4 +290,3 @@
 - 261216 T441 done
 - 261216 T440 done
 - 261216 T438 done
-- 261216 T439 done
