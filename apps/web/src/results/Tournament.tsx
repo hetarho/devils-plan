@@ -23,6 +23,7 @@ import {
   stageTitle,
   stakes,
   tokenClockText,
+  tokenClockUrgent,
   tournamentOf,
   tourTitle,
   zones,
@@ -180,7 +181,11 @@ function Stage({
               ? '감옥 매치 자리가 모자라서 이번에는 한 명을 꼭 데려와야 해요.'
               : '메인 매치 1위는 감옥동으로 갈 한 명을 생활동으로 옮길 수 있어요. 쓰지 않아도 괜찮아요.'}
           </p>
-          <p className="observation-clock tour-clock" data-clock="">
+          <p
+            className="observation-clock tour-clock"
+            data-clock=""
+            data-urgent={tokenClockUrgent(left) ? '' : undefined}
+          >
             {left === undefined ? '' : tokenClockText(left, token.required)}
           </p>
           {mine && (
