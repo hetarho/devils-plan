@@ -7,6 +7,10 @@
   --kit-button-primary: var(--theme-asset-image, url("/assets/ui/button-primary.webp")) 24 fill / 8px round;
   --kit-button-secondary: var(--theme-asset-image, url("/assets/ui/button-secondary.webp")) 24 fill / 8px round;
   --kit-field: var(--theme-asset-image, url("/assets/ui/field.webp")) 24 fill / 8px round;
+  --kit-hit-plate: var(--theme-asset-image, url("/assets/ui/hit-plate.webp")) 36 fill / 12px round;
+  --kit-hit-plate-dim: var(--theme-asset-image, url("/assets/ui/hit-plate-dim.webp")) 36 fill / 12px round;
+  --kit-hit-plate-lit: var(--theme-asset-image, url("/assets/ui/hit-plate-lit.webp")) 36 fill / 12px round;
+  --kit-hit-tray: var(--theme-asset-image, url("/assets/ui/hit-tray.webp")) 36 fill / 12px round;
   --kit-inductee-card: var(--theme-asset-image, url("/assets/ui/inductee-card.webp")) 36 fill / 12px round;
   --kit-panel: var(--theme-asset-image, url("/assets/ui/panel.webp")) 36 fill / 12px round;
   --kit-paper-card: var(--theme-asset-image, url("/assets/ui/paper-card.webp")) 42 fill / 14px round;

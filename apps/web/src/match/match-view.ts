@@ -4,7 +4,7 @@ import { hiLoBoard, hiLoBuilder, hiLoCard, hiLoTurn } from '../games/hi-lo/hi-lo
 import type { HiLoDraft, HiLoTable } from '../games/hi-lo/hi-lo-table.ts';
 import { loneNumberBoard, loneNumberDock } from '../games/lone-number/lone-number-table.ts';
 import type { LoneNumberTable } from '../games/lone-number/lone-number-table.ts';
-import { element, paint, sprite, text } from './dom.ts';
+import { element, sprite, text } from './dom.ts';
 // The server-driven match renderer, ported from the legacy match-view.js (ARCH-13: the same screen, the same
 // classes, the same sends). It draws the boards, cells, controls, entry and results a match view carries, fits
 // them to the one play screen (DESIGN-7) and sends each press, tap or drag as the legacy action. It stays
@@ -12,8 +12,8 @@ import { element, paint, sprite, text } from './dom.ts';
 
 import { animateClass as animate, sound } from '../ui/effects.ts';
 import { arrive } from '../ui/motion.ts';
-import { artFor, frameAt, seatArt } from './match-art.ts';
-import type { Icon, SeatModel } from './match-art.ts';
+import { artFor, frameAt } from './match-art.ts';
+import type { SeatModel } from './match-art.ts';
 import {
   accepts,
   columnsOf,
@@ -120,7 +120,6 @@ const seatWords: Record<string, string> = {
   left: '퇴장',
 };
 function appendSeat(node: HTMLElement, seat: SeatModel, cards: NonNullable<Model['cards']>) {
-  const art = seatArt(seat);
   node.classList.add('match-seat');
   if (token(seat.state)) node.dataset.seatState = token(seat.state);
   if (seat.turn) node.dataset.seatTurn = '';
@@ -128,21 +127,8 @@ function appendSeat(node: HTMLElement, seat: SeatModel, cards: NonNullable<Model
   if (Number.isInteger(seat.award)) node.dataset.seatAward = '';
   const plate = element('div', undefined, 'match-seat-plate');
   plate.setAttribute('aria-hidden', 'true');
-  paint(plate, art.plate);
-  // The plate's two ends, drawn unstretched over its ends by match.css, keep the rim as thick at the sides as on top.
-  for (const [end, crop] of [
-    ['start', art.plateStart],
-    ['end', art.plateEnd],
-  ] as const) {
-    plate.style.setProperty(`--plate-${end}-size`, crop.size);
-    plate.style.setProperty(`--plate-${end}-position`, crop.position);
-  }
   const head = element('div', undefined, 'match-seat-head');
-  if (seat.dealer) {
-    const dealer = sprite('match-seat-dealer', art.dealer);
-    dealer.textContent = '선';
-    head.append(dealer);
-  }
+  if (seat.dealer) head.append(element('span', '선', 'match-seat-dealer'));
   if (seat.me) head.append(element('span', '나', 'match-seat-me'));
   head.append(
     element('b', seat.name, 'match-seat-name'),
@@ -159,27 +145,21 @@ function appendSeat(node: HTMLElement, seat: SeatModel, cards: NonNullable<Model
       face,
       face === null ? 'match-mini-card match-mini-back' : 'match-mini-card',
     );
-    paint(mini, art.card(face));
     if (face && face.length > 1) mini.dataset.wide = '';
     if (card?.drawn) mini.dataset.drawn = '';
     hand.append(mini);
   }
   const marks = element('span', undefined, 'match-seat-marks');
-  const mark = (words: string, name: string, icon?: Icon) => {
+  const mark = (words: string, name: string) => {
     const item = element('span', undefined, `match-seat-mark match-seat-${name}`);
-    if (icon) item.append(sprite('match-seat-icon', icon));
     item.append(element('span', words, 'match-seat-word'));
     marks.append(item);
   };
   if (seat.turn) mark('차례', 'turn');
   const state = seat.state ?? '';
   const stateWord = seatWords[state];
-  if (stateWord) {
-    const icon = state === 'stayed' ? art.stayed : state === 'folded' ? art.folded : undefined;
-    mark(stateWord, state, icon);
-  }
-  if (Number.isInteger(seat.bet) && (seat.bet ?? 0) > 0)
-    mark(`${String(seat.bet)}칩`, 'bet', art.chip);
+  if (stateWord) mark(stateWord, state);
+  if (Number.isInteger(seat.bet) && (seat.bet ?? 0) > 0) mark(`${String(seat.bet)}칩`, 'bet');
   if (Number.isInteger(seat.sum)) mark(`합 ${String(seat.sum)}`, 'sum');
   if (Number.isInteger(seat.place)) mark(`${String(seat.place)}위`, 'place');
   if (Number.isInteger(seat.award)) mark(`+${String(seat.award)}칩`, 'award');
@@ -202,6 +182,10 @@ function appendPicture(
     undefined,
     prop ? 'match-picture match-prop-picture' : 'match-picture',
   );
+  figure.setAttribute('aria-hidden', 'true');
+  node.append(figure);
+  // The empty pot and deck share a CSS tray drawn at the picture's existing size.
+  if (prop === 'pot-tray' || prop === 'deck-empty') return;
   if (frame !== undefined && Number.isInteger(frame)) {
     figure.style.backgroundImage = assetImage(image);
     figure.style.backgroundSize = '400% 400%';
@@ -217,8 +201,6 @@ function appendPicture(
     figure.style.backgroundPosition = 'center';
   }
   if (turn !== undefined && Number.isInteger(turn)) figure.style.rotate = `${String(turn * 90)}deg`;
-  figure.setAttribute('aria-hidden', 'true');
-  node.append(figure);
 }
 
 // A redraw that the view starts itself (after a drag, after a size change) is tried again this many times,

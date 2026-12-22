@@ -64,24 +64,18 @@ export const frameAt = (frame: number) =>
 // HIT, STAY's own objects. Frame order of hit-atlas.json, the same 4×4 sheet of square cells.
 export const HIT_ATLAS = '/assets/matches/hit-atlas.webp';
 export const HIT = frames([
-  'seat-plate',
-  'seat-plate-lit',
-  'seat-plate-dim',
-  'dealer-marker',
   'limit-plaque',
   'limit-plaque-exact',
   'limit-plaque-over',
-  'pot-tray',
   'pot-pile-small',
   'pot-pile-large',
   'stay-plaque',
   'stay-plaque-lit',
-  'stay-token',
-  'fold-pile',
   'card-face-private',
+  // Empty props use the tray kit in the renderer, with no corresponding atlas frame.
+  'pot-tray',
   'deck-empty',
 ] as const);
-type HitFrame = keyof typeof HIT;
 
 // The blank faces, chips and markers of 하나와 스물 in the order of hi-lo-atlas.json.
 const HI_LO_ATLAS = '/assets/matches/hi-lo-atlas.webp';
@@ -131,17 +125,6 @@ export function loneNumberArt(piece: 'face' | 'back' | 'slot' | 'marker', seat?:
 }
 
 type BoxFractions = readonly [number, number, number, number];
-// Where a flat object lies inside its square cell, as [left, top, right, bottom] fractions, measured on the atlases.
-// A nameplate is stretched to its seat and a small card to its slot from this box, so the empty margin never shows.
-const PLATE_BOX: BoxFractions = [0.07, 0.33, 0.93, 0.672];
-const CARD_BOX: BoxFractions = [0.191, 0.066, 0.812, 0.932];
-/** A stretched nameplate keeps an even rim: its two ends are drawn unstretched, each this share of the seat's height. */
-export const PLATE_END = 0.5;
-const plateEnd = (side: 0 | 1): BoxFractions => {
-  const [left, top, right, bottom] = PLATE_BOX;
-  const width = (bottom - top) * PLATE_END;
-  return side ? [right - width, top, right, bottom] : [left, top, left + width, bottom];
-};
 export const prop = (
   name: string,
   overlay: boolean,
@@ -188,36 +171,6 @@ export interface SeatModel {
 export interface Icon {
   atlas: string;
   frame: number;
-}
-
-export interface SeatArt {
-  plate: Crop;
-  plateStart: Crop;
-  plateEnd: Crop;
-  card: (face: string | null) => Crop;
-  dealer: Icon;
-  chip: Icon;
-  stayed: Icon;
-  folded: Icon;
-}
-
-/** A HIT, STAY seat: its nameplate, a small card for each card it holds, and the marks beside them. */
-export function seatArt(seat: SeatModel): SeatArt {
-  const plate: HitFrame = seat.turn
-    ? 'seat-plate-lit'
-    : ['folded', 'out', 'left'].includes(seat.state ?? '')
-      ? 'seat-plate-dim'
-      : 'seat-plate';
-  return {
-    plate: crop(HIT_ATLAS, HIT[plate], PLATE_BOX),
-    plateStart: crop(HIT_ATLAS, HIT[plate], plateEnd(0)),
-    plateEnd: crop(HIT_ATLAS, HIT[plate], plateEnd(1)),
-    card: (face) => crop(PROPS_ATLAS, PROPS[face === null ? 'card-back' : 'card-face'], CARD_BOX),
-    dealer: { atlas: HIT_ATLAS, frame: HIT['dealer-marker'] },
-    chip: { atlas: PROPS_ATLAS, frame: PROPS.chip },
-    stayed: { atlas: HIT_ATLAS, frame: HIT['stay-token'] },
-    folded: { atlas: HIT_ATLAS, frame: HIT['fold-pile'] },
-  };
 }
 
 const actionType = (model: Model) => model.action?.type ?? model.drag?.type;

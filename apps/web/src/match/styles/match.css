@@ -1182,6 +1182,9 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-cell[data-role="pot"] > .match-token-label { align-self: end; }
 .match-cell[data-role="pot"] > .match-token-detail { align-self: start; font-size: 11px; word-break: keep-all; overflow-wrap: normal; }
 .match-cell.match-prop-pot-tray { --prop-trim: 11px; }
+[data-match-style="hit-gauge"] :is(.match-prop-pot-tray, .match-prop-deck-empty) > .match-picture {
+  border-width: 0; border-image: var(--kit-hit-tray);
+}
 @media (min-width: 900px) {
   .match-cell[data-role="limit"] { --prop-size: 90px; }
   [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-label,
@@ -1194,44 +1197,47 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   .match-cell[data-role="pot"] > .match-token-detail { font-size: 12px; }
 }
 
-/* The seats: nameplates of walnut and brass, two to a row on a phone and three on a wide table. */
+/* The seats: two walnut nameplates per row. */
 #game .match-panel[data-match-layout] [data-match-style="hit-table"][data-match-style] { padding: 0; border: 0; background: none; }
 [data-match-style="hit-table"] .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .match-cell.match-seat > .match-seat-plate { height: 100%; box-sizing: border-box; }
 .match-cell.match-seat {
+  container: hit-seat / inline-size;
   display: block; min-height: 0; padding: 0; border: 0; border-radius: 8px; background: none; box-shadow: none; overflow: visible;
   text-align: start; color: #f6ead2; font-size: 14px;
 }
 .match-seat-plate {
   position: relative; display: grid; align-content: center; gap: 2px; min-height: 54px; padding: 5px 11px;
-  background-repeat: no-repeat; filter: drop-shadow(0 3px 4px #000a);
+  border-width: 0; border-image: var(--kit-hit-plate);
+  filter: drop-shadow(0 3px 4px #000a);
 }
-/* The plate's ends, unstretched (public/match-art.js PLATE_END), over the stretched plate: an even rim all round.
-   They lie under the plate's words; the plate's filter makes it their stacking context. */
-.match-seat-plate::before, .match-seat-plate::after {
-  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; aspect-ratio: .5; background-image: inherit; background-repeat: no-repeat;
+.match-seat:is([data-seat-state="folded"], [data-seat-state="out"], [data-seat-state="left"]) .match-seat-plate {
+  border-image: var(--kit-hit-plate-dim);
 }
-.match-seat-plate::before { left: 0; background-size: var(--plate-start-size); background-position: var(--plate-start-position); }
-.match-seat-plate::after { right: 0; background-size: var(--plate-end-size); background-position: var(--plate-end-position); }
+.match-seat[data-seat-turn] .match-seat-plate { border-image: var(--kit-hit-plate-lit); }
 .match-seat-head { display: flex; align-items: center; gap: 5px; min-width: 0; line-height: 1.2; }
 .match-seat-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: #f8ecd2; text-shadow: 0 1px 2px #000; }
 .match-seat-chips { flex: none; margin-left: auto; padding-left: 4px; white-space: nowrap; font: 650 14px/1 var(--font-display); color: #f3d68f; text-shadow: 0 1px 2px #000; }
 .match-seat-dealer {
   flex: none; display: grid; place-items: center; width: 21px; height: 21px; font: 650 12px/1 var(--font-display); font-style: normal;
-  color: #3a2a17; background-repeat: no-repeat; filter: drop-shadow(0 1px 1px #000a);
+  color: #3a2a17; border-radius: 50%; background-color: #e4c88b;
+  background-repeat: no-repeat; background-position: center; background-size: contain;
+  filter: drop-shadow(0 1px 1px #000a);
 }
 .match-seat-me { flex: none; padding: 1px 4px; border-radius: 3px; background: #f1e2bd; color: #3a2a17; font-size: 12px; line-height: 1.2; }
 .match-seat-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-height: 27px; }
-.match-seat-hand { display: flex; flex: none; flex-wrap: wrap; row-gap: 3px; max-width: 100%; align-items: end; }
+.match-seat-hand { --card-width: 19px; --card-pad: 2px; display: flex; flex: none; flex-wrap: wrap; row-gap: 3px; max-width: 100%; align-items: end; }
 .match-mini-card {
-  flex: none; display: grid; place-items: start; width: 19px; height: 27px; padding: 2px 0 0 2px; box-sizing: border-box; letter-spacing: -.04em;
-  font: 650 12px/1 var(--font-display); font-style: normal; color: #2e2116; background-repeat: no-repeat;
+  flex: none; display: grid; place-items: start; width: var(--card-width); height: 27px; padding: var(--card-pad) 0 0 var(--card-pad); box-sizing: border-box; letter-spacing: -.04em;
+  font: 650 12px/1 var(--font-display); font-style: normal; color: #2e2116;
+  background: #efe1be; border-radius: 3px; outline: 1px solid #805c36; outline-offset: -1px;
   filter: drop-shadow(-1px 1px 1px #0008);
 }
+.match-mini-card[data-wide] { padding-inline-start: calc(var(--card-pad) - 1px); letter-spacing: -.1em; }
+.match-mini-back { background-color: #313844; outline-color: #b48649; }
 .match-mini-card + .match-mini-card { margin-left: 2px; }
 /* A fanned hand (four cards or more, public/match-view.js FAN_FROM): each card but the last leaves uncovered its value and a little air, as wide as
    that value is — a card back a sliver, one figure about .65em, "−1" about 1.2em — so no value is ever covered. */
-.match-seat-hand[data-fan] { --card-width: 19px; --card-pad: 2px; }
 .match-seat-hand[data-fan] > .match-mini-card { --card-show: calc(var(--card-pad) + .65em + 2px); }
 .match-seat-hand[data-fan] > .match-mini-card[data-wide] { --card-show: calc(var(--card-pad) + 1.2em + 2px); }
 .match-seat-hand[data-fan] > .match-mini-back { --card-show: .55em; }
@@ -1243,7 +1249,12 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-mini-card[data-drawn] { translate: 0 -2px; }
 .match-seat-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.2; color: #eadcc0; text-shadow: 0 1px 2px #000; }
 .match-seat-mark { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
-.match-seat-icon { flex: none; width: 18px; height: 18px; background-repeat: no-repeat; filter: drop-shadow(0 1px 1px #000a); }
+:where(:root[data-theme]:not([data-image-free])) :is(.match-seat-stayed, .match-seat-folded)::before {
+  content: ""; flex: none; width: var(--seat-mark-size, 18px); aspect-ratio: 1;
+  background: var(--seat-mark) center / contain no-repeat;
+}
+.match-seat-stayed { --seat-mark: var(--theme-asset-image, url("/assets/matches/hit/stayed-flat.svg")); }
+.match-seat-folded { --seat-mark: var(--theme-asset-image, url("/assets/matches/hit/folded-flat.svg")); }
 .match-seat-turn { color: #ffe08a; }
 .match-seat-turn::before { content: "▶"; font-size: 10px; }
 .match-seat-bet { color: #f6d2c4; }
@@ -1261,10 +1272,32 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   .match-seat-name, .match-seat-chips { font-size: 16px; }
   .match-seat-dealer { width: 24px; height: 24px; font-size: 13px; }
   .match-seat-row { min-height: 34px; }
-  .match-mini-card { width: 23px; height: 33px; padding: 3px 0 0 3px; font-size: 15px; }
-  .match-seat-hand[data-fan] { --card-width: 23px; --card-pad: 3px; }
+  .match-mini-card { height: 33px; font-size: 15px; }
+  .match-seat-hand { --card-width: 23px; --card-pad: 3px; }
   .match-seat-marks { font-size: 14px; }
-  .match-seat-icon { width: 22px; height: 22px; }
+  .match-seat-marks { --seat-mark-size: 22px; }
+  @container hit-seat (min-width: 160px) {
+    :where(:root[data-theme]:not([data-image-free])) [data-match-layout="hit"]:not([data-density="2"]) .match-seat-hand {
+      --card-width: 24px;
+    }
+    :where(:root[data-theme]:not([data-image-free])) [data-match-layout="hit"]:not([data-density="2"]) .match-mini-card {
+      outline: 0;
+      background: var(--theme-asset-image, url("/assets/matches/hit/card-face.webp")) center / contain no-repeat;
+    }
+    :where(:root[data-theme]:not([data-image-free])) [data-match-layout="hit"]:not([data-density="2"]) .match-mini-back {
+      background-image: var(--theme-asset-image, url("/assets/matches/hit/card-back.webp"));
+    }
+    :where(:root[data-theme]:not([data-image-free])) [data-match-layout="hit"]:not([data-density="1"], [data-density="2"]) {
+      .match-seat-dealer { background-image: var(--theme-asset-image, url("/assets/matches/hit/dealer.webp")); }
+      .match-seat-marks { --seat-mark-size: 24px; }
+      .match-seat-stayed { --seat-mark: var(--theme-asset-image, url("/assets/matches/hit/stayed.webp")); }
+      .match-seat-folded { --seat-mark: var(--theme-asset-image, url("/assets/matches/hit/folded.webp")); }
+      .match-seat-bet::before {
+        content: ""; flex: none; width: var(--seat-mark-size); aspect-ratio: 1;
+        background: var(--theme-asset-image, url("/assets/matches/hit/chip.webp")) center / contain no-repeat;
+      }
+    }
+  }
 }
 
 /* My cards: the hidden ones carry a violet ribbon and a shut eye, the open one is plain; the values are large. */
@@ -1334,15 +1367,14 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell:is([data-role="pot"], [data-role="deck"]) { --prop-size: 38px; --prop-trim: 5px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-plate { min-height: 48px; padding: 4px 8px; gap: 1px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-marks { gap: 2px 4px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-bet > .match-seat-icon { width: 16px; height: 16px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-table"] .match-grid { gap: 5px; }
-/* At the tightest face a stay or a fold is its picture alone (the palm, the tossed cards), so a seat keeps one row
-   of cards and marks; the words stay in the seat's text for assistive technology. */
-.match-panel[data-match-layout="hit"][data-density="2"] :is(.match-seat-stayed, .match-seat-folded) > .match-seat-word { display: none; }
-.match-panel[data-match-layout="hit"][data-density="2"] :is(.match-seat-stayed, .match-seat-folded) > .match-seat-icon { width: 19px; height: 19px; }
-.match-panel[data-match-layout="hit"][data-density="2"] .match-mini-card { width: 18px; height: 25px; }
-.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-hand[data-fan] { --card-width: 18px; }
-.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-row { min-height: 25px; }
+/* A flat sign carries stay and fold on the tightest illustrated face. */
+:where(:root[data-theme]:not([data-image-free])) .match-panel[data-match-layout="hit"][data-density="2"] :is(.match-seat-stayed, .match-seat-folded) > .match-seat-word {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-marks { --seat-mark-size: 19px; }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-mini-card { height: 25px; }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-hand { --card-width: 18px; --card-pad: 2px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) :is(.match-seat-name, .match-seat-chips) { font-size: 13px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-row { min-height: 27px; gap: 2px 5px; }
 .match-panel[data-match-layout="hit"][data-density="1"] [data-match-style="card-board"] .match-prop { --prop-size: 52px; }

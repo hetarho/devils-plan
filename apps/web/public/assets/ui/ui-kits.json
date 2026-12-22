@@ -46,6 +46,46 @@
     "family": "field",
     "ornaments": []
   },
+  "hit-plate": {
+    "file": "assets/ui/hit-plate.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "hit-plate",
+    "ornaments": []
+  },
+  "hit-plate-dim": {
+    "file": "assets/ui/hit-plate-dim.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "hit-plate",
+    "ornaments": []
+  },
+  "hit-plate-lit": {
+    "file": "assets/ui/hit-plate-lit.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "hit-plate",
+    "ornaments": []
+  },
+  "hit-tray": {
+    "file": "assets/ui/hit-tray.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "hit-tray",
+    "ornaments": []
+  },
   "inductee-card": {
     "file": "assets/ui/inductee-card.webp",
     "scale": 3,

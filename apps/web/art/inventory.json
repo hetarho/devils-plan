@@ -7532,6 +7532,146 @@
     ]
   },
   {
+    "file": "assets/ui/hit-plate-dim.webp",
+    "uses": [
+      {
+        "location": "match.css .match-seat-plate: folded, out or left seat, fixed 12px corner shown; 120×48 to 420×110 CSS px audit boxes spanning the stacked and side dock rules; hands can wrap to deeper rows",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "hit-plate-dim",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/hit-plate-lit.webp",
+    "uses": [
+      {
+        "location": "match.css .match-seat-plate: turn to act seat, fixed 12px corner shown; 120×48 to 420×110 CSS px audit boxes spanning the stacked and side dock rules; hands can wrap to deeper rows",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "hit-plate-lit",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/hit-plate.webp",
+    "uses": [
+      {
+        "location": "match.css .match-seat-plate: plain seat, fixed 12px corner shown; 120×48 to 420×110 CSS px audit boxes spanning the stacked and side dock rules; hands can wrap to deeper rows",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "hit-plate",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/hit-tray.webp",
+    "uses": [
+      {
+        "location": "match.css .match-prop-pot-tray > .match-picture: empty pot; fixed 12px corner shown, in 38px, 42px and 54px square boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "hit-tray",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      },
+      {
+        "location": "match.css .match-prop-deck-empty > .match-picture: empty deck; fixed 12px corner shown, in 38px, 42px and 54px square boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "hit-tray",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
     "file": "assets/design/charcoal-cloth.webp",
     "uses": [
       {
@@ -16139,153 +16279,6 @@
     "file": "assets/matches/hit-atlas.webp",
     "uses": [
       {
-        "frame": "seat-plate",
-        "location": "match-art.ts seatArt plate -> .match-seat-plate: a seat, the PLATE_BOX crop stretched to the seat; 1440px up to about 300x80, 320px about 137x48 (estimate); fix: a growing nameplate drawn as one stretched crop, under 2 source px per CSS px in width",
-        "kind": "whole",
-        "source": {
-          "width": 440.32,
-          "height": 175.1
-        },
-        "largest": {
-          "width": 300,
-          "height": 80
-        },
-        "smallest": {
-          "width": 137,
-          "height": 48
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T449"
-      },
-      {
-        "frame": "seat-plate",
-        "location": ".match-seat-plate::before and ::after: a seat, the two unstretched ends (aspect .5 of the plate height); 40x80 down to 24x48; fix: sliced piece under 3 source px per CSS px, cut by CSS rather than a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 87.55,
-          "height": 175.1
-        },
-        "largest": {
-          "width": 40,
-          "height": 80
-        },
-        "smallest": {
-          "width": 24,
-          "height": 48
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T449"
-      },
-      {
-        "frame": "seat-plate-lit",
-        "location": "match-art.ts seatArt plate -> .match-seat-plate: the seat to act, the PLATE_BOX crop stretched to the seat; 1440px up to about 300x80, 320px about 137x48 (estimate); fix: a growing nameplate drawn as one stretched crop, under 2 source px per CSS px in width",
-        "kind": "whole",
-        "source": {
-          "width": 440.32,
-          "height": 175.1
-        },
-        "largest": {
-          "width": 300,
-          "height": 80
-        },
-        "smallest": {
-          "width": 137,
-          "height": 48
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T449"
-      },
-      {
-        "frame": "seat-plate-lit",
-        "location": ".match-seat-plate::before and ::after: the seat to act, the two unstretched ends (aspect .5 of the plate height); 40x80 down to 24x48; fix: sliced piece under 3 source px per CSS px, cut by CSS rather than a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 87.55,
-          "height": 175.1
-        },
-        "largest": {
-          "width": 40,
-          "height": 80
-        },
-        "smallest": {
-          "width": 24,
-          "height": 48
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T449"
-      },
-      {
-        "frame": "seat-plate-dim",
-        "location": "match-art.ts seatArt plate -> .match-seat-plate: a folded or gone seat, the PLATE_BOX crop stretched to the seat; 1440px up to about 300x80, 320px about 137x48 (estimate); fix: a growing nameplate drawn as one stretched crop, under 2 source px per CSS px in width",
-        "kind": "whole",
-        "source": {
-          "width": 440.32,
-          "height": 175.1
-        },
-        "largest": {
-          "width": 300,
-          "height": 80
-        },
-        "smallest": {
-          "width": 137,
-          "height": 48
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T449"
-      },
-      {
-        "frame": "seat-plate-dim",
-        "location": ".match-seat-plate::before and ::after: a folded or gone seat, the two unstretched ends (aspect .5 of the plate height); 40x80 down to 24x48; fix: sliced piece under 3 source px per CSS px, cut by CSS rather than a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 87.55,
-          "height": 175.1
-        },
-        "largest": {
-          "width": 40,
-          "height": 80
-        },
-        "smallest": {
-          "width": 24,
-          "height": 48
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T449"
-      },
-      {
-        "frame": "dealer-marker",
-        "location": ".match-seat-dealer: the dealer mark under its letter; 24px from 900px, 21px below, 18px at density 2; visible object 407x409 of the 512px cell; fix: object 19.08px at the largest, under 24px, object 14.31px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 18,
-          "height": 18
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T449"
-      },
-      {
         "frame": "limit-plaque",
         "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 66px below, 58px at density 1 and 2; visible object 436x438 of the 512px cell",
         "kind": "whole",
@@ -16344,27 +16337,6 @@
         "informative": true,
         "growing": false,
         "verdict": "ok"
-      },
-      {
-        "frame": "pot-tray",
-        "location": "draw-limit-art.ts -> [data-role=\"pot\"] > .match-picture, empty pot: the pot or deck tray on the gauge strip; 54px from 900px, 38px at density 1 and 2; visible object 442x242 of the 512px cell; fix: object 17.96px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 54,
-          "height": 54
-        },
-        "smallest": {
-          "width": 38,
-          "height": 38
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T449"
       },
       {
         "frame": "pot-pile-small",
@@ -16447,48 +16419,6 @@
         "verdict": "ok"
       },
       {
-        "frame": "stay-token",
-        "location": ".match-seat-icon: a seat that stayed; 22px from 900px, 18px below, 19px at density 2; visible object 370x379 of the 512px cell; fix: object 15.9px at the largest, under 24px, object 13.01px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 18,
-          "height": 18
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T449"
-      },
-      {
-        "frame": "fold-pile",
-        "location": ".match-seat-icon: a seat that folded; 22px from 900px, 18px below, 19px at density 2; visible object 446x341 of the 512px cell; fix: object 14.65px at the largest, under 24px, object 11.99px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 18,
-          "height": 18
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T449"
-      },
-      {
         "frame": "card-face-private",
         "location": "draw-limit-art.ts -> card-board .match-prop-card-face-private: my hidden card and its drag ghost; at most its 62px cell, 44px at density 2; visible object 317x444 of the 512px cell",
         "kind": "whole",
@@ -16507,27 +16437,198 @@
         "informative": true,
         "growing": false,
         "verdict": "ok"
-      },
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hit/card-back.webp",
+    "uses": [
       {
-        "frame": "deck-empty",
-        "location": "[data-role=\"deck\"] > .match-picture, deck run out: the pot or deck tray on the gauge strip; 54px from 900px, 38px at density 1 and 2; visible object 396x238 of the 512px cell; fix: object 17.66px at the smallest, under 20px",
+        "location": "match.css .match-mini-back: illustrated mini card at density 0 or 1, from 160px seat width and 900px viewport width; tighter cards are flat CSS signs with values at the same text size",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 96,
+          "height": 132
         },
         "largest": {
-          "width": 54,
-          "height": 54
+          "width": 24,
+          "height": 33
         },
         "smallest": {
-          "width": 38,
-          "height": 38
+          "width": 24,
+          "height": 33
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T449"
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hit/card-face.webp",
+    "uses": [
+      {
+        "location": "match.css .match-mini-card: illustrated mini card at density 0 or 1, from 160px seat width and 900px viewport width; tighter cards are flat CSS signs with values at the same text size",
+        "kind": "whole",
+        "source": {
+          "width": 96,
+          "height": 132
+        },
+        "largest": {
+          "width": 24,
+          "height": 33
+        },
+        "smallest": {
+          "width": 24,
+          "height": 33
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hit/chip.webp",
+    "uses": [
+      {
+        "location": "match.css .match-seat-bet::before: 24px on illustrated density 0 seats at least 160px wide, at viewport widths of 900px and up; compact faces use flat signs or words",
+        "kind": "whole",
+        "source": {
+          "width": 108,
+          "height": 108
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hit/dealer.webp",
+    "uses": [
+      {
+        "location": "match.css .match-seat-dealer: 24px on illustrated density 0 seats at least 160px wide, at viewport widths of 900px and up; compact faces use flat signs or words",
+        "kind": "whole",
+        "source": {
+          "width": 108,
+          "height": 108
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hit/folded-flat.svg",
+    "uses": [
+      {
+        "location": "match.css .match-seat-folded::before: flat sign at 18px below 900px viewport width, 22px below 160px seat width or at density 1 on wider viewports, and 19px at density 2",
+        "kind": "whole",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hit/folded.webp",
+    "uses": [
+      {
+        "location": "match.css .match-seat-folded::before: 24px on illustrated density 0 seats at least 160px wide, at viewport widths of 900px and up; compact faces use flat signs or words",
+        "kind": "whole",
+        "source": {
+          "width": 108,
+          "height": 108
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hit/stayed-flat.svg",
+    "uses": [
+      {
+        "location": "match.css .match-seat-stayed::before: flat sign at 18px below 900px viewport width, 22px below 160px seat width or at density 1 on wider viewports, and 19px at density 2",
+        "kind": "whole",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hit/stayed.webp",
+    "uses": [
+      {
+        "location": "match.css .match-seat-stayed::before: 24px on illustrated density 0 seats at least 160px wide, at viewport widths of 900px and up; compact faces use flat signs or words",
+        "kind": "whole",
+        "source": {
+          "width": 108,
+          "height": 108
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -17529,27 +17630,6 @@
       },
       {
         "frame": "card-face",
-        "location": "match-art.ts seatArt card -> .match-mini-card: an open card at a HIT, STAY seat, the CARD_BOX crop; 23x33 from 900px wide, 18x25 at density 2; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 317.95,
-          "height": 443.39
-        },
-        "largest": {
-          "width": 23,
-          "height": 33
-        },
-        "smallest": {
-          "width": 18,
-          "height": 25
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T449"
-      },
-      {
-        "frame": "card-face",
         "location": "match.css --match-front on .match-poker-face: a Memory Poker card, the printed face stretched to an 8/9 cell, 140x158 (3 columns) at 1440px to about 45x51 at 320px (estimate); fix: a card face stretched out of its proportions (DESIGN-19)",
         "kind": "whole",
         "source": {
@@ -17671,27 +17751,6 @@
         "informative": true,
         "growing": false,
         "verdict": "ok"
-      },
-      {
-        "frame": "card-back",
-        "location": "match-art.ts seatArt card -> .match-mini-card.match-mini-back: a hidden card at a HIT, STAY seat, the CARD_BOX crop; 23x33 from 900px wide, 18x25 at density 2; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 317.95,
-          "height": 443.39
-        },
-        "largest": {
-          "width": 23,
-          "height": 33
-        },
-        "smallest": {
-          "width": 18,
-          "height": 25
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T449"
       },
       {
         "frame": "card-back",
@@ -17856,27 +17915,6 @@
         "informative": true,
         "growing": false,
         "verdict": "ok"
-      },
-      {
-        "frame": "chip",
-        "location": "match-view.ts .match-seat-bet > .match-seat-icon: a seat bet, 22px from 900px wide, 18px below, 16px at density 1 and 2; visible object 428x429; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T449"
       },
       {
         "frame": "chip-stack",
