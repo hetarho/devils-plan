@@ -22,6 +22,7 @@ import type {
   SymmetricView,
 } from './symmetric-model.ts';
 import './symmetric.css';
+import './symmetric-press.css';
 
 // Symmetry Puzzle in the play shell (T174, GAMES-19, DESIGN-7, DESIGN-8): one free bench of flat cut tiles, the colour
 // tabs, the turn controls and the buzzer in the dock. The shell draws the frame, the clock and the game information;
