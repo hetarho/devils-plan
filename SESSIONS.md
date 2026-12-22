@@ -256,6 +256,7 @@
 - 261222 suggest T467 DESIGN-20: Legend inductee covers hi-lo, lone-number, hold-bid and boundary reach 437.5 CSS px width but have only 720, 768, 768 and 448 source px. Add larger originals or constrain card art width; T447–T457 do not cover picker covers.
 - 261222 decided T467: Split the audit into legend frame, inductee covers, then bundle covers; T468 waits for all three. Alternative: split by individual cover; these groups keep each unit bounded while retaining renderer context.
 - 261222 decided T470: How to make the inductee audit fit a unit? → Split two covers, two covers, then fallback and coverage reconciliation; serialize bundle audit after all three (alt: repeat the whole audit | split measurements from inventory). This retains every use and fixing obligation.
+- 261222 parked T470: Planning split commit d3bdea1d could not be plan-pushed: origin/main conflicts on T470 result; plan-sync reported no action and retry also failed. Preserve findings and reconcile planning branch before implementation; recovery copy origin/gusta-plan-817ac81dac16 at cbd27c285b2a.
 
 ## unlanded
 | id | tag | branch | commit | at |
