@@ -18,8 +18,8 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ADMIN | 7 | 7 | - | 0 |
-| ARCH | 18 | 18 | - | 0 |
-| DESIGN | 21 | 21 | - | 0 |
+| ARCH | 19 | 19 | - | 0 |
+| DESIGN | 22 | 22 | - | 0 |
 | GAMES | 57 | 57 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
@@ -59,6 +59,30 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
+| T477 | Shared text steps, kit insets and the test that guards them | ARCH DESIGN | - | todo | - |
+| T478 | Hidden Word table: words that fit their plates, tabs, cards and ribbon | ARCH DESIGN | T477 | todo | - |
+| T479 | Hidden Word dock, envelopes, practice list and first answer | ARCH DESIGN | T478 | todo | - |
+| T480 | Play shell, sheets, buttons, fields and the clock | ARCH DESIGN | T479 | todo | - |
+| T481 | Entry, room list, lobby and game picker | ARCH DESIGN PLAY | T480 | todo | - |
+| T482 | Results, tournament and announcements | ARCH DESIGN | T480 | todo | - |
+| T483 | Shared match renderer: cells, captions, badges and tight faces | ARCH DESIGN | T480 | todo | - |
+| T484 | Card Janggi, Memory Poker, Secret Code and Equation Code | ARCH DESIGN | T483 | todo | - |
+| T485 | Equation Tower, Either Or, Vault, The Divine Test and the small puzzle boards | ARCH DESIGN | T483 | todo | - |
+| T486 | Piggy Bank seats, banks and notices | ARCH DESIGN | T483 | todo | - |
+| T487 | HIT, STAY table and dock | ARCH DESIGN | T483 | todo | - |
+| T488 | Mystery Exchange tiles, account and orders | ARCH DESIGN | T483 | todo | - |
+| T489 | 하나와 스물: seats, cards and the equation dock | ARCH DESIGN | T483 | todo | - |
+| T490 | 외로운 숫자 and 버티는 손 | ARCH DESIGN | T483 | todo | - |
+| T491 | Wall Go seats, turn line, dock and result | ARCH DESIGN | T480 | todo | - |
+| T492 | Auction Bingo and words in a scaled table | ARCH DESIGN | T480 | todo | - |
+| T493 | Gem Exchange: cards, seats, track and notes | ARCH DESIGN | T492 | todo | - |
+| T494 | Point Gomoku board marks, seats and stakes | ARCH DESIGN | T480 | todo | - |
+| T495 | Garden choices, order line and tiles | ARCH DESIGN | T480 | todo | - |
+| T496 | Shelf game: seats, scale and weights | ARCH DESIGN | T480 | todo | - |
+| T497 | Gradation plates, plaque, cups and dock | ARCH DESIGN | T492 | todo | - |
+| T498 | Russian Roulette nameplates, tools and hub | ARCH DESIGN | T480 | todo | - |
+| T499 | Picture and shape puzzles: spot, symmetry, cubes, observation and flags | ARCH DESIGN | T480 | todo | - |
+| T500 | Every screen meets the text rules, and the list of exceptions is gone | ARCH DESIGN | T478 T479 T481 T482 T484 T485 T486 T487 T488 T489 T490 T491 T493 T494 T495 T496 T497 T498 T499 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -72,6 +96,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
+- gusta-implement-task T477
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405
 - inspect work board for remaining tasks
