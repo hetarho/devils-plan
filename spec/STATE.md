@@ -60,7 +60,6 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T482 | Results, tournament and announcements | ARCH DESIGN | T480 | todo | - |
-| T483 | Shared match renderer: cells, captions, badges and tight faces | ARCH DESIGN | T480 | todo | - |
 | T484 | Card Janggi, Memory Poker, Secret Code and Equation Code | ARCH DESIGN | T483 | todo | - |
 | T485 | Equation Tower, Either Or, Vault, The Divine Test and the small puzzle boards | ARCH DESIGN | T483 | todo | - |
 | T486 | Piggy Bank seats, banks and notices | ARCH DESIGN | T483 | todo | - |
@@ -91,7 +90,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
-- gusta-implement-task T483
+- gusta-implement-task T484
 - gusta-implement-task T482
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405
