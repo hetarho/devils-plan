@@ -278,6 +278,7 @@
 | T464 | uiart | gusta-session-start-uiart-993c33b8 | 84264e1a2e86 | 2026-12-22T01:13Z |
 
 ## log
+- 261222 Split T467 into frame T467, inductee covers T470 and bundle covers T471; T468 waits for T471.
 - 261222 T464 done
 - 261222 T469 done
 - 261222 T464 split into season 3, T467 legend and bundle, T468 final cover reconciliation; T465 follows T468.
@@ -297,4 +298,3 @@
 - 261216 T437 done
 - 261216 T436 done
 - 261216 gusta-create-task GAMES r57 → T437 T438 T439 T440 T441 T442 T443 T444 (T436 base bumped); order T436/T437/T438 → T439/T440 → T441 → T442 → T443 → T444
-- 261216 gusta-update-ssot GAMES r57: GAMES-22✎ GAMES-29✎ GAMES-30✎ GAMES-31✎ (2,112 answers, dictionary headword hints, spaced forms)
