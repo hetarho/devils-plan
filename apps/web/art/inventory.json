@@ -160,12 +160,12 @@
           "height": 224
         },
         "largest": {
-          "width": 160.0,
-          "height": 112.0
+          "width": 160,
+          "height": 112
         },
         "smallest": {
-          "width": 160.0,
-          "height": 112.0
+          "width": 160,
+          "height": 112
         },
         "informative": true,
         "growing": false,
@@ -204,12 +204,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -248,11 +248,11 @@
           "height": 229
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 114.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 114.5
         },
         "informative": true,
@@ -292,12 +292,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -336,12 +336,12 @@
           "height": 200
         },
         "largest": {
-          "width": 160.0,
-          "height": 100.0
+          "width": 160,
+          "height": 100
         },
         "smallest": {
-          "width": 160.0,
-          "height": 100.0
+          "width": 160,
+          "height": 100
         },
         "informative": true,
         "growing": false,
@@ -380,11 +380,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -424,12 +424,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -468,12 +468,12 @@
           "height": 192
         },
         "largest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "smallest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "informative": true,
         "growing": false,
@@ -512,11 +512,11 @@
           "height": 277
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 138.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 138.5
         },
         "informative": true,
@@ -556,12 +556,12 @@
           "height": 192
         },
         "largest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "smallest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "informative": true,
         "growing": false,
@@ -600,12 +600,12 @@
           "height": 192
         },
         "largest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "smallest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "informative": true,
         "growing": false,
@@ -644,11 +644,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -688,12 +688,12 @@
           "height": 218
         },
         "largest": {
-          "width": 160.0,
-          "height": 109.0
+          "width": 160,
+          "height": 109
         },
         "smallest": {
-          "width": 160.0,
-          "height": 109.0
+          "width": 160,
+          "height": 109
         },
         "informative": true,
         "growing": false,
@@ -732,12 +732,12 @@
           "height": 224
         },
         "largest": {
-          "width": 160.0,
-          "height": 112.0
+          "width": 160,
+          "height": 112
         },
         "smallest": {
-          "width": 160.0,
-          "height": 112.0
+          "width": 160,
+          "height": 112
         },
         "informative": true,
         "growing": false,
@@ -776,12 +776,12 @@
           "height": 320
         },
         "largest": {
-          "width": 160.0,
-          "height": 160.0
+          "width": 160,
+          "height": 160
         },
         "smallest": {
-          "width": 160.0,
-          "height": 160.0
+          "width": 160,
+          "height": 160
         },
         "informative": true,
         "growing": false,
@@ -820,11 +820,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -864,11 +864,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -908,11 +908,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -952,11 +952,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -996,11 +996,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -1040,12 +1040,12 @@
           "height": 192
         },
         "largest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "smallest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "informative": true,
         "growing": false,
@@ -1084,12 +1084,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -1128,11 +1128,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -1172,12 +1172,12 @@
           "height": 192
         },
         "largest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "smallest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "informative": true,
         "growing": false,
@@ -1216,12 +1216,12 @@
           "height": 242
         },
         "largest": {
-          "width": 160.0,
-          "height": 121.0
+          "width": 160,
+          "height": 121
         },
         "smallest": {
-          "width": 160.0,
-          "height": 121.0
+          "width": 160,
+          "height": 121
         },
         "informative": true,
         "growing": false,
@@ -1260,11 +1260,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -1304,11 +1304,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -1348,11 +1348,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -1392,12 +1392,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -1436,12 +1436,12 @@
           "height": 196
         },
         "largest": {
-          "width": 160.0,
-          "height": 98.0
+          "width": 160,
+          "height": 98
         },
         "smallest": {
-          "width": 160.0,
-          "height": 98.0
+          "width": 160,
+          "height": 98
         },
         "informative": true,
         "growing": false,
@@ -1480,12 +1480,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -1524,11 +1524,11 @@
           "height": 233
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 116.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 116.5
         },
         "informative": true,
@@ -1568,11 +1568,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -1612,12 +1612,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -1656,11 +1656,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -1700,11 +1700,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -1744,11 +1744,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -1788,12 +1788,12 @@
           "height": 200
         },
         "largest": {
-          "width": 160.0,
-          "height": 100.0
+          "width": 160,
+          "height": 100
         },
         "smallest": {
-          "width": 160.0,
-          "height": 100.0
+          "width": 160,
+          "height": 100
         },
         "informative": true,
         "growing": false,
@@ -1832,12 +1832,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -1876,12 +1876,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -1920,12 +1920,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -1964,11 +1964,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -2008,12 +2008,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -2052,11 +2052,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -2096,11 +2096,11 @@
           "height": 183
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 91.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 91.5
         },
         "informative": true,
@@ -2140,12 +2140,12 @@
           "height": 230
         },
         "largest": {
-          "width": 160.0,
-          "height": 115.0
+          "width": 160,
+          "height": 115
         },
         "smallest": {
-          "width": 160.0,
-          "height": 115.0
+          "width": 160,
+          "height": 115
         },
         "informative": true,
         "growing": false,
@@ -2184,11 +2184,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -2228,12 +2228,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -2272,11 +2272,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -2316,11 +2316,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -2360,12 +2360,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -2404,12 +2404,12 @@
           "height": 168
         },
         "largest": {
-          "width": 160.0,
-          "height": 84.0
+          "width": 160,
+          "height": 84
         },
         "smallest": {
-          "width": 160.0,
-          "height": 84.0
+          "width": 160,
+          "height": 84
         },
         "informative": true,
         "growing": false,
@@ -2448,12 +2448,12 @@
           "height": 192
         },
         "largest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "smallest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "informative": true,
         "growing": false,
@@ -2492,12 +2492,12 @@
           "height": 192
         },
         "largest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "smallest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "informative": true,
         "growing": false,
@@ -2536,12 +2536,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -2580,12 +2580,12 @@
           "height": 256
         },
         "largest": {
-          "width": 160.0,
-          "height": 128.0
+          "width": 160,
+          "height": 128
         },
         "smallest": {
-          "width": 160.0,
-          "height": 128.0
+          "width": 160,
+          "height": 128
         },
         "informative": true,
         "growing": false,
@@ -2624,12 +2624,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -2668,11 +2668,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -2712,11 +2712,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -2756,11 +2756,11 @@
           "height": 183
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 91.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 91.5
         },
         "informative": true,
@@ -2800,12 +2800,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -2844,12 +2844,12 @@
           "height": 274
         },
         "largest": {
-          "width": 160.0,
-          "height": 137.0
+          "width": 160,
+          "height": 137
         },
         "smallest": {
-          "width": 160.0,
-          "height": 137.0
+          "width": 160,
+          "height": 137
         },
         "informative": true,
         "growing": false,
@@ -2888,12 +2888,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -2932,12 +2932,12 @@
           "height": 192
         },
         "largest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "smallest": {
-          "width": 160.0,
-          "height": 96.0
+          "width": 160,
+          "height": 96
         },
         "informative": true,
         "growing": false,
@@ -2976,11 +2976,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3020,11 +3020,11 @@
           "height": 233
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 116.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 116.5
         },
         "informative": true,
@@ -3064,12 +3064,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -3108,11 +3108,11 @@
           "height": 183
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 91.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 91.5
         },
         "informative": true,
@@ -3152,11 +3152,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3196,12 +3196,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -3240,12 +3240,12 @@
           "height": 200
         },
         "largest": {
-          "width": 160.0,
-          "height": 100.0
+          "width": 160,
+          "height": 100
         },
         "smallest": {
-          "width": 160.0,
-          "height": 100.0
+          "width": 160,
+          "height": 100
         },
         "informative": true,
         "growing": false,
@@ -3284,11 +3284,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3328,12 +3328,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -3372,11 +3372,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3416,12 +3416,12 @@
           "height": 176
         },
         "largest": {
-          "width": 160.0,
-          "height": 88.0
+          "width": 160,
+          "height": 88
         },
         "smallest": {
-          "width": 160.0,
-          "height": 88.0
+          "width": 160,
+          "height": 88
         },
         "informative": true,
         "growing": false,
@@ -3460,12 +3460,12 @@
           "height": 126
         },
         "largest": {
-          "width": 160.0,
-          "height": 63.0
+          "width": 160,
+          "height": 63
         },
         "smallest": {
-          "width": 160.0,
-          "height": 63.0
+          "width": 160,
+          "height": 63
         },
         "informative": true,
         "growing": false,
@@ -3505,11 +3505,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3549,11 +3549,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3593,11 +3593,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3637,12 +3637,12 @@
           "height": 200
         },
         "largest": {
-          "width": 160.0,
-          "height": 100.0
+          "width": 160,
+          "height": 100
         },
         "smallest": {
-          "width": 160.0,
-          "height": 100.0
+          "width": 160,
+          "height": 100
         },
         "informative": true,
         "growing": false,
@@ -3681,12 +3681,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -3725,11 +3725,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3769,11 +3769,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3813,11 +3813,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3857,11 +3857,11 @@
           "height": 181
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 90.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 90.5
         },
         "informative": true,
@@ -3901,11 +3901,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3945,11 +3945,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -3989,12 +3989,12 @@
           "height": 168
         },
         "largest": {
-          "width": 160.0,
-          "height": 84.0
+          "width": 160,
+          "height": 84
         },
         "smallest": {
-          "width": 160.0,
-          "height": 84.0
+          "width": 160,
+          "height": 84
         },
         "informative": true,
         "growing": false,
@@ -4033,11 +4033,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -4077,11 +4077,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -4121,11 +4121,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -4165,12 +4165,12 @@
           "height": 160
         },
         "largest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "smallest": {
-          "width": 160.0,
-          "height": 80.0
+          "width": 160,
+          "height": 80
         },
         "informative": true,
         "growing": false,
@@ -4209,11 +4209,11 @@
           "height": 213
         },
         "largest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "smallest": {
-          "width": 160.0,
+          "width": 160,
           "height": 106.5
         },
         "informative": true,
@@ -4249,8 +4249,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 150,
@@ -4268,8 +4268,8 @@
         "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 153.7,
@@ -4287,8 +4287,8 @@
         "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 190,
@@ -4311,8 +4311,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px; also the boundary-classic setup step (engine cover)",
         "kind": "whole",
         "source": {
-          "width": 640.0,
-          "height": 640.0
+          "width": 640,
+          "height": 640
         },
         "largest": {
           "width": 150,
@@ -4331,8 +4331,8 @@
         "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
         "kind": "whole",
         "source": {
-          "width": 640.0,
-          "height": 640.0
+          "width": 640,
+          "height": 640
         },
         "largest": {
           "width": 153.7,
@@ -4351,8 +4351,8 @@
         "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
-          "width": 640.0,
-          "height": 640.0
+          "width": 640,
+          "height": 640
         },
         "largest": {
           "width": 190,
@@ -4371,7 +4371,7 @@
         "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; two columns (viewport over 540px). At 1440px 437.5px wide; the picture row is 150px plus however much shorter this caption is than its row partner (hold-bid and boundary-classic share a row): at most one 18.6px line at 405.5px, so 150-168.6px.",
         "kind": "whole",
         "source": {
-          "width": 1440.0,
+          "width": 1440,
           "height": 554.93
         },
         "largest": {
@@ -4391,7 +4391,7 @@
         "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; one column (viewport 540px or less), where the picture row is exactly 108px. Widest at 540px, 490px (wider than at 1440px, so a new original needs at least 980px width); 270px at 320px.",
         "kind": "whole",
         "source": {
-          "width": 1440.0,
+          "width": 1440,
           "height": 317.39
         },
         "largest": {
@@ -4602,8 +4602,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 150,
@@ -4621,8 +4621,8 @@
         "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 153.7,
@@ -4640,8 +4640,8 @@
         "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 190,
@@ -4726,8 +4726,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 150,
@@ -4745,8 +4745,8 @@
         "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 153.7,
@@ -4764,8 +4764,8 @@
         "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 190,
@@ -4788,8 +4788,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 150,
@@ -4807,8 +4807,8 @@
         "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 153.7,
@@ -4826,8 +4826,8 @@
         "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 190,
@@ -4850,8 +4850,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 150,
@@ -4869,8 +4869,8 @@
         "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 153.7,
@@ -4888,8 +4888,8 @@
         "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 190,
@@ -5098,8 +5098,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 640.0,
-          "height": 640.0
+          "width": 640,
+          "height": 640
         },
         "largest": {
           "width": 150,
@@ -5118,7 +5118,7 @@
         "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; two columns (viewport over 540px). At 1440px 437.5px wide; the picture row is 150px plus however much shorter this caption is than its row partner (hi-lo and lone-number share a row): induction and description each take 1 or 2 lines of 18.6px at 405.5px, title, origin and seats 1, so 150-187.2px.",
         "kind": "whole",
         "source": {
-          "width": 1440.0,
+          "width": 1440,
           "height": 616.16
         },
         "largest": {
@@ -5138,7 +5138,7 @@
         "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; one column (viewport 540px or less), where the picture row is exactly 108px. Widest at 540px, 490px (wider than at 1440px, so a new original needs at least 980px width); 270px at 320px.",
         "kind": "whole",
         "source": {
-          "width": 1440.0,
+          "width": 1440,
           "height": 317.39
         },
         "largest": {
@@ -5163,8 +5163,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 640.0,
-          "height": 640.0
+          "width": 640,
+          "height": 640
         },
         "largest": {
           "width": 150,
@@ -5183,7 +5183,7 @@
         "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; two columns (viewport over 540px). At 1440px 437.5px wide; the picture row is 150px plus however much shorter this caption is than its row partner (hold-bid and boundary-classic share a row): at most one 18.6px line at 405.5px, so 150-168.6px.",
         "kind": "whole",
         "source": {
-          "width": 1440.0,
+          "width": 1440,
           "height": 554.93
         },
         "largest": {
@@ -5203,7 +5203,7 @@
         "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; one column (viewport 540px or less), where the picture row is exactly 108px. Widest at 540px, 490px (wider than at 1440px, so a new original needs at least 980px width); 270px at 320px.",
         "kind": "whole",
         "source": {
-          "width": 1440.0,
+          "width": 1440,
           "height": 317.39
         },
         "largest": {
@@ -5228,8 +5228,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 150,
@@ -5247,8 +5247,8 @@
         "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 153.7,
@@ -5266,8 +5266,8 @@
         "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 190,
@@ -5290,8 +5290,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 640.0,
-          "height": 640.0
+          "width": 640,
+          "height": 640
         },
         "largest": {
           "width": 150,
@@ -5310,7 +5310,7 @@
         "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; two columns (viewport over 540px). At 1440px 437.5px wide; the picture row is 150px plus however much shorter this caption is than its row partner (hi-lo and lone-number share a row): induction and description each take 1 or 2 lines of 18.6px at 405.5px, title, origin and seats 1, so 150-187.2px.",
         "kind": "whole",
         "source": {
-          "width": 1440.0,
+          "width": 1440,
           "height": 616.16
         },
         "largest": {
@@ -5330,7 +5330,7 @@
         "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; one column (viewport 540px or less), where the picture row is exactly 108px. Widest at 540px, 490px (wider than at 1440px, so a new original needs at least 980px width); 270px at 320px.",
         "kind": "whole",
         "source": {
-          "width": 1440.0,
+          "width": 1440,
           "height": 317.39
         },
         "largest": {
@@ -5417,8 +5417,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 150,
@@ -5436,8 +5436,8 @@
         "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 153.7,
@@ -5455,8 +5455,8 @@
         "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 190,
@@ -5479,8 +5479,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 150,
@@ -5498,8 +5498,8 @@
         "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 153.7,
@@ -5517,8 +5517,8 @@
         "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 190,
@@ -5646,8 +5646,8 @@
         "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 150,
@@ -5665,8 +5665,8 @@
         "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 153.7,
@@ -5684,8 +5684,8 @@
         "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
-          "width": 448,
-          "height": 448
+          "width": 768,
+          "height": 768
         },
         "largest": {
           "width": 190,
