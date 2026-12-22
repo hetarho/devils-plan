@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| uiart | hq-dev1-pve2-vm2 | autopilot | 2026-12-22T03:02Z | 2026-12-22T03:28Z | T449 | gusta-session-start-uiart-993c33b8 | 69420ed1bbad | d1a1fd4d16b05f92e7887800 |
+| uiart | hq-dev1-pve2-vm2 | autopilot | 2026-12-22T03:02Z | 2026-12-22T03:35Z | - | gusta-session-start-uiart-993c33b8 | 007b9ddf8e85 | d1a1fd4d16b05f92e7887800 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -300,8 +300,10 @@
 | T446 | uiart | gusta-session-start-uiart-993c33b8 | 9ba2f3d64a4a | 2026-12-22T03:08Z |
 | T447 | uiart | gusta-session-start-uiart-993c33b8 | 4f49857833cf | 2026-12-22T03:20Z |
 | T448 | uiart | gusta-session-start-uiart-993c33b8 | 4abb81791493 | 2026-12-22T03:27Z |
+| T449 | uiart | gusta-session-start-uiart-993c33b8 | 007b9ddf8e85 | 2026-12-22T03:35Z |
 
 ## log
+- 261222 T449 done
 - 261222 T448 done
 - 261222 T447 done
 - 261222 T446 done
@@ -321,4 +323,3 @@
 - 261222 gusta-create-task T470 T472 T473: split inductee cover audit and preserve bundle dependency
 - 261222 T467 done
 - 261222 T467 보류 해제: 막혔던 기획 분할 커밋 8d1542bd가 이미 main(8437cf04)에 들어가 충돌 원인이 없어짐 — 주인 지시로 기존 태스크 순서대로 진행
-- 261222 Split T467 into frame T467, inductee covers T470 and bundle covers T471; T468 waits for T471.
