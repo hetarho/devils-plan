@@ -95,7 +95,7 @@
 | visit12 | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-12-12T09:35:53.255Z | [history](work/visit12.json) |
 | walltone | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-12-12T13:25:26.921Z | [history](work/walltone.json) |
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
-| covers2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-22T10:01:06.012Z | [history](work/covers2.json) |
+| covers2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-22T10:10:16.612Z | [history](work/covers2.json) |
 
 ## next
 - gusta-implement-task T477
