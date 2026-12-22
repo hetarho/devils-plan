@@ -20,7 +20,7 @@ import { createWarningStore } from './warnings.ts';
 
 /**
  * A running game or its result inside the play shell. A game the server draws with boards and controls plays on
- * the generic match renderer; a game with a screen of its own shows a placeholder until its screen task.
+ * the generic match renderer. While a running game has no table drawn yet, a waiting line stands in its place.
  */
 export function PlayRoom({
   store,
@@ -116,7 +116,7 @@ export function PlayRoom({
     ) : undefined;
   const placeholder = (
     <p className="empty-list" role="status">
-      이 게임 화면은 이어지는 작업에서 옮겨 와요.
+      게임 판을 준비하고 있어요.
     </p>
   );
   const endActions = status.finished ? (
