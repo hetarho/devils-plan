@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T10:01:06.012Z",
+  "sourceCommit": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+  "group": {
+    "id": "covers2",
+    "branch": "yammy/dsnart5h/2",
+    "status": "active",
+    "createdAt": "2026-12-22T09:34:20.096Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T507"
+    ],
+    "runner": {
+      "id": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T09:34:25.384Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "group": "covers2",
+      "taskId": "T507",
+      "tasks": [
+        "T507"
+      ],
+      "lane": null,
+      "owner": "beddf24a-6f7a-4e31-814b-caaa329d06a6/worker-1",
+      "contributors": [
+        "beddf24a-6f7a-4e31-814b-caaa329d06a6/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T09:34:25.696Z",
+      "startCommit": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+      "verifiedCommit": "7c4533c106fb1454f7da4ab64fbd825a2d0ac723",
+      "submittedBase": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+      "submissionId": "31ca589b-c94c-4b6b-a416-33aaa2da499a",
+      "submittedAt": "2026-12-22T09:54:19.334Z",
+      "risk": null,
+      "dispatch": {
+        "id": "e51f82e9-a203-457e-b06b-bcb548b7c072",
+        "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "sonnet",
+        "status": "finished",
+        "startedAt": "2026-12-22T09:55:24.628Z",
+        "finishedAt": "2026-12-22T10:00:23.408Z",
+        "error": null,
+        "summary": "T507(7c4533c1, 기준 02f125c3)을 승인합니다. 게임 표지 10장이 기존 새 표지들과 같은 짙은 천 테이블 그림으로 바뀌었습니다.\n\n지난 반려 사유였던 `piece-fit`은 해결됐습니다. 쟁반에 빈 홈이 생겼고 밖의 L 조각과 모양·방향이 같으며(IoU 0.94), 96 px로 줄여도 뚜렷이 구분됩니다. 지난 제출 이후 바뀐 것은 이 그림과 태스크 파일뿐입니다.\n\n직접 확인한 것:\n- 10장 모두 768×768 불투명 WebP이고 130,882–137,784 B입니다.\n- 따로 잰 피사체 비율은 87.9–88.4%로 기준(80–92%) 안입니다.\n- 이전 표지와 주제가 같고, 글자·숫자가 없으며, 의미를 가진 색이 유지됐습니다.\n- inventory는 사용처 28곳의 `source` 크기만 448→768로 바뀌었고 모두 `ok`입니다.\n- 표지 파일은 `no-cache`로 제공되어 파일 이름이 같아도 새 그림으로 갱신됩니다.\n\n직접 실행하거나 확인하지 않은 것:\n- typecheck와 Vitest는 이 커밋의 작업자 검증 기록(27개 파일, 313개 테스트 통과)을 확인했습니다.\n- Prettier는 inventory가 첫 제출 이후 바뀌지 않아 그때 기록을 따랐습니다.\n- 380·96 px 비교 시트와 원본을 확대하지 않았다는 점은 작업자 보고에 의존했습니다.\n\n빌드와 최종 관문은 코디네이터 몫입니다."
+      },
+      "review": {
+        "id": "061e102c-f217-43fc-859f-2aeed612d1ff",
+        "owner": "beddf24a-6f7a-4e31-814b-caaa329d06a6/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T507(7c4533c1, 기준 02f125c3)을 승인합니다. 게임 표지 10장이 기존 새 표지들과 같은 짙은 천 테이블 그림으로 바뀌었습니다.\n\n지난 반려 사유였던 `piece-fit`은 해결됐습니다. 쟁반에 빈 홈이 생겼고 밖의 L 조각과 모양·방향이 같으며(IoU 0.94), 96 px로 줄여도 뚜렷이 구분됩니다. 지난 제출 이후 바뀐 것은 이 그림과 태스크 파일뿐입니다.\n\n직접 확인한 것:\n- 10장 모두 768×768 불투명 WebP이고 130,882–137,784 B입니다.\n- 따로 잰 피사체 비율은 87.9–88.4%로 기준(80–92%) 안입니다.\n- 이전 표지와 주제가 같고, 글자·숫자가 없으며, 의미를 가진 색이 유지됐습니다.\n- inventory는 사용처 28곳의 `source` 크기만 448→768로 바뀌었고 모두 `ok`입니다.\n- 표지 파일은 `no-cache`로 제공되어 파일 이름이 같아도 새 그림으로 갱신됩니다.\n\n직접 실행하거나 확인하지 않은 것:\n- typecheck와 Vitest는 이 커밋의 작업자 검증 기록(27개 파일, 313개 테스트 통과)을 확인했습니다.\n- Prettier는 inventory가 첫 제출 이후 바뀌지 않아 그때 기록을 따랐습니다.\n- 380·96 px 비교 시트와 원본을 확대하지 않았다는 점은 작업자 보고에 의존했습니다.\n\n빌드와 최종 관문은 코디네이터 몫입니다.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T507 · apps/web/public/assets/covers/loop-fence.webp",
+            "message": "선택 개선이며 승인 조건이 아닙니다. 지난 리뷰에서 지적했고 result의 limits에 남아 있는 항목입니다. 단서 타일 세 개가 칸 가운데가 아니라 페그 세로줄 위(x≈451, 250, 451)에 놓여 어느 칸의 단서인지 알 수 없습니다. '3'과 '2' 타일은 맞닿은 어느 칸의 루프 변 수와도 맞지 않습니다. 다시 그릴 기회가 있으면 타일을 칸 가운데에 두고 루프와 맞는 값을 쓰면 됩니다."
+          }
+        ],
+        "commit": "7c4533c106fb1454f7da4ab64fbd825a2d0ac723",
+        "baseCommit": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+        "submissionId": "31ca589b-c94c-4b6b-a416-33aaa2da499a",
+        "createdAt": "2026-12-22T09:54:20.208Z",
+        "finishedAt": "2026-12-22T10:00:23.379Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "2d2da6af-aff0-40a5-ab7a-854860f24efd",
+          "owner": "beddf24a-6f7a-4e31-814b-caaa329d06a6/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T507(f768c025)은 승인하지 않습니다. `piece-fit` 새 표지는 쟁반이 조각으로 꽉 차 있어 밖의 L 조각이 들어갈 자리가 없으므로 이 한 장을 다시 그려야 합니다.\n\n직접 확인한 것:\n- 10장 모두 768×768 불투명 WebP이고 크기는 130,882–139,382 B입니다.\n- 별도 측정한 피사체 비율은 85.7–88.0%로, 기준 80–92% 안입니다.\n- inventory는 10개 파일의 28곳에서 width·height만 448→768로 바뀌었고 모두 `ok`이며, Prettier 결과와 일치합니다.\n- 그림에 글자나 숫자는 없고, 의미를 가진 색도 유지됐습니다.\n\ntypecheck와 vitest는 다시 돌리지 않고 작업자 제출 기록(27개 파일, 313개 테스트 통과)을 확인했습니다. 빌드와 최종 검수는 코디네이터 관문 몫입니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T507 · apps/web/public/assets/covers/piece-fit.webp",
+              "message": "재현: 새 표지를 기준 커밋 02f125c3의 같은 파일과 나란히 봅니다. 이전 표지는 쟁반에 빈 자리가 있어 밖의 L 조각이 그 자리를 채우는 구도였습니다. 새 표지는 쟁반이 꽉 차 있습니다(안쪽의 96%가 아이보리색이고, 아이보리가 아닌 가장 큰 정사각형은 6 px로 이음선뿐).\n\n문제: 남은 L 조각이 갈 곳이 없어 다 푼 퍼즐에 조각이 하나 남은 것처럼 보입니다. 게임 설명의 '빈 실루엣을 채웁니다'(packages/engine/src/catalog.ts:202)와 어긋나고, impl notes의 '기존 주제와 구도 아이디어 유지'를 놓친 회귀입니다.\n\n수정: piece-fit만 다시 생성해, 밖의 L 조각과 모양이 맞는 빈 홈(쟁반 바닥이 보이는)이 쟁반 안에 있게 합니다. 이어서 768×768 불투명 WebP, 140 KB 이하, 피사체 80–92%를 다시 확인하고, 96 px에서도 빈 홈이 보이는지 비교 시트로 봅니다. inventory는 이미 768이라 바꿀 필요가 없습니다."
+            },
+            {
+              "priority": "P3",
+              "where": "T507 · apps/web/public/assets/covers/loop-fence.webp",
+              "message": "선택 개선입니다. 단서 타일 세 개가 칸 안이 아니라 페그 세로줄 위(x≈451, 451, 250)에 놓여 격자점을 가립니다. '3'과 '2' 타일은 걸쳐 있는 어느 칸도 루프의 변 수가 그 값과 맞지 않습니다. 게임 규칙은 칸마다 숫자만큼 선을 긋는 것입니다(packages/engine/src/catalog.ts:234).\n\n이전 표지도 값이 모두 맞지는 않았고 작은 크기에서는 잘 보이지 않아 승인 조건은 아닙니다. 다시 그린다면 타일을 칸 가운데에 두고 루프와 맞는 값을 쓰면 됩니다."
+            }
+          ],
+          "commit": "f768c02505a7efd9453bed1066da4884314635cd",
+          "baseCommit": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+          "submissionId": "6e91b0bf-1907-41ea-857e-8080de3eb3de",
+          "createdAt": "2026-12-22T09:46:29.540Z",
+          "finishedAt": "2026-12-22T09:51:35.427Z",
+          "invalidatedAt": "2026-12-22T09:51:35.542Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T507",
+          "commit": "7c4533c106fb1454f7da4ab64fbd825a2d0ac723",
+          "at": "2026-12-22T09:54:19.299Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T09:53:56.894Z",
+              "finishedAt": "2026-12-22T09:54:18.589Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T09:53:56.894Z",
+          "finishedAt": "2026-12-22T09:54:18.589Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 217,
+      "at": "2026-12-22T09:34:20.141Z",
+      "type": "group",
+      "group": "covers2",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "covers2",
+        "branch": "yammy/dsnart5h/2",
+        "status": "preparing",
+        "createdAt": "2026-12-22T09:34:20.096Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T507"
+        ]
+      }
+    },
+    {
+      "sequence": 218,
+      "at": "2026-12-22T09:34:20.202Z",
+      "type": "group",
+      "group": "covers2",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 219,
+      "at": "2026-12-22T09:34:25.391Z",
+      "type": "group",
+      "group": "covers2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:34:25.384Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 220,
+      "at": "2026-12-22T09:34:25.696Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "c5cb1122-8a08-4e9b-b848-972774b29464",
+        "group": "covers2",
+        "taskId": "T507",
+        "tasks": [
+          "T507"
+        ],
+        "lane": null,
+        "owner": "beddf24a-6f7a-4e31-814b-caaa329d06a6/worker-1",
+        "contributors": [
+          "beddf24a-6f7a-4e31-814b-caaa329d06a6/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T09:34:25.696Z",
+        "startCommit": "02f125c3bf510344979c870811c9d5a68db3ac4e"
+      }
+    },
+    {
+      "sequence": 221,
+      "at": "2026-12-22T09:34:46.944Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 222,
+      "at": "2026-12-22T09:34:53.037Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "54819212-abb8-4948-98b9-aae0508f635e",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:34:53.037Z"
+        }
+      }
+    },
+    {
+      "sequence": 223,
+      "at": "2026-12-22T09:34:53.077Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "54819212-abb8-4948-98b9-aae0508f635e",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T09:34:53.037Z"
+        }
+      }
+    },
+    {
+      "sequence": 270,
+      "at": "2026-12-22T09:46:19.012Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 271,
+      "at": "2026-12-22T09:46:19.526Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 272,
+      "at": "2026-12-22T09:46:19.585Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 273,
+      "at": "2026-12-22T09:46:29.277Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "f768c02505a7efd9453bed1066da4884314635cd",
+        "submittedBase": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+        "submissionId": "6e91b0bf-1907-41ea-857e-8080de3eb3de",
+        "submittedAt": "2026-12-22T09:46:29.277Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T507",
+            "commit": "f768c02505a7efd9453bed1066da4884314635cd",
+            "at": "2026-12-22T09:46:29.266Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T09:46:19.828Z",
+                "finishedAt": "2026-12-22T09:46:29.068Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T09:46:19.828Z",
+            "finishedAt": "2026-12-22T09:46:29.068Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 274,
+      "at": "2026-12-22T09:46:29.296Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "54819212-abb8-4948-98b9-aae0508f635e",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:34:53.037Z",
+          "finishedAt": "2026-12-22T09:46:29.296Z",
+          "error": null,
+          "summary": "T507 표지 10장을 Codex 내장 이미지 생성으로 교체했습니다. 모두 768×768 불투명 WebP이며 140 KB 이하입니다. 피사체 점유율은 87.89~88.28%였고, 기준 표지와 나란히 놓은 380 px·96 px 비교 시트에서 구도와 핵심 색을 확인했습니다. 인벤토리는 실제 사용처 28곳의 원본 크기만 갱신했습니다. 작업 검증에서 Prettier, 타입 검사, ARCH-15를 포함한 웹 테스트 313개가 통과했습니다. 측정값과 공동 최종 관문으로 이관한 검사는 T507 결과에 기록했습니다. 사용한 프롬프트는 [prompts.txt](/tmp/t507-_70oq0qt/prompts.txt)에 있습니다."
+        }
+      }
+    },
+    {
+      "sequence": 275,
+      "at": "2026-12-22T09:46:29.540Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "2d2da6af-aff0-40a5-ab7a-854860f24efd",
+          "owner": "beddf24a-6f7a-4e31-814b-caaa329d06a6/reviewer-1",
+          "status": "reviewing",
+          "commit": "f768c02505a7efd9453bed1066da4884314635cd",
+          "baseCommit": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+          "submissionId": "6e91b0bf-1907-41ea-857e-8080de3eb3de",
+          "createdAt": "2026-12-22T09:46:29.540Z"
+        }
+      }
+    },
+    {
+      "sequence": 276,
+      "at": "2026-12-22T09:46:42.717Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "9c81809f-8af0-43ae-98e8-244322d8c505",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:46:42.717Z"
+        }
+      }
+    },
+    {
+      "sequence": 277,
+      "at": "2026-12-22T09:46:42.739Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "9c81809f-8af0-43ae-98e8-244322d8c505",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T09:46:42.717Z"
+        }
+      }
+    },
+    {
+      "sequence": 289,
+      "at": "2026-12-22T09:51:35.428Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T507(f768c025)은 승인하지 않습니다. `piece-fit` 새 표지는 쟁반이 조각으로 꽉 차 있어 밖의 L 조각이 들어갈 자리가 없으므로 이 한 장을 다시 그려야 합니다.\n\n직접 확인한 것:\n- 10장 모두 768×768 불투명 WebP이고 크기는 130,882–139,382 B입니다.\n- 별도 측정한 피사체 비율은 85.7–88.0%로, 기준 80–92% 안입니다.\n- inventory는 10개 파일의 28곳에서 width·height만 448→768로 바뀌었고 모두 `ok`이며, Prettier 결과와 일치합니다.\n- 그림에 글자나 숫자는 없고, 의미를 가진 색도 유지됐습니다.\n\ntypecheck와 vitest는 다시 돌리지 않고 작업자 제출 기록(27개 파일, 313개 테스트 통과)을 확인했습니다. 빌드와 최종 검수는 코디네이터 관문 몫입니다.",
+        "review": {
+          "id": "2d2da6af-aff0-40a5-ab7a-854860f24efd",
+          "owner": "beddf24a-6f7a-4e31-814b-caaa329d06a6/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T507(f768c025)은 승인하지 않습니다. `piece-fit` 새 표지는 쟁반이 조각으로 꽉 차 있어 밖의 L 조각이 들어갈 자리가 없으므로 이 한 장을 다시 그려야 합니다.\n\n직접 확인한 것:\n- 10장 모두 768×768 불투명 WebP이고 크기는 130,882–139,382 B입니다.\n- 별도 측정한 피사체 비율은 85.7–88.0%로, 기준 80–92% 안입니다.\n- inventory는 10개 파일의 28곳에서 width·height만 448→768로 바뀌었고 모두 `ok`이며, Prettier 결과와 일치합니다.\n- 그림에 글자나 숫자는 없고, 의미를 가진 색도 유지됐습니다.\n\ntypecheck와 vitest는 다시 돌리지 않고 작업자 제출 기록(27개 파일, 313개 테스트 통과)을 확인했습니다. 빌드와 최종 검수는 코디네이터 관문 몫입니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T507 · apps/web/public/assets/covers/piece-fit.webp",
+              "message": "재현: 새 표지를 기준 커밋 02f125c3의 같은 파일과 나란히 봅니다. 이전 표지는 쟁반에 빈 자리가 있어 밖의 L 조각이 그 자리를 채우는 구도였습니다. 새 표지는 쟁반이 꽉 차 있습니다(안쪽의 96%가 아이보리색이고, 아이보리가 아닌 가장 큰 정사각형은 6 px로 이음선뿐).\n\n문제: 남은 L 조각이 갈 곳이 없어 다 푼 퍼즐에 조각이 하나 남은 것처럼 보입니다. 게임 설명의 '빈 실루엣을 채웁니다'(packages/engine/src/catalog.ts:202)와 어긋나고, impl notes의 '기존 주제와 구도 아이디어 유지'를 놓친 회귀입니다.\n\n수정: piece-fit만 다시 생성해, 밖의 L 조각과 모양이 맞는 빈 홈(쟁반 바닥이 보이는)이 쟁반 안에 있게 합니다. 이어서 768×768 불투명 WebP, 140 KB 이하, 피사체 80–92%를 다시 확인하고, 96 px에서도 빈 홈이 보이는지 비교 시트로 봅니다. inventory는 이미 768이라 바꿀 필요가 없습니다."
+            },
+            {
+              "priority": "P3",
+              "where": "T507 · apps/web/public/assets/covers/loop-fence.webp",
+              "message": "선택 개선입니다. 단서 타일 세 개가 칸 안이 아니라 페그 세로줄 위(x≈451, 451, 250)에 놓여 격자점을 가립니다. '3'과 '2' 타일은 걸쳐 있는 어느 칸도 루프의 변 수가 그 값과 맞지 않습니다. 게임 규칙은 칸마다 숫자만큼 선을 긋는 것입니다(packages/engine/src/catalog.ts:234).\n\n이전 표지도 값이 모두 맞지는 않았고 작은 크기에서는 잘 보이지 않아 승인 조건은 아닙니다. 다시 그린다면 타일을 칸 가운데에 두고 루프와 맞는 값을 쓰면 됩니다."
+            }
+          ],
+          "commit": "f768c02505a7efd9453bed1066da4884314635cd",
+          "baseCommit": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+          "submissionId": "6e91b0bf-1907-41ea-857e-8080de3eb3de",
+          "createdAt": "2026-12-22T09:46:29.540Z",
+          "finishedAt": "2026-12-22T09:51:35.427Z"
+        }
+      }
+    },
+    {
+      "sequence": 290,
+      "at": "2026-12-22T09:51:35.458Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "9c81809f-8af0-43ae-98e8-244322d8c505",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:46:42.717Z",
+          "finishedAt": "2026-12-22T09:51:35.458Z",
+          "error": null,
+          "summary": "T507(f768c025)은 승인하지 않습니다. `piece-fit` 새 표지는 쟁반이 조각으로 꽉 차 있어 밖의 L 조각이 들어갈 자리가 없으므로 이 한 장을 다시 그려야 합니다.\n\n직접 확인한 것:\n- 10장 모두 768×768 불투명 WebP이고 크기는 130,882–139,382 B입니다.\n- 별도 측정한 피사체 비율은 85.7–88.0%로, 기준 80–92% 안입니다.\n- inventory는 10개 파일의 28곳에서 width·height만 448→768로 바뀌었고 모두 `ok`이며, Prettier 결과와 일치합니다.\n- 그림에 글자나 숫자는 없고, 의미를 가진 색도 유지됐습니다.\n\ntypecheck와 vitest는 다시 돌리지 않고 작업자 제출 기록(27개 파일, 313개 테스트 통과)을 확인했습니다. 빌드와 최종 검수는 코디네이터 관문 몫입니다."
+        }
+      }
+    },
+    {
+      "sequence": 291,
+      "at": "2026-12-22T09:51:35.542Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "2d2da6af-aff0-40a5-ab7a-854860f24efd",
+            "owner": "beddf24a-6f7a-4e31-814b-caaa329d06a6/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T507(f768c025)은 승인하지 않습니다. `piece-fit` 새 표지는 쟁반이 조각으로 꽉 차 있어 밖의 L 조각이 들어갈 자리가 없으므로 이 한 장을 다시 그려야 합니다.\n\n직접 확인한 것:\n- 10장 모두 768×768 불투명 WebP이고 크기는 130,882–139,382 B입니다.\n- 별도 측정한 피사체 비율은 85.7–88.0%로, 기준 80–92% 안입니다.\n- inventory는 10개 파일의 28곳에서 width·height만 448→768로 바뀌었고 모두 `ok`이며, Prettier 결과와 일치합니다.\n- 그림에 글자나 숫자는 없고, 의미를 가진 색도 유지됐습니다.\n\ntypecheck와 vitest는 다시 돌리지 않고 작업자 제출 기록(27개 파일, 313개 테스트 통과)을 확인했습니다. 빌드와 최종 검수는 코디네이터 관문 몫입니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T507 · apps/web/public/assets/covers/piece-fit.webp",
+                "message": "재현: 새 표지를 기준 커밋 02f125c3의 같은 파일과 나란히 봅니다. 이전 표지는 쟁반에 빈 자리가 있어 밖의 L 조각이 그 자리를 채우는 구도였습니다. 새 표지는 쟁반이 꽉 차 있습니다(안쪽의 96%가 아이보리색이고, 아이보리가 아닌 가장 큰 정사각형은 6 px로 이음선뿐).\n\n문제: 남은 L 조각이 갈 곳이 없어 다 푼 퍼즐에 조각이 하나 남은 것처럼 보입니다. 게임 설명의 '빈 실루엣을 채웁니다'(packages/engine/src/catalog.ts:202)와 어긋나고, impl notes의 '기존 주제와 구도 아이디어 유지'를 놓친 회귀입니다.\n\n수정: piece-fit만 다시 생성해, 밖의 L 조각과 모양이 맞는 빈 홈(쟁반 바닥이 보이는)이 쟁반 안에 있게 합니다. 이어서 768×768 불투명 WebP, 140 KB 이하, 피사체 80–92%를 다시 확인하고, 96 px에서도 빈 홈이 보이는지 비교 시트로 봅니다. inventory는 이미 768이라 바꿀 필요가 없습니다."
+              },
+              {
+                "priority": "P3",
+                "where": "T507 · apps/web/public/assets/covers/loop-fence.webp",
+                "message": "선택 개선입니다. 단서 타일 세 개가 칸 안이 아니라 페그 세로줄 위(x≈451, 451, 250)에 놓여 격자점을 가립니다. '3'과 '2' 타일은 걸쳐 있는 어느 칸도 루프의 변 수가 그 값과 맞지 않습니다. 게임 규칙은 칸마다 숫자만큼 선을 긋는 것입니다(packages/engine/src/catalog.ts:234).\n\n이전 표지도 값이 모두 맞지는 않았고 작은 크기에서는 잘 보이지 않아 승인 조건은 아닙니다. 다시 그린다면 타일을 칸 가운데에 두고 루프와 맞는 값을 쓰면 됩니다."
+              }
+            ],
+            "commit": "f768c02505a7efd9453bed1066da4884314635cd",
+            "baseCommit": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+            "submissionId": "6e91b0bf-1907-41ea-857e-8080de3eb3de",
+            "createdAt": "2026-12-22T09:46:29.540Z",
+            "finishedAt": "2026-12-22T09:51:35.427Z",
+            "invalidatedAt": "2026-12-22T09:51:35.542Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 292,
+      "at": "2026-12-22T09:51:36.314Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "7b8277cf-a19b-436b-8259-8c982beae8b0",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:51:36.314Z"
+        }
+      }
+    },
+    {
+      "sequence": 293,
+      "at": "2026-12-22T09:51:36.397Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "7b8277cf-a19b-436b-8259-8c982beae8b0",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T09:51:36.314Z"
+        }
+      }
+    },
+    {
+      "sequence": 296,
+      "at": "2026-12-22T09:53:54.990Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 297,
+      "at": "2026-12-22T09:53:56.184Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 298,
+      "at": "2026-12-22T09:53:56.299Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 299,
+      "at": "2026-12-22T09:54:19.334Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "31ca589b-c94c-4b6b-a416-33aaa2da499a",
+        "submittedAt": "2026-12-22T09:54:19.334Z",
+        "steps": [
+          {
+            "taskId": "T507",
+            "commit": "7c4533c106fb1454f7da4ab64fbd825a2d0ac723",
+            "at": "2026-12-22T09:54:19.299Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T09:53:56.894Z",
+                "finishedAt": "2026-12-22T09:54:18.589Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T09:53:56.894Z",
+            "finishedAt": "2026-12-22T09:54:18.589Z"
+          }
+        ],
+        "verifiedCommit": "7c4533c106fb1454f7da4ab64fbd825a2d0ac723"
+      }
+    },
+    {
+      "sequence": 300,
+      "at": "2026-12-22T09:54:19.396Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "7b8277cf-a19b-436b-8259-8c982beae8b0",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:51:36.314Z",
+          "finishedAt": "2026-12-22T09:54:19.396Z",
+          "error": null,
+          "summary": "T507 검토 지적에 따라 Codex 이미지 생성으로 `piece-fit.webp`를 다시 그렸습니다. 바깥 L 조각과 맞물리는 빈 홈이 96 px 비교 시트에서도 보입니다. 최종 파일은 768×768 불투명 WebP, 135,074바이트이며 피사체 점유율은 88.02%입니다. 작업 검증에서 타입 검사와 ARCH-15를 포함한 웹 테스트 313개가 통과했습니다. 인벤토리는 기존 Prettier 검증 증거를 재사용했고, `loop-fence` 단서 배치는 선택 개선으로 기록했습니다. [생성 프롬프트](/tmp/t507-_70oq0qt/piece-fit-correction-prompt.txt)"
+        }
+      }
+    },
+    {
+      "sequence": 301,
+      "at": "2026-12-22T09:54:20.208Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "061e102c-f217-43fc-859f-2aeed612d1ff",
+          "owner": "beddf24a-6f7a-4e31-814b-caaa329d06a6/reviewer-1",
+          "status": "reviewing",
+          "commit": "7c4533c106fb1454f7da4ab64fbd825a2d0ac723",
+          "baseCommit": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+          "submissionId": "31ca589b-c94c-4b6b-a416-33aaa2da499a",
+          "createdAt": "2026-12-22T09:54:20.208Z"
+        }
+      }
+    },
+    {
+      "sequence": 305,
+      "at": "2026-12-22T09:55:24.628Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "e51f82e9-a203-457e-b06b-bcb548b7c072",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:55:24.628Z"
+        }
+      }
+    },
+    {
+      "sequence": 306,
+      "at": "2026-12-22T09:55:24.735Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "e51f82e9-a203-457e-b06b-bcb548b7c072",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T09:55:24.628Z"
+        }
+      }
+    },
+    {
+      "sequence": 307,
+      "at": "2026-12-22T10:00:23.380Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "061e102c-f217-43fc-859f-2aeed612d1ff",
+          "owner": "beddf24a-6f7a-4e31-814b-caaa329d06a6/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T507(7c4533c1, 기준 02f125c3)을 승인합니다. 게임 표지 10장이 기존 새 표지들과 같은 짙은 천 테이블 그림으로 바뀌었습니다.\n\n지난 반려 사유였던 `piece-fit`은 해결됐습니다. 쟁반에 빈 홈이 생겼고 밖의 L 조각과 모양·방향이 같으며(IoU 0.94), 96 px로 줄여도 뚜렷이 구분됩니다. 지난 제출 이후 바뀐 것은 이 그림과 태스크 파일뿐입니다.\n\n직접 확인한 것:\n- 10장 모두 768×768 불투명 WebP이고 130,882–137,784 B입니다.\n- 따로 잰 피사체 비율은 87.9–88.4%로 기준(80–92%) 안입니다.\n- 이전 표지와 주제가 같고, 글자·숫자가 없으며, 의미를 가진 색이 유지됐습니다.\n- inventory는 사용처 28곳의 `source` 크기만 448→768로 바뀌었고 모두 `ok`입니다.\n- 표지 파일은 `no-cache`로 제공되어 파일 이름이 같아도 새 그림으로 갱신됩니다.\n\n직접 실행하거나 확인하지 않은 것:\n- typecheck와 Vitest는 이 커밋의 작업자 검증 기록(27개 파일, 313개 테스트 통과)을 확인했습니다.\n- Prettier는 inventory가 첫 제출 이후 바뀌지 않아 그때 기록을 따랐습니다.\n- 380·96 px 비교 시트와 원본을 확대하지 않았다는 점은 작업자 보고에 의존했습니다.\n\n빌드와 최종 관문은 코디네이터 몫입니다.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T507 · apps/web/public/assets/covers/loop-fence.webp",
+              "message": "선택 개선이며 승인 조건이 아닙니다. 지난 리뷰에서 지적했고 result의 limits에 남아 있는 항목입니다. 단서 타일 세 개가 칸 가운데가 아니라 페그 세로줄 위(x≈451, 250, 451)에 놓여 어느 칸의 단서인지 알 수 없습니다. '3'과 '2' 타일은 맞닿은 어느 칸의 루프 변 수와도 맞지 않습니다. 다시 그릴 기회가 있으면 타일을 칸 가운데에 두고 루프와 맞는 값을 쓰면 됩니다."
+            }
+          ],
+          "commit": "7c4533c106fb1454f7da4ab64fbd825a2d0ac723",
+          "baseCommit": "02f125c3bf510344979c870811c9d5a68db3ac4e",
+          "submissionId": "31ca589b-c94c-4b6b-a416-33aaa2da499a",
+          "createdAt": "2026-12-22T09:54:20.208Z",
+          "finishedAt": "2026-12-22T10:00:23.379Z"
+        }
+      }
+    },
+    {
+      "sequence": 308,
+      "at": "2026-12-22T10:00:23.408Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "e51f82e9-a203-457e-b06b-bcb548b7c072",
+          "runner": "beddf24a-6f7a-4e31-814b-caaa329d06a6",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:55:24.628Z",
+          "finishedAt": "2026-12-22T10:00:23.408Z",
+          "error": null,
+          "summary": "T507(7c4533c1, 기준 02f125c3)을 승인합니다. 게임 표지 10장이 기존 새 표지들과 같은 짙은 천 테이블 그림으로 바뀌었습니다.\n\n지난 반려 사유였던 `piece-fit`은 해결됐습니다. 쟁반에 빈 홈이 생겼고 밖의 L 조각과 모양·방향이 같으며(IoU 0.94), 96 px로 줄여도 뚜렷이 구분됩니다. 지난 제출 이후 바뀐 것은 이 그림과 태스크 파일뿐입니다.\n\n직접 확인한 것:\n- 10장 모두 768×768 불투명 WebP이고 130,882–137,784 B입니다.\n- 따로 잰 피사체 비율은 87.9–88.4%로 기준(80–92%) 안입니다.\n- 이전 표지와 주제가 같고, 글자·숫자가 없으며, 의미를 가진 색이 유지됐습니다.\n- inventory는 사용처 28곳의 `source` 크기만 448→768로 바뀌었고 모두 `ok`입니다.\n- 표지 파일은 `no-cache`로 제공되어 파일 이름이 같아도 새 그림으로 갱신됩니다.\n\n직접 실행하거나 확인하지 않은 것:\n- typecheck와 Vitest는 이 커밋의 작업자 검증 기록(27개 파일, 313개 테스트 통과)을 확인했습니다.\n- Prettier는 inventory가 첫 제출 이후 바뀌지 않아 그때 기록을 따랐습니다.\n- 380·96 px 비교 시트와 원본을 확대하지 않았다는 점은 작업자 보고에 의존했습니다.\n\n빌드와 최종 관문은 코디네이터 몫입니다."
+        }
+      }
+    },
+    {
+      "sequence": 309,
+      "at": "2026-12-22T10:00:23.580Z",
+      "type": "attempt",
+      "group": "covers2",
+      "attemptId": "c5cb1122-8a08-4e9b-b848-972774b29464",
+      "taskId": "T507",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
