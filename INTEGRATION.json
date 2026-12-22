@@ -5805,10 +5805,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-uiux-5347360f",
-      "head": "f8b962c46f837f9c82cabb18878e956ce00e489f",
+      "head": "f44f6ae35a112713117a7bdeabec769264b7323e",
       "land": "main",
       "status": "working",
-      "at": "2026-12-22T06:37:22.275Z",
+      "at": "2026-12-22T06:44:12.391Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "stop-file"
