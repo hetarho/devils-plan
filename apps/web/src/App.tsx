@@ -4,6 +4,7 @@ import type { Session } from './net/session.ts';
 import { Entry, RoomScreen, Rooms, TopBar } from './screens/index.ts';
 import { useApp } from './store.ts';
 import type { AppStore, Screen } from './store.ts';
+import './styles/connection.css';
 
 // The shell: the store picks the screen. The entry, room list, lobby and game picker are in screens/;
 // a running game is a stub until the game screens are ported. A screen that fails to draw never leaves a
