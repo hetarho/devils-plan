@@ -787,11 +787,11 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
     #game .roulette-tool-tray { grid-area: tray; align-content: start; }
     #game .roulette-act { grid-area: act; flex-wrap: wrap; }
     #game .roulette-foot { grid-area: foot; flex-wrap: wrap; }
-    #game .heavy-table { grid-template: "turn turn" auto "racks seats" auto "racks tray" minmax(0, 1fr) / minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px 14px; padding: 8px 12px; height: 100cqh; }
+    #game .heavy-table { grid-template: "turn turn" auto "racks seats" auto "racks tray" minmax(92px, 1fr) / minmax(0, 1fr) minmax(0, 1.2fr); gap: 2px 14px; padding: 4px 12px; height: 100cqh; }
     #game .heavy-table > :first-child { grid-area: turn; margin: 0; }
     #game .heavy-racks { grid-area: racks; margin: 0; align-self: center; }
     #game .heavy-seats { grid-area: seats; margin: 0; }
-    #game .heavy-tray { grid-area: tray; min-height: 0; padding: 0; overflow: hidden auto; scrollbar-width: thin; }
+    #game .heavy-tray { grid-area: tray; min-height: 0; padding: 2px 4px; overflow: hidden auto; scrollbar-width: thin; }
     #game .garden-table { display: grid; grid-template: "park bar" auto "park order" auto "park tray" minmax(0, 1fr) "park status" auto / minmax(0, 1fr) clamp(200px, 38cqw, 300px); }
     #game .garden-table > .garden-bar { grid-area: bar; padding: 8px 10px 6px; }
     #game .garden-table > .garden-order { grid-area: order; flex-wrap: wrap; overflow: visible; padding: 0 10px 6px; }

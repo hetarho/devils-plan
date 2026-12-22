@@ -10,7 +10,7 @@ import {
   slots,
   trayKind,
   turnKey,
-  turnLine,
+  turnParts,
 } from './shelf-model.ts';
 import type { HeavyView } from './shelf-model.ts';
 
@@ -75,6 +75,7 @@ describe('the stands', () => {
     expect(rack.more).toBe(2);
     expect(rack.sum).toBe(13);
     expect(rack.near).toBe(true);
+    expect([rack.shade, rack.count]).toEqual(['적색', 10]);
     expect(rackOf([3, 4], 1).near).toBe(false);
     expect(rackOf([6, 6, 1], 2).label).toBe('청색 받침대 · 무게 합 13');
   });
@@ -126,16 +127,19 @@ describe('the lines of the table', () => {
     expect(turnKey(table())).toBe('place/2/5');
   });
 
-  it('names the round and whose turn it is', () => {
-    expect(turnLine(table(), 'a')).toBe('2 / 14라운드 · 내 차례');
-    expect(turnLine(table(), 'b')).toBe('2 / 14라운드 · 가 차례');
-    expect(turnLine(table({ phase: 'select', activeId: null }), 'a')).toBe(
-      '2 / 14라운드 · 비공개 선택',
-    );
-    expect(turnLine(table({ phase: 'reveal', activeId: null }), 'a')).toBe(
-      '2 / 14라운드 · 색 칩 공개',
-    );
-    expect(turnLine(table({ phase: 'finished' }), 'a')).toBe('벌점 정산');
+  it('names the round and whose turn it is, with the name apart', () => {
+    const round = '2 / 14라운드';
+    expect(turnParts(table(), 'a')).toEqual({ round, state: '내 차례' });
+    expect(turnParts(table(), 'b')).toEqual({ round, name: '가', state: ' 차례' });
+    expect(turnParts(table({ phase: 'select', activeId: null }), 'a')).toEqual({
+      round,
+      state: '비공개 선택',
+    });
+    expect(turnParts(table({ phase: 'reveal', activeId: null }), 'a')).toEqual({
+      round,
+      state: '색 칩 공개',
+    });
+    expect(turnParts(table({ phase: 'finished' }), 'a')).toEqual({ state: '벌점 정산' });
   });
 
   it('records the latest round, with the collapse that cost the penalty', () => {

@@ -374,6 +374,12 @@ export const TEXT_RULES: TextRules = {
       kits: ['hi-lo-high', 'hi-lo-low', 'hi-lo-swing'],
       padding: ['.hi-lo-marker'],
     },
+    // 13 선반: the total on the plinth of a stand.
+    {
+      draws: ['.heavy-plinth::before'],
+      kits: ['heavy-plinth'],
+      padding: ['.heavy-plinth'],
+    },
     // Wall Go: the dock under or beside the board. Its rim is drawn 2px outside the box.
     {
       draws: ['.wall-tray'],

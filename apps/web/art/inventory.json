@@ -7898,7 +7898,7 @@
         "task": "T448"
       },
       {
-        "location": "tabletop.css .heavy-slot (56/36/33px heights): the 5/3/2px layout borders share the 12px art corners and repeating rails.",
+        "location": "tabletop.css .heavy-slot (56/58/46/40px heights): the 5/2/1px layout borders share the 12px art corners and repeating rails.",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -13117,7 +13117,7 @@
       },
       {
         "frame": "rock-card-back",
-        "location": ".heavy-bet > .heavy-card: a face-down rock card; 46px, 32px on a stage up to 600px high; visible object 415x416 of the 512px cell",
+        "location": ".heavy-bet > .heavy-card: a face-down rock card; 46px, 30px on a stage under 400px wide, 26px on a stage up to 600px high; visible object 415x416 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
