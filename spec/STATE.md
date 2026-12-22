@@ -60,7 +60,6 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T522 | The alliance-token countdown of the tournament warns in its last five seconds | DESIGN | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -72,6 +71,7 @@
 | visit12 | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-12-12T09:35:53.255Z | [history](work/visit12.json) |
 | walltone | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-12-12T13:25:26.921Z | [history](work/walltone.json) |
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
+| tokenclock | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-22T12:10:05.912Z | [history](work/tokenclock.json) |
 
 ## next
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled

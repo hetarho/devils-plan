@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T12:10:05.912Z",
+  "sourceCommit": "e3be410adc347d5ded0889e792b2777ff91e9b21",
+  "group": {
+    "id": "tokenclock",
+    "branch": "yammy/dsnhb5h4/2",
+    "status": "active",
+    "createdAt": "2026-12-22T12:07:24.399Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T522"
+    ],
+    "runner": {
+      "id": "54e65e2a-09c2-43f7-b92c-92456fb5f12b",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T12:07:27.008Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "group": "tokenclock",
+      "taskId": "T522",
+      "tasks": [
+        "T522"
+      ],
+      "lane": null,
+      "owner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b/worker-1",
+      "contributors": [
+        "54e65e2a-09c2-43f7-b92c-92456fb5f12b/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T12:07:27.228Z",
+      "startCommit": "e3be410adc347d5ded0889e792b2777ff91e9b21",
+      "verifiedCommit": "b3ec8ca80bc17571bd4ea7634c13f3dec46b2311",
+      "submittedBase": "e3be410adc347d5ded0889e792b2777ff91e9b21",
+      "submissionId": "d4290fb7-ecbf-4539-8529-2aa9c8d7065d",
+      "submittedAt": "2026-12-22T12:09:32.749Z",
+      "risk": null,
+      "dispatch": {
+        "id": "d36918cb-12e3-4c20-9cfa-56467135767c",
+        "runner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T12:09:44.113Z",
+        "finishedAt": "2026-12-22T12:09:54.868Z",
+        "error": null,
+        "summary": "T522 at b3ec8ca80bc17571bd4ea7634c13f3dec46b2311 adds the five-second warning with the requested bounds and preserves the existing countdown and styling. Worker evidence shows typecheck and 364 web tests passed. Visual behavior remains unobserved; the coordinator host owns the final gate."
+      },
+      "review": {
+        "id": "383a0342-a0ab-4265-8fc8-f50a7a432cf8",
+        "owner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T522 at b3ec8ca80bc17571bd4ea7634c13f3dec46b2311 adds the five-second warning with the requested bounds and preserves the existing countdown and styling. Worker evidence shows typecheck and 364 web tests passed. Visual behavior remains unobserved; the coordinator host owns the final gate.",
+        "findings": [],
+        "commit": "b3ec8ca80bc17571bd4ea7634c13f3dec46b2311",
+        "baseCommit": "e3be410adc347d5ded0889e792b2777ff91e9b21",
+        "submissionId": "d4290fb7-ecbf-4539-8529-2aa9c8d7065d",
+        "createdAt": "2026-12-22T12:09:33.218Z",
+        "finishedAt": "2026-12-22T12:09:54.821Z"
+      },
+      "steps": [
+        {
+          "taskId": "T522",
+          "commit": "b3ec8ca80bc17571bd4ea7634c13f3dec46b2311",
+          "at": "2026-12-22T12:09:32.707Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T12:09:26.632Z",
+              "finishedAt": "2026-12-22T12:09:32.588Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T12:09:26.632Z",
+          "finishedAt": "2026-12-22T12:09:32.588Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 903,
+      "at": "2026-12-22T12:07:24.456Z",
+      "type": "group",
+      "group": "tokenclock",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "tokenclock",
+        "branch": "yammy/dsnhb5h4/2",
+        "status": "preparing",
+        "createdAt": "2026-12-22T12:07:24.399Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T522"
+        ]
+      }
+    },
+    {
+      "sequence": 904,
+      "at": "2026-12-22T12:07:24.535Z",
+      "type": "group",
+      "group": "tokenclock",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 905,
+      "at": "2026-12-22T12:07:27.036Z",
+      "type": "group",
+      "group": "tokenclock",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "54e65e2a-09c2-43f7-b92c-92456fb5f12b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:07:27.008Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 906,
+      "at": "2026-12-22T12:07:27.228Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+        "group": "tokenclock",
+        "taskId": "T522",
+        "tasks": [
+          "T522"
+        ],
+        "lane": null,
+        "owner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b/worker-1",
+        "contributors": [
+          "54e65e2a-09c2-43f7-b92c-92456fb5f12b/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T12:07:27.228Z",
+        "startCommit": "e3be410adc347d5ded0889e792b2777ff91e9b21"
+      }
+    },
+    {
+      "sequence": 909,
+      "at": "2026-12-22T12:07:41.524Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 910,
+      "at": "2026-12-22T12:07:46.403Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "ec6dcb5e-2188-45d3-87e6-f37d0d3fa433",
+          "runner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:07:46.403Z"
+        }
+      }
+    },
+    {
+      "sequence": 911,
+      "at": "2026-12-22T12:07:46.493Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "ec6dcb5e-2188-45d3-87e6-f37d0d3fa433",
+          "runner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T12:07:46.403Z"
+        }
+      }
+    },
+    {
+      "sequence": 921,
+      "at": "2026-12-22T12:09:26.099Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 922,
+      "at": "2026-12-22T12:09:26.356Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 923,
+      "at": "2026-12-22T12:09:26.442Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 927,
+      "at": "2026-12-22T12:09:32.749Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "b3ec8ca80bc17571bd4ea7634c13f3dec46b2311",
+        "submittedBase": "e3be410adc347d5ded0889e792b2777ff91e9b21",
+        "submissionId": "d4290fb7-ecbf-4539-8529-2aa9c8d7065d",
+        "submittedAt": "2026-12-22T12:09:32.749Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T522",
+            "commit": "b3ec8ca80bc17571bd4ea7634c13f3dec46b2311",
+            "at": "2026-12-22T12:09:32.707Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:09:26.632Z",
+                "finishedAt": "2026-12-22T12:09:32.588Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:09:26.632Z",
+            "finishedAt": "2026-12-22T12:09:32.588Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 928,
+      "at": "2026-12-22T12:09:32.796Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "ec6dcb5e-2188-45d3-87e6-f37d0d3fa433",
+          "runner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:07:46.403Z",
+          "finishedAt": "2026-12-22T12:09:32.795Z",
+          "error": null,
+          "summary": "토너먼트의 연맹의 징표 카운트다운이 마지막 1~5초에 경고 표시를 하도록 고쳤습니다. 커밋과 제출은 하지 않고 호스트 러너에 넘깁니다.\n\n**바꾼 것**\n- `tournament-model.ts`에 `tokenClockUrgent`를 추가했습니다. 1~5초면 참이고, 0초·6초 이상·시간을 모를 때는 거짓입니다.\n- `Tournament.tsx`의 카운트다운 요소에 이 값에 따라 `data-urgent`를 붙였습니다. 클래스, 문구, 위치는 그대로이고 CSS도 바꾸지 않았습니다.\n- 새 테스트 파일 `results/token-clock.test.ts`를 추가했고, T522의 완료기준 네 개에 체크하고 결과를 적었습니다.\n\n**확인한 것**\n- web 테스트 364개(30개 파일)가 통과했습니다.\n- 타입 검사가 통과했고, 고친 web 파일 세 개의 eslint와 prettier 검사도 통과했습니다.\n- spec lint에 오류는 없고 T522 관련 경고도 없습니다.\n\n**확인하지 못한 것**\n- 브라우저를 띄우지 않아 실제 화면은 보지 못했습니다. 붉은 색과 맥박 효과, 조용한 테마에서 멈추는지, 흑백 테마의 모습이 여기에 해당합니다.\n- 맥박 효과는 글을 1.08배로 키웁니다. 휴대폰에서 카드 밖으로 넘치지 않는지도 화면으로 봐야 합니다.\n- 전체 `pnpm test`는 최종 관문에 맡겼습니다."
+        }
+      }
+    },
+    {
+      "sequence": 929,
+      "at": "2026-12-22T12:09:33.218Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "383a0342-a0ab-4265-8fc8-f50a7a432cf8",
+          "owner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b/reviewer-1",
+          "status": "reviewing",
+          "commit": "b3ec8ca80bc17571bd4ea7634c13f3dec46b2311",
+          "baseCommit": "e3be410adc347d5ded0889e792b2777ff91e9b21",
+          "submissionId": "d4290fb7-ecbf-4539-8529-2aa9c8d7065d",
+          "createdAt": "2026-12-22T12:09:33.218Z"
+        }
+      }
+    },
+    {
+      "sequence": 932,
+      "at": "2026-12-22T12:09:44.113Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "d36918cb-12e3-4c20-9cfa-56467135767c",
+          "runner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:09:44.113Z"
+        }
+      }
+    },
+    {
+      "sequence": 933,
+      "at": "2026-12-22T12:09:44.167Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "d36918cb-12e3-4c20-9cfa-56467135767c",
+          "runner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:09:44.113Z"
+        }
+      }
+    },
+    {
+      "sequence": 934,
+      "at": "2026-12-22T12:09:54.821Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "383a0342-a0ab-4265-8fc8-f50a7a432cf8",
+          "owner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T522 at b3ec8ca80bc17571bd4ea7634c13f3dec46b2311 adds the five-second warning with the requested bounds and preserves the existing countdown and styling. Worker evidence shows typecheck and 364 web tests passed. Visual behavior remains unobserved; the coordinator host owns the final gate.",
+          "findings": [],
+          "commit": "b3ec8ca80bc17571bd4ea7634c13f3dec46b2311",
+          "baseCommit": "e3be410adc347d5ded0889e792b2777ff91e9b21",
+          "submissionId": "d4290fb7-ecbf-4539-8529-2aa9c8d7065d",
+          "createdAt": "2026-12-22T12:09:33.218Z",
+          "finishedAt": "2026-12-22T12:09:54.821Z"
+        }
+      }
+    },
+    {
+      "sequence": 935,
+      "at": "2026-12-22T12:09:54.868Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "d36918cb-12e3-4c20-9cfa-56467135767c",
+          "runner": "54e65e2a-09c2-43f7-b92c-92456fb5f12b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:09:44.113Z",
+          "finishedAt": "2026-12-22T12:09:54.868Z",
+          "error": null,
+          "summary": "T522 at b3ec8ca80bc17571bd4ea7634c13f3dec46b2311 adds the five-second warning with the requested bounds and preserves the existing countdown and styling. Worker evidence shows typecheck and 364 web tests passed. Visual behavior remains unobserved; the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 936,
+      "at": "2026-12-22T12:09:54.961Z",
+      "type": "attempt",
+      "group": "tokenclock",
+      "attemptId": "71d779a2-d8e4-40ac-9dd9-2a85cf0ddcb6",
+      "taskId": "T522",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

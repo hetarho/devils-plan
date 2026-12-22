@@ -224,6 +224,10 @@ export function tourTitle(game: TourGame): string {
 export const tokenClockText = (seconds: number, required: boolean): string =>
   `${String(seconds)}초 뒤에는 ${required ? '가장 순위가 높은 사람이 자동으로 옮겨져요' : '쓰지 않은 것으로 처리돼요'}.`;
 
+/** The token countdown warns in its last five seconds, the bounds the answer clock uses. */
+export const tokenClockUrgent = (seconds: number | undefined): boolean =>
+  seconds !== undefined && seconds <= 5 && seconds > 0;
+
 export interface Announcement {
   title: string;
   detail?: string;
