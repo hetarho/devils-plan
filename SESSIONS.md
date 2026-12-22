@@ -288,6 +288,7 @@
 - 261222 suggest DESIGN-22 ARCH-16: Kit insets measure the plain rim, as T477 asks, so they do not cover furniture baked into a corner: the studs of gradation-plaque, gradation-plate, gradation-queue, gradation-ribbon, gem-catalogue and roulette-plate, the leather corners of auc-price-tag and auc-ticket, and the brackets of panel, field, button and inductee-card. Words in a box padded to the bare inset can touch them and the text test does not see it. The tasks that repair those boxes should pad the sides past the corner piece, or the kits should declare it.
 - 261222 decided T477 ARCH-16: How the text test judges what it cannot know → a literal size of 16 px or more passes and anything smaller must name a step, because the role of a text is not in the CSS; a kit surface with no padding rule is a violation until a later task describes it in TEXT_RULES or names it wordless (alt: reject every literal size | skip surfaces it cannot resolve)
 - 261222 decided T478: 히든 워드 좌석을 좁은 화면에서 어떻게 담나 → 이름과 승점을 한 줄, 내 자리와 상태 표시를 아래 줄에 두고(높이 58px 고정) 리벳은 8px로 나무 테 위에 옮김. 173px보다 좁은 자리는 깃펜과 도장 그림 없이 글자로만 상태를 알림(DESIGN-20 허용). 다섯 자리 이상은 휴대폰에서 두 개씩 세 줄 (alt: 그림 칸을 늘 두고 세 줄로 쌓아 자리마다 약 18px 높임 | 리벳 제거)
+- 261222 decided T479: 봉투 번호를 어디에 쓸까 → 밀랍 인장 위 숫자를 숨기고 봉투 아래 이름표 N번 봉투에서 읽는다, 완료기준의 인장 위에 글자 금지에 맞춤 (alt: 인장 원 안에 14px 이상 숫자 유지)
 
 ## unlanded
 | id | tag | branch | commit | at |
