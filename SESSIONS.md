@@ -278,6 +278,7 @@
 - 261222 decided T457: 국기 표시 크기 → 관찰 화면에서 그림 너비를 160 CSS px로 제한하고 기존 타일 크기와 320px 원본을 유지한다 (alt: 232px 유지 후 벡터 원본 도입). 160px에서는 원본이 표시 너비의 2배다.
 - 261222 parked T457 T238: Spot the Difference camping.webp: 49개 레이어 사용의 원본 해상도와 작은 화면 표시 크기 미달. 씬과 단서 원화는 T238의 교체 범위로 넘긴다.
 - 261222 parked T457: fx-atlas.webp의 glow-orb 1곳과 starburst-ray-flare 3곳: 최대 612 CSS px에 비해 512px 셀이 작다. 고해상도 셀이나 최대 크기를 지원하려면 T457 범위 밖 effects.ts의 캔버스 파티클을 바꿔야 한다.
+- 261222 parked T457: 공유 링크 OG와 탭, 홈 화면 아이콘 6곳: 외부 플랫폼에서 렌더링되며 CSS로 상한을 정할 수 없다. 선언된 크기에 2~3배 원본을 대응하려면 범위 밖의 HTML과 웹 앱 매니페스트가 필요하다.
 
 ## unlanded
 | id | tag | branch | commit | at |
