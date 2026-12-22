@@ -7170,5 +7170,2875 @@
         "task": "T456"
       }
     ]
+  },
+  {
+    "file": "assets/design/brass-frame.webp",
+    "uses": [
+      {
+        "location": "style.css .compact .form-panel.frame (--frame-large): entry and other compact forms",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "style.css .board-panel.frame: 12px above 680px and 8px at 680px and below; match.css draws a fence board panel at 6px",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 6,
+          "height": 6
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "modes.css .tour-stage.frame (--frame-large)",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "design-system.css .frame.panel at the default --frame-medium: answer, form, invite, room-table, tournament result and picker-setup panels",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 8,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "modes.css .mode-card.frame (--frame-medium)",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 8,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "Entry.tsx buttons with .frame alone (--frame-medium)",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "design-system.css .frame.primary and .frame.secondary buttons (--frame-small) across screens and games",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 5,
+          "height": 5
+        },
+        "smallest": {
+          "width": 5,
+          "height": 5
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "control"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "style.css .game-choice.frame and .bundle-choice (--frame-small); inductee cards use legend/frame.webp instead",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 5,
+          "height": 5
+        },
+        "smallest": {
+          "width": 5,
+          "height": 5
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "style.css .piece-panel, .room-code and .reveal-box .frame (--frame-small)",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 5,
+          "height": 5
+        },
+        "smallest": {
+          "width": 5,
+          "height": 5
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "modes.css .tour-me, .tour-trial, .tour-zone and .tour-log .frame (--frame-small)",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 5,
+          "height": 5
+        },
+        "smallest": {
+          "width": 5,
+          "height": 5
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "tabletop.css .garden-layout .answer-panel.frame (--frame-small)",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 5,
+          "height": 5
+        },
+        "smallest": {
+          "width": 5,
+          "height": 5
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "tabletop.css .heavy-slot: 5px, 3px at tabletop.css:677 and 2px at :715",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 5,
+          "height": 5
+        },
+        "smallest": {
+          "width": 2,
+          "height": 2
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "design-system.css input and select (--frame-width 4px)",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 4,
+          "height": 4
+        },
+        "smallest": {
+          "width": 4,
+          "height": 4
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 4,
+          "surface": "control"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "style.css .puzzle-tile 2px border (empty tiles draw none)",
+        "kind": "sliced",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 2,
+          "height": 2
+        },
+        "smallest": {
+          "width": 2,
+          "height": 2
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 2,
+          "surface": "control"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      },
+      {
+        "location": "style.css .topbar 3px bottom border: only the bottom edge is drawn, its 330x27 source repeating every 36.7 CSS px; dropped by the narrow game-screen rule in play.css",
+        "kind": "sliced",
+        "source": {
+          "width": 330,
+          "height": 27
+        },
+        "largest": {
+          "width": 36.7,
+          "height": 3
+        },
+        "smallest": {
+          "width": 36.7,
+          "height": 3
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T448"
+      }
+    ]
+  },
+  {
+    "file": "assets/design/charcoal-cloth.webp",
+    "uses": [
+      {
+        "location": "design-system.css body (--surface-page): tile 460px at every width",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 460,
+          "height": 460
+        },
+        "smallest": {
+          "width": 460,
+          "height": 460
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "design-system.css .panel (--surface-panel): form, answer, invite, room-table and tournament panels and the home, room and picker panels; tile 435px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 435,
+          "height": 435
+        },
+        "smallest": {
+          "width": 435,
+          "height": 435
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "modes.css .mode-card (--surface-panel): tile 435px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 435,
+          "height": 435
+        },
+        "smallest": {
+          "width": 435,
+          "height": 435
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "design-system.css .primary (--surface-action, hover --surface-action-active): tile 330px; a button shows a window of it",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 330,
+          "height": 330
+        },
+        "smallest": {
+          "width": 330,
+          "height": 330
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "design-system.css .secondary (--surface-quiet, hover --surface-action), also the pressed .piece-panel button: tile 330px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 330,
+          "height": 330
+        },
+        "smallest": {
+          "width": 330,
+          "height": 330
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "design-system.css input and select (--surface-field): tile 350px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 350,
+          "height": 350
+        },
+        "smallest": {
+          "width": 350,
+          "height": 350
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .topbar (--surface-field, no background-size, so the 512px file is drawn 1:1); dropped by the narrow game-screen rule in play.css",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .brand-icon i: four 7x7 squares of the unscaled cloth in the top bar",
+        "kind": "texture",
+        "source": {
+          "width": 7,
+          "height": 7
+        },
+        "largest": {
+          "width": 7,
+          "height": 7
+        },
+        "smallest": {
+          "width": 7,
+          "height": 7
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .game-choice and .bundle-choice cards (--surface-quiet; current and hover --surface-action): no background-size, 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .level-more (--surface-quiet): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .table-heading (--surface-field) of the room list: background shorthand, 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .notice (--surface-quiet): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .room-code (--surface-quiet): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .players li (--surface-quiet): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .piece-panel (--surface-quiet): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .reveal-box (--surface-quiet): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .progress i and its active and past states (field, action, quiet): 3px bars showing a window of the 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .roulette-seats li (--surface-field; current --surface-action-active): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .roulette-history li (--surface-quiet): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .puzzle-tile (--surface-field), its amber, mint, blue, violet and red tones and pressed state (--surface-action-active): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .flag-grid .puzzle-tile and .puzzle-tile[data-order]::after badge (--surface-field): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "modes.css .tour-me, .tour-trial, .tour-standings li, .tour-ranking li and .tour-log (quiet, field): background shorthand, 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "modes.css .tour-zone and its exile and prison zones: tile 400px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 400,
+          "height": 400
+        },
+        "smallest": {
+          "width": 400,
+          "height": 400
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "modes.css .tour-champion: three background layers with background-size \"auto, 435px\" from .panel, so the cloth layer repeats the list and draws at 512px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "match.css .match-panel poker and code layouts (--surface-panel in a background shorthand): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "match.css [data-match-style^=\"poker-\"] and [data-match-style^=\"code-\"] (--surface-field): 512px tile",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "style.css .board-stage and match.css .match-cube (--surface-stage, third layer): tile 530px; wall-table games and wherever table-materials.css does not apply",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 530,
+          "height": 530
+        },
+        "smallest": {
+          "width": 530,
+          "height": 530
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "table-materials.css #game .board-stage and .match-cube (illustrated play without a wall table): tile 410px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 410,
+          "height": 410
+        },
+        "smallest": {
+          "width": 410,
+          "height": 410
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "table-materials.css #game .answer-panel: keeps the .panel background-size, tile 435px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 435,
+          "height": 435
+        },
+        "smallest": {
+          "width": 435,
+          "height": 435
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "table-materials.css #game .gomoku-grid: tile 410px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 410,
+          "height": 410
+        },
+        "smallest": {
+          "width": 410,
+          "height": 410
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "symmetric.css .sym-table: tile 360px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 360,
+          "height": 360
+        },
+        "smallest": {
+          "width": 360,
+          "height": 360
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "symmetric.css .sym-board: tile 320px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 320,
+          "height": 320
+        },
+        "smallest": {
+          "width": 320,
+          "height": 320
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "spot.css .spot-table: tile 360px",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 360,
+          "height": 360
+        },
+        "smallest": {
+          "width": 360,
+          "height": 360
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T457"
+      }
+    ]
+  },
+  {
+    "file": "assets/fx/fx-atlas.webp",
+    "unused": [],
+    "uses": [
+      {
+        "frame": "four-point-sparkle",
+        "location": "effects.ts .fx-canvas particle: tap, sparkle, coins and crown radial sparks and rain (cell 14-50px)",
+        "kind": "whole",
+        "source": {
+          "width": 348,
+          "height": 369
+        },
+        "largest": {
+          "width": 34,
+          "height": 36
+        },
+        "smallest": {
+          "width": 9.5,
+          "height": 10.1
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "glow-orb",
+        "location": "effects.ts .fx-canvas particle: burst sparkle flash, cell 120px growing 2.4x to 288px while fading",
+        "kind": "whole",
+        "source": {
+          "width": 378,
+          "height": 378
+        },
+        "largest": {
+          "width": 212.6,
+          "height": 212.6
+        },
+        "smallest": {
+          "width": 88.6,
+          "height": 88.6
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "frame": "glow-orb",
+        "location": "effects.ts .fx-canvas particle: burst coins flash, cell 110px growing 2.2x to 242px",
+        "kind": "whole",
+        "source": {
+          "width": 378,
+          "height": 378
+        },
+        "largest": {
+          "width": 178.7,
+          "height": 178.7
+        },
+        "smallest": {
+          "width": 81.2,
+          "height": 81.2
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "glow-orb",
+        "location": "effects.ts .fx-canvas particle: burst shatter glows (cell 18-40px)",
+        "kind": "whole",
+        "source": {
+          "width": 378,
+          "height": 378
+        },
+        "largest": {
+          "width": 29.5,
+          "height": 29.5
+        },
+        "smallest": {
+          "width": 13.3,
+          "height": 13.3
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "crimson-confetti-ribbon",
+        "location": "effects.ts .fx-canvas particle: confetti burst and rain ribbons (cell 22-50px)",
+        "kind": "whole",
+        "source": {
+          "width": 295,
+          "height": 339
+        },
+        "largest": {
+          "width": 28.8,
+          "height": 33.1
+        },
+        "smallest": {
+          "width": 12.7,
+          "height": 14.6
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "teal-confetti-ribbon",
+        "location": "effects.ts .fx-canvas particle: confetti burst and rain ribbons (cell 22-50px)",
+        "kind": "whole",
+        "source": {
+          "width": 267,
+          "height": 341
+        },
+        "largest": {
+          "width": 26.1,
+          "height": 33.3
+        },
+        "smallest": {
+          "width": 11.5,
+          "height": 14.7
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-confetti-ribbon",
+        "location": "effects.ts .fx-canvas particle: confetti burst and rain ribbons (cell 22-50px)",
+        "kind": "whole",
+        "source": {
+          "width": 272,
+          "height": 339
+        },
+        "largest": {
+          "width": 26.6,
+          "height": 33.1
+        },
+        "smallest": {
+          "width": 11.7,
+          "height": 14.6
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "spinning-gold-coin",
+        "location": "effects.ts .fx-canvas particle: coins burst and rain coins (cell 24-50px)",
+        "kind": "whole",
+        "source": {
+          "width": 316,
+          "height": 362
+        },
+        "largest": {
+          "width": 30.9,
+          "height": 35.4
+        },
+        "smallest": {
+          "width": 14.8,
+          "height": 17
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "spinning-gold-coin",
+        "location": ".fx-banner-icon clamp(64px,13vw,112px): draw-limit winner banner",
+        "kind": "whole",
+        "source": {
+          "width": 316,
+          "height": 362
+        },
+        "largest": {
+          "width": 69.1,
+          "height": 79.2
+        },
+        "smallest": {
+          "width": 39.5,
+          "height": 45.2
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-crown",
+        "location": "effects.ts .fx-canvas particle: crown burst (cell 110px)",
+        "kind": "whole",
+        "source": {
+          "width": 391,
+          "height": 367
+        },
+        "largest": {
+          "width": 84,
+          "height": 78.8
+        },
+        "smallest": {
+          "width": 84,
+          "height": 78.8
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-crown",
+        "location": ".fx-banner-icon clamp(64px,13vw,112px): draw-limit own win and tournament champion banners",
+        "kind": "whole",
+        "source": {
+          "width": 391,
+          "height": 367
+        },
+        "largest": {
+          "width": 85.5,
+          "height": 80.3
+        },
+        "smallest": {
+          "width": 48.9,
+          "height": 45.9
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-crown",
+        "location": "Tournament champion .tour-zone-icon (44px) and .tour-me .sprite (46px)",
+        "kind": "whole",
+        "source": {
+          "width": 391,
+          "height": 367
+        },
+        "largest": {
+          "width": 35.1,
+          "height": 33
+        },
+        "smallest": {
+          "width": 33.6,
+          "height": 31.5
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-trophy-cup",
+        "location": "Tournament .tour-trophy clamp(130px,22vw,210px)",
+        "kind": "whole",
+        "source": {
+          "width": 362,
+          "height": 387
+        },
+        "largest": {
+          "width": 148.5,
+          "height": 158.7
+        },
+        "smallest": {
+          "width": 91.9,
+          "height": 98.3
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-trophy-cup",
+        "location": "Rooms .mode-card .sprite (tournament): clamp(84px,13vw,132px), 76px at 760px and below",
+        "kind": "whole",
+        "source": {
+          "width": 362,
+          "height": 387
+        },
+        "largest": {
+          "width": 93.3,
+          "height": 99.8
+        },
+        "smallest": {
+          "width": 53.7,
+          "height": 57.4
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-trophy-cup",
+        "location": "Rooms .mode-note .sprite (56px)",
+        "kind": "whole",
+        "source": {
+          "width": 362,
+          "height": 387
+        },
+        "largest": {
+          "width": 39.6,
+          "height": 42.3
+        },
+        "smallest": {
+          "width": 39.6,
+          "height": 42.3
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-trophy-cup",
+        "location": ".fx-banner-icon clamp(64px,13vw,112px): gradation final banner",
+        "kind": "whole",
+        "source": {
+          "width": 362,
+          "height": 387
+        },
+        "largest": {
+          "width": 79.2,
+          "height": 84.7
+        },
+        "smallest": {
+          "width": 45.2,
+          "height": 48.4
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "laurel-wreath",
+        "location": ".fx-banner-icon clamp(64px,13vw,112px): gradation and tournament story banners",
+        "kind": "whole",
+        "source": {
+          "width": 372,
+          "height": 338
+        },
+        "largest": {
+          "width": 81.4,
+          "height": 73.9
+        },
+        "smallest": {
+          "width": 46.5,
+          "height": 42.2
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "laurel-wreath",
+        "location": "Tournament: Tournament .tour-kind-icon (34px), .tour-zone-icon (44px) and .tour-me .sprite (46px)",
+        "kind": "whole",
+        "source": {
+          "width": 372,
+          "height": 338
+        },
+        "largest": {
+          "width": 33.4,
+          "height": 30.4
+        },
+        "smallest": {
+          "width": 24.7,
+          "height": 22.4
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "laurel-wreath",
+        "location": "CircuitGame .roulette-stamp.is-pass: 1.55 x --tile clamp(30px,15cqw,78px), tile 33px at 320px and 78px at 1440px; fades in from 2.2x",
+        "kind": "whole",
+        "source": {
+          "width": 372,
+          "height": 338
+        },
+        "largest": {
+          "width": 87.8,
+          "height": 79.8
+        },
+        "smallest": {
+          "width": 37.2,
+          "height": 33.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "shattered-ivory-token",
+        "location": "effects.ts .fx-canvas particle: shatter token (cell 96px)",
+        "kind": "whole",
+        "source": {
+          "width": 353,
+          "height": 347
+        },
+        "largest": {
+          "width": 66.2,
+          "height": 65.1
+        },
+        "smallest": {
+          "width": 66.2,
+          "height": 65.1
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "shattered-ivory-token",
+        "location": ".fx-banner-icon clamp(64px,13vw,112px): draw-limit and tournament banners",
+        "kind": "whole",
+        "source": {
+          "width": 353,
+          "height": 347
+        },
+        "largest": {
+          "width": 77.2,
+          "height": 75.9
+        },
+        "smallest": {
+          "width": 44.1,
+          "height": 43.4
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "shattered-ivory-token",
+        "location": "Tournament .tour-zone-icon (44px) and .tour-me .sprite (46px)",
+        "kind": "whole",
+        "source": {
+          "width": 353,
+          "height": 347
+        },
+        "largest": {
+          "width": 31.7,
+          "height": 31.2
+        },
+        "smallest": {
+          "width": 30.3,
+          "height": 29.8
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "brass-key",
+        "location": "Tournament .tour-emblem clamp(90px,14vw,150px)",
+        "kind": "whole",
+        "source": {
+          "width": 333,
+          "height": 361
+        },
+        "largest": {
+          "width": 97.6,
+          "height": 105.8
+        },
+        "smallest": {
+          "width": 58.5,
+          "height": 63.5
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "brass-key",
+        "location": "Tournament .tour-trial .sprite (52px) and Tournament .tour-kind-icon (34px)",
+        "kind": "whole",
+        "source": {
+          "width": 333,
+          "height": 361
+        },
+        "largest": {
+          "width": 33.8,
+          "height": 36.7
+        },
+        "smallest": {
+          "width": 22.1,
+          "height": 24
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "brass-key",
+        "location": "Rooms .mode-card .sprite (practice): 76-132px",
+        "kind": "whole",
+        "source": {
+          "width": 333,
+          "height": 361
+        },
+        "largest": {
+          "width": 85.9,
+          "height": 93.1
+        },
+        "smallest": {
+          "width": 49.4,
+          "height": 53.6
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "brass-key",
+        "location": ".fx-banner-icon clamp(64px,13vw,112px): tournament trial and alliance token banners",
+        "kind": "whole",
+        "source": {
+          "width": 333,
+          "height": 361
+        },
+        "largest": {
+          "width": 72.8,
+          "height": 79
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 45.1
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "prison-bars-emblem",
+        "location": ".fx-banner-icon clamp(64px,13vw,112px): tournament banners",
+        "kind": "whole",
+        "source": {
+          "width": 371,
+          "height": 381
+        },
+        "largest": {
+          "width": 81.2,
+          "height": 83.3
+        },
+        "smallest": {
+          "width": 46.4,
+          "height": 47.6
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "prison-bars-emblem",
+        "location": "Tournament: Tournament .tour-kind-icon (34px), .tour-zone-icon (44px) and .tour-me .sprite (46px)",
+        "kind": "whole",
+        "source": {
+          "width": 371,
+          "height": 381
+        },
+        "largest": {
+          "width": 33.3,
+          "height": 34.2
+        },
+        "smallest": {
+          "width": 24.6,
+          "height": 25.3
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "prison-bars-emblem",
+        "location": "CircuitGame .roulette-stamp.is-caught: 1.02 x --tile, 33.7px at 320px and 79.6px at 1440px; fades in from 2.2x",
+        "kind": "whole",
+        "source": {
+          "width": 371,
+          "height": 381
+        },
+        "largest": {
+          "width": 57.6,
+          "height": 59.2
+        },
+        "smallest": {
+          "width": 24.4,
+          "height": 25
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "lodge-emblem",
+        "location": "Rooms .mode-card .sprite (casual): 76-132px",
+        "kind": "whole",
+        "source": {
+          "width": 377,
+          "height": 382
+        },
+        "largest": {
+          "width": 97.2,
+          "height": 98.5
+        },
+        "smallest": {
+          "width": 56,
+          "height": 56.7
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "lodge-emblem",
+        "location": "Rooms .mode-note .sprite (56px)",
+        "kind": "whole",
+        "source": {
+          "width": 377,
+          "height": 382
+        },
+        "largest": {
+          "width": 41.2,
+          "height": 41.8
+        },
+        "smallest": {
+          "width": 41.2,
+          "height": 41.8
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "lodge-emblem",
+        "location": ".fx-banner-icon clamp(64px,13vw,112px): tournament banners",
+        "kind": "whole",
+        "source": {
+          "width": 377,
+          "height": 382
+        },
+        "largest": {
+          "width": 82.5,
+          "height": 83.6
+        },
+        "smallest": {
+          "width": 47.1,
+          "height": 47.8
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "lodge-emblem",
+        "location": "Tournament .tour-zone-icon (44px) and .tour-me .sprite (46px)",
+        "kind": "whole",
+        "source": {
+          "width": 377,
+          "height": 382
+        },
+        "largest": {
+          "width": 33.9,
+          "height": 34.3
+        },
+        "smallest": {
+          "width": 32.4,
+          "height": 32.8
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "stormy-island-emblem",
+        "location": ".fx-banner-icon clamp(64px,13vw,112px): tournament banners",
+        "kind": "whole",
+        "source": {
+          "width": 374,
+          "height": 380
+        },
+        "largest": {
+          "width": 81.8,
+          "height": 83.1
+        },
+        "smallest": {
+          "width": 46.8,
+          "height": 47.5
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "stormy-island-emblem",
+        "location": "Tournament: Tournament .tour-kind-icon (34px), .tour-zone-icon (44px) and .tour-me .sprite (46px)",
+        "kind": "whole",
+        "source": {
+          "width": 374,
+          "height": 380
+        },
+        "largest": {
+          "width": 33.6,
+          "height": 34.1
+        },
+        "smallest": {
+          "width": 24.8,
+          "height": 25.2
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "crossed-swords-emblem",
+        "location": ".fx-banner-icon clamp(64px,13vw,112px): tournament banners",
+        "kind": "whole",
+        "source": {
+          "width": 377,
+          "height": 381
+        },
+        "largest": {
+          "width": 82.5,
+          "height": 83.3
+        },
+        "smallest": {
+          "width": 47.1,
+          "height": 47.6
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "crossed-swords-emblem",
+        "location": "Tournament: Tournament .tour-kind-icon (34px), .tour-zone-icon (44px) and .tour-me .sprite (46px)",
+        "kind": "whole",
+        "source": {
+          "width": 377,
+          "height": 381
+        },
+        "largest": {
+          "width": 33.9,
+          "height": 34.2
+        },
+        "smallest": {
+          "width": 25,
+          "height": 25.3
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "starburst-ray-flare",
+        "location": "effects.ts .fx-canvas particle: burst sparkle flare, cell 90px growing to 288px",
+        "kind": "whole",
+        "source": {
+          "width": 392,
+          "height": 397
+        },
+        "largest": {
+          "width": 220.5,
+          "height": 223.3
+        },
+        "smallest": {
+          "width": 68.9,
+          "height": 69.8
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "frame": "starburst-ray-flare",
+        "location": "effects.ts .fx-canvas particle: burst confetti flare, cell 110px growing to 330px",
+        "kind": "whole",
+        "source": {
+          "width": 392,
+          "height": 397
+        },
+        "largest": {
+          "width": 252.7,
+          "height": 255.9
+        },
+        "smallest": {
+          "width": 84.2,
+          "height": 85.3
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "frame": "starburst-ray-flare",
+        "location": "effects.ts .fx-canvas particle: burst crown flare, cell 180px growing to 612px",
+        "kind": "whole",
+        "source": {
+          "width": 392,
+          "height": 397
+        },
+        "largest": {
+          "width": 468.6,
+          "height": 474.5
+        },
+        "smallest": {
+          "width": 137.8,
+          "height": 139.6
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T457"
+      }
+    ]
+  },
+  {
+    "file": "assets/garden/turf.png",
+    "uses": [
+      {
+        "location": "garden.css and tabletop.css .garden-mini-grass: 110px tile seen through 10px cells (7px on short screens, 12px on the lift tile)",
+        "kind": "texture",
+        "source": {
+          "width": 55.9,
+          "height": 55.9
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 7,
+          "height": 7
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "garden-3d.ts grass tops (three.js map, one whole texture per 1.003-unit cell); width bound 1059px canvas at 1440px (73.6px cell) and 276px at 320px (19.2px, 15.9px deep under the tilted camera)",
+        "kind": "texture",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 73.6,
+          "height": 73.6
+        },
+        "smallest": {
+          "width": 19.2,
+          "height": 15.9
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/spot/camping.webp",
+    "unused": ["whole file: the old grid atlas, no runtime reference; T238 deletes it"],
+    "uses": []
+  },
+  {
+    "file": "assets/spot/layers/camping.webp",
+    "unused": [],
+    "uses": [
+      {
+        "frame": "background",
+        "location": "SpotGame .spot-canvas background, cut to the dealt window. Board width bound 1059px at 1440px (3/4 x 1/2 window, 960x640 source) and about 270px at 320px (whole picture); 0.91 image px per CSS px at the largest. No T447-T457 task covers Spot the Difference; suggested in inbox",
+        "kind": "scene",
+        "source": {
+          "width": 960,
+          "height": 640
+        },
+        "largest": {
+          "width": 1059,
+          "height": 706
+        },
+        "smallest": {
+          "width": 270,
+          "height": 270
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "canoe:1",
+        "location": "SpotGame .spot-canvas: canoe state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 155,
+          "height": 100
+        },
+        "largest": {
+          "width": 171,
+          "height": 110.3
+        },
+        "smallest": {
+          "width": 32.7,
+          "height": 21.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "canoe:2",
+        "location": "SpotGame .spot-canvas: canoe state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 155,
+          "height": 100
+        },
+        "largest": {
+          "width": 171,
+          "height": 110.3
+        },
+        "smallest": {
+          "width": 32.7,
+          "height": 21.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "bird:1",
+        "location": "SpotGame .spot-canvas: bird state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 85,
+          "height": 85
+        },
+        "largest": {
+          "width": 93.8,
+          "height": 93.8
+        },
+        "smallest": {
+          "width": 17.9,
+          "height": 17.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "bird:2",
+        "location": "SpotGame .spot-canvas: bird state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 85,
+          "height": 85
+        },
+        "largest": {
+          "width": 93.8,
+          "height": 93.8
+        },
+        "smallest": {
+          "width": 17.9,
+          "height": 17.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "tent:1",
+        "location": "SpotGame .spot-canvas: tent state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 245,
+          "height": 164
+        },
+        "largest": {
+          "width": 270.3,
+          "height": 180.9
+        },
+        "smallest": {
+          "width": 51.7,
+          "height": 34.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "tent:2",
+        "location": "SpotGame .spot-canvas: tent state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 245,
+          "height": 164
+        },
+        "largest": {
+          "width": 270.3,
+          "height": 180.9
+        },
+        "smallest": {
+          "width": 51.7,
+          "height": 34.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "hiker:1",
+        "location": "SpotGame .spot-canvas: hiker state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 106,
+          "height": 226
+        },
+        "largest": {
+          "width": 116.9,
+          "height": 249.3
+        },
+        "smallest": {
+          "width": 22.4,
+          "height": 47.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "hiker:2",
+        "location": "SpotGame .spot-canvas: hiker state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 106,
+          "height": 226
+        },
+        "largest": {
+          "width": 116.9,
+          "height": 249.3
+        },
+        "smallest": {
+          "width": 22.4,
+          "height": 47.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "deer:1",
+        "location": "SpotGame .spot-canvas: deer state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 99,
+          "height": 146
+        },
+        "largest": {
+          "width": 109.2,
+          "height": 161.1
+        },
+        "smallest": {
+          "width": 20.9,
+          "height": 30.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "deer:2",
+        "location": "SpotGame .spot-canvas: deer state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 99,
+          "height": 148
+        },
+        "largest": {
+          "width": 109.2,
+          "height": 163.3
+        },
+        "smallest": {
+          "width": 20.9,
+          "height": 31.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "child:1",
+        "location": "SpotGame .spot-canvas: child state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 104,
+          "height": 202
+        },
+        "largest": {
+          "width": 114.7,
+          "height": 222.8
+        },
+        "smallest": {
+          "width": 21.9,
+          "height": 42.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "child:2",
+        "location": "SpotGame .spot-canvas: child state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 104,
+          "height": 202
+        },
+        "largest": {
+          "width": 114.7,
+          "height": 222.8
+        },
+        "smallest": {
+          "width": 21.9,
+          "height": 42.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "backpack:1",
+        "location": "SpotGame .spot-canvas: backpack state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 86,
+          "height": 98
+        },
+        "largest": {
+          "width": 94.9,
+          "height": 108.1
+        },
+        "smallest": {
+          "width": 18.1,
+          "height": 20.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "backpack:2",
+        "location": "SpotGame .spot-canvas: backpack state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 86,
+          "height": 98
+        },
+        "largest": {
+          "width": 94.9,
+          "height": 108.1
+        },
+        "smallest": {
+          "width": 18.1,
+          "height": 20.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "lantern:1",
+        "location": "SpotGame .spot-canvas: lantern state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 64,
+          "height": 114
+        },
+        "largest": {
+          "width": 70.6,
+          "height": 125.8
+        },
+        "smallest": {
+          "width": 13.5,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "lantern:2",
+        "location": "SpotGame .spot-canvas: lantern state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 64,
+          "height": 114
+        },
+        "largest": {
+          "width": 70.6,
+          "height": 125.8
+        },
+        "smallest": {
+          "width": 13.5,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "dog:1",
+        "location": "SpotGame .spot-canvas: dog state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 98,
+          "height": 133
+        },
+        "largest": {
+          "width": 108.1,
+          "height": 146.7
+        },
+        "smallest": {
+          "width": 20.7,
+          "height": 28.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "dog:2",
+        "location": "SpotGame .spot-canvas: dog state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 94,
+          "height": 138
+        },
+        "largest": {
+          "width": 103.7,
+          "height": 152.2
+        },
+        "smallest": {
+          "width": 19.8,
+          "height": 29.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "chair:1",
+        "location": "SpotGame .spot-canvas: chair state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 114,
+          "height": 136
+        },
+        "largest": {
+          "width": 125.8,
+          "height": 150
+        },
+        "smallest": {
+          "width": 24,
+          "height": 28.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "chair:2",
+        "location": "SpotGame .spot-canvas: chair state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 114,
+          "height": 136
+        },
+        "largest": {
+          "width": 125.8,
+          "height": 150
+        },
+        "smallest": {
+          "width": 24,
+          "height": 28.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "guitarist:1",
+        "location": "SpotGame .spot-canvas: guitarist state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 130,
+          "height": 188
+        },
+        "largest": {
+          "width": 143.4,
+          "height": 207.4
+        },
+        "smallest": {
+          "width": 27.4,
+          "height": 39.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "guitarist:2",
+        "location": "SpotGame .spot-canvas: guitarist state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 128,
+          "height": 188
+        },
+        "largest": {
+          "width": 141.2,
+          "height": 207.4
+        },
+        "smallest": {
+          "width": 27,
+          "height": 39.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "squirrel:1",
+        "location": "SpotGame .spot-canvas: squirrel state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 81,
+          "height": 75
+        },
+        "largest": {
+          "width": 89.4,
+          "height": 82.7
+        },
+        "smallest": {
+          "width": 17.1,
+          "height": 15.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "squirrel:2",
+        "location": "SpotGame .spot-canvas: squirrel state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 70,
+          "height": 66
+        },
+        "largest": {
+          "width": 77.2,
+          "height": 72.8
+        },
+        "smallest": {
+          "width": 14.8,
+          "height": 13.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "pot:1",
+        "location": "SpotGame .spot-canvas: pot state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 112,
+          "height": 138
+        },
+        "largest": {
+          "width": 123.5,
+          "height": 152.2
+        },
+        "smallest": {
+          "width": 23.6,
+          "height": 29.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "pot:2",
+        "location": "SpotGame .spot-canvas: pot state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 112,
+          "height": 138
+        },
+        "largest": {
+          "width": 123.5,
+          "height": 152.2
+        },
+        "smallest": {
+          "width": 23.6,
+          "height": 29.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "fire:1",
+        "location": "SpotGame .spot-canvas: fire state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 121,
+          "height": 63
+        },
+        "largest": {
+          "width": 133.5,
+          "height": 69.5
+        },
+        "smallest": {
+          "width": 25.5,
+          "height": 13.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "fire:2",
+        "location": "SpotGame .spot-canvas: fire state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 121,
+          "height": 111
+        },
+        "largest": {
+          "width": 133.5,
+          "height": 122.4
+        },
+        "smallest": {
+          "width": 25.5,
+          "height": 23.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "kettle:1",
+        "location": "SpotGame .spot-canvas: kettle state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 77,
+          "height": 85
+        },
+        "largest": {
+          "width": 84.9,
+          "height": 93.8
+        },
+        "smallest": {
+          "width": 16.2,
+          "height": 17.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "kettle:2",
+        "location": "SpotGame .spot-canvas: kettle state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 68,
+          "height": 85
+        },
+        "largest": {
+          "width": 75,
+          "height": 93.8
+        },
+        "smallest": {
+          "width": 14.3,
+          "height": 17.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "cooler:1",
+        "location": "SpotGame .spot-canvas: cooler state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 130,
+          "height": 107
+        },
+        "largest": {
+          "width": 143.4,
+          "height": 118
+        },
+        "smallest": {
+          "width": 27.4,
+          "height": 22.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "cooler:2",
+        "location": "SpotGame .spot-canvas: cooler state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 130,
+          "height": 107
+        },
+        "largest": {
+          "width": 143.4,
+          "height": 118
+        },
+        "smallest": {
+          "width": 27.4,
+          "height": 22.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "basket:1",
+        "location": "SpotGame .spot-canvas: basket state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 105,
+          "height": 121
+        },
+        "largest": {
+          "width": 115.8,
+          "height": 133.5
+        },
+        "smallest": {
+          "width": 22.1,
+          "height": 25.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "basket:2",
+        "location": "SpotGame .spot-canvas: basket state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 105,
+          "height": 121
+        },
+        "largest": {
+          "width": 115.8,
+          "height": 133.5
+        },
+        "smallest": {
+          "width": 22.1,
+          "height": 25.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "blanket:1",
+        "location": "SpotGame .spot-canvas: blanket state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 176,
+          "height": 66
+        },
+        "largest": {
+          "width": 194.1,
+          "height": 72.8
+        },
+        "smallest": {
+          "width": 37.1,
+          "height": 13.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "blanket:2",
+        "location": "SpotGame .spot-canvas: blanket state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 176,
+          "height": 66
+        },
+        "largest": {
+          "width": 194.1,
+          "height": 72.8
+        },
+        "smallest": {
+          "width": 37.1,
+          "height": 13.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "sleepingbag:1",
+        "location": "SpotGame .spot-canvas: sleepingbag state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 95,
+          "height": 61
+        },
+        "largest": {
+          "width": 104.8,
+          "height": 67.3
+        },
+        "smallest": {
+          "width": 20,
+          "height": 12.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "sleepingbag:2",
+        "location": "SpotGame .spot-canvas: sleepingbag state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 95,
+          "height": 61
+        },
+        "largest": {
+          "width": 104.8,
+          "height": 67.3
+        },
+        "smallest": {
+          "width": 20,
+          "height": 12.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "stool:1",
+        "location": "SpotGame .spot-canvas: stool state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 105,
+          "height": 112
+        },
+        "largest": {
+          "width": 115.8,
+          "height": 123.5
+        },
+        "smallest": {
+          "width": 22.1,
+          "height": 23.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "stool:2",
+        "location": "SpotGame .spot-canvas: stool state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 101,
+          "height": 108
+        },
+        "largest": {
+          "width": 111.4,
+          "height": 119.1
+        },
+        "smallest": {
+          "width": 21.3,
+          "height": 22.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "mug:1",
+        "location": "SpotGame .spot-canvas: mug state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 78,
+          "height": 66
+        },
+        "largest": {
+          "width": 86,
+          "height": 72.8
+        },
+        "smallest": {
+          "width": 16.5,
+          "height": 13.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "mug:2",
+        "location": "SpotGame .spot-canvas: mug state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 78,
+          "height": 66
+        },
+        "largest": {
+          "width": 86,
+          "height": 72.8
+        },
+        "smallest": {
+          "width": 16.5,
+          "height": 13.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "fox:1",
+        "location": "SpotGame .spot-canvas: fox state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 118,
+          "height": 76
+        },
+        "largest": {
+          "width": 130.2,
+          "height": 83.8
+        },
+        "smallest": {
+          "width": 24.9,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "fox:2",
+        "location": "SpotGame .spot-canvas: fox state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 118,
+          "height": 66
+        },
+        "largest": {
+          "width": 130.2,
+          "height": 72.8
+        },
+        "smallest": {
+          "width": 24.9,
+          "height": 13.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "rabbit:1",
+        "location": "SpotGame .spot-canvas: rabbit state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 92,
+          "height": 114
+        },
+        "largest": {
+          "width": 101.5,
+          "height": 125.8
+        },
+        "smallest": {
+          "width": 19.4,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "rabbit:2",
+        "location": "SpotGame .spot-canvas: rabbit state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 90,
+          "height": 99
+        },
+        "largest": {
+          "width": 99.3,
+          "height": 109.2
+        },
+        "smallest": {
+          "width": 19,
+          "height": 20.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "wateringcan:1",
+        "location": "SpotGame .spot-canvas: wateringcan state 1; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 110,
+          "height": 92
+        },
+        "largest": {
+          "width": 121.3,
+          "height": 101.5
+        },
+        "smallest": {
+          "width": 23.2,
+          "height": 19.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "wateringcan:2",
+        "location": "SpotGame .spot-canvas: wateringcan state 2; same scale as the background",
+        "kind": "scene",
+        "source": {
+          "width": 66,
+          "height": 92
+        },
+        "largest": {
+          "width": 72.8,
+          "height": 101.5
+        },
+        "smallest": {
+          "width": 13.9,
+          "height": 19.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      }
+    ]
   }
 ]
