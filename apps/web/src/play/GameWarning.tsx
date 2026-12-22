@@ -1,6 +1,7 @@
 import { useStore } from 'zustand';
-import { shownWarning } from './warnings.ts';
+import { repeatCue, shownWarning } from './warnings.ts';
 import type { WarningStore } from './warnings.ts';
+import './styles/warning.css';
 
 /**
  * The private warning of a refused action (PLAY-8). It is fixed to the corner of the viewport, so it stays in
@@ -23,6 +24,8 @@ export function GameWarning({
       className="game-warning"
       hidden={!warning}
       data-connection={warning?.connection ? '' : undefined}
+      data-refusals={state.refusals || undefined}
+      data-repeat={repeatCue(state)}
     >
       <p id="game-warning-text" role="alert">
         {warning?.text ?? ''}

@@ -10,6 +10,8 @@ export const CONNECTION_LOST_TEXT = '방과의 연결이 끊겨 다시 연결하
 export interface WarningState {
   /** The refusal to show, or ''. */
   message: string;
+  /** The refusals shown since the warning last went away, the same text included. */
+  refusals: number;
   /** The lost-connection notice was dismissed and stays away until the connection returns. */
   connectionDismissed: boolean;
 }
@@ -30,16 +32,18 @@ export type WarningStore = StoreApi<WarningState & WarningActions>;
 export function createWarningStore(): WarningStore {
   return createStore<WarningState & WarningActions>()((set) => ({
     message: '',
+    refusals: 0,
     connectionDismissed: false,
     show: (message) => {
-      set({ message });
+      set((state) => ({ message, refusals: state.refusals + 1 }));
     },
     clear: () => {
-      set({ message: '', connectionDismissed: false });
+      set({ message: '', refusals: 0, connectionDismissed: false });
     },
     dismiss: (connectionLost) => {
       set((state) => ({
         message: '',
+        refusals: 0,
         connectionDismissed: connectionLost || state.connectionDismissed,
       }));
     },
@@ -62,4 +66,13 @@ export function shownWarning(state: WarningState, connectionLost: boolean): Show
     return { text: CONNECTION_LOST_TEXT, connection: true };
   }
   return null;
+}
+
+/**
+ * The cue of a refusal that comes while the warning is already up, else undefined. It alternates with the
+ * count, so each repeat changes the element and restarts the animation (styles/warning.css).
+ */
+export function repeatCue({ refusals }: WarningState): 'even' | 'odd' | undefined {
+  if (refusals < 2) return undefined;
+  return refusals % 2 === 0 ? 'even' : 'odd';
 }
