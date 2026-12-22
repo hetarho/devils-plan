@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T09:30:21.149Z",
-  "sourceCommit": "e6d5f76c7e8b470dd6c9c6eedc775970537e158b",
+  "snapshotAt": "2026-12-22T09:31:17.629Z",
+  "sourceCommit": "9f05959d43b3b5e97daa87d77bab6ab0ab4a75d8",
   "group": {
     "id": "sheetmotion",
     "branch": "yammy/dsnux5h1/3",
@@ -18,7 +18,7 @@
       "T505"
     ],
     "lastRun": {
-      "id": "1c49f747-9c37-41ec-aece-aa1e5dc5fb8d",
+      "id": "1d66774d-36b8-499d-9553-e67c0b702992",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,11 +39,17 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-22T09:30:07.328Z",
-      "stoppedAt": "2026-12-22T09:30:07.761Z",
+      "startedAt": "2026-12-22T09:31:04.152Z",
+      "stoppedAt": "2026-12-22T09:31:04.678Z",
       "dispatched": 0,
       "outcome": "needs-attention",
-      "failures": [],
+      "failures": [
+        {
+          "attempt": "22bacc3b-7328-48b6-810a-d474dc665f37",
+          "role": "worker",
+          "error": "기획 브랜치를 워커 공간에 합치지 못했습니다: heetmotion-T505-22bacc3b -c core.attributesFile=/home/deep/haeram/devils-plan/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/home/deep/.nvm/versions/node/v24.22.1/bin/node\" \"/home/deep/.nvm/versions/node/v24.22.1/lib/node_modules/@haeram/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/dsnux5h1/3"
+        }
+      ],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -74,12 +80,13 @@
         "T505"
       ],
       "lane": null,
-      "owner": "dee52a2c-c983-4e83-beb1-62118f2d4d2d/worker-1",
+      "owner": "1d66774d-36b8-499d-9553-e67c0b702992/worker-1",
       "contributors": [
-        "dee52a2c-c983-4e83-beb1-62118f2d4d2d/worker-1"
+        "dee52a2c-c983-4e83-beb1-62118f2d4d2d/worker-1",
+        "1d66774d-36b8-499d-9553-e67c0b702992/worker-1"
       ],
       "status": "blocked",
-      "reason": "worker retry limit; inspect review findings",
+      "reason": "기획 브랜치를 워커 공간에 합치지 못했습니다: heetmotion-T505-22bacc3b -c core.attributesFile=/home/deep/haeram/devils-plan/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/home/deep/.nvm/versions/node/v24.22.1/bin/node\" \"/home/deep/.nvm/versions/node/v24.22.1/lib/node_modules/@haeram/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/dsnux5h1/3",
       "createdAt": "2026-12-22T09:10:34.858Z",
       "startCommit": "a3c17cc6d049469249848747c40029218f5deeea",
       "submittedBase": "a3c17cc6d049469249848747c40029218f5deeea",
@@ -870,6 +877,134 @@
           "dispatched": 0,
           "outcome": "needs-attention",
           "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 207,
+      "at": "2026-12-22T09:30:56.663Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 208,
+      "at": "2026-12-22T09:31:04.160Z",
+      "type": "group",
+      "group": "sheetmotion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "1d66774d-36b8-499d-9553-e67c0b702992",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:31:04.152Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 209,
+      "at": "2026-12-22T09:31:04.200Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "1d66774d-36b8-499d-9553-e67c0b702992/worker-1",
+        "contributors": [
+          "dee52a2c-c983-4e83-beb1-62118f2d4d2d/worker-1",
+          "1d66774d-36b8-499d-9553-e67c0b702992/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 210,
+      "at": "2026-12-22T09:31:04.367Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "기획 브랜치를 워커 공간에 합치지 못했습니다: heetmotion-T505-22bacc3b -c core.attributesFile=/home/deep/haeram/devils-plan/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/home/deep/.nvm/versions/node/v24.22.1/bin/node\" \"/home/deep/.nvm/versions/node/v24.22.1/lib/node_modules/@haeram/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/dsnux5h1/3"
+      }
+    },
+    {
+      "sequence": 211,
+      "at": "2026-12-22T09:31:04.678Z",
+      "type": "group",
+      "group": "sheetmotion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "1d66774d-36b8-499d-9553-e67c0b702992",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:31:04.152Z",
+          "stoppedAt": "2026-12-22T09:31:04.678Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "22bacc3b-7328-48b6-810a-d474dc665f37",
+              "role": "worker",
+              "error": "기획 브랜치를 워커 공간에 합치지 못했습니다: heetmotion-T505-22bacc3b -c core.attributesFile=/home/deep/haeram/devils-plan/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/home/deep/.nvm/versions/node/v24.22.1/bin/node\" \"/home/deep/.nvm/versions/node/v24.22.1/lib/node_modules/@haeram/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet refs/heads/yammy/dsnux5h1/3"
+            }
+          ],
           "autopilot": true,
           "decisionWaitMs": 900000
         }
