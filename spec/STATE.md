@@ -59,7 +59,6 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T465 | Audit tabletop pictures and frames | DESIGN ARCH | T468 | doing@261222.uiart | - |
 | T466 | Audit remaining shared pictures and frames | DESIGN ARCH | T465 | todo | - |
 | T459 | Audit game pictures from auction through gems | DESIGN ARCH | T466 | todo | - |
 | T460 | Audit game pictures from gradation through market | DESIGN ARCH | T459 | todo | - |
@@ -90,7 +89,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
-- gusta-implement-task T465
+- gusta-implement-task T466
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405
 - inspect work board for remaining tasks
