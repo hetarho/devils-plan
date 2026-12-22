@@ -421,7 +421,14 @@
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  white-space: nowrap;
+  font-size: var(--type-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+[data-match-layout='word'][data-density='2']
+  .match-entry[data-role='first-answer']
+  .match-entry-word {
+  font-size: var(--type-note);
 }
 [data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-word::before {
   content: '';
@@ -435,7 +442,7 @@
   .match-dock.match-dock
   > .match-controls[data-match-style='word-guess']:has(.match-prop-piece-token) {
   flex: 0 0 auto;
-  max-width: 45%;
+  max-width: 100%;
 }
 #game [data-match-layout='word'] .match-dock .match-control.match-prop-piece-token {
   padding: 3px 6px;
@@ -444,10 +451,17 @@
 #game [data-match-layout='word'] .match-dock .match-prop-piece-token > .match-token-label {
   flex: 0 1 auto;
   max-width: 6.2em;
-  font-size: 13px;
+  font-size: var(--type-body);
   line-height: 1.2;
   word-break: keep-all;
   overflow-wrap: normal;
+}
+#game
+  [data-match-layout='word'][data-density='2']
+  .match-dock
+  .match-prop-piece-token
+  > .match-token-label {
+  font-size: var(--type-note);
 }
 #game [data-match-layout='word'] .match-dock .match-entry > label {
   word-break: keep-all;

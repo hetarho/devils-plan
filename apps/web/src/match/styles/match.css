@@ -581,7 +581,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-prop-over > .match-token-detail { grid-area: 2 / 1; }
 .match-prop-sealed-envelope { --prop-size: 92px; --prop-trim: 17px; }
 .match-prop-mark { position: absolute; z-index: 1; left: 50%; top: calc(2px + 31px * var(--prop-scale, 1)); translate: -50% -50%;
-  color: #ffe9c6; font: 700 calc(17px * var(--prop-scale, 1))/1 var(--font-display, inherit); text-shadow: 0 1px 2px #3b0d0b; pointer-events: none; }
+  color: #ffe9c6; font: 700 max(var(--type-note), calc(17px * var(--prop-scale, 1)))/1 var(--font-display, inherit); text-shadow: 0 1px 2px #3b0d0b; pointer-events: none; }
 .match-prop-word-slip { --prop-size: 136px; }
 .match-prop-word-slip > .match-picture {
   aspect-ratio: 136 / 64;
@@ -590,7 +590,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border: 0 solid;
   border-image: var(--kit-match-word-slip);
 }
-.match-prop-word-slip > .match-token-label { width: 76%; color: #3a2a1a; text-shadow: none; font-size: calc(16px * var(--prop-scale, 1)); line-height: 1.1; }
+.match-prop-word-slip > .match-token-label { width: 76%; color: #3a2a1a; text-shadow: none; font-size: var(--type-body); line-height: 1.2; }
 /* Hidden Word: the hints, the answers and the reveal are records on the table, every value at a size that reads.
    A record packs its cells at their own width, in the order given, so that more stand in a row before rows are added. */
 #game .match-panel[data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"], [data-match-style="word-result"], [data-match-style="word-secret"]) { padding: 5px 7px; overflow: visible; }
@@ -668,23 +668,37 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 @container word-table (max-width: 439px) {
   #game [data-match-layout="word"] [data-match-style="word-players"] > .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-[data-match-layout="word"] [data-match-style="word-practice"] > .match-caption { margin: 0 0 4px; font-size: 13px; }
+[data-match-layout="word"] [data-match-style="word-practice"] > .match-caption,
+#game .match-panel[data-match-layout="word"] [data-match-style="word-practice"] > .match-caption { margin: 0 0 4px; font-size: var(--type-note); line-height: 1.2; }
 [data-match-layout="word"] [data-match-style="word-practice"] > .match-grid {
   gap: 4px; max-block-size: min(11rem, 28dvh); overflow-y: auto; overscroll-behavior: contain;
 }
+/* The list is the one thing that scrolls only where nothing around it does: in the sheet, which scrolls by itself, and
+   in a panel that scrolls as one piece, it is laid out whole. */
+.match-put-away[data-match-layout="word"] [data-match-style="word-practice"] > .match-grid,
+#game .match-panel[data-match-layout="word"][data-overflow="scroll"] [data-match-style="word-practice"] > .match-grid {
+  max-block-size: none; overflow: visible;
+}
 [data-match-layout="word"] [data-match-style="word-practice"] .match-cell {
   min-height: 0; flex-flow: row wrap; justify-content: space-between; gap: 2px 8px;
-  padding: 4px 8px; text-align: left; font-size: 14px; overflow-wrap: anywhere;
+  padding: 4px 8px; text-align: left; font-size: var(--type-body); line-height: 1.2; word-break: keep-all; overflow-wrap: anywhere;
 }
-[data-match-layout="word"] [data-match-style="word-practice"] .match-token-detail { font-size: 14px; }
-/* My move is one row: the piece beside the entry, the field beside its button, every button big enough to press. */
-#game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock:has(> [data-match-style="word-guess"]) { flex-wrap: nowrap; align-items: end; gap: 6px; }
+[data-match-layout="word"][data-density="2"] [data-match-style="word-practice"] .match-cell { font-size: var(--type-note); }
+[data-match-layout="word"] [data-match-style="word-practice"] .match-token-detail { font-size: inherit; line-height: inherit; }
+/* My move: the piece beside the entry where both fit and over it where they do not, the field beside its button, every
+   button big enough to press. */
+#game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock:has(> [data-match-style="word-guess"]) { flex-wrap: wrap; align-items: end; gap: 6px; }
 #game .match-panel[data-match-layout="word"] .match-dock { container: word-dock / inline-size; }
 #game .match-panel[data-match-layout="word"] .match-dock > * { min-width: 0; }
-#game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock > .match-controls[data-match-style="word-guess"] { flex: 0 1 auto; max-width: 30%; padding: 0; border: 0; background: none; overflow: visible; }
+#game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock > .match-controls[data-match-style="word-guess"] { flex: 0 1 auto; max-width: 100%; padding: 0; border: 0; background: none; overflow: visible; }
 #game .match-panel[data-match-layout="word"] .match-dock > .match-entry { flex: 1 1 0; flex-wrap: nowrap; gap: 6px; }
+/* An entry narrower than 280px would leave its field a few letters wide: it takes its own row instead. */
+#game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock:has(> [data-match-style="word-guess"]) > .match-entry:not([data-role]) { flex-basis: 280px; }
 [data-match-layout="word"] .match-dock .match-control-list { flex-wrap: nowrap; }
-#game .match-panel[data-match-layout="word"] .match-dock .match-control { min-height: 44px; padding: 3px 8px; word-break: keep-all; line-height: 1.2; }
+#game .match-panel[data-match-layout="word"] .match-dock .match-control { min-height: 44px; padding: 3px 8px; font-size: var(--type-body); word-break: keep-all; line-height: 1.2; }
+#game .match-panel[data-match-layout="word"][data-density="2"] .match-dock :is(.match-control, .match-entry > button) { font-size: var(--type-note); }
+/* The captions of the dock: the shared caption rules of the shell are more specific than a single attribute. */
+#game .match-panel.match-panel[data-match-layout="word"][data-match-layout] .match-dock > .match-controls.match-controls > .match-caption { font-size: var(--type-note); line-height: 1.2; }
 [data-match-layout="word"] .match-dock .match-prop-piece-token { flex-direction: row; gap: 4px; }
 /* Allow the fitter to keep a full row below the table when a side column is too narrow.
    Otherwise the six envelopes and their wax seals fit in two rows of three. */
@@ -696,41 +710,45 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 @container envelopes (width < 560px) {
   .match-control.match-prop-sealed-envelope { --prop-scale: .72; }
 }
-/* The full label already includes the number when the seal is hidden. */
-:root[data-image-free] [data-match-layout="word"] .match-prop-sealed-envelope > .match-prop-mark { display: none; }
+#game .match-panel[data-match-layout="word"] .match-dock .match-control.match-prop-sealed-envelope { padding-inline: 2px; }
+/* No word lies on the wax seal: the label under each envelope gives its number. */
+[data-match-layout="word"] .match-prop-sealed-envelope > .match-prop-mark { display: none; }
 /* The five words of my envelope are slips in rows of equal cells, five to a row where they fit and at most three in
-   the side column, and each slip's picture shrinks with its cell, so its word stays whole on the paper at every size. */
+   the side column. A cell is at least 106px, which holds a word of six syllables whole on the paper, and the slip is as
+   tall as its word and a press need. */
 [data-match-layout="word"] .match-dock .match-control-list:has(> .match-prop-word-slip) { display: grid; gap: 6px;
-  grid-template-columns: repeat(auto-fill, minmax(max(80px, calc((100% - 24px) / 5)), 1fr)); }
+  grid-template-columns: repeat(auto-fill, minmax(max(106px, calc((100% - 24px) / 5)), 1fr)); }
 #game .match-panel[data-match-layout="word"][data-arrange="side"] .match-dock .match-control-list:has(> .match-prop-word-slip) {
-  grid-template-columns: repeat(auto-fill, minmax(max(80px, calc((100% - 12px) / 3)), 1fr)); }
+  grid-template-columns: repeat(auto-fill, minmax(max(106px, calc((100% - 12px) / 3)), 1fr)); }
 #game .match-panel[data-match-layout="word"] .match-dock .match-control.match-prop-word-slip { grid-template-columns: minmax(0, 1fr); min-width: 0; padding: 0; }
-[data-match-layout="word"] .match-dock .match-prop-word-slip > .match-picture { width: min(100%, var(--prop-size)); }
+[data-match-layout="word"] .match-dock .match-prop-word-slip > .match-picture { width: min(100%, var(--prop-size)); aspect-ratio: auto; }
 [data-match-layout="word"] .match-dock .match-prop-word-slip > .match-token-label {
-  width: calc(min(100%, var(--prop-size)) - 16px); font-size: 15px; overflow-wrap: anywhere;
+  box-sizing: border-box; width: min(100%, var(--prop-size)); word-break: keep-all; overflow-wrap: anywhere;
+  padding: 5px var(--inset-match-word-slip-right) 5px var(--inset-match-word-slip-left);
 }
-/* On a narrow stage the envelope takes its own row with its caption over the slips, so the slips get the row's width
-   and the entry under them keeps its own. */
+#game .match-panel[data-match-layout="word"][data-density="2"] .match-dock .match-prop-word-slip > .match-token-label { font-size: var(--type-note); }
+/* Without pictures a slip is a plain box, padded less than the other boxes of the table so that its word stays whole. */
+:root[data-image-free] #game .match-panel[data-match-layout="word"] .match-dock .match-control.match-prop-word-slip { padding-inline: 2px; }
+/* On a narrow stage the envelopes and the words of my envelope take their own row with their caption over them, so they
+   get the row's width. */
 @container stage (max-width: 559px) {
-  #game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock > .match-controls:has(> .match-control-list > .match-prop-word-slip) { display: block; flex-basis: 100%; }
-  #game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock > .match-controls:has(> .match-control-list > .match-prop-word-slip) > .match-caption { max-width: none; margin: 0 0 4px; }
+  #game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock > .match-controls:has(> .match-control-list > :is(.match-prop-word-slip, .match-prop-sealed-envelope)) { display: block; flex-basis: 100%; }
+  #game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock > .match-controls:has(> .match-control-list > :is(.match-prop-word-slip, .match-prop-sealed-envelope)) > .match-caption { max-width: none; margin: 0 0 4px; }
 }
-[data-match-layout="word"] .match-dock .match-entry > label { flex: 1 1 auto; min-width: 0; gap: 2px; font-size: 12px; line-height: 1.2; overflow-wrap: anywhere; }
+[data-match-layout="word"] .match-dock .match-entry > label { flex: 1 1 auto; min-width: 0; gap: 2px; font-size: var(--type-note); line-height: 1.2; overflow-wrap: anywhere; }
 [data-match-layout="word"] .match-dock .match-entry input { min-width: 0; width: 100%; min-height: 44px; }
-/* A short label stands left of its field; a long one, such as the first answer, wraps the field under it. */
+/* A short label stands left of its field where the field keeps 130px, room for a word of six syllables; else, as for the
+   first answer, the field wraps under it. */
 [data-match-layout="word"] .match-dock .match-entry > label { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
-[data-match-layout="word"] .match-dock .match-entry > label > input { flex: 1 1 120px; width: auto; }
-#game .match-panel[data-match-layout="word"] .match-dock .match-entry > button { flex: 0 0 auto; min-height: 44px; max-width: 7.5em; padding-inline: 8px; word-break: keep-all; line-height: 1.2; }
+[data-match-layout="word"] .match-dock .match-entry > label > input { flex: 1 1 130px; width: auto; }
+#game .match-panel[data-match-layout="word"] .match-dock .match-entry > button { flex: 0 0 auto; min-height: 44px; max-width: 7.5em; padding-inline: 8px; font-size: var(--type-body); word-break: keep-all; line-height: 1.2; }
 #game .match-panel[data-match-layout="word"] .match-dock > .match-entry[data-fields] {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; flex: 1 1 100%;
 }
 #game .match-panel[data-match-layout="word"][data-arrange="side"] .match-dock > .match-entry[data-fields] { flex: none; }
+/* In the side column the two fields of the practice take its width and the button a row of its own. */
+#game .match-panel[data-match-layout="word"][data-arrange="side"] .match-dock .match-entry[data-fields] > button { grid-column: 1 / -1; max-width: none; }
 /* Across the tight dock the prior answer can use the full form width above the field and submit button. */
-@container stage (max-width: 519px) {
-  #game .match-panel[data-match-layout="word"]:not([data-arrange="side"]) .match-dock:has(> .match-entry[data-role="first-answer"]) {
-    flex-wrap: wrap;
-  }
-}
 @container word-dock (max-width: 495px) {
   #game .match-panel[data-match-layout="word"] .match-dock > .match-entry[data-role="first-answer"] {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; flex-basis: 100%;

@@ -139,6 +139,12 @@ export const TEXT_RULES: TextRules = {
       // The slip starts under the envelope mark.
       offset: { left: 18 },
     },
+    {
+      draws: ['.match-prop-word-slip > .match-picture'],
+      kits: ['match-word-slip'],
+      // The label lies over the slip and is exactly as wide.
+      padding: [`${WORD} .match-dock .match-prop-word-slip > .match-token-label`],
+    },
   ],
   wordless: [],
   unread: [

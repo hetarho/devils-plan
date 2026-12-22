@@ -14666,7 +14666,7 @@
     "uses": [
       {
         "frame": "sealed-envelope",
-        "location": "match-art.ts sealed-envelope -> .match-prop-sealed-envelope > .match-picture: a Hidden Word envelope button with its number on the seal; --prop-size 92px, x.68 at density 2",
+        "location": "match-art.ts sealed-envelope -> .match-prop-sealed-envelope > .match-picture: a Hidden Word envelope button, its number in the label under it; --prop-size 92px, x.68 at density 2",
         "kind": "whole",
         "source": {
           "width": 218,
@@ -15232,7 +15232,7 @@
     "file": "assets/ui/match-word-slip.webp",
     "uses": [
       {
-        "location": "match.css .match-prop-word-slip: fixed 8px slices on 80×37.65 to 136×64 CSS px boxes; row can grow to fit text",
+        "location": "match.css .match-prop-word-slip: fixed 8px slices on 104×42 to 136×42 CSS px boxes; row can grow to fit text",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -16054,7 +16054,7 @@
         "task": "T447"
       },
       {
-        "location": "word-compass.css: slip under my first answer; fixed corner shown, in an estimated 43x29 to 224x29 CSS px box at 320–1440px",
+        "location": "word-compass.css: slip under my first answer; fixed corner shown, in an estimated 43x29 to 256x48 CSS px box at 320–1440px",
         "kind": "sliced",
         "source": {
           "width": 36,

@@ -258,12 +258,6 @@
     "value": "13px"
   },
   {
-    "file": "games/word-compass/word-compass.css",
-    "selector": "#game [data-match-layout='word'] .match-dock .match-prop-piece-token > .match-token-label",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
     "file": "match/styles/board-art.css",
     "selector": ":root[data-theme]:not([data-image-free]) .match-cell:is([data-puzzle='number'], [data-puzzle='peg'], [data-puzzle='route'], [data-puzzle='block']) > .match-token-label",
     "kind": "size",
@@ -444,48 +438,6 @@
     "selector": ".match-code-clue .match-token-detail",
     "kind": "size",
     "value": "13px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-prop-mark",
-    "kind": "size",
-    "value": "700 calc(17px * var(--prop-scale, 1))/1 var(--font-display, inherit)"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-prop-word-slip > .match-token-label",
-    "kind": "size",
-    "value": "calc(16px * var(--prop-scale, 1))"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": "[data-match-layout='word'] [data-match-style='word-practice'] > .match-caption",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": "[data-match-layout='word'] [data-match-style='word-practice'] .match-cell",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": "[data-match-layout='word'] [data-match-style='word-practice'] .match-token-detail",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": "[data-match-layout='word'] .match-dock .match-prop-word-slip > .match-token-label",
-    "kind": "size",
-    "value": "15px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": "[data-match-layout='word'] .match-dock .match-entry > label",
-    "kind": "size",
-    "value": "12px"
   },
   {
     "file": "match/styles/match.css",
@@ -2941,12 +2893,6 @@
     "selector": ":where(:root[data-theme]:not([data-image-free])) :is(.match-janggi-empty, .match-janggi-used, .match-code-empty):not(.match-drop-over)",
     "kind": "padding",
     "value": "match-card-slot: not described"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-prop-word-slip > .match-picture",
-    "kind": "padding",
-    "value": "match-word-slip: not described"
   },
   {
     "file": "match/styles/match.css",
