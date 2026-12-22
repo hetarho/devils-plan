@@ -3,10 +3,17 @@
    match.css, so its selectors win by specificity, not by order. */
 /* The origin dims only as far as a small number on a pale tile stays readable; the dashes say the piece has left. */
 #game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drag-source {
-  opacity: .8;
+  opacity: .85;
   outline: 2px dashed var(--ink-muted);
   outline-offset: -2px;
 }
+/* Thinning alone takes a small light number on a coloured tile below 4.5:1, so there a black shade under the words does
+   most of the dimming. Tiles with dark words, paper cards and pieces drawn as a picture get no shade. */
+#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drag-source:is(.match-tone-amber, .match-tone-gold, .match-tone-red, .match-tone-blue, .match-tone-mint, .match-tone-green, .match-tone-purple, .match-tone-stone, .match-tone-wood, .match-tone-link-a, .match-tone-link-e, .match-tone-link-f, .match-tone-link-h, .match-tone-link-i, .match-tone-link-j, .match-tone-link-k, .match-tone-link-m):not(.match-prop, .match-code-card, .match-poker-face) {
+  box-shadow: inset 0 0 0 100vmax #00000073;
+}
+/* Color Link thins its count already; on the origin it stays whole. */
+#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drag-source > .match-token-detail { opacity: 1; }
 /* The black ring inside the outline keeps the cue readable on pale cards and paper. `#game` and `.match-drop` put the
    rule above a card that stays selected while another is dragged onto it, and above the monochrome theme. */
 #game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop.match-drop-ready.match-drop-over {

@@ -30,6 +30,14 @@ const ruleFor = (target: string) => {
   return rule;
 };
 const source = () => ruleFor('.match-drag-source');
+const sourceShade = () => {
+  const [rule, ...more] = rules.filter(({ selector }) =>
+    selector.includes('.match-drag-source:is('),
+  );
+  if (!rule || more.length) throw new Error('Expected one shade for the origin');
+  return rule;
+};
+const sourceDetail = () => ruleFor('.match-drag-source > .match-token-detail');
 const ghost = () => ruleFor('.match-drag-ghost:not(.match-control:not(.match-drop))');
 /** The tray pieces, which can be wider than the cell they go to. */
 const wide = '.match-drag-ghost.match-control:not(.match-drop, .match-poker-marker)';
@@ -132,6 +140,72 @@ describe('drag cues', () => {
     expect(specificity(source().selector)).toBeGreaterThan(
       specificity('#game .lone-number-dock .match-control[aria-pressed="true"]'),
     );
+  });
+
+  it('keeps small words on a coloured origin legible, in every theme and on every tone', () => {
+    const { selector, declarations } = sourceShade();
+    const [, alpha = ''] =
+      /^inset 0 0 0 100vmax #000000([0-9a-f]{2})$/.exec(declarations.get('box-shadow') ?? '') ?? [];
+    const shade = parseInt(alpha, 16) / 255;
+    const opacity = Number(source().declarations.get('opacity'));
+    expect(sourceDetail().declarations.get('opacity')).toBe('1');
+    // The shade would darken a paper card, and would show as a box behind a cut-out picture.
+    expect(selector).toMatch(/:not\(\.match-prop, \.match-code-card, \.match-poker-face\)$/);
+
+    const lightInk = /color: (#[0-9a-f]{6})/.exec(bodyOf('.match-cell, .match-control'))?.[1] ?? '';
+    const lightDetail = /color: (#[0-9a-f]{6})/.exec(bodyOf('.match-token-detail'))?.[1] ?? '';
+    const tiles = [
+      ...[
+        '.match-tone-amber, .match-tone-gold',
+        '.match-tone-mint, .match-tone-green',
+        '.match-tone-blue',
+        '.match-tone-red',
+        '.match-tone-purple',
+        '.match-tone-wood',
+        '.match-tone-stone',
+      ].flatMap((names) =>
+        hexes(bodyOf(names)).flatMap((colour) =>
+          [lightInk, lightDetail].map((ink) => ({ names: names.split(', '), colour, ink })),
+        ),
+      ),
+      ...[
+        ...matchSheet.matchAll(
+          /(\.match-tone-link-[a-n]) \{ background: (#[0-9a-f]{6}); color: (#[0-9a-f]{3,6});/g,
+        ),
+      ].map(([, name = '', colour = '', ink = '']) => ({
+        names: [name],
+        colour,
+        ink: ink === '#fff' ? '#ffffff' : ink,
+      })),
+    ];
+    expect(tiles).toHaveLength(7 * 2 * 2 + 14);
+    // Each theme's table and panel, the default table, and an empty cell.
+    const table = /--match-green: (#[0-9a-f]{6});/.exec(matchSheet)?.[1] ?? '';
+    const unders = [
+      ...themes.flatMap(({ workspace }) =>
+        workspace
+          ? [workspace.tokens['--workspace-canvas'], workspace.tokens['--workspace-panel']]
+          : [],
+      ),
+      table,
+      emptyPlace(),
+    ];
+    const tones: string[] = selector.match(/\.match-tone-[\w-]+/g) ?? [];
+    for (const { names, colour, ink } of tiles) {
+      const light = luminance(rgb(ink)) > luminance(rgb(colour));
+      for (const name of names) expect(tones.includes(name), name).toBe(light);
+      const tile = blend('#000000', colour, light ? shade : 0);
+      for (const under of unders) {
+        const below = rgb(under);
+        const seen = tile.map(
+          (value, index) => value * opacity + (below[index] ?? 0) * (1 - opacity),
+        );
+        expect(
+          contrast(blend(ink, under, opacity), seen),
+          `${names.join()} ${ink} ${under}`,
+        ).toBeGreaterThan(4.5);
+      }
+    }
   });
 
   it('outlines the place under the piece in a token colour, partly outside its edge', () => {
@@ -318,11 +392,13 @@ describe('drag cues', () => {
   });
 
   it('leaves Card Janggi and the slot frames to match.css', () => {
-    expect(rules).toHaveLength(7);
+    expect(rules).toHaveLength(9);
     for (const { selector } of [source(), over()])
       expect(selector).toMatch(
         /^(?:#game )?\.match-panel\.match-holding:not\(\[data-match-layout="janggi"\]\) [^\s,]+$/,
       );
+    for (const { selector } of [sourceShade(), sourceDetail()])
+      expect(selector.startsWith(source().selector)).toBe(true);
     // The dragged piece hangs on `body`; the same guard decides whether it changes.
     for (const { selector } of [ghost(), marker(), widePiece(), wideWords(), wideShape()])
       expect(selector).toContain(
