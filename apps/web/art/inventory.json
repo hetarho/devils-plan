@@ -4263,6 +4263,25 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 153.6
+        },
+        "largest": {
+          "width": 437.5,
+          "height": 150
+        },
+        "smallest": {
+          "width": 270,
+          "height": 108
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix"
       }
     ]
   },
@@ -4969,6 +4988,25 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6",
+        "kind": "whole",
+        "source": {
+          "width": 720,
+          "height": 246.86
+        },
+        "largest": {
+          "width": 437.5,
+          "height": 150
+        },
+        "smallest": {
+          "width": 270,
+          "height": 108
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix"
       }
     ]
   },
@@ -4993,6 +5031,25 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 263.31
+        },
+        "largest": {
+          "width": 437.5,
+          "height": 150
+        },
+        "smallest": {
+          "width": 270,
+          "height": 108
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix"
       }
     ]
   },
@@ -5079,6 +5136,25 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 263.31
+        },
+        "largest": {
+          "width": 437.5,
+          "height": 150
+        },
+        "smallest": {
+          "width": 270,
+          "height": 108
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix"
       }
     ]
   },
@@ -5914,6 +5990,92 @@
         },
         "verdict": "fix",
         "task": "T448"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/bundle-legend.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx bundle-choice > .choice-cover; object-fit cover, center 38%; widths 443.5px at 1440 and 276px at 320; 230/148px are minimum card heights less borders, not proven upper bounds; caption can increase height",
+        "kind": "whole",
+        "source": {
+          "width": 1280,
+          "height": 663.81
+        },
+        "largest": {
+          "width": 443.5,
+          "height": 230
+        },
+        "smallest": {
+          "width": 276,
+          "height": 148
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameCover fallback on legend image error, .inductee-choice > .choice-cover; centered cover crop at widest 437.5×150px (1440); 270×108px at 320; row grows with caption/grid alignment",
+        "kind": "whole",
+        "source": {
+          "width": 1280,
+          "height": 438.86
+        },
+        "largest": {
+          "width": 437.5,
+          "height": 150
+        },
+        "smallest": {
+          "width": 270,
+          "height": 108
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameCover fallback on legend image error, .picker-game .game-art; square crop, clamp 88–150px; 88px at 320 and 150px at 1440",
+        "kind": "whole",
+        "source": {
+          "width": 720,
+          "height": 720
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/bundle-season3.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx bundle-choice > .choice-cover; object-fit cover, center 38%; widths 443.5px at 1440 and 276px at 320; 230/148px are minimum card heights less borders, not proven upper bounds; caption can increase height",
+        "kind": "whole",
+        "source": {
+          "width": 1280,
+          "height": 663.81
+        },
+        "largest": {
+          "width": 443.5,
+          "height": 230
+        },
+        "smallest": {
+          "width": 276,
+          "height": 148
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   }
