@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T09:41:29.594Z",
-  "sourceCommit": "93146fd5b199033a570c1876afd1034c1f18e5b2",
+  "snapshotAt": "2026-12-22T09:41:53.531Z",
+  "sourceCommit": "7a24b1247cb3b962d83865ae90126780f8e43e6b",
   "group": {
     "id": "sheetmotion",
     "branch": "yammy/dsnux5h1/3",
@@ -18,7 +18,7 @@
       "T505"
     ],
     "lastRun": {
-      "id": "58fee556-af41-45e0-b221-5d2d327f6fb0",
+      "id": "002d9014-6023-46a4-8dd9-8d50bc6693cc",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,15 +39,15 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-22T09:32:20.918Z",
-      "stoppedAt": "2026-12-22T09:41:05.056Z",
-      "dispatched": 4,
+      "startedAt": "2026-12-22T09:41:41.660Z",
+      "stoppedAt": "2026-12-22T09:41:41.937Z",
+      "dispatched": 0,
       "outcome": "needs-attention",
       "failures": [
         {
           "attempt": "22bacc3b-7328-48b6-810a-d474dc665f37",
           "role": "worker",
-          "error": "T505: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+          "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
         }
       ],
       "autopilot": true,
@@ -80,14 +80,15 @@
         "T505"
       ],
       "lane": null,
-      "owner": "58fee556-af41-45e0-b221-5d2d327f6fb0/worker-1",
+      "owner": "002d9014-6023-46a4-8dd9-8d50bc6693cc/worker-1",
       "contributors": [
         "dee52a2c-c983-4e83-beb1-62118f2d4d2d/worker-1",
         "1d66774d-36b8-499d-9553-e67c0b702992/worker-1",
-        "58fee556-af41-45e0-b221-5d2d327f6fb0/worker-1"
+        "58fee556-af41-45e0-b221-5d2d327f6fb0/worker-1",
+        "002d9014-6023-46a4-8dd9-8d50bc6693cc/worker-1"
       ],
       "status": "blocked",
-      "reason": "T505: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
+      "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요.",
       "createdAt": "2026-12-22T09:10:34.858Z",
       "startCommit": "a3c17cc6d049469249848747c40029218f5deeea",
       "submittedBase": "93146fd5b199033a570c1876afd1034c1f18e5b2",
@@ -1751,6 +1752,136 @@
               "attempt": "22bacc3b-7328-48b6-810a-d474dc665f37",
               "role": "worker",
               "error": "T505: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 252,
+      "at": "2026-12-22T09:41:38.256Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 253,
+      "at": "2026-12-22T09:41:41.668Z",
+      "type": "group",
+      "group": "sheetmotion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "002d9014-6023-46a4-8dd9-8d50bc6693cc",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:41:41.660Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 254,
+      "at": "2026-12-22T09:41:41.686Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "002d9014-6023-46a4-8dd9-8d50bc6693cc/worker-1",
+        "contributors": [
+          "dee52a2c-c983-4e83-beb1-62118f2d4d2d/worker-1",
+          "1d66774d-36b8-499d-9553-e67c0b702992/worker-1",
+          "58fee556-af41-45e0-b221-5d2d327f6fb0/worker-1",
+          "002d9014-6023-46a4-8dd9-8d50bc6693cc/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 255,
+      "at": "2026-12-22T09:41:41.715Z",
+      "type": "attempt",
+      "group": "sheetmotion",
+      "attemptId": "22bacc3b-7328-48b6-810a-d474dc665f37",
+      "taskId": "T505",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+      }
+    },
+    {
+      "sequence": 256,
+      "at": "2026-12-22T09:41:41.937Z",
+      "type": "group",
+      "group": "sheetmotion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "002d9014-6023-46a4-8dd9-8d50bc6693cc",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:41:41.660Z",
+          "stoppedAt": "2026-12-22T09:41:41.937Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "22bacc3b-7328-48b6-810a-d474dc665f37",
+              "role": "worker",
+              "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
             }
           ],
           "autopilot": true,
