@@ -264,6 +264,7 @@
 - 261222 suggest T451: T451 and T452: the auction and gem tables are drawn down to 0.72x (games/gem-exchange/stage-fit.ts MIN_ZOOM, imported by AuctionGame), so a picture needs about 28px of visible object in CSS to stay at 20px; T451 touches exclude stage-fit.ts. Check the zoom in both tasks when sizing marks.
 - 261222 suggest T453: T453 acceptance asks kits for the Gradation cup rail, queue tag and win ribbon, but GradationGame.tsx draws none of gradation-table-atlas cup-rail, queue-tag, point-pip, point-pip-lit or win-ribbon (inventory lists them unused); decide whether T453 drops them or first puts them on the table (DESIGN-20).
 - 261222 suggest T461: DESIGN-20: the symmetric-puzzle buzzer mark (.sym-buzzer::before, props-atlas buzzer and buzzer-lit at 30px, visible object 22px tall) is in games/symmetric/symmetric.css, which no T447-T457 task touches. Add the file to T456 or draw the mark at 33px or more.
+- 261222 suggest T461: T453: its acceptance names the roulette swap voucher as a kit, but no code draws the roulette-atlas swap-voucher frame (swap uses tool-swap). Drop it from T453 or say where it should show.
 
 ## unlanded
 | id | tag | branch | commit | at |
