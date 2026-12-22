@@ -10,7 +10,9 @@ import { Lobby } from './Lobby.tsx';
 import { MODES, lobbyTexts } from './screen-logic.ts';
 import { Sprite } from './Sprite.tsx';
 
-// The lobby heading carries the emblem of the room's mode (T526).
+// The lobby heading carries the emblem of the room's mode (T526). A practice room goes straight to the game
+// picker (RoomScreen.tsx), so only the other modes reach a lobby.
+const LOBBY_MODES = MODES.filter(({ id }) => id !== 'practice');
 
 const render = (mode: RoomView['mode']) => {
   const view = { ...lobbyView('123456', ['가', '나']), mode };
@@ -38,12 +40,15 @@ describe('lobby emblem', () => {
     vi.unstubAllGlobals();
   });
 
-  it.each(MODES)('draws the $id card emblem after an unchanged title block', ({ id, icon }) => {
-    const { view, html } = render(id);
-    expect(emblem(icon)).toContain('aria-hidden="true"');
-    expect(html).toContain(heading(view, emblem(icon)));
-    expect(html.split('lobby-emblem')).toHaveLength(2);
-  });
+  it.each(LOBBY_MODES)(
+    'draws the $id card emblem after an unchanged title block',
+    ({ id, icon }) => {
+      const { view, html } = render(id);
+      expect(emblem(icon)).toContain('aria-hidden="true"');
+      expect(html).toContain(heading(view, emblem(icon)));
+      expect(html.split('lobby-emblem')).toHaveLength(2);
+    },
+  );
 
   it('draws nothing for a room whose mode has no card', () => {
     const { view, html } = render('series');

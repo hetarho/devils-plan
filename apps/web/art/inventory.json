@@ -9418,26 +9418,6 @@
       },
       {
         "frame": "brass-key",
-        "location": "Lobby .lobby-emblem (56px)",
-        "kind": "whole",
-        "source": {
-          "width": 333,
-          "height": 361
-        },
-        "largest": {
-          "width": 36.4,
-          "height": 39.5
-        },
-        "smallest": {
-          "width": 36.4,
-          "height": 39.5
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "frame": "brass-key",
         "location": ".fx-banner-icon clamp(64px,13vw,112px): tournament trial and alliance token banners",
         "kind": "whole",
         "source": {
