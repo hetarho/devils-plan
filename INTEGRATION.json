@@ -5824,7 +5824,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 324505
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "ebeb0d3c1efe209c950faf57900622d7904f5f9c",
     "cohort": [
@@ -5971,14 +5971,123 @@
     "at": "2026-12-22T09:58:32.451Z",
     "deadline": "2026-12-22T14:07:02.564Z",
     "candidate": "6d6fb9300f99fc24d89071f86bbadd7ae71220c5",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 1638324,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "ebeb0d3c1efe209c950faf57900622d7904f5f9c",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "stage": "beta",
+        "commit": "6d6fb9300f99fc24d89071f86bbadd7ae71220c5",
+        "tree": "1f126fb918b5f154f815683eb636f764d12c8346",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-08a39915-5e79-44cb-b483-dfeea5537759.log",
+        "tail": [
+          "",
+          " Test Files  3 failed | 134 passed | 16 skipped (153)",
+          "      Tests  5 failed | 1706 passed | 20 skipped (1731)",
+          "   Start at  19:31:07",
+          "   Duration  328.51s (tests 83%, import 13%, transform 4%)",
+          "",
+          " ELIFECYCLE  Command failed with exit code 1.",
+          " ELIFECYCLE  Test failed. See above for more details."
+        ],
+        "failedTests": [
+          "× reproduces 2 seats, bots easy 6321ms",
+          "× reproduces 2 seats, bots easy with the state round-tripped through JSON 5234ms",
+          "× a easy bot takes longer on bigger assemblies 5758ms",
+          "× a hard bot takes longer on bigger assemblies 5174ms",
+          "× plays only legal expert turns through whole two- and three-seat games 36459ms",
+          "FAIL  |engine| packages/engine/test/games/boundary.test.ts > boundary AI seats > plays only legal expert turns through whole two- and three-seat games",
+          "FAIL  |engine| packages/engine/test/games/cube-steps.test.ts > cube count steps > a easy bot takes longer on bigger assemblies",
+          "FAIL  |engine| packages/engine/test/games/cube-steps.test.ts > cube count steps > a hard bot takes longer on bigger assemblies",
+          "FAIL  |engine| packages/engine/test/games/equation-tower.test.ts > equation-tower golden records > reproduces 2 seats, bots easy",
+          "FAIL  |engine| packages/engine/test/games/equation-tower.test.ts > equation-tower golden records > reproduces 2 seats, bots easy with the state round-tripped through JSON"
+        ],
+        "failure": "timeout",
+        "reran": true,
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "6d6fb9300f99fc24d89071f86bbadd7ae71220c5",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 1638324,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "ebeb0d3c1efe209c950faf57900622d7904f5f9c",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "stage": "beta",
+            "commit": "6d6fb9300f99fc24d89071f86bbadd7ae71220c5",
+            "tree": "1f126fb918b5f154f815683eb636f764d12c8346",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-08a39915-5e79-44cb-b483-dfeea5537759.log",
+            "tail": [
+              "",
+              " Test Files  3 failed | 134 passed | 16 skipped (153)",
+              "      Tests  5 failed | 1706 passed | 20 skipped (1731)",
+              "   Start at  19:31:07",
+              "   Duration  328.51s (tests 83%, import 13%, transform 4%)",
+              "",
+              " ELIFECYCLE  Command failed with exit code 1.",
+              " ELIFECYCLE  Test failed. See above for more details."
+            ],
+            "failedTests": [
+              "× reproduces 2 seats, bots easy 6321ms",
+              "× reproduces 2 seats, bots easy with the state round-tripped through JSON 5234ms",
+              "× a easy bot takes longer on bigger assemblies 5758ms",
+              "× a hard bot takes longer on bigger assemblies 5174ms",
+              "× plays only legal expert turns through whole two- and three-seat games 36459ms",
+              "FAIL  |engine| packages/engine/test/games/boundary.test.ts > boundary AI seats > plays only legal expert turns through whole two- and three-seat games",
+              "FAIL  |engine| packages/engine/test/games/cube-steps.test.ts > cube count steps > a easy bot takes longer on bigger assemblies",
+              "FAIL  |engine| packages/engine/test/games/cube-steps.test.ts > cube count steps > a hard bot takes longer on bigger assemblies",
+              "FAIL  |engine| packages/engine/test/games/equation-tower.test.ts > equation-tower golden records > reproduces 2 seats, bots easy",
+              "FAIL  |engine| packages/engine/test/games/equation-tower.test.ts > equation-tower golden records > reproduces 2 seats, bots easy with the state round-tripped through JSON"
+            ],
+            "failure": "timeout",
+            "reran": true,
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-22T10:36:39.730Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-be905075-b32e-4156-9a7c-b995fea1bd6a",
     "branch": "integration/be905075-b32e-4156-9a7c-b995fea1bd6a",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
