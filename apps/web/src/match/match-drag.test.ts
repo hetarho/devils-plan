@@ -8,6 +8,7 @@ const read = (name: string) =>
   readFileSync(new URL(name, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const sheet = read('./styles/match-drag.css');
 const matchSheet = read('./styles/match.css');
+const monochrome = read('../themes/monochrome.css');
 const view = read('./match-view.ts');
 
 const rules = [...sheet.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector = '', body = '']) => ({
@@ -28,7 +29,7 @@ const ruleFor = (target: string) => {
   return rule;
 };
 const source = () => ruleFor('.match-drag-source');
-const over = () => ruleFor('.match-drop-ready.match-drop-over');
+const over = () => ruleFor('.match-drop.match-drop-ready.match-drop-over');
 
 /** Specificity of a selector with no list in it; `:not(x)` counts as x. Compared as one number, ids first. */
 function specificity(selector: string) {
@@ -81,11 +82,30 @@ describe('drag cues', () => {
     expect(sheet).not.toContain('!important');
   });
 
+  it('wins over a place that is already selected, and over the shadow resets that carry an id', () => {
+    const mine = specificity(over().selector);
+    // Tap Lone Number's card A, then drag card B onto it: A keeps `aria-pressed` and both of its dock rules.
+    const dock =
+      '#game .match-panel[data-match-layout="lone-number"] .lone-number-dock .match-control';
+    const pressed = '#game .lone-number-dock .match-control[aria-pressed="true"]';
+    expect(matchSheet).toContain(`${dock} {`);
+    const selected = [...matchSheet.matchAll(/([^{};]+)\{[^{}]*\boutline\b[^{}]*\}/g)]
+      .map(([, selector = '']) => selector.trim())
+      .filter((selector) => selector.endsWith('[aria-pressed="true"]') && !/[(,]/.test(selector));
+    expect(selected).toContain(pressed);
+    for (const rule of [dock, ...selected]) expect(mine, rule).toBeGreaterThan(specificity(rule));
+
+    // `:is()` counts as its heaviest entry, which in this reset is the overflowing dock.
+    const heaviest = '.match-panel[data-overflow] .match-dock';
+    expect(monochrome).toContain(`    ${heaviest},`);
+    expect(mine).toBeGreaterThan(specificity(`:root[data-workspace-monochrome] #game ${heaviest}`));
+  });
+
   it('leaves Card Janggi and the slot frames to match.css', () => {
     expect(rules).toHaveLength(2);
     for (const { selector } of rules)
       expect(selector).toMatch(
-        /^\.match-panel\.match-holding:not\(\[data-match-layout="janggi"\]\) [^\s,]+$/,
+        /^(?:#game )?\.match-panel\.match-holding:not\(\[data-match-layout="janggi"\]\) [^\s,]+$/,
       );
     // The view puts both the layout and `match-holding` on the panel, so the guard reads the right element.
     expect(view).toContain('panel.dataset.matchLayout = token(view.layout)');

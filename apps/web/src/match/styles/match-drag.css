@@ -2,8 +2,9 @@
    Only the live panel is `.match-holding`. Card Janggi keeps its own cues in match.css. This sheet may load before
    match.css, so its selectors win by specificity, not by order. */
 .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drag-source { opacity: .55; }
-/* The dark ring inside the outline keeps the cue readable on pale cards and paper. */
-.match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-ready.match-drop-over {
+/* The dark ring inside the outline keeps the cue readable on pale cards and paper. `#game` and `.match-drop` put the
+   rule above a card that stays selected while another is dragged onto it, and above the monochrome theme. */
+#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop.match-drop-ready.match-drop-over {
   outline: 3px solid var(--focus);
   outline-offset: -3px;
   box-shadow: inset 0 0 0 5px var(--workspace-canvas, #131811), 0 2px #131811;
