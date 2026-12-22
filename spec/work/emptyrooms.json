@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T11:22:23.132Z",
+  "sourceCommit": "6b724ba3e91df35c2cb08d497cf0fcb63eaf0ec5",
+  "group": {
+    "id": "emptyrooms",
+    "branch": "yammy/dsnux5h1/8",
+    "status": "active",
+    "createdAt": "2026-12-22T11:21:56.192Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T518"
+    ],
+    "lastRun": {
+      "id": "95f66a44-3b57-4747-bf8e-8d30e7d7d132",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T11:22:02.233Z",
+      "stoppedAt": "2026-12-22T11:22:03.658Z",
+      "dispatched": 0,
+      "outcome": "needs-attention",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 0,
+    "remaining": 1,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 1
+  },
+  "tasks": [
+    {
+      "id": "T518",
+      "title": "An empty room list shows a small picture with its line",
+      "dep": [],
+      "status": "todo"
+    }
+  ],
+  "attempts": [],
+  "history": [
+    {
+      "sequence": 657,
+      "at": "2026-12-22T11:21:56.319Z",
+      "type": "group",
+      "group": "emptyrooms",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "emptyrooms",
+        "branch": "yammy/dsnux5h1/8",
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:21:56.192Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T518"
+        ]
+      }
+    },
+    {
+      "sequence": 658,
+      "at": "2026-12-22T11:21:56.587Z",
+      "type": "group",
+      "group": "emptyrooms",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 659,
+      "at": "2026-12-22T11:22:02.258Z",
+      "type": "group",
+      "group": "emptyrooms",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "95f66a44-3b57-4747-bf8e-8d30e7d7d132",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:22:02.233Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 660,
+      "at": "2026-12-22T11:22:03.658Z",
+      "type": "group",
+      "group": "emptyrooms",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "95f66a44-3b57-4747-bf8e-8d30e7d7d132",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:22:02.233Z",
+          "stoppedAt": "2026-12-22T11:22:03.658Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
