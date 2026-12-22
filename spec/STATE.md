@@ -60,7 +60,6 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T450 | Piggy Bank and Mystery Exchange on sliced kits | DESIGN ARCH | T446 T448 | todo | - |
-| T453 | Gradation and Russian Roulette on sliced kits | DESIGN ARCH | T446 T448 | doing@261222.uiart | - |
 | T454 | Heavy 13, Point Gomoku, Wall Go and garden pictures | DESIGN ARCH | T446 T448 | todo | - |
 | T455 | Cards and boards of the legend games at full resolution | DESIGN ARCH GAMES | T446 T448 | todo | - |
 | T456 | Puzzle tiles, vault and shared props at full resolution | DESIGN ARCH | T446 T448 | todo | - |
@@ -78,7 +77,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
-- gusta-implement-task T453
+- gusta-implement-task T454
 - gusta-implement-task T450
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405
