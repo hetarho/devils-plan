@@ -1,0 +1,98 @@
+[
+  {
+    "file": "assets/icons/icon-192.png",
+    "uses": [
+      {
+        "location": "index.html favicon and site.webmanifest icon; external fixed intrinsic size; follow-up suggested in inbox 08242148",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 192,
+          "height": 192
+        },
+        "smallest": {
+          "width": 192,
+          "height": 192
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix"
+      }
+    ]
+  },
+  {
+    "file": "assets/icons/icon-512.png",
+    "uses": [
+      {
+        "location": "site.webmanifest icon; external fixed intrinsic size; follow-up suggested in inbox 08242148",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix"
+      }
+    ]
+  },
+  {
+    "file": "assets/icons/maskable-512.png",
+    "uses": [
+      {
+        "location": "site.webmanifest maskable icon; external fixed intrinsic size; follow-up suggested in inbox 08242148",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 512,
+          "height": 512
+        },
+        "smallest": {
+          "width": 512,
+          "height": 512
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix"
+      }
+    ]
+  },
+  {
+    "file": "assets/share/og.jpg",
+    "uses": [
+      {
+        "location": "index.html og:image; external fixed intrinsic size; follow-up suggested in inbox 08242148",
+        "kind": "whole",
+        "source": {
+          "width": 1200,
+          "height": 630
+        },
+        "largest": {
+          "width": 1200,
+          "height": 630
+        },
+        "smallest": {
+          "width": 1200,
+          "height": 630
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix"
+      }
+    ]
+  }
+]
