@@ -298,6 +298,7 @@
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 
 ## log
+- 261222 gusta-update-ssot DESIGN r22 ARCH r19, gusta-create-task T477-T500 (text sizes and words clear of ornaments)
 - 261222 gusta-update-ssot DESIGN start
 - 261222 T476 done
 - 261222 T457 done
@@ -317,4 +318,3 @@
 - 261222 fix engine test: word-compass edition 200-seed test timeout 5s -> 30s (gate timeouts)
 - 261222 T462 done
 - 261222 T461 done
-- 261222 T460 done
