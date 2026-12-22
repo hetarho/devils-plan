@@ -113,7 +113,8 @@ describe('ported styles', () => {
     const bar = 'inset 4px 0 var(--ink-amber)';
     expect(winner).toBe(`box-shadow: ${ring};`);
     expect(mine).toContain(`box-shadow: ${bar};`);
-    expect(mine).toContain('background-image: linear-gradient(');
+    // The tint lies over the row's own surface, so an illustrated theme keeps its cloth (DESIGN-14).
+    expect(mine).toMatch(/background-image: linear-gradient\(.*\), var\(--surface-quiet\);/);
     expect(both).toBe(`box-shadow: ${bar}, ${ring};`);
     for (const body of [winner, mine, both]) {
       const properties = [...body.matchAll(/(?:^|;)\s*([\w-]+):/g)].map((match) => match[1]);

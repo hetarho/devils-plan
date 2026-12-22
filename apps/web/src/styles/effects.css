@@ -109,10 +109,11 @@
 #standings li:nth-child(4) { animation-delay: .24s; }
 #standings li:nth-child(n + 5) { animation-delay: .32s; }
 #standings li[data-rank="1"] { box-shadow: inset 0 0 0 1px #f0ce9d, 0 0 20px #e9b56c55; }
-/* My own row: a bar and a tint, in every theme. The id is doubled to outrank the [data-me] rule of
-   table-materials.css inside #game, whose shadow would drop the ring from a row that won. */
+/* My own row: a bar, and a tint over the surface every row has, in every theme. The id is doubled
+   to outrank the [data-me] rule of table-materials.css inside #game, whose shadow would drop the ring from a
+   row that won. */
 #standings#standings > [data-me] {
-  background-image: linear-gradient(95deg, color-mix(in srgb, var(--ink-amber) 18%, transparent), color-mix(in srgb, var(--ink-amber) 4%, transparent));
+  background-image: linear-gradient(95deg, color-mix(in srgb, var(--ink-amber) 18%, transparent), color-mix(in srgb, var(--ink-amber) 4%, transparent)), var(--surface-quiet);
   box-shadow: inset 4px 0 var(--ink-amber);
 }
 #standings#standings > [data-me][data-rank="1"] { box-shadow: inset 4px 0 var(--ink-amber), inset 0 0 0 1px #f0ce9d, 0 0 20px #e9b56c55; }
