@@ -325,31 +325,6 @@
 | T409 | work | gusta-session-self-improve-slots13-27740df7 | c4da3f6e7efe | 2026-12-13T19:43Z |
 | T422 | work | gusta-session-self-improve-slots13-27740df7 | f7d076e06a4e | 2026-12-13T21:46Z |
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
-| T477 | uiux | gusta-session-start-uiux-5347360f | 6bb553fc9a68 | 2026-12-22T06:20Z |
-| T478 | uiux | gusta-session-start-uiux-5347360f | 4dea05824537 | 2026-12-22T06:28Z |
-| T479 | uiux | gusta-session-start-uiux-5347360f | 76df84d710de | 2026-12-22T06:36Z |
-| T480 | uiux | gusta-session-start-uiux-5347360f | 3124ae71079c | 2026-12-22T06:43Z |
-| T481 | uiux | gusta-session-start-uiux-5347360f | 724c37b98ff8 | 2026-12-22T06:50Z |
-| T483 | uiux | gusta-session-start-uiux-5347360f | efdf5c1342f6 | 2026-12-22T06:57Z |
-| T484 | uiux | gusta-session-start-uiux-5347360f | 4fa57a9de77b | 2026-12-22T07:05Z |
-| T485 | uiux | gusta-session-start-uiux-5347360f | 36a98e01f1d6 | 2026-12-22T07:15Z |
-| T486 | uiux | gusta-session-start-uiux-5347360f | 259c79806406 | 2026-12-22T07:28Z |
-| T487 | uiux | gusta-session-start-uiux-5347360f | 774ac9358149 | 2026-12-22T07:38Z |
-| T488 | uiux | gusta-session-start-uiux-5347360f | 008fbd543ba0 | 2026-12-22T07:47Z |
-| T489 | uiux | gusta-session-start-uiux-5347360f | a7e6b80647eb | 2026-12-22T07:53Z |
-| T490 | uiux | gusta-session-start-uiux-5347360f | d450ec580f9e | 2026-12-22T07:59Z |
-| T491 | uiux | gusta-session-start-uiux-5347360f | 6f62ed0f41e6 | 2026-12-22T08:09Z |
-| T492 | uiux | gusta-session-start-uiux-5347360f | ca635d6edad7 | 2026-12-22T08:21Z |
-| T493 | uiux | gusta-session-start-uiux-5347360f | bc32529d4731 | 2026-12-22T08:32Z |
-| T494 | uiux | gusta-session-start-uiux-5347360f | d2fbd00efb55 | 2026-12-22T08:43Z |
-| T501 | uiux | gusta-session-start-uiux-5347360f | 8d9d31361b4c | 2026-12-22T08:58Z |
-| T495 | uiux | gusta-session-start-uiux-5347360f | cf0ddd78c1ae | 2026-12-22T09:06Z |
-| T496 | uiux | gusta-session-start-uiux-5347360f | 4ec63beeff92 | 2026-12-22T09:16Z |
-| T497 | uiux | gusta-session-start-uiux-5347360f | 8bcc532cdfdd | 2026-12-22T09:26Z |
-| T498 | uiux | gusta-session-start-uiux-5347360f | 2cf75d8396d9 | 2026-12-22T09:35Z |
-| T499 | uiux | gusta-session-start-uiux-5347360f | 2f35a376bcd5 | 2026-12-22T09:43Z |
-| T482 | uiux | gusta-session-start-uiux-5347360f | b761fbbb27be | 2026-12-22T09:49Z |
-| T500 | uiux | gusta-session-start-uiux-5347360f | 68d082ba84d5 | 2026-12-22T09:57Z |
 
 ## log
 - 261222 T500 done
