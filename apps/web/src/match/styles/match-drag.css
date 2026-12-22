@@ -22,17 +22,15 @@
   outline-offset: -2px;
   box-shadow: inset 0 0 0 4px #000000, 0 2px #131811;
 }
-/* The default theme paints some places with a `border-image`, which covers the inset ring. More contrast there turns a
-   dark picture almost black under a brighter outline, so the two still differ through a piece that covers the place. */
+/* The default theme paints some places with a `border-image`, which covers the inset ring, and its frame (brown on an
+   empty cell, pale on a tile) is close to the light outline. An outline is painted above the picture, so there the dark
+   ring is the outline, inside the edge, and the light one fills the 2px gap around it: the two always touch each other,
+   whatever the picture. More contrast sets them further apart, for a piece that covers the place. */
 :root[data-theme]:not([data-image-free]) #game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop.match-drop-ready.match-drop-over:is([data-puzzle="socket"], [data-puzzle="slot"], [data-puzzle="number"], [data-puzzle="tower"], .match-poker-face, .match-code-card) {
-  filter: contrast(1.5);
-}
-/* A pale picture is as light as the outline. An outline is painted above the picture, so there the dark ring is the
-   outline, wholly inside the edge, and the light one lies around it. */
-:root[data-theme]:not([data-image-free]) #game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop.match-drop-ready.match-drop-over:is([data-puzzle="number"].match-tone-ivory, [data-puzzle="tower"].match-tone-ivory, .match-poker-face, .match-code-card) {
   outline: 4px solid var(--match-green);
   outline-offset: -4px;
   box-shadow: 0 0 0 2px var(--focus);
+  filter: contrast(1.5);
 }
 /* Over a place that will take it, the dragged piece wears the same outline outside its own edge, which nothing
    covers. It keeps its opacity: thin enough to show the place through it, its number is lost. The piece hangs on

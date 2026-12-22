@@ -47,15 +47,12 @@ const wideShape = () => ruleFor(`${wide} > .match-shape`);
 const marker = () => ruleFor('.match-drag-ghost.match-poker-marker');
 const over = () => ruleFor('.match-drop.match-drop-ready.match-drop-over');
 
-/** The two rules for places the default theme paints with a picture, told apart by what they declare. */
-const pictured = (property: string) => {
-  const [rule, ...more] = rules.filter(
-    ({ selector, declarations }) =>
-      selector.startsWith(':root[data-theme]:not([data-image-free]) #game ') &&
-      declarations.has(property),
+/** The cue on the places the default theme paints with a picture. */
+const pictured = () => {
+  const [rule, ...more] = rules.filter(({ selector }) =>
+    selector.startsWith(':root[data-theme]:not([data-image-free]) #game '),
   );
-  if (!rule || more.length)
-    throw new Error(`Expected one rule for pictured places with ${property}`);
+  if (!rule || more.length) throw new Error('Expected one rule for pictured places');
   return rule;
 };
 
@@ -363,66 +360,61 @@ describe('drag cues', () => {
   it('shows a target painted with a picture through a tray piece that covers it', () => {
     const boardArt = read('./styles/board-art.css');
     const kits = read('../../public/assets/ui/ui-kits.css');
-    // Middle and light colours sampled from the pictures in public/assets/ui. A picture that fills its `border-image`
-    // hides the inset ring, so the ring is not counted here.
+    // Sampled from the pictures in public/assets/ui, from the outer edge of the frame to the middle.
     const pictures = [
       {
         place: '[data-puzzle="socket"]',
         kit: 'puzzle-felt-socket',
-        colours: ['#142616'],
-        pale: false,
+        colours: ['#cf9f78', '#bf8d66', '#965d33', '#552c10', '#142616'],
       },
       {
         place: '[data-puzzle="slot"]',
         kit: 'puzzle-slate-slot',
-        colours: ['#363736'],
-        pale: false,
+        colours: ['#9c9c9b', '#767575', '#484646', '#363736'],
       },
       {
-        place: '[data-puzzle="number"].match-tone-ivory',
+        place: '[data-puzzle="number"]',
         kit: 'puzzle-ivory',
-        colours: ['#dfcdb0', '#e6d4b9'],
-        pale: true,
+        colours: ['#d2ba99', '#fbf6e8', '#e6d0b1', '#dfcdb0'],
       },
       {
         place: '.match-poker-face',
         kit: 'match-card-stock',
-        colours: ['#e4c6a2', '#e9d0af'],
-        pale: true,
+        colours: ['#dcae65', '#fcdfa3', '#debd91', '#e4c6a2'],
       },
     ];
-    const contrasted = pictured('filter');
-    const swapped = pictured('outline');
-    const amount = Number(
-      /^contrast\(([\d.]+)\)$/.exec(contrasted.declarations.get('filter') ?? '')?.[1],
-    );
+    const { selector, declarations: cue } = pictured();
+    for (const { place, kit } of pictures) {
+      expect(selector).toContain(place);
+      expect(`${boardArt}${matchSheet}`).toContain(`border-image: var(--kit-${kit})`);
+      // `fill` paints the middle too, so nothing inset is counted on.
+      expect(kits).toMatch(new RegExp(`--kit-${kit}: [^;]* fill /`));
+    }
+    // The dark ring is painted above the picture, wholly inside the edge. The light one starts at the edge, where the
+    // dark one ends, and is no wider than the narrowest gap, so the next cell does not cover it.
+    expect(cue.get('outline')).toBe('4px solid var(--match-green)');
+    expect(cue.get('outline-offset')).toBe('-4px');
+    expect(cue.get('box-shadow')).toBe('0 0 0 2px var(--focus)');
+    expect(matchSheet).toContain('gap: clamp(2px, .5vw, 5px); }');
+
+    const amount = Number(/^contrast\(([\d.]+)\)$/.exec(cue.get('filter') ?? '')?.[1]);
     const filtered = (colour: string) =>
       `#${rgb(colour)
         .map((value) => Math.min(255, Math.max(0, Math.round((value - 127.5) * amount + 127.5))))
         .map((value) => value.toString(16).padStart(2, '0'))
         .join('')}`;
-
-    // On a pale picture the dark ring is an outline, which is painted above the picture, and the light one is outside.
-    expect(swapped.declarations.get('outline')).toBe('4px solid var(--match-green)');
-    expect(swapped.declarations.get('outline-offset')).toBe('-4px');
-    expect(swapped.declarations.get('box-shadow')).toBe('0 0 0 2px var(--focus)');
-    for (const { selector } of [contrasted, swapped]) {
-      expect(selector).toContain(`${over().selector}:is(`);
-      // Both keep every part of the plain cue's selector and add to it, so they win in either order.
-      expect(selector).toMatch(/^:root\[data-theme\]:not\(\[data-image-free\]\) #game /);
-    }
-
     const light = filtered(cues().find(({ id }) => id === 'default')?.light ?? '');
-    const dark = filtered(/--match-green: (#[0-9a-f]{6});/.exec(matchSheet)?.[1] ?? '');
+    const table = /--match-green: (#[0-9a-f]{6});/.exec(matchSheet)?.[1] ?? '';
+    const dark = filtered(table);
     const { declarations } = widePiece();
     const opacity = Number(declarations.get('opacity'));
     const shade =
       parseInt(/#000000([0-9a-f]{2})$/.exec(declarations.get('box-shadow') ?? '')?.[1] ?? '', 16) /
       255;
+    const ivoryPicture = pictures[2]?.colours ?? [];
     // Magic's own tile is a picture too, which hides its shade; the other pieces are Color Link's and the tones.
     const covers = [
-      rgb('#dfcdb0'),
-      rgb('#e6d4b9'),
+      ...ivoryPicture.map(rgb),
       ...[
         ...[...matchSheet.matchAll(/\.match-tone-link-[a-n] \{ background: (#[0-9a-f]{6});/g)].map(
           ([, colour = '']) => colour,
@@ -431,36 +423,28 @@ describe('drag cues', () => {
         ...ivory().backgrounds,
       ].map((colour) => blend('#000000', colour, shade)),
     ];
-    expect(covers).toHaveLength(2 + 14 + 2 + 2);
+    expect(covers).toHaveLength(4 + 14 + 2 + 2);
     const through = (cover: Rgb, under: string) => {
       const below = rgb(under);
       return cover.map((value, index) => value * opacity + (below[index] ?? 0) * (1 - opacity));
     };
-    for (const { place, kit, colours, pale } of pictures) {
-      expect(`${boardArt}${matchSheet}`).toContain(`border-image: var(--kit-${kit})`);
-      expect(kits).toMatch(new RegExp(`--kit-${kit}: [^;]* fill /`));
-      const [base = ''] = place.split('.match-tone');
-      expect(contrasted.selector).toContain(base);
-      expect(swapped.selector.includes(place)).toBe(pale);
-      for (const colour of colours) {
-        const under = filtered(colour);
-        for (const cover of covers) {
+    for (const cover of covers) {
+      const edge = contrast(through(cover, light), through(cover, dark));
+      expect(edge, cover.join()).toBeGreaterThan(3);
+      // The brown or grey frame of the next empty cell, against the gap beside it, is a weaker edge than the cue.
+      for (const { colours } of pictures.slice(0, 2))
+        for (const frame of colours)
           expect(
-            contrast(through(cover, pale ? dark : light), through(cover, under)),
-            `${kit} ${cover.join()}`,
-          ).toBeGreaterThan(3);
-          // The light and the dark ring also differ from each other, whatever the picture.
-          if (pale)
-            expect(contrast(through(cover, light), through(cover, dark))).toBeGreaterThan(3);
-        }
-        // The white words of the piece and their black edge, over the picture and both rings.
-        for (const below of [under, light, dark])
-          expect(
-            contrast(blend('#ffffff', below, opacity), blend('#000000', below, opacity)),
-            kit,
-          ).toBeGreaterThan(4.5);
-      }
+            edge / contrast(through(cover, frame), through(cover, table)),
+            `${frame} ${cover.join()}`,
+          ).toBeGreaterThan(1.3);
     }
+    // The white words of the piece and their black edge, over every part of the pictures and both rings.
+    for (const below of [light, dark, ...pictures.flatMap(({ colours }) => colours.map(filtered))])
+      expect(
+        contrast(blend('#ffffff', below, opacity), blend('#000000', below, opacity)),
+        below,
+      ).toBeGreaterThan(4.5);
   });
 
   it('keeps the number on the dragged piece readable over an empty place', () => {
@@ -507,15 +491,14 @@ describe('drag cues', () => {
   });
 
   it('leaves Card Janggi and the slot frames to match.css', () => {
-    expect(rules).toHaveLength(11);
+    expect(rules).toHaveLength(10);
     for (const { selector } of [source(), over()])
       expect(selector).toMatch(
         /^(?:#game )?\.match-panel\.match-holding:not\(\[data-match-layout="janggi"\]\) [^\s,]+$/,
       );
     for (const { selector } of [sourceShade(), sourceDetail()])
       expect(selector.startsWith(source().selector)).toBe(true);
-    for (const { selector } of [pictured('filter'), pictured('outline')])
-      expect(selector).toContain(over().selector);
+    expect(pictured().selector).toContain(`${over().selector}:is(`);
     // The dragged piece hangs on `body`; the same guard decides whether it changes.
     for (const { selector } of [ghost(), marker(), widePiece(), wideWords(), wideShape()])
       expect(selector).toContain(
