@@ -11,7 +11,9 @@
   --grad-cup: 44px;
   --grad-big: var(--grad-cup);
   --grad-gap: clamp(4px, 1vh, 10px);
-  --grad-caption: max(60px, calc(var(--grad-big) * 1.25));
+  /* A column of the stand holds the longest shade name, "짙은 회색", on one line. */
+  --grad-caption-type: var(--type-note);
+  --grad-caption: max(calc(var(--grad-caption-type) * 4.6), calc(var(--grad-big) * 1.25));
   position: relative;
   display: grid;
   align-content: space-evenly;
@@ -22,7 +24,22 @@
   margin: 0 auto;
   padding: 6px 8px;
   color: var(--ink);
+  line-height: 1.25;
   touch-action: manipulation;
+}
+/* A stage with little room (gradationFaces in gradation-model.ts): shorter words and smaller steps. */
+.grad[data-tight] {
+  --grad-gap: 4px;
+  --grad-caption-type: var(--type-tight);
+  padding-block: 2px;
+}
+.grad[data-tight] .grad-more {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .grad .sprite {
@@ -35,7 +52,6 @@
   justify-content: center;
 }
 
-/* The frame sits behind the score line without changing its padding. */
 .grad-plaque {
   display: flex;
   align-items: center;
@@ -43,9 +59,12 @@
   gap: 8px;
   min-width: 0;
   max-width: 100%;
-  font-size: 0.95rem;
+  font-size: var(--type-body);
 }
 
+.grad[data-tight] .grad-plaque-label {
+  font-size: var(--type-note);
+}
 .grad-plaque-label {
   flex: none;
   white-space: nowrap;
@@ -60,7 +79,8 @@
   gap: 8px;
   min-width: 0;
   max-width: 460px;
-  padding: 7px 18px;
+  /* The words start past the rivets in the corners of the frame. */
+  padding: var(--inset-gradation-plaque-top) 14px var(--inset-gradation-plaque-bottom);
   border: 0;
   border-image: var(--kit-gradation-plaque);
   font-variant-numeric: tabular-nums;
@@ -87,7 +107,8 @@
   max-width: none;
 }
 
-/* The plates stay on one row; a long name ellipsises inside its plate first. */
+/* A plate is as wide as its line of facts, and a longer name ends in an ellipsis. The plates stand on one row; where
+   that does not hold every seat, the duel seats' records move to the heads of their screens and the rest may wrap. */
 .grad-plates {
   display: flex;
   flex-wrap: nowrap;
@@ -103,22 +124,35 @@
 .grad-plate {
   position: relative;
   display: grid;
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: 100%;
+  flex: none;
   justify-items: center;
-  padding: 6px 12px;
+  /* The words start past the rivets in the corners. */
+  padding: var(--inset-gradation-plate-top) 12px var(--inset-gradation-plate-bottom);
   border: 0;
   border-image: var(--kit-gradation-plate);
-  font-size: 0.78rem;
-  line-height: 1.25;
+  font-size: var(--type-body);
   color: #fff8e8;
   text-shadow: 0 1px 2px #000;
   isolation: isolate;
 }
 .grad-plate > .grad-name {
-  max-width: 100%;
-  min-width: 0;
+  width: 0;
+  min-width: 100%;
+  text-align: center;
+}
+.grad[data-compact] .grad-plates {
+  flex-wrap: wrap;
+}
+.grad[data-compact] .grad-plate[data-duel-seat],
+.grad[data-compact] .grad-plates:not(:has(> li:not([data-duel-seat]))) {
+  display: none;
+}
+.grad[data-tight] .grad-plate {
+  flex: 1 1 92px;
+  box-sizing: border-box;
+  max-width: 120px;
+  padding-inline: 10px;
+  font-size: var(--type-note);
 }
 
 .grad-plate[data-state='duel'] {
@@ -136,40 +170,42 @@
 .grad-plate-line {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  max-width: 100%;
-  min-width: 0;
+  font-size: var(--type-note);
   white-space: nowrap;
 }
 .grad-plate-line > small {
-  position: relative;
-  min-width: 0;
-  isolation: isolate;
-}
-.grad-plate-line > small > span {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.grad-plate[data-state='waiting'] .grad-plate-line {
-  column-gap: 1px;
+  font-size: inherit;
 }
 .grad-plate[data-state='waiting'] small {
-  padding-inline: 3px;
-}
-.grad-plate[data-state='waiting'] small::before {
-  content: '';
-  position: absolute;
-  inset: 50% 0 auto;
-  z-index: -1;
-  height: 16px;
-  translate: 0 -50%;
+  padding: var(--inset-gradation-queue-top) 8px var(--inset-gradation-queue-bottom);
   border: 0;
   border-image: var(--kit-gradation-queue);
+}
+/* A narrow plate has no room for a frame inside its frame: the place in the order stands alone. */
+.grad[data-tight] .grad-plate-line {
+  flex-wrap: wrap;
+  gap: 0 1px;
+}
+.grad[data-tight] .grad-plate[data-state='waiting'] small {
+  padding: 0;
+  border-image: none;
 }
 .grad-streak {
   display: inline-flex;
   gap: 1px;
+}
+.grad[data-tight] .grad-streak > span {
+  width: 9px;
+}
+.grad-record {
+  display: none;
+}
+.grad[data-compact] .grad-record {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
 .grad-streak > span {
   display: grid;
@@ -199,7 +235,7 @@
   display: grid;
   gap: 2px;
   justify-items: center;
-  padding: 4px 4px 6px;
+  padding: 4px 2px;
   border-radius: 10px;
   isolation: isolate;
 }
@@ -226,7 +262,26 @@
   align-items: center;
   justify-content: center;
   gap: 2px 10px;
-  font-size: 0.85rem;
+  font-size: var(--type-body);
+  text-shadow: 0 1px 2px #000;
+}
+.grad[data-tight] .grad-screen {
+  padding-block: 2px;
+}
+/* The head is as wide as the row of cups, and only a name in it gives way. */
+.grad[data-tight] .grad-screen-head {
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 0;
+  min-width: 100%;
+  white-space: nowrap;
+}
+.grad[data-tight] .grad-screen-head > * {
+  flex: none;
+}
+.grad[data-tight] .grad-screen-head > .grad-name {
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .grad-score {
@@ -239,14 +294,15 @@
 .grad-lead {
   display: inline-flex;
   justify-content: center;
-  min-width: calc(22px + 1em);
+  min-width: 22px;
 }
 .grad-lead i {
   display: inline-grid;
   place-items: center;
-  min-width: 20px;
-  min-height: 20px;
+  min-width: 1.4em;
+  min-height: 1.4em;
   border-radius: 50%;
+  font-size: var(--type-note);
   background: #282018;
   font-style: normal;
   font-weight: 700;
@@ -257,6 +313,8 @@
   display: grid;
   grid-template-columns: repeat(7, var(--grad-cup));
   gap: 3px;
+  padding: var(--inset-gradation-rail-top) var(--inset-gradation-rail-right)
+    var(--inset-gradation-rail-bottom) var(--inset-gradation-rail-left);
   border: 0;
   border-image: var(--kit-gradation-rail);
 }
@@ -285,7 +343,7 @@ button.grad-cup {
 }
 .grad-cup > *,
 .grad-stand-cup > .sprite,
-.grad-stand-drop > *,
+.grad-stand-cup > .grad-cup-value,
 .grad-cube > * {
   grid-area: 1 / 1;
 }
@@ -296,17 +354,66 @@ button.grad-cup {
   scale: 1.125;
 }
 
+/* A cup or cube too small to recognise is a flat field in its shade (DESIGN-20): a lifted cup first, then every cup.
+   The number and the shade's letter, or the copies left of a cube, then take opposite corners, so neither lies over
+   the other. */
+.grad [data-shade='ink'] {
+  --grad-shade: #111;
+}
+.grad [data-shade='dark'] {
+  --grad-shade: #4d4d4d;
+}
+.grad [data-shade='light'] {
+  --grad-shade: #a6a6a6;
+}
+.grad [data-shade='white'] {
+  --grad-shade: #efefef;
+}
 .grad[data-small-cup-art] :is(.grad-cup, .grad-ghost)[data-state='up'] > .grad-cup-art,
-.grad[data-small-stand-art] .grad-stand-cup[data-state='up'] > .grad-cup-art {
+.grad[data-flat-cup-art] .grad-cup > .grad-cup-art,
+.grad[data-small-stand-art] .grad-cube > .grad-cube-art {
   visibility: hidden;
+}
+.grad[data-small-stand-art] .grad-stand-cup[data-state='up'] > .grad-cup-art,
+.grad[data-flat-stand-art] .grad-stand-cup > .grad-cup-art {
+  background-image: none !important;
+}
+.grad[data-small-cup-art] .grad-cup[data-state='up'],
+.grad[data-flat-cup-art] .grad-cup,
+.grad[data-small-stand-art] .grad-stand-cup[data-state='up'] > .grad-cup-art,
+.grad[data-flat-stand-art] .grad-stand-cup > .grad-cup-art {
+  border-radius: 4px;
+  background-color: var(--grad-shade);
+  box-shadow: inset 0 0 0 1px #fff6;
+}
+/* A shown cup and an empty place keep the outline alone. */
+.grad[data-flat-cup-art] .grad-cup:is([data-state='used'], [data-state='place']) {
+  background-color: transparent;
+}
+.grad[data-flat-cup-art] .grad-cup:is([data-state='used'], [data-state='place']) .grad-cup-shade {
+  background: none;
+  color: var(--ink);
+  text-shadow: none;
+}
+.grad[data-small-stand-art] .grad-cube {
+  border-radius: 4px;
+  background-color: #6b5d45;
+}
+.grad[data-small-stand-art] .grad-cube:disabled {
+  background-color: #3a3a3a;
+}
+.grad[data-small-cup-art] .grad-cup > .grad-cup-value,
+.grad[data-small-stand-art] .grad-cube > b {
+  place-self: start;
+  padding: 1px;
 }
 
 .grad-cup-value {
-  font-size: calc(var(--grad-cup) * 0.42);
+  font-size: max(var(--type-body), calc(var(--grad-cup) * 0.42));
 }
 .grad-stand-cup .grad-cup-value,
 .grad-cube b {
-  font-size: calc(var(--grad-big) * 0.42);
+  font-size: max(var(--type-body), calc(var(--grad-big) * 0.42));
 }
 .grad-cup-value,
 .grad-cube b {
@@ -317,8 +424,8 @@ button.grad-cup {
     0 0 6px #000c;
 }
 
-.grad-cup[data-shade='light'] .grad-cup-value,
-.grad-cup[data-shade='white'] .grad-cup-value {
+:is(.grad-cup, .grad-stand-cup)[data-shade='light'] .grad-cup-value,
+:is(.grad-cup, .grad-stand-cup)[data-shade='white'] .grad-cup-value {
   color: #201a14;
   text-shadow: 0 0 4px #fff8;
 }
@@ -326,9 +433,9 @@ button.grad-cup {
 .grad-cup-shade {
   align-self: end;
   justify-self: end;
-  padding: 0 2px;
-  font-size: 12px;
-  line-height: 1.1;
+  padding: 0 1px;
+  font-size: var(--grad-caption-type);
+  line-height: 1;
   color: #fff8e8;
   text-shadow:
     0 1px 2px #000,
@@ -338,12 +445,6 @@ button.grad-cup {
 .grad-cup[data-shade='white'] .grad-cup-shade {
   color: #201a14;
   text-shadow: 0 0 4px #fffc;
-}
-
-.grad[data-small-cup-art] .grad-cup[data-state='up'] :is(.grad-cup-shade, .grad-cup-value) {
-  background: var(--plain-panel, #282018);
-  color: var(--ink);
-  text-shadow: none;
 }
 
 .grad-cup[data-state='used'] {
@@ -370,8 +471,7 @@ button.grad-cup {
   gap: 2px 8px;
   margin: 0;
   padding: 0;
-  font-size: 12px;
-  line-height: 1.3;
+  font-size: var(--type-note);
   list-style: none;
   font-variant-numeric: tabular-nums;
   color: #fff8e8;
@@ -381,13 +481,23 @@ button.grad-cup {
   padding: 0 7px;
   border-radius: 999px;
   background: #0007;
+  white-space: nowrap;
+}
+.grad[data-tight] .grad-left {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.grad[data-tight] .grad-left li {
+  padding: 0;
+  background: none;
 }
 
 .grad-left i {
   display: inline-block;
+  box-sizing: border-box;
   width: 0.75em;
   height: 0.75em;
-  margin-right: 4px;
+  margin-right: 3px;
   border: 1px solid #fff6;
   border-radius: 50%;
 }
@@ -417,15 +527,19 @@ button.grad-cup {
   display: grid;
   justify-items: center;
   gap: 2px;
+  padding: var(--inset-gradation-rail-top) var(--inset-gradation-rail-right)
+    var(--inset-gradation-rail-bottom) var(--inset-gradation-rail-left);
   isolation: isolate;
   border: 0;
   border-image: var(--kit-gradation-rail);
 }
 .grad-round {
-  position: relative;
-  top: 1px;
-  font-size: 1rem;
-  white-space: nowrap;
+  font-size: var(--type-body);
+  text-align: center;
+  word-break: keep-all;
+}
+.grad[data-tight] .grad-round {
+  font-size: var(--type-note);
 }
 .grad-pips {
   display: flex;
@@ -470,23 +584,32 @@ button.grad-cup {
   display: grid;
   justify-items: center;
   min-width: calc(var(--grad-big) * 2.6);
+  font-size: var(--grad-caption-type);
   isolation: isolate;
 }
 .grad .sprite.grad-stand-art {
   position: absolute;
   left: 50%;
-  bottom: 0;
+  bottom: 2lh;
   z-index: -1;
   width: calc(var(--grad-big) * 1.1);
   translate: -50% 0;
   opacity: 0.8;
 }
 
+/* The stand keeps the height of a cup and its two caption lines while cups come and go, so no row moves. */
 .grad-stand-cups {
   display: flex;
   gap: 6px;
-  min-height: calc(var(--grad-big) * 1.4);
+  min-height: calc(var(--grad-big) + 2lh);
   align-items: end;
+}
+/* No cup is played while the cubes are arranged, so the row gives its caption lines to the dock. */
+.grad[data-tight][data-phase='set-cups'] .grad-stand-cups {
+  min-height: var(--grad-big);
+}
+.grad[data-tight][data-phase='set-cups'] .grad-stand-art {
+  bottom: 0;
 }
 .grad-stand-cup {
   margin: 0;
@@ -504,8 +627,6 @@ button.grad-cup {
   justify-items: center;
   width: 100%;
   min-width: 0;
-  font-size: 12px;
-  line-height: 1.2;
   color: #fff8e8;
   text-shadow:
     0 1px 2px #000,
@@ -513,6 +634,10 @@ button.grad-cup {
 }
 .grad-stand-cup figcaption .grad-name {
   max-width: 100%;
+}
+.grad-stand-cup figcaption small {
+  font-size: inherit;
+  white-space: nowrap;
 }
 .grad-stand-cup[data-won] {
   filter: drop-shadow(0 0 8px #e9c46a);
@@ -523,20 +648,24 @@ button.grad-cup {
   cursor: pointer;
 }
 .grad-stand-drop span {
-  align-self: end;
-  max-width: 100%;
-  overflow: hidden;
+  align-self: start;
+  min-height: 2lh;
   white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 12px;
   color: #fff8e8;
   text-shadow: 0 1px 2px #000;
 }
 
 .grad-result {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.28em;
+  min-width: 0;
   margin: 0;
-  font-size: 0.9rem;
-  text-align: center;
+  font-size: var(--type-body);
+}
+.grad-result > .grad-name {
+  max-width: 100%;
 }
 
 .grad-dock {
@@ -549,13 +678,24 @@ button.grad-cup {
 
 .grad-prompt {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--type-body);
   text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .grad-dock-line {
   margin: 0;
-  font-size: 0.85rem;
-  opacity: 0.9;
+  font-size: var(--type-body);
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* The line below the table says whose cup it is as well; it keeps two lines, the length of a long name. */
+.grad[data-tight] .grad-dock:not(:has(.grad-cubes)) .grad-prompt {
+  display: none;
+}
+.grad[data-tight][data-layout='portrait'] .grad-dock-line {
+  min-height: 2lh;
 }
 /* Ten cubes: two rows of five, or one row of ten where the width holds them (--grad-cubes, set with the sizes). */
 .grad-cubes {
@@ -578,8 +718,8 @@ button.grad-cup {
 .grad-cube small {
   align-self: end;
   justify-self: end;
-  font-size: 0.6rem;
-  padding: 0 3px;
+  font-size: var(--type-tight);
+  line-height: 1;
 }
 .grad-lock {
   min-height: 36px;
@@ -590,7 +730,8 @@ button.grad-cup {
   z-index: 70;
   display: grid;
   place-items: center;
-  width: var(--grad-cup);
+  /* Never so small that the cube in hand is hard to make out. */
+  width: max(var(--grad-cup), 36px);
   aspect-ratio: 1;
   transform: translate(-50%, -60%);
   pointer-events: none;
@@ -600,6 +741,7 @@ button.grad-cup {
   grid-area: 1 / 1;
 }
 .grad-ghost b {
+  font-size: max(var(--type-body), calc(var(--grad-cup) * 0.42));
   color: #fff8e8;
   text-shadow: 0 1px 2px #000;
 }
@@ -609,43 +751,34 @@ button.grad-cup {
   padding-left: 1.2em;
 }
 
-@media (min-width: 1024px) {
-  .grad-cup-shade,
-  .grad-left,
-  .grad-stand-cup figcaption,
-  .grad-stand-drop span {
-    font-size: 14px;
-  }
-}
-
 /* A short, wide stage (data-layout landscape, chosen in gradation-model.ts): the two screens left and right with the
    stand and the round track between them, my dock under the row. */
 .grad[data-layout='landscape'] {
-  --grad-caption: max(52px, calc(var(--grad-big) * 1.25));
-  padding: 4px 8px;
-}
-.grad[data-layout='landscape'] {
   grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
 }
+/* The names and points of the duel stand in the heads of the two screens, so the plates take the room of the score. */
 .grad[data-layout='landscape'] .grad-plaque-score {
-  max-width: 300px;
+  display: none;
 }
 .grad[data-layout='landscape'] > :is(.grad-duel, .grad-dock) {
   grid-column: 1 / -1;
 }
-.grad[data-layout='landscape'] .grad-stand-cups {
-  min-height: calc(var(--grad-big) * 1.1);
+.grad[data-layout='landscape'] .grad-result {
+  width: 0;
+  min-width: 100%;
+  min-height: 2lh;
+  align-content: start;
+  font-size: var(--type-note);
 }
-.grad[data-layout='landscape'] .grad-stand-cup figcaption {
-  display: flex;
-  gap: 4px;
-  justify-content: center;
+.grad[data-layout='landscape'][data-phase='set-cups'] .grad-result {
+  display: none;
 }
 .grad[data-layout='landscape'] .grad-duel {
   grid-template-columns: auto auto auto;
   justify-content: center;
   align-items: center;
-  column-gap: 12px;
+  column-gap: 10px;
 }
 .grad[data-layout='landscape'] .grad-middle {
   width: auto;
@@ -672,7 +805,8 @@ button.grad-cup {
   column-gap: 12px;
 }
 
-/* The gold duel and match banners use the game's ribbon. The fixed tails sit in the existing 42px side padding. */
+/* The gold duel and match banners use the game's ribbon. The words start 42px in (.fx-banner-plate in effects.css),
+   past the rim and the fixed tails. */
 :root:not([data-image-free]):has(#game .grad) .fx-banner[data-tone='gold'] .fx-banner-plate {
   border-image: var(--kit-gradation-ribbon);
   background: none;

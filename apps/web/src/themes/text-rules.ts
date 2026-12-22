@@ -77,6 +77,8 @@ const MARKET = "#game .match-panel[data-match-layout='market']";
 const STOCK = `${MARKET} [data-match-style='market'] .match-cell`;
 const LEDGER = `${MARKET} .match-prop-rule-ledger > .match-picture`;
 const HIT_TRAY = "[data-match-style='hit-gauge'] :is(.match-prop-pot-tray, .match-prop-deck-empty)";
+const GRAD_BANNER =
+  ":root:not([data-image-free]):has(#game .grad) .fx-banner[data-tone='gold'] .fx-banner-plate";
 
 /** The boxes of the site. A screen that is repaired adds its boxes here. */
 export const TEXT_RULES: TextRules = {
@@ -442,6 +444,21 @@ export const TEXT_RULES: TextRules = {
       kits: ['gem-catalogue'],
       padding: ['.gem-catalogue', '#game .gem .gem-catalogue'],
     },
+    // Gradation: the seat plates, the place in the waiting order, the round track and the ribbon of a won duel.
+    {
+      draws: ['.grad-plate', ".grad-plate[data-state='duel']", ".grad-plate[data-state='away']"],
+      kits: ['gradation-plate', 'gradation-plate-lit', 'gradation-plate-dim'],
+      padding: ['.grad-plate'],
+    },
+    {
+      draws: [GRAD_BANNER, `${GRAD_BANNER}::before`],
+      kits: ['gradation-ribbon'],
+      padding: ['.fx-banner-plate'],
+      ornaments: [
+        { name: 'gradation-ribbon-left', side: 'left' },
+        { name: 'gradation-ribbon-right', side: 'right' },
+      ],
+    },
     // 버티는 손: the clock face.
     {
       draws: ['.hold-bid-clock::before'],
@@ -628,7 +645,7 @@ export function readRules({ file, text }: Sheet): Rule[] {
 
 // Computing values
 
-/** The range a value can take in px, and whether its lower end is a shared step. */
+/** The range a value can take in px, and whether a shared step holds its lower end. */
 interface Range {
   low: number;
   high: number;
@@ -644,7 +661,13 @@ function largest(values: Range[]): Range {
   const lower = values.reduce((best, value) =>
     value.low > best.low || (value.low === best.low && value.step && !best.step) ? value : best,
   );
-  return { ...lower, high: Math.max(...values.map((value) => value.high)) };
+  return {
+    ...lower,
+    high: Math.max(...values.map((value) => value.high)),
+    // The larger of a step and anything else never goes under the step, also when the other shrinks with a zoom.
+    step: values.some((value) => value.step),
+    unzoomed: values.some((value) => value.unzoomed),
+  };
 }
 
 function smallest(values: Range[]): Range {

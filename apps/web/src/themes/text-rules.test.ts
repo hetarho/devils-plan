@@ -116,6 +116,16 @@ describe('text rules', () => {
     const words = '.auc-name { font-size: var(--type-body) }';
     const all = [...steps.keys()];
     expect(kinds(`${box('#board:has(.auc, .gem)', all)} ${words}`)).toEqual([]);
+    // The step holds a size that follows a picture, also where the picture is the larger one.
+    const cup = (size: string) => `.auc-lot { --lot: 44px; font-size: ${size} }`;
+    expect(
+      kinds(
+        `${box('#board:has(.auc)', all)} ${cup('max(var(--type-body), calc(var(--lot) * .42))')}`,
+      ),
+    ).toEqual([]);
+    expect(kinds(`${box('#board:has(.auc)', all)} ${cup('calc(var(--lot) * .42)')}`)).toEqual([
+      'zoom',
+    ]);
     // Another table, a step left out, a size of its own and a box that is not zoomed.
     expect(kinds(`${box('#board:has(.gem)', all)} ${words}`)).toEqual(['zoom']);
     expect(kinds(`${box('#board:has(.auc)', all.slice(1))} ${words}`)).toEqual(['zoom']);

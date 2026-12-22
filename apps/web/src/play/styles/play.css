@@ -361,7 +361,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 /* A picture table is zoomed as a whole (stage-fit.ts), so its box divides the text steps by the zoom and every word
    keeps its size on screen (DESIGN-21). The words then take their room from the pictures and the spacing. Another zoomed
    table joins this rule. */
-#game #variant-board:has(.auc, .gem) {
+#game #variant-board:has(.auc, .gem, .grad) {
   --type-tight: calc(12px / var(--stage-zoom, 1));
   --type-note: calc(14px / var(--stage-zoom, 1));
   --type-body: calc(16px / var(--stage-zoom, 1));

@@ -9,6 +9,7 @@ import {
   facing,
   gradationLayout,
   gradationEvents,
+  gradationFaces,
   hiddenCups,
   lastRound,
   myCups,
@@ -181,7 +182,7 @@ describe('hidden information', () => {
       [5, true, cupFrame(3, 'up')],
     ]);
     expect(roundLabel(after)).toBe('1/7 라운드');
-    expect(lastRound(after)).toBe('1라운드 둘 승');
+    expect(lastRound(after)).toEqual({ round: 1, winner: '둘' });
   });
 });
 
@@ -354,7 +355,7 @@ describe('the table fit (T328)', () => {
 
   it('caps the cups by seven across and the stand and cubes by five across in portrait', () => {
     const phone = widthCaps(358, 'portrait');
-    expect(phone.cup).toBe(Math.floor((358 - 16 - 26) / 7));
+    expect(phone.cup).toBe(Math.floor((358 - 16 - FIT.screenRow) / 7));
     expect(phone.cup).toBeGreaterThanOrEqual(FIT.minCup.portrait);
     expect(phone.big).toBeGreaterThanOrEqual(phone.cup);
     expect(widthCaps(2000, 'portrait')).toEqual({ cup: FIT.maxCup, big: FIT.maxBig });
@@ -370,6 +371,24 @@ describe('the table fit (T328)', () => {
     expect(14 * side.cup + 2.5 * side.cup + 2 * FIT.screenRow).toBeLessThanOrEqual(
       804 - FIT.rootPad,
     );
+  });
+
+  it('leaves the stand its two captions between the screens of a short phone', () => {
+    const side = widthCaps(651, 'landscape');
+    expect(side.cup).toBe(FIT.minCupArtBox);
+    expect(
+      14 * side.cup + FIT.standWords + 2 * FIT.screenRow + 2 * FIT.duelGap,
+    ).toBeLessThanOrEqual(651 - FIT.rootPad);
+  });
+
+  it('keeps a plate for every seat only where one row holds them', () => {
+    expect(gradationFaces(304, 'portrait', 3)).toEqual({ compact: true, tight: true });
+    expect(gradationFaces(543, 'portrait', 2)).toEqual({ compact: true, tight: true });
+    expect(gradationFaces(584, 'portrait', 3)).toEqual({ compact: false, tight: false });
+    expect(gradationFaces(584, 'portrait', 4)).toEqual({ compact: true, tight: false });
+    expect(gradationFaces(996, 'portrait', 6)).toEqual({ compact: false, tight: false });
+    expect(gradationFaces(996, 'portrait', 7)).toEqual({ compact: true, tight: false });
+    expect(gradationFaces(828, 'landscape', 3)).toEqual({ compact: true, tight: true });
   });
 
   it('docks the ten cubes in one row only where they fit', () => {
