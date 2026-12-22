@@ -1,7 +1,12 @@
 /* What a drag shows: the piece in the air leaves its origin dim, and the place that will take it lights up.
    Only the live panel is `.match-holding`. Card Janggi keeps its own cues in match.css. This sheet may load before
    match.css, so its selectors win by specificity, not by order. */
-.match-panel.match-holding:not([data-match-layout="janggi"]) .match-drag-source { opacity: .55; }
+/* The origin dims only as far as a small number on a pale tile stays readable; the dashes say the piece has left. */
+#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drag-source {
+  opacity: .8;
+  outline: 2px dashed var(--ink-muted);
+  outline-offset: -2px;
+}
 /* The dark ring inside the outline keeps the cue readable on pale cards and paper. `#game` and `.match-drop` put the
    rule above a card that stays selected while another is dragged onto it, and above the monochrome theme. */
 #game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop.match-drop-ready.match-drop-over {
@@ -10,11 +15,14 @@
   outline-offset: -2px;
   box-shadow: inset 0 0 0 4px var(--workspace-canvas, #131811), 0 2px #131811;
 }
-/* Over a place that will take it, the dragged piece wears the same outline outside its own edge, so a piece larger than
-   the place still shows the cue. It keeps its opacity: thin enough to show the place through it, its number is lost.
-   The piece hangs on `body`, outside the panel. */
-body:has(#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-over) > .match-drag-ghost {
+/* Over a place that will take it, the dragged piece wears the same outline outside its own edge, which nothing
+   covers. It keeps its opacity: thin enough to show the place through it, its number is lost. The piece hangs on
+   `body`, outside the panel. */
+body:has(#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-over) > .match-drag-ghost:not(.match-poker-marker) {
   outline: 3px solid var(--focus);
   outline-offset: 0px;
   box-shadow: 0 0 0 5px var(--workspace-canvas, #131811);
 }
+/* Memory Hands' piece is larger than a card of its narrow board and carries no value, so it thins instead: the outline
+   of the one card under it shows through, where an outline around the piece would span several cards. */
+body:has(#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-over) > .match-drag-ghost.match-poker-marker { opacity: .5; }

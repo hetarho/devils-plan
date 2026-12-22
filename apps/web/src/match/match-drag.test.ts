@@ -30,7 +30,8 @@ const ruleFor = (target: string) => {
   return rule;
 };
 const source = () => ruleFor('.match-drag-source');
-const ghost = () => ruleFor('.match-drag-ghost');
+const ghost = () => ruleFor('.match-drag-ghost:not(.match-poker-marker)');
+const marker = () => ruleFor('.match-drag-ghost.match-poker-marker');
 const over = () => ruleFor('.match-drop.match-drop-ready.match-drop-over');
 
 /** Specificity of a selector with no list in it; `:not(x)` counts as x. Compared as one number, ids first. */
@@ -59,11 +60,26 @@ const emptyPlace = () => hexes(bodyOf('.match-tone-mosaic-void'))[0] ?? '';
 
 type Rgb = readonly number[];
 const rgb = (hex: string): Rgb => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
-/** A colour of the dragged piece over what lies under it, at the opacity match.css gives the piece. */
-const asDragged = (hex: string, under: string): Rgb => {
-  const opacity = Number(/[ ;]opacity: ([\d.]+)/.exec(bodyOf('.match-drag-ghost'))?.[1]);
+/** A colour at an opacity over what lies under it. */
+const blend = (hex: string, under: string, opacity: number): Rgb => {
   const below = rgb(under);
   return rgb(hex).map((value, index) => value * opacity + (below[index] ?? 0) * (1 - opacity));
+};
+/** A colour of the dragged piece, at the opacity match.css gives the piece. */
+const asDragged = (hex: string, under: string) =>
+  blend(hex, under, Number(/[ ;]opacity: ([\d.]+)/.exec(bodyOf('.match-drag-ghost'))?.[1]));
+/** The outline and the dark ring of a cue, as each theme paints them. */
+const cues = () => {
+  const focus = /--focus: (#[0-9a-f]{6});/.exec(read('../styles/design-system.css'))?.[1] ?? '';
+  const ring = hexes(over().declarations.get('box-shadow') ?? '')[0] ?? '';
+  return themes.map((theme) => {
+    const tokens: Partial<Record<string, string>> = theme.workspace?.tokens ?? {};
+    return {
+      id: theme.id,
+      light: tokens['--workspace-accent'] ?? focus,
+      dark: tokens['--workspace-canvas'] ?? ring,
+    };
+  });
 };
 const luminance = (colour: Rgb) => {
   const [r = 0, g = 0, b = 0] = colour.map((value) => {
@@ -91,9 +107,24 @@ describe('drag cues', () => {
   });
 
   it('dims the origin and keeps its number legible', () => {
-    const opacity = Number(source().declarations.get('opacity'));
+    const { declarations } = source();
+    const opacity = Number(declarations.get('opacity'));
     expect(opacity).toBeGreaterThanOrEqual(0.38);
     expect(opacity).toBeLessThan(1);
+    // Equation Tower's number tile over the terminal theme's black table and over the default one.
+    const { ink, backgrounds } = ivory();
+    const table = /--match-green: (#[0-9a-f]{6});/.exec(matchSheet)?.[1] ?? '';
+    for (const under of [...cues().map(({ dark }) => dark), table])
+      for (const background of backgrounds)
+        expect(
+          contrast(blend(ink, under, opacity), blend(background, under, opacity)),
+          under,
+        ).toBeGreaterThan(4.5);
+    // So mild a dim needs a second sign that the piece has left, also on a card that was selected before.
+    expect(declarations.get('outline')).toBe('2px dashed var(--ink-muted)');
+    expect(specificity(source().selector)).toBeGreaterThan(
+      specificity('#game .lone-number-dock .match-control[aria-pressed="true"]'),
+    );
   });
 
   it('outlines the place under the piece in a token colour, partly outside its edge', () => {
@@ -115,23 +146,35 @@ describe('drag cues', () => {
     );
     // At 0 or more nothing of the outline lies on the number, and the dark ring reaches beyond the outline.
     expect(parseFloat(declarations.get('outline-offset') ?? '')).toBe(0);
-    const [, spread, ring = ''] =
-      /^0 0 0 (\d+)px var\(--workspace-canvas, (#[0-9a-f]{6})\)$/.exec(
+    const [, spread] =
+      /^0 0 0 (\d+)px var\(--workspace-canvas, #[0-9a-f]{6}\)$/.exec(
         declarations.get('box-shadow') ?? '',
       ) ?? [];
     expect(Number(spread)).toBeGreaterThan(width);
 
-    const focus = /--focus: (#[0-9a-f]{6});/.exec(read('../styles/design-system.css'))?.[1] ?? '';
-    for (const theme of themes) {
-      const tokens: Partial<Record<string, string>> = theme.workspace?.tokens ?? {};
-      const light = tokens['--workspace-accent'] ?? focus;
-      const dark = tokens['--workspace-canvas'] ?? ring;
+    for (const { id, light, dark } of cues()) {
       // Both are seen at the piece's own opacity, here over a pale tile and over an empty place.
       for (const under of [...ivory().backgrounds, emptyPlace()])
-        expect(contrast(asDragged(light, under), asDragged(dark, under)), theme.id).toBeGreaterThan(
-          3,
-        );
+        expect(contrast(asDragged(light, under), asDragged(dark, under)), id).toBeGreaterThan(3);
     }
+  });
+
+  it("shows the card's own outline through Memory Hands' piece, which may cover the whole card", () => {
+    // On the tightest board four cards share 212px, about 49 by 55px each: less than the piece, 44px high at least and
+    // as wide as its words. So the whole cue is taken as covered, at both ends of the piece's gradient.
+    expect(matchSheet).toContain('.match-poker-marker { gap: 6px; min-height: 44px; }');
+    const { declarations } = marker();
+    expect([...declarations.keys()]).toEqual(['opacity']);
+    const opacity = Number(declarations.get('opacity'));
+    expect(opacity).toBeGreaterThanOrEqual(0.38);
+    const golds = hexes(bodyOf('.match-tone-amber, .match-tone-gold'));
+    expect(golds).toHaveLength(2);
+    for (const { id, light, dark } of cues())
+      for (const gold of golds)
+        expect(
+          contrast(blend(gold, light, opacity), blend(gold, dark, opacity)),
+          id,
+        ).toBeGreaterThan(3);
   });
 
   it('keeps the number on the dragged piece readable over an empty place', () => {
@@ -178,15 +221,16 @@ describe('drag cues', () => {
   });
 
   it('leaves Card Janggi and the slot frames to match.css', () => {
-    expect(rules).toHaveLength(3);
+    expect(rules).toHaveLength(4);
     for (const { selector } of [source(), over()])
       expect(selector).toMatch(
         /^(?:#game )?\.match-panel\.match-holding:not\(\[data-match-layout="janggi"\]\) [^\s,]+$/,
       );
-    // The dragged piece hangs on `body`; the same guard decides whether it lights up.
-    expect(ghost().selector).toBe(
-      'body:has(#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-over) > .match-drag-ghost',
-    );
+    // The dragged piece hangs on `body`; the same guard decides whether it changes.
+    for (const { selector } of [ghost(), marker()])
+      expect(selector).toContain(
+        'body:has(#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-over) > .match-drag-ghost',
+      );
     expect(view).toContain('document.body.append(ghost)');
     // The view puts both the layout and `match-holding` on the panel, so the guard reads the right element.
     expect(view).toContain('panel.dataset.matchLayout = token(view.layout)');
