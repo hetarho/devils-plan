@@ -6,7 +6,7 @@
   background-image: var(--surface-field);
 }
 .topbar-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-.wordmark { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; font-size: 21px; letter-spacing: -.06em; }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; font-size: var(--type-value); letter-spacing: -.06em; }
 .brand-icon { display: grid; grid-template-columns: repeat(2, 7px); gap: 3px; transform: rotate(-10deg); }
 .brand-icon i { width: 7px; height: 7px; border: 1px solid #b09371; background: var(--charcoal-texture) 0 0 / 360px; }
 .brand-icon i:first-child, .brand-icon i:last-child { border-color: var(--ink-amber); }
@@ -18,32 +18,19 @@
 .settings-screen { max-width: 725px; }
 .form-panel { padding: var(--space-5); }
 .compact .form-panel { --frame-width: var(--frame-large); padding: var(--space-6); }
-h1 { font-size: clamp(31px, 4.7vw, 44px); line-height: 1.23; letter-spacing: -.075em; overflow-wrap: anywhere; }
-h2 { font-size: 21px; line-height: 1.4; letter-spacing: -.055em; }
+h1 { font-size: clamp(var(--type-title), 4.7vw, var(--type-result)); line-height: 1.23; letter-spacing: -.075em; overflow-wrap: anywhere; }
+h2 { font-size: var(--type-value); line-height: 1.4; letter-spacing: -.055em; }
 .screen-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); margin-bottom: var(--space-5); }
 [data-back], [data-leave] { margin-bottom: var(--space-2); }
 .form { display: grid; gap: var(--space-2); }
 .compact .form { margin-top: var(--space-5); }
 .form > button { margin-top: var(--space-3); }
 .name-field { position: relative; }
-.name-field input { padding-right: 66px; }
-#name-count { position: absolute; top: 50%; right: var(--space-3); transform: translateY(-50%); color: var(--ink-soft); font-size: 12px; pointer-events: none; }
+.name-field input { padding-right: calc(var(--type-note) * 5 + var(--space-4)); }
+#name-count { position: absolute; top: 50%; right: var(--space-3); transform: translateY(-50%); color: var(--ink-soft); font-size: var(--type-note); pointer-events: none; }
 fieldset { border: 0; padding: 0; min-width: 0; margin: var(--space-4) 0 var(--space-1); }
 legend { margin-bottom: var(--space-2); }
 .catalogue-screen { max-width: 925px; }
-.game-order {
-  --frame-width: var(--frame-small);
-  padding: var(--space-2) var(--space-3);
-  margin: var(--space-3) 0;
-  background: var(--surface-field);
-}
-.order-title { color: var(--ink-amber); font-size: 13px; }
-#game-order, .lobby-games { font-size: 14px; padding-left: 24px; margin: var(--space-1) 0; }
-#game-order li { padding-left: var(--space-1); }
-#game-order li span { display: inline-block; min-width: 9em; }
-#game-order li::marker, .lobby-games li::marker { color: var(--ink-amber); }
-.order-button { border: 0; background: transparent; color: var(--ink-amber); min-width: 40px; min-height: 40px; }
-.lobby-games { margin: var(--space-2) 0 var(--space-5); line-height: 1.9; }
 .game-catalogue {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -51,18 +38,18 @@ legend { margin-bottom: var(--space-2); }
   padding: 3px;
 }
 /* What the chosen level sets for the chosen game: one fixed-height line clipped with "…", the rest in the sheet. */
-.level-summary { display: flex; align-items: flex-start; gap: var(--space-2); --level-lines: 1; font-size: 13px; line-height: 1.5; block-size: calc(var(--level-lines) * 1lh); min-width: 0; color: var(--ink-muted); }
+.level-summary { display: flex; align-items: flex-start; gap: var(--space-2); --level-lines: 1; font-size: var(--type-note); line-height: 1.5; block-size: calc(var(--level-lines) * 1lh); min-width: 0; color: var(--ink-muted); }
 .level-line { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--level-lines); line-clamp: var(--level-lines); overflow: hidden; max-block-size: 100%; overflow-wrap: anywhere; }
 .level-stage { color: var(--ink-amber); font-weight: 650; }
 .level-value { color: var(--ink); font-weight: 650; }
 .level-row { white-space: nowrap; }
-.level-mark { display: inline-block; margin-inline-start: 2px; font-size: .85em; font-weight: 700; animation: level-mark 1.6s ease-out; }
+.level-mark { display: inline-block; margin-inline-start: 2px; font-size: max(var(--type-note), .85em); font-weight: 700; animation: level-mark 1.6s ease-out; }
 .level-mark.is-up { color: var(--ink-success); }
 .level-mark.is-down { color: var(--ink-error); }
 .level-mark.is-changed { color: var(--ink-amber); }
 @keyframes level-mark { from { opacity: .35; text-shadow: 0 0 10px currentColor; } }
-.level-more { flex: none; padding: 0 var(--space-2); border: 1px solid #dabd8566; border-radius: 4px; background-image: var(--surface-quiet); color: var(--ink-amber); font-size: 12px; line-height: calc(1lh - 2px); }
-.level-sheet h3 { margin: var(--space-3) 0 var(--space-1); font: 650 15px/1.4 var(--font-display); color: var(--ink-amber); }
+.level-more { flex: none; padding: 0 var(--space-2); border: 1px solid #dabd8566; border-radius: 4px; background-image: var(--surface-quiet); color: var(--ink-amber); font-size: var(--type-body); line-height: calc(1lh - 2px); }
+.level-sheet h3 { margin: var(--space-3) 0 var(--space-1); font: 650 var(--type-body)/1.4 var(--font-display); color: var(--ink-amber); }
 .level-sheet p { color: var(--ink-muted); }
 .level-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-1); }
 .level-list .level-row { white-space: normal; display: flex; align-items: baseline; gap: var(--space-2); padding-block: var(--space-1); border-bottom: 1px solid #dabd8522; }
@@ -91,12 +78,12 @@ legend { margin-bottom: var(--space-2); }
   object-fit: cover;
   object-position: 69% center; /* Keep the assembly in frame on the wide Cube Count cover. */
 }
-.game-choice strong { font-size: 16px; }
-.game-choice small { display: block; font-size: 12px; font-weight: 500; line-height: 1.55; margin-top: var(--space-1); color: var(--ink-muted); }
+.game-choice strong { font-size: var(--type-body); }
+.game-choice small { display: block; font-size: var(--type-note); font-weight: 500; line-height: 1.55; margin-top: var(--space-1); color: var(--ink-muted); }
 .game-origin, .game-choice small.game-origin {
   color: var(--ink-amber);
   display: block;
-  font-size: 12px;
+  font-size: var(--type-note);
   line-height: 1.4;
   margin-top: var(--space-1);
   word-break: keep-all;
@@ -113,6 +100,7 @@ legend { margin-bottom: var(--space-2); }
 .inductee-choice {
   --frame-width: 8px;
   border-image: var(--kit-inductee-card);
+  padding: var(--space-4);
 }
 :root[data-image-free] :is(.bundle-choice, .inductee-choice) {
   border-color: var(--plain-line);
@@ -133,8 +121,11 @@ legend { margin-bottom: var(--space-2); }
   background: linear-gradient(to top, #100e0d 5%, #100e0ded 30%, #100e0d00 92%);
   z-index: -1;
 }
+/* A bundle's shade is as tall as its caption, however many lines that takes. */
+.bundle-choice .choice-cover + .choice-caption { position: relative; }
 .bundle-choice .choice-cover + .choice-caption::before {
-  background: linear-gradient(to top, #100e0d 5%, #100e0deb 22%, #100e0d00 70%);
+  inset: -40px calc(-1 * var(--space-4)) calc(-1 * var(--space-4));
+  background: linear-gradient(to top, #100e0d, #100e0deb calc(100% - 40px), #100e0d00);
 }
 /* An inductee card is a picture over its captions: the cover takes the room above them and the captions stand on the
    frame's dark tone, so every line reads over the brightest cover. */
@@ -158,8 +149,8 @@ legend { margin-bottom: var(--space-2); }
   z-index: 0;
 }
 .choice-caption { overflow-wrap: anywhere; }
-.bundle-choice strong { font-size: clamp(17px, 2.3vw, 25px); }
-.inductee-choice strong { font-size: clamp(17px, 2vw, 22px); }
+.bundle-choice strong { font-size: clamp(var(--type-value), 2.3vw, var(--type-heading)); }
+.inductee-choice strong { font-size: clamp(var(--type-value), 2vw, var(--type-heading)); }
 /* A blocked inductee is dimmed once, by its cover; the season 3 rule further down would dim the whole card again. */
 .game-choice.inductee-choice.unavailable { opacity: 1; }
 .inductee-choice:disabled .choice-cover { filter: grayscale(1) brightness(.68); }
@@ -171,16 +162,18 @@ legend { margin-bottom: var(--space-2); }
   .game-catalogue.illustrated-catalogue { grid-template-columns: minmax(0, 1fr); }
 }
 .settings-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-3); margin-top: var(--space-3); }
-.settings-grid input, .settings-grid select { margin-top: var(--space-2); font-size: 14px; }
+.settings-grid input, .settings-grid select { margin-top: var(--space-2); }
 #match-format { min-block-size: 1lh; }
+/* Its episode names need the whole row. */
+#match-variant-setting { grid-column: 1 / -1; }
 /* The second step of the picker: the chosen game beside its cover, its settings, the values its level sets and the
    start, which stays in view at the bottom of the window when the step is taller than it. */
 .picker-setup { display: grid; gap: var(--space-4); }
 .picker-game { display: grid; grid-template-columns: clamp(88px, 20vw, 150px) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
 .picker-game .game-art { grid-column: auto; place-self: start; width: 100%; }
 .picker-game p { margin: var(--space-1) 0 0; }
-.picker-game .picker-kicker { margin: 0; font-size: 13px; color: var(--ink-amber); }
-#setup-heading { margin: var(--space-1) 0 0; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; }
+.picker-game .picker-kicker { margin: 0; font-size: var(--type-note); color: var(--ink-amber); }
+#setup-heading { margin: var(--space-1) 0 0; font-size: clamp(var(--type-heading), 3.2vw, var(--type-title)); line-height: 1.2; }
 .picker-setup .settings-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0; }
 .picker-setup .level-summary { --level-lines: 2; }
 .picker-setup .level-more { align-self: stretch; }
@@ -200,32 +193,35 @@ legend { margin-bottom: var(--space-2); }
    menus fit from 320 px up without a new scroll area. */
 .bot-menus { border: 0; padding: 0; margin: 0; min-inline-size: 0; display: contents; }
 .bot-menus.many { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: var(--space-2) var(--space-3); }
-.bot-menus > legend { grid-column: 1 / -1; padding: 0; font-size: 13px; }
-.bot-menus.many > label { font-size: 13px; }
+.bot-menus > legend { grid-column: 1 / -1; padding: 0; }
 /* The admin's observe switch takes one compact row above the menus (ADMIN-7). */
-.bot-menus > .observe-switch { grid-column: 1 / -1; font-size: 13px; }
+.bot-menus > .observe-switch { grid-column: 1 / -1; }
+/* The AI names of the admin's menus need a whole row. */
+.picker-setup .settings-grid:has(optgroup), .picker-setup .bot-menus.many:has(optgroup) { grid-template-columns: minmax(0, 1fr); }
 .bot-setting { display: flex; align-items: center; gap: var(--space-2); }
 .bot-setting input { width: 1rem; height: 1rem; margin: 0; }
 #create-room { white-space: nowrap; }
 .room-table { overflow: hidden; }
-.table-heading, .room-row { display: grid; grid-template-columns: minmax(0,1fr) 100px 104px 76px; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); }
-.table-heading { color: var(--ink-muted); font-size: 12px; font-weight: 650; background: var(--surface-field); }
-.room-table.admin .table-heading, .room-row.admin { grid-template-columns: minmax(0,1fr) 100px 104px 76px 92px; }
+.table-heading, .room-row { display: grid; grid-template-columns: minmax(0,1fr) 96px 76px 76px; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); }
+.table-heading { color: var(--ink-muted); font-size: var(--type-note); font-weight: 650; background: var(--surface-field); }
+.room-table.admin .table-heading, .room-row.admin { grid-template-columns: minmax(0,1fr) 96px 76px 76px 112px; }
 .close-room-button { white-space: nowrap; }
 .close-short { display: none; }
 .close-actions { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
 .room-row + .room-row { border-top: 1px solid #5d4b38; }
 .room-row { min-height: 62px; }
-.room-title { font: 630 16px/1.45 var(--font-display); overflow-wrap: anywhere; min-width: 0; }
-.row-code { display: block; color: var(--ink-muted); font: 500 11px/1.4 var(--font-text); letter-spacing: .055em; margin-top: var(--space-1); }
-.occupancy, .room-status { font-size: 13px; color: var(--ink-muted); white-space: nowrap; }
+.room-title { font: 630 var(--type-body)/1.45 var(--font-display); overflow-wrap: anywhere; min-width: 0; }
+.row-code { display: block; color: var(--ink-muted); font: 500 var(--type-note)/1.4 var(--font-text); letter-spacing: .055em; margin-top: var(--space-1); }
+.occupancy, .room-status { color: var(--ink-muted); white-space: nowrap; }
+.room-status { font-size: var(--type-note); }
 .room-status.open { color: var(--ink-success); }
-.empty-list { color: var(--ink-muted); text-align: center; padding: var(--space-7) var(--space-3); font-size: 14px; }
-.screen-fault { display: grid; justify-items: center; gap: var(--space-4); padding: var(--space-7) var(--space-3); color: var(--ink-muted); font-size: 14px; }
-.invite { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-4); margin-bottom: var(--space-3); font-size: 13px; }
+.empty-list { color: var(--ink-muted); text-align: center; padding: var(--space-7) var(--space-3); }
+.screen-fault { display: grid; justify-items: center; gap: var(--space-4); padding: var(--space-7) var(--space-3); color: var(--ink-muted); }
+.invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
+.invite p { flex: 1 1 10em; min-width: 0; }
 .invite strong { overflow-wrap: anywhere; }
 .invite button { flex: none; }
-.notice { color: var(--ink-error); background: var(--surface-quiet); padding: var(--space-2) var(--space-3); margin-top: var(--space-4); font-size: 13px; }
+.notice { color: var(--ink-error); background: var(--surface-quiet); padding: var(--space-2) var(--space-3); margin-top: var(--space-4); }
 .game-warning {
   position: fixed;
   z-index: 65;
@@ -255,11 +251,13 @@ legend { margin-bottom: var(--space-2); }
   color: inherit;
   background: transparent;
 }
-.room-code { --frame-width: var(--frame-small); display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--surface-quiet); margin-bottom: var(--space-4); }
-.room-code strong { display: block; font-size: 24px; letter-spacing: .105em; color: var(--ink-amber); font-variant-numeric: tabular-nums; }
+.room-code { --frame-width: var(--frame-small); display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--surface-quiet); margin-bottom: var(--space-4); flex-wrap: wrap; }
+/* Sized for “링크 복사 완료” from the start, so copying moves nothing. */
+#copy-room { min-width: 10em; }
+.room-code strong { display: block; font-size: var(--type-heading); letter-spacing: .105em; color: var(--ink-amber); font-variant-numeric: tabular-nums; }
 #invite-link { margin-bottom: var(--space-4); }
 .players { display: grid; gap: var(--space-1); list-style: none; margin: var(--space-3) 0 var(--space-4); padding: 0; }
-.players li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--surface-quiet); font-size: 14px; }
+.players li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--surface-quiet); }
 .players li span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .players li span:last-child { color: var(--ink-amber); white-space: nowrap; }
 
@@ -274,7 +272,7 @@ legend { margin-bottom: var(--space-2); }
   padding: var(--space-2) var(--space-3);
   background: var(--surface-quiet);
 }
-.piece-panel p { color: var(--ink-amber); font-size: 13px; }
+.piece-panel p { color: var(--ink-amber); }
 .piece-panel button[aria-pressed="true"] { background-image: var(--surface-action-active); }
 .standing-pieces { display: block; color: var(--ink-muted); font-size: 13px; margin-top: var(--space-1); }
 
@@ -447,29 +445,23 @@ legend { margin-bottom: var(--space-2); }
   .screen { margin-top: var(--space-5); }
   .form-panel, .compact .form-panel, .answer-panel { padding: var(--space-4); }
   .screen-heading { align-items: center; gap: var(--space-3); }
-  .screen-heading .subtle { font-size: 13px; }
-  /* In the workspace themes the fixed-width digits and spaces in “16 / 16명” need more room. */
-  :root[data-workspace-theme] .room-table { --occupancy-extra: var(--space-3); }
-  .table-heading, .room-row {
-    grid-template-columns: minmax(0,1fr) calc(46px + var(--occupancy-extra, 0px)) 51px 49px;
-    gap: var(--space-1);
+  /* A narrow row puts 인원 and 상태 under the title, so both stay whole and the title keeps the width. */
+  .table-heading { display: none; }
+  .room-row, .room-row.admin {
+    grid-template-columns: auto minmax(0,1fr) auto;
+    gap: var(--space-1) var(--space-2);
     padding-inline: var(--space-2);
   }
-  /* Admin rows stack 인원 over 상태 so the title keeps the non-admin width and the row its height. */
-  .room-table.admin .table-heading, .room-row.admin {
-    grid-template-columns: minmax(0,1fr) calc(51px + var(--occupancy-extra, 0px)) 49px 46px;
-  }
-  .room-table.admin .table-heading > :nth-child(3) { display: none; }
-  .room-row.admin { grid-template-rows: auto auto; row-gap: 2px; }
-  .room-row.admin .room-title { grid-column: 1; grid-row: 1 / 3; }
-  .room-row.admin .occupancy { grid-column: 2; grid-row: 1; align-self: end; }
-  .room-row.admin .room-status { grid-column: 2; grid-row: 2; align-self: start; }
-  .room-row.admin [data-join] { grid-column: 3; grid-row: 1 / 3; }
-  .room-row.admin .close-room-button { grid-column: 4; grid-row: 1 / 3; }
+  .room-row .room-title { grid-column: 1 / 3; grid-row: 1; }
+  .room-row .occupancy { grid-column: 1; grid-row: 2; }
+  .room-row .room-status { grid-column: 2; grid-row: 2; }
+  .room-row [data-join] { grid-column: 3; grid-row: 1 / 3; }
+  /* An admin's two buttons stack, so the title is as wide as everyone else's. */
+  .room-row.admin [data-join] { grid-row: 1; }
+  .room-row.admin .close-room-button { grid-column: 3; grid-row: 2; }
   .close-full { display: none; }
   .close-short { display: inline; }
-  .room-row .secondary { padding-inline: 1px; }
-  .occupancy, .room-status { font-size: 11px; }
+  .room-row .secondary { min-width: 56px; padding-inline: var(--space-2); }
   .settings-grid { gap: var(--space-2); }
   .settings-grid select { padding-inline: var(--space-1); }
   .game-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
@@ -488,8 +480,9 @@ legend { margin-bottom: var(--space-2); }
 
 #settings { max-width: 520px; }
 .game-choice.unavailable { opacity: .46; cursor: default; }
+/* One column until two seats of 240px fit: a name and its button keep their size. */
 .lobby-seats {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
   gap: 7px;
 }
 .lobby-seats li {
@@ -501,15 +494,19 @@ legend { margin-bottom: var(--space-2); }
   padding: 6px 9px;
 }
 .lobby-seats li.vacant { border: 1px dashed #534a3b; background: #171512; }
-.lobby-seats .seat-number { color: var(--ink-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.lobby-seats .seat-number { color: var(--ink-muted); font-size: var(--type-note); font-variant-numeric: tabular-nums; }
 /* Wrap a long read-only AI label below the name when they cannot share a line. */
 .lobby-seats li:has(> .subtle) { display: flex; flex-wrap: wrap; }
 .lobby-seats .seat-name { flex: 1; overflow-wrap: anywhere; }
 .lobby-seats .seat-name + .subtle { white-space: normal; overflow-wrap: anywhere; }
 .lobby-seats .seat-name:last-child { white-space: normal; }
-.lobby-seats .seat-button { min-height: 32px; padding: 3px 8px; font-size: 12px; white-space: nowrap; }
+.lobby-seats .seat-button { min-height: 32px; padding: 3px 8px; white-space: nowrap; }
 #bot-difficulty-field { display: grid; gap: 5px; }
 #bot-difficulty-field + #start-game { margin-block-start: var(--space-2); }
+/* Sixteen seats are taller than a phone: the start button stays in view (DESIGN-7). */
+#start-game { position: sticky; bottom: var(--space-3); z-index: 2; box-shadow: 0 8px 20px #000c; }
+/* Tabbing through the seats keeps the focused control clear of it. */
+.lobby-seats :is(select, button), #bot-difficulty { scroll-margin-block-end: calc(var(--target-size) + var(--space-3) + var(--space-2)); }
 @media (max-width: 480px) {
   .lobby-seats li { gap: 5px; padding-inline: 6px; }
   .lobby-seats .seat-button { padding-inline: 5px; }
@@ -875,13 +872,8 @@ legend { margin-bottom: var(--space-2); }
 .roulette-waiting { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; font: 650 18px/1.3 var(--font-display); color: #fff1d0; }
 .roulette-waiting span { font-size: 15px; color: #f3dca2; }
 
-.lobby-seats .seat-bot-actions {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-}
-/* Both the admin's AI group and a retained AI option need the stacked menu layout. */
-.lobby-seats .seat-bot-actions:has(optgroup, option:disabled) { display: contents; }
+/* A bot's menu takes the seat's second row: beside the name it would leave the name no room. */
+.lobby-seats .seat-bot-actions { display: contents; }
 .lobby-seats .seat-bot-actions .seat-button { grid-column: 3; grid-row: 1; }
 .lobby-seats .seat-difficulty {
   grid-column: 1 / -1;
@@ -891,15 +883,14 @@ legend { margin-bottom: var(--space-2); }
   min-width: 65px;
   min-height: 32px;
   padding: 3px 5px;
-  font-size: 12px;
 }
 /* WebKit ignores min-height on native menus. Keep room for enlarged text. */
 #bot-difficulty:enabled, .picker-setup select:enabled { block-size: max(var(--target-size), 2.5em); }
 .lobby-seats .seat-difficulty:enabled { block-size: max(32px, 2.5em); }
-@media (max-width: 540px) {
-  .lobby-seats .seat-bot-actions { display: contents; }
+/* The admin's AI group and a retained AI option also need the whole table width on a narrow screen. */
+@media (max-width: 680px) {
   .lobby-seats li:has(.seat-difficulty :is(optgroup, option:disabled)) { grid-column: 1 / -1; }
 }
-.admin-mode { margin-top: var(--space-4); color: var(--ink-muted); font-size: 13px; }
+.admin-mode { margin-top: var(--space-4); color: var(--ink-muted); }
 .admin-mode > summary { cursor: pointer; }
 .admin-mode .form { margin-top: var(--space-2); }

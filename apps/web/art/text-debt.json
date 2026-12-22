@@ -2258,15 +2258,6 @@
     "value": "clamp(13px, 2.4vw, 17px)"
   },
   { "file": "styles/effects.css", "selector": ".spectator-badge", "kind": "size", "value": "12px" },
-  { "file": "styles/modes.css", "selector": ".mode-card small", "kind": "size", "value": "13px" },
-  { "file": "styles/modes.css", "selector": ".mode-card em", "kind": "size", "value": "12px" },
-  {
-    "file": "styles/modes.css",
-    "selector": ".room-mode",
-    "kind": "size",
-    "value": "700 11px/1.7 var(--font-text)"
-  },
-  { "file": "styles/modes.css", "selector": ".mode-note", "kind": "size", "value": "13px" },
   { "file": "styles/modes.css", "selector": ".tour-me b", "kind": "size", "value": "14px" },
   { "file": "styles/modes.css", "selector": ".tour-me small", "kind": "size", "value": "12px" },
   { "file": "styles/modes.css", "selector": ".tour-kind", "kind": "size", "value": "14px" },
@@ -2284,78 +2275,6 @@
     "value": "700 12px/1 var(--font-text)"
   },
   { "file": "styles/modes.css", "selector": ".tour-log ul", "kind": "size", "value": "12.5px" },
-  { "file": "styles/style.css", "selector": "#name-count", "kind": "size", "value": "12px" },
-  { "file": "styles/style.css", "selector": ".order-title", "kind": "size", "value": "13px" },
-  { "file": "styles/style.css", "selector": "#game-order", "kind": "size", "value": "14px" },
-  { "file": "styles/style.css", "selector": ".lobby-games", "kind": "size", "value": "14px" },
-  { "file": "styles/style.css", "selector": ".level-summary", "kind": "size", "value": "13px" },
-  { "file": "styles/style.css", "selector": ".level-mark", "kind": "size", "value": ".85em" },
-  { "file": "styles/style.css", "selector": ".level-more", "kind": "size", "value": "12px" },
-  {
-    "file": "styles/style.css",
-    "selector": ".level-sheet h3",
-    "kind": "size",
-    "value": "650 15px/1.4 var(--font-display)"
-  },
-  { "file": "styles/style.css", "selector": ".game-choice small", "kind": "size", "value": "12px" },
-  { "file": "styles/style.css", "selector": ".game-origin", "kind": "size", "value": "12px" },
-  {
-    "file": "styles/style.css",
-    "selector": ".game-choice small.game-origin",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".settings-grid input",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".settings-grid select",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".picker-game .picker-kicker",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".bot-menus > legend",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".bot-menus.many > label",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".bot-menus > .observe-switch",
-    "kind": "size",
-    "value": "13px"
-  },
-  { "file": "styles/style.css", "selector": ".table-heading", "kind": "size", "value": "12px" },
-  {
-    "file": "styles/style.css",
-    "selector": ".row-code",
-    "kind": "size",
-    "value": "500 11px/1.4 var(--font-text)"
-  },
-  { "file": "styles/style.css", "selector": ".occupancy", "kind": "size", "value": "13px" },
-  { "file": "styles/style.css", "selector": ".room-status", "kind": "size", "value": "13px" },
-  { "file": "styles/style.css", "selector": ".empty-list", "kind": "size", "value": "14px" },
-  { "file": "styles/style.css", "selector": ".screen-fault", "kind": "size", "value": "14px" },
-  { "file": "styles/style.css", "selector": ".invite", "kind": "size", "value": "13px" },
-  { "file": "styles/style.css", "selector": ".notice", "kind": "size", "value": "13px" },
-  { "file": "styles/style.css", "selector": ".players li", "kind": "size", "value": "14px" },
-  { "file": "styles/style.css", "selector": ".piece-panel p", "kind": "size", "value": "13px" },
   { "file": "styles/style.css", "selector": ".standing-pieces", "kind": "size", "value": "13px" },
   { "file": "styles/style.css", "selector": ".round-row", "kind": "size", "value": "13px" },
   { "file": "styles/style.css", "selector": ".reveal-box", "kind": "size", "value": "13px" },
@@ -2396,39 +2315,6 @@
     "value": "10px"
   },
   { "file": "styles/style.css", "selector": "#standings dl", "kind": "size", "value": "13px" },
-  {
-    "file": "styles/style.css",
-    "selector": ".screen-heading .subtle",
-    "kind": "size",
-    "value": "13px",
-    "at": "@media (max-width: 680px)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".occupancy",
-    "kind": "size",
-    "value": "11px",
-    "at": "@media (max-width: 680px)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".room-status",
-    "kind": "size",
-    "value": "11px",
-    "at": "@media (max-width: 680px)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".lobby-seats .seat-number",
-    "kind": "size",
-    "value": "11px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".lobby-seats .seat-button",
-    "kind": "size",
-    "value": "12px"
-  },
   {
     "file": "styles/style.css",
     "selector": ".roulette-hub",
@@ -2505,13 +2391,6 @@
     "kind": "size",
     "value": "15px"
   },
-  {
-    "file": "styles/style.css",
-    "selector": ".lobby-seats .seat-difficulty",
-    "kind": "size",
-    "value": "12px"
-  },
-  { "file": "styles/style.css", "selector": ".admin-mode", "kind": "size", "value": "13px" },
   {
     "file": "themes/image-free.css",
     "selector": ":root[data-image-free] .match-picture[data-image-token]",
@@ -2958,12 +2837,6 @@
     "kind": "padding",
     "value": "panel: 0 3px 0 1px",
     "at": "@container stage (max-height: 600px)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".inductee-choice",
-    "kind": "padding",
-    "value": "inductee-card: not described"
   },
   {
     "file": "styles/style.css",

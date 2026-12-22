@@ -38,12 +38,12 @@
 .mode-card:nth-child(3) .sprite { animation-delay: -2.4s; }
 .mode-card:hover .sprite { animation-duration: 1.2s; }
 @keyframes mode-float { 50% { translate: 0 -7px; rotate: 2deg; } }
-.mode-card strong { font-size: clamp(21px, 2.6vw, 27px); letter-spacing: -.05em; color: #fff1d0; text-shadow: 0 2px 10px #000; }
-.mode-card small { color: var(--ink-muted); font-size: 13px; line-height: 1.6; word-break: keep-all; }
-.mode-card em { margin-top: var(--space-1); padding: 2px 12px; border: 1px solid #8f7a5c; border-radius: 999px; color: var(--ink-amber); background: #0006; font-size: 12px; font-style: normal; font-weight: 700; }
+.mode-card strong { font-size: var(--type-heading); letter-spacing: -.05em; color: #fff1d0; text-shadow: 0 2px 10px #000; }
+.mode-card small { color: var(--ink-muted); font-size: var(--type-note); line-height: 1.6; word-break: keep-all; }
+.mode-card em { margin-top: var(--space-1); padding: 2px 12px; border: 1px solid #8f7a5c; border-radius: 999px; color: var(--ink-amber); background: #0006; font-size: var(--type-note); font-style: normal; font-weight: 700; }
 .rooms-subheading { margin-bottom: var(--space-3); color: var(--ink-amber); }
-.room-mode { display: inline-block; margin-left: 8px; padding: 0 8px; border: 1px solid #8f7a5c; border-radius: 999px; color: var(--ink-amber); font: 700 11px/1.7 var(--font-text); vertical-align: 2px; }
-.mode-note { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); color: var(--ink-muted); font-size: 13px; line-height: 1.6; }
+.room-mode { display: inline-block; margin-left: 8px; padding: 0 8px; border: 1px solid #8f7a5c; border-radius: 999px; color: var(--ink-amber); font: 700 var(--type-note)/1.7 var(--font-text); vertical-align: 2px; white-space: nowrap; }
+.mode-note { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); color: var(--ink-muted); font-size: var(--type-note); line-height: 1.6; }
 .mode-note .sprite { --sprite-size: 56px; }
 
 .piece-chip { display: inline-flex; align-items: center; gap: 5px; color: #fff1d0; font-variant-numeric: tabular-nums; }
