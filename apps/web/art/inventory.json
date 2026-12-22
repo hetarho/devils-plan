@@ -1,9 +1,57 @@
 [
   {
+    "file": "favicon.ico",
+    "uses": [
+      {
+        "location": "index.html link[rel=icon] sizes=32x32; ICO contains 16, 32 and 48 px frames; nominal declared size, platform display varies; follow-up suggested in inbox 6d38aa0a",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 32,
+          "height": 32
+        },
+        "smallest": {
+          "width": 32,
+          "height": 32
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix"
+      }
+    ]
+  },
+  {
+    "file": "apple-touch-icon.png",
+    "uses": [
+      {
+        "location": "index.html link[rel=apple-touch-icon]; nominal intrinsic size, platform display varies; follow-up suggested in inbox 6d38aa0a",
+        "kind": "whole",
+        "source": {
+          "width": 180,
+          "height": 180
+        },
+        "largest": {
+          "width": 180,
+          "height": 180
+        },
+        "smallest": {
+          "width": 180,
+          "height": 180
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix"
+      }
+    ]
+  },
+  {
     "file": "assets/icons/icon-192.png",
     "uses": [
       {
-        "location": "index.html favicon and site.webmanifest icon; external fixed intrinsic size; follow-up suggested in inbox 08242148",
+        "location": "index.html link[rel=icon] 192x192 and site.webmanifest icons; nominal external size; follow-up suggested in inbox 08242148",
         "kind": "whole",
         "source": {
           "width": 192,
@@ -27,7 +75,7 @@
     "file": "assets/icons/icon-512.png",
     "uses": [
       {
-        "location": "site.webmanifest icon; external fixed intrinsic size; follow-up suggested in inbox 08242148",
+        "location": "site.webmanifest icon; nominal external intrinsic size (actual platform display varies); follow-up suggested in inbox 08242148",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -51,7 +99,7 @@
     "file": "assets/icons/maskable-512.png",
     "uses": [
       {
-        "location": "site.webmanifest maskable icon; external fixed intrinsic size; follow-up suggested in inbox 08242148",
+        "location": "site.webmanifest maskable icon; nominal external intrinsic size (actual platform display varies); follow-up suggested in inbox 08242148",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -75,7 +123,7 @@
     "file": "assets/share/og.jpg",
     "uses": [
       {
-        "location": "index.html og:image; external fixed intrinsic size; follow-up suggested in inbox 08242148",
+        "location": "index.html og:image; nominal external intrinsic size (actual platform display varies); follow-up suggested in inbox 08242148",
         "kind": "whole",
         "source": {
           "width": 1200,
