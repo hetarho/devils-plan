@@ -696,24 +696,13 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc:is([data-seats="5"], [data-seats="6"], [data-seats="7"], [data-seats="8"]) .auc-final-text small { grid-column: 1 / -1; gap: 0 3px; }
   /* Gem Black Market: four places across, the seats on one line, my card beside my notes. */
   #game .gem-market { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 8px 4px; }
-  #game .gem-place-bin .gem-place-art { top: 26px; }
   #game .gem .gem-card:not(.gem-card-large) { --card-size: 62px; }
-  #game .gem-place-name { margin-top: 10px; font-size: 12px; }
-  #game .gem-place .gem-hint { font-size: 10px; }
-  #game .gem-peek { min-height: 30px; padding: 1px 8px 1px 2px; }
-  #game .gem-peek .gem-sign { --sign-size: 22px; }
-  #game .gem-peek-cost { display: none; }
   #game .gem-seats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-  #game .gem-seat { padding: 6px 3px; }
-  #game .gem-pawn { display: none; }
-  #game .gem-seat-text { text-align: center; }
-  #game .gem-seat-text small { justify-content: center; white-space: nowrap; }
   #game .gem-mine { grid-template-columns: 112px minmax(0, 1fr); justify-items: stretch; padding: 8px; gap: 10px; }
   #game .gem-mine:not(:has(> .gem-hand)) { grid-template-columns: minmax(0, 1fr); }
   #game .gem-hand { max-width: none; }
-  #game .gem-hand .gem-hint { font-size: 11px; }
   #game .gem-card-large { --card-size: 96px; }
-  #game .gem-manito { font-size: 12px; line-height: 1.45; gap: 6px; }
+  #game .gem-manito { line-height: 1.4; gap: 6px; }
   #game .gem-manito .gem-sign { --sign-size: 36px; }
   #game .gem-bid { grid-template-columns: auto minmax(0, 1fr); justify-items: start; padding: 10px; }
   #game .gem-pouch { --sprite-size: 84px; }

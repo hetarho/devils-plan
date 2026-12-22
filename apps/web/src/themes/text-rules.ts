@@ -425,6 +425,17 @@ export const TEXT_RULES: TextRules = {
       kits: ['auc-price-tag', 'auc-ticket'],
       padding: ['.auc-last', '#game .auc .auc-box .auc-last'],
     },
+    // Gem Exchange: the papers of the pins and the plaque of the cards in play.
+    {
+      draws: ['.gem-pin-tag', '.gem-pin[data-stale] .gem-pin-tag'],
+      kits: ['gem-memo', 'gem-memo-stale'],
+      padding: ['.gem-pin-tag'],
+    },
+    {
+      draws: ['.gem-catalogue'],
+      kits: ['gem-catalogue'],
+      padding: ['.gem-catalogue', '#game .gem .gem-catalogue'],
+    },
     // 버티는 손: the clock face.
     {
       draws: ['.hold-bid-clock::before'],
@@ -433,6 +444,11 @@ export const TEXT_RULES: TextRules = {
     },
   ],
   wordless: [
+    {
+      file: 'play/styles/tables.css',
+      selector: '.gem-tray',
+      reason: 'The tray under a market card; the name of the place stands below it.',
+    },
     {
       file: 'play/styles/tabletop.css',
       selector: '.wall-edge::before',

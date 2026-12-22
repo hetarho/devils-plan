@@ -10,8 +10,8 @@
     radial-gradient(ellipse at 50% 60%, #2b2330, #17131a 70%);
 }
 .auc .sprite, .gem .sprite { filter: drop-shadow(0 4px 6px #000a); }
-/* Auction Bingo breaks lines only between words. */
-.auc { word-break: keep-all; overflow-wrap: break-word; }
+/* Both tables break lines only between words. */
+.auc, .gem { word-break: keep-all; overflow-wrap: break-word; }
 .auc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; }
 .auc-title { font-size: clamp(var(--type-value), 2.8vw, 28px); color: #fff1d0; margin: 0; }
 .auc-rounds { display: flex; gap: 6px; }
@@ -20,7 +20,7 @@
 .auc-pip[data-state="now"] { background: #ffe2a6; border-color: #fff3d2; box-shadow: 0 0 12px #ffc15a; animation: fx-urgent .9s ease-in-out infinite alternate; }
 .auc-phase { grid-column: 1 / -1; color: var(--ink-amber); font-weight: 750; font-size: var(--type-body); }
 .auc-help { grid-column: 1 / -1; color: #cdbfa8; font-size: var(--type-note); line-height: 1.5; }
-.auc .auc-help { font-size: var(--type-body); }
+.auc .auc-help, .gem .auc-help { font-size: var(--type-body); }
 .auc-caption { margin: 0 0 8px; color: #ead6ae; font: 700 var(--type-note)/1.4 var(--font-text); }
 .auc-hint { color: #cdbfa8; font-size: var(--type-note); line-height: 1.4; }
 /* Auction Bingo's head: the round as text beside its track. */
@@ -375,6 +375,8 @@ button.auc-coin:active { scale: .9; }
 .gem-sign[data-stone="3"] { color: #efae8b; }
 .gem-sign[data-stone="4"] { color: #ffab98; }
 
+/* The flat face of a market card, for the stages too narrow for its picture. */
+.gem-card-flat { display: none; }
 .gem-card.gem-card-compact {
   display: grid;
   place-content: center;
@@ -395,33 +397,38 @@ button.auc-coin:active { scale: .9; }
   background: repeating-linear-gradient(135deg, #3f3025 0 3px, #2b211a 3px 6px);
 }
 .gem-card-compact .gem-sign { --sign-size: clamp(13px, calc(var(--card-size, 74px) * .32), 34px); }
-.gem-card-compact .gem-card-value { position: static; width: auto; aspect-ratio: auto; }
-.gem-pin .gem-card-compact .gem-sign { --sign-size: 13px; }
+.gem-card-compact .gem-card-value { position: static; min-width: 0; height: auto; border: 0; background: none; }
 :root[data-image-free] .gem-card.gem-card-compact { border: 0; background: none; }
 :root[data-image-free] .gem-card-compact[data-kind]::after { content: none; }
 :root[data-image-free] .gem-card-compact::before { border-color: var(--plain-line); }
 :root[data-image-free] .gem-card-compact .gem-card-value { color: #fff1d0; }
 
-.gem-caption { margin: 0 0 8px; color: #ead6ae; font: 700 13px/1.4 var(--font-text); }
-.gem-hint { color: #cdbfa8; font-size: 12px; line-height: 1.5; }
+.gem-caption { margin: 0 0 8px; color: #ead6ae; font: 700 var(--type-note)/1.3 var(--font-text); }
+.gem-hint { margin: 0; color: #cdbfa8; font-size: var(--type-note); line-height: 1.5; }
 .gem .auc-help { white-space: pre-line; }
 .gem-card { position: relative; display: block; width: var(--card-size, clamp(74px, 11vw, 108px)); aspect-ratio: 1; }
 .gem-card .sprite { position: absolute; inset: 0; width: 100%; }
+/* The number stands on a disc of its own over the empty ring of the picture. The disc is as large as its number, starts at
+   the edge of the drawn card and leaves the gem under it free. */
 .gem-card-value {
   position: absolute;
-  left: 23.5%;
-  top: 13%;
-  width: 19%;
-  aspect-ratio: 1;
+  left: 21%;
+  top: 11.5%;
   display: grid;
   place-items: center;
+  box-sizing: border-box;
+  min-width: max(19%, 1.4em);
+  height: max(18%, 1.3em);
+  padding: 0 2px;
+  border: 1px solid #c39a4e;
+  border-radius: 999px;
+  background: #2b2019;
   color: #fff1d0;
-  font: 800 calc(var(--card-size, 92px) * .13)/1 var(--font-display);
-  font-size: clamp(11px, 1.5vw, 15px);
+  font: 800 var(--type-body)/1 var(--font-display);
   text-shadow: 0 1px 2px #000;
 }
 .gem-card-large { --card-size: clamp(120px, 20vw, 190px); }
-.gem-card-large .gem-card-value { font-size: clamp(17px, 2.6vw, 26px); }
+.gem-card-large .gem-card-value { font-size: var(--type-value); }
 .gem-card[data-kind="4"] { filter: drop-shadow(0 0 10px #e4523f88); }
 .gem-card.gem-flip { animation: gem-flip .6s cubic-bezier(.3, 1.3, .5, 1); }
 @keyframes gem-flip { from { transform: perspective(500px) rotateY(180deg) scale(.8); filter: brightness(2); } 50% { transform: perspective(500px) rotateY(90deg) scale(1.08); } }
@@ -431,8 +438,9 @@ button.auc-coin:active { scale: .9; }
 /* The tray paints under the card in the old artwork's footprint. */
 .gem-tray { position: absolute; grid-area: 1 / 1 / 2 / 2; inset: 12% 0 0; width: min(92%, 132px); margin-inline: auto; border-width: 0; border-image: var(--kit-gem-tray); pointer-events: none; }
 :root[data-image-free] .gem-tray { background: var(--plain-panel); box-shadow: inset 0 0 0 1px var(--plain-line); border-radius: 8px; }
-.gem-place-bin .gem-place-art { position: absolute; left: 50%; top: 6px; translate: -50% 0; --sprite-size: min(104%, 150px); width: min(104%, 150px); opacity: .75; pointer-events: none; }
-.gem-place-name { position: relative; margin-top: clamp(18px, 4vw, 44px); color: #fff1d0; font: 700 14px/1.3 var(--font-display); }
+/* The bin stands behind its card, in the row of the card, so the name under it keeps clear ground. */
+.gem-place-bin .gem-place-art { position: absolute; grid-area: 1 / 1 / 2 / 2; left: 50%; top: -12%; translate: -50% 0; width: auto; height: 124%; opacity: .75; pointer-events: none; }
+.gem-place-name { position: relative; margin-top: 4px; color: #fff1d0; font: 700 var(--type-note)/1.25 var(--font-display); }
 .gem-slot { position: relative; display: grid; justify-items: center; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; transition: translate .16s, filter .2s, scale .12s; }
 button.gem-slot { cursor: pointer; animation: auc-invite 1.5s ease-in-out infinite; }
 @media (hover: hover) { button.gem-slot:hover { translate: 0 -8px; filter: brightness(1.2) drop-shadow(0 0 12px #ffc15a); animation: none; } }
@@ -440,12 +448,14 @@ button.gem-slot:active { scale: .94; }
 /* A card on its way across the table passes over the seats between. */
 .gem-slot.gem-crossing { z-index: 5; animation: none; }
 .gem-slot.gem-crossing .gem-card { filter: drop-shadow(0 12px 12px #000a); }
-.gem-swap-tag { position: absolute; z-index: 3; bottom: 4px; padding: 1px 10px; border-radius: 999px; background: #f0ce9d; color: #2b1a10; font-size: 11px; font-weight: 800; box-shadow: 0 2px 6px #000a; }
-.gem-peek { position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 2px 10px 2px 4px; border: 1px solid #8f7a5c; border-radius: 999px; background: #000a; color: #ead6ae; font-size: 11px; font-weight: 700; cursor: pointer; transition: filter .15s, translate .15s; }
+.gem-swap-tag { position: absolute; z-index: 3; bottom: 4px; padding: 1px 6px; border-radius: 999px; background: #f0ce9d; color: #2b1a10; font-size: var(--type-note); font-weight: 800; line-height: 1.25; white-space: nowrap; box-shadow: 0 2px 6px #000a; }
+.gem-peek { position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: max(34px, calc(var(--type-body) * 1.9)); padding: 2px 9px 2px 5px; border: 1px solid #8f7a5c; border-radius: 999px; background: #000a; color: #ead6ae; font-size: var(--type-body); font-weight: 700; white-space: nowrap; cursor: pointer; transition: filter .15s, translate .15s; }
 @media (hover: hover) { .gem-peek:hover { translate: 0 -2px; filter: brightness(1.3); } }
-.gem-peek .gem-sign { --sign-size: 28px; }
+.gem-peek .gem-sign { --sign-size: 24px; }
+.gem-peek-cost { display: inline-flex; align-items: center; gap: 1px; }
+.gem-peek .gem-peek-cost .gem-sign { --sign-size: 16px; }
 
-.gem-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(104px, 16vw, 132px), 1fr)); gap: 8px; }
+.gem-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--type-note) * 7), 1fr)); gap: 8px; }
 .gem-seat { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 2px; min-width: 0; padding: 8px 6px; border: 1px solid #e4d4af30; border-radius: 12px; background: #0006; text-align: center; }
 .gem-seat[data-self] { border-color: #f0ce9d; background: #5c3a2444; }
 .gem-seat[data-turn] { box-shadow: 0 0 0 2px #ffe2a6, 0 0 22px #ffc15a88; animation: fx-urgent 1s ease-in-out infinite alternate; }
@@ -458,14 +468,15 @@ button.gem-seat:focus-visible { outline: 2px solid #ffd482; outline-offset: 2px;
 /* With a bomb in hand the market is out of reach on my turn. */
 .gem-market[data-locked] .gem-slot { filter: grayscale(.7) brightness(.65); }
 .gem-seat-head { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
-.gem-pawn { --sign-size: 36px; }
-.gem-seat-text { display: grid; min-width: 0; text-align: left; }
-.gem-seat-text b { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
-.gem-seat-text small { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; min-width: 0; color: #ead6ae; font-size: 11px; }
+.gem-lead { --sign-size: 22px; }
+.gem-seat-text { display: grid; grid-template-columns: auto minmax(0, auto); justify-content: center; align-items: baseline; gap: 0 4px; min-width: 0; line-height: 1.25; }
+.gem-seat-no { font-size: var(--type-note); font-weight: 750; color: #ead6ae; }
+.gem-seat-text b { overflow: hidden; font-size: var(--type-body); text-overflow: ellipsis; white-space: nowrap; }
+.gem-seat-text small { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 4px; min-width: 0; color: #ead6ae; font-size: var(--type-note); }
 .gem-stat { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
-.gem-seat-text .gem-sign { --sign-size: 16px; }
-.gem-seat-state { color: var(--ink-amber); font-size: 11px; font-weight: 750; }
-.gem-earn { display: inline-flex; align-items: center; gap: 3px; padding: 1px 10px; border-radius: 999px; background: #000a; color: #ead6ae; font-size: 13px; font-weight: 800; animation: fx-pop .5s cubic-bezier(.2, 1.7, .4, 1) both; }
+.gem-seat-text .gem-sign { --sign-size: 14px; }
+.gem-seat-state { color: var(--ink-amber); font-size: var(--type-note); font-weight: 750; line-height: 1.25; }
+.gem-earn { display: inline-flex; align-items: center; gap: 3px; padding: 1px 10px; border-radius: 999px; background: #000a; color: #ead6ae; font-size: var(--type-body); font-weight: 800; line-height: 1.25; animation: fx-pop .5s cubic-bezier(.2, 1.7, .4, 1) both; }
 .gem-earn[data-tone="good"] { color: var(--ink-success); box-shadow: 0 0 12px #4fd39d66; }
 .gem-earn[data-tone="bad"] { color: var(--ink-error); box-shadow: 0 0 12px #e4523f66; }
 .gem-earn .sprite { --sprite-size: 18px; }
@@ -475,21 +486,20 @@ button.gem-seat:focus-visible { outline: 2px solid #ffd482; outline-offset: 2px;
 .gem-mine:not(:has(> .gem-hand)) { grid-template-columns: minmax(0, 1fr); }
 .gem-hand { display: grid; justify-items: center; align-content: start; max-width: 210px; text-align: center; }
 .gem-side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; min-width: 0; }
-.gem-manito { display: flex; align-items: center; gap: 10px; color: #ead6ae; font-size: 13px; line-height: 1.55; }
+.gem-manito { display: flex; align-items: center; gap: 10px; color: #ead6ae; font-size: var(--type-note); line-height: 1.55; }
 .gem-manito .gem-sign { --sign-size: 56px; }
-.gem-notes ul { display: grid; gap: 3px; margin: 0; padding: 0 0 0 18px; color: #cdbfa8; font-size: 12px; line-height: 1.55; }
-.gem-notes .gem-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.gem-notes .gem-caption > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gem-notes-title { display: flex; align-items: center; gap: 4px; }
-.gem-notes-title b { flex: none; }
-.gem-notes-title span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* The pins on the table hold what I saw, so the notebook is a named button that opens the sheet. Only a stage with room to
+   spare writes its latest lines out (the container rule below). */
+.gem-notes ul { display: none; gap: 3px; margin: 0; padding: 0 0 0 18px; color: #cdbfa8; font-size: var(--type-note); line-height: 1.5; }
+.gem-notes .gem-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
+.gem-notes-title { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .gem-notes-icon { flex: none; width: 22px; height: 22px; background: var(--theme-asset-image, url("/assets/matches/gem-notebook-page.webp")) center / contain no-repeat; }
 :root[data-image-free] .gem-notes-icon { display: grid; place-items: center; }
 :root[data-image-free] .gem-notes-icon::before { content: ""; width: 14px; height: 12px; border: 1px solid var(--plain-line); border-radius: 2px; }
-.gem-notes-all { flex: none; min-height: 26px; padding: 1px 10px; border: 1px solid #dabd8560; border-radius: 999px; background: #0004; color: #ead6ae; font: 700 12px/1.4 var(--font-text); cursor: pointer; }
+.gem-notes-all { flex: none; min-height: calc(var(--type-body) * 2); padding: 1px 9px; border: 1px solid #dabd8560; border-radius: 999px; background: #0004; color: #ead6ae; font: 700 var(--type-note)/1.3 var(--font-text); white-space: nowrap; cursor: pointer; }
 @media (hover: hover) { .gem-notes-all:hover { border-color: #f1d08f; color: #fff1cf; } }
-.gem-notes-book ul { font-size: 13px; line-height: 1.7; }
-.gem-confirm { min-height: 50px; font-size: 15px; }
+.gem-notes.gem-notes-book ul { display: grid; font-size: var(--type-body); }
+.gem-confirm { min-height: 50px; font-size: var(--type-body); }
 
 /* Paint inside the existing plaque box so the kit contributes no layout width. */
 .gem-catalogue { position: relative; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; min-height: 50px; padding: 9px 26px; border-width: 0; border-image: var(--kit-gem-catalogue); }
@@ -497,89 +507,81 @@ button.gem-seat:focus-visible { outline: 2px solid #ffd482; outline-offset: 2px;
 .gem-catalogue-kinds { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin: 0; padding: 0; list-style: none; }
 .gem-catalogue-kind { display: inline-flex; align-items: center; gap: 3px; }
 .gem-catalogue-card { --sign-size: 32px; filter: drop-shadow(0 2px 3px #000a); }
-.gem-catalogue-kind b { color: #fff1d0; font: 700 16px/1 var(--font-display); white-space: nowrap; }
+.gem-catalogue-kind b { color: #fff1d0; font: 700 var(--type-body)/1.2 var(--font-display); white-space: nowrap; }
 .gem-catalogue-kind[data-kind="4"] b { color: #ffab98; }
-.gem-catalogue-piece { display: inline-flex; align-items: center; color: #ead6ae; font-size: 12px; font-weight: 800; }
+.gem-catalogue-piece { display: inline-flex; align-items: center; color: #ead6ae; font-size: var(--type-note); font-weight: 800; }
 .gem-catalogue-piece .gem-sign { --sign-size: 16px; }
-.gem-catalogue-rule { --sign-size: 26px; position: relative; display: inline-flex; align-items: center; gap: 3px; margin: 0; color: #ead6ae; font-size: 14px; font-weight: 750; white-space: nowrap; }
-.gem-catalogue-mine { display: inline-grid; place-items: center; width: var(--sign-size); aspect-ratio: 1; border: 1px solid #a58a62; border-radius: 4px; }
-.gem-catalogue-mine b { color: #fff1d0; font: 800 14px/1 var(--font-display); text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+.gem-catalogue-rule { --sign-size: 26px; position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 3px; margin: 0; color: #ead6ae; font-size: var(--type-note); font-weight: 750; line-height: 1.25; white-space: nowrap; }
+.gem-catalogue-mine { display: inline-grid; place-items: center; box-sizing: border-box; width: calc(var(--type-note) * 1.4); aspect-ratio: 1; border: 1px solid #a58a62; border-radius: 4px; }
+.gem-catalogue-mine b { color: #fff1d0; font: 800 var(--type-note)/1 var(--font-display); text-shadow: 0 0 3px #000, 0 1px 2px #000; }
 .gem-catalogue-bin { position: relative; display: inline-grid; }
 .gem-catalogue-bin::after { content: ""; position: absolute; left: 50%; top: 8%; width: 3px; height: 84%; border-radius: 2px; background: #e4523f; rotate: 45deg; box-shadow: 0 0 3px #000; }
-/* The bin's note stands over the bin picture on a dark backing so it reads in full. */
-.gem-place > .gem-bin-note { position: relative; z-index: 1; padding: 0 6px; border-radius: 999px; background: #120c0ae0; color: #ead6ae; font-size: 11px; line-height: 1.5; white-space: nowrap; }
+/* The bin's note stands under its name. */
+.gem-place > .gem-bin-note { color: #ead6ae; font-size: var(--type-tight); line-height: 1.3; white-space: nowrap; }
 
-/* This round's exchange order: pawns from the lead, arrows in the pass's direction, the counter and who is next. */
-.gem-track { --pawn: min(32px, calc(100cqw / var(--seats, 4) / 2.1)); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 14px; padding: 4px 12px; border: 1px solid #e4d4af30; border-radius: 12px; background: #0006; }
-.gem-track-pawns { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+/* This round's exchange order: pawns from the lead, arrows in the pass's direction, then a row with the counter and who is
+   next. The two rows stay two for every name and count, so the table under them never moves. */
+.gem-track { --pawn: min(32px, calc(100cqw / var(--seats, 4) / 2.1)); display: grid; grid-template-columns: auto minmax(0, auto); align-items: baseline; justify-content: center; gap: 2px 14px; padding: 4px 12px; border: 1px solid #e4d4af30; border-radius: 12px; background: #0006; }
+.gem-track-pawns { grid-column: 1 / -1; justify-self: center; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0; list-style: none; }
 .gem-track-pawn { position: relative; display: grid; justify-items: center; }
 .gem-track-piece { --sign-size: var(--pawn); transition: scale .25s, opacity .25s; }
-.gem-track-pawn b { margin-top: -5px; min-width: 18px; padding: 0 4px; border-radius: 999px; background: #120c0ad9; color: #ead6ae; font: 700 12px/1.35 var(--font-display); text-align: center; }
+.gem-track-pawn b { margin-top: -2px; min-width: 18px; padding: 0 3px; border-radius: 999px; background: #120c0ad9; color: #ead6ae; font: 700 var(--type-note)/1.2 var(--font-display); text-align: center; }
 .gem-track-pawn[data-self] b { background: #f0ce9d; color: #2b1a10; }
 .gem-track-pawn[data-state="now"] .gem-track-piece { scale: 1.22; filter: brightness(1.2) drop-shadow(0 0 7px #ffc15a); animation: gem-hop .9s ease-in-out infinite alternate; }
 .gem-track-pawn[data-state="now"] b { background: #ffe2a6; color: #2b1a10; box-shadow: 0 0 10px #ffc15a; }
 .gem-track-pawn[data-state="done"] .gem-track-piece { opacity: .4; filter: grayscale(.7); }
-.gem-track-seal { position: absolute; right: -5px; top: calc(var(--pawn) * .35); --sign-size: max(8px, calc(var(--pawn) * .6)); }
+.gem-track-seal { position: absolute; right: -5px; top: calc(var(--pawn) * .2); --sign-size: max(8px, calc(var(--pawn) * .6)); }
 .gem-track-arrow { display: grid; }
 .gem-track-arrow .gem-sign { --sign-size: calc(var(--pawn) * .72); margin-bottom: 12px; }
 .gem-track[data-pass="reverse"] .gem-track-arrow .gem-sign { scale: -1 1; }
-.gem-track-count, .gem-track-next { display: grid; justify-items: center; margin: 0; line-height: 1.15; }
-.gem-track-count b { color: #ffe2a6; font-size: 19px; white-space: nowrap; }
-.gem-track-count small, .gem-track-next small { color: #cdbfa8; font-size: 11px; white-space: nowrap; }
-.gem-track-next b { max-width: 9em; overflow: hidden; color: #fff1d0; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.gem-track-count, .gem-track-next { display: flex; align-items: baseline; gap: 4px; min-width: 0; margin: 0; line-height: 1.25; }
+.gem-track-count b { color: #ffe2a6; font-size: var(--type-body); white-space: nowrap; }
+.gem-track :is(.gem-track-count, .gem-track-next) small { flex: none; color: #cdbfa8; font-size: var(--type-note); white-space: nowrap; }
+/* The counter keeps its whole words and the next name takes the rest of the row. */
+.gem-track-next b { min-width: 0; overflow: hidden; color: #fff1d0; font-size: var(--type-body); text-overflow: ellipsis; white-space: nowrap; }
 .gem-track-next[data-self] b { color: #ffe2a6; }
 @keyframes gem-hop { to { translate: 0 -3px; } }
 
-/* Whose final score my points multiply: a mask chip on my own seat card. */
-.gem-mask-chip { position: absolute; bottom: 2px; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 1px; max-width: calc(100% + 24px); padding: 0 6px 0 1px; border: 1px solid #c79a5c; border-radius: 999px; background: #1a0f0ce8; color: #ffe2a6; font-size: 11px; font-weight: 800; line-height: 1.5; white-space: nowrap; box-shadow: 0 2px 6px #000a; }
-.gem-mask-chip .gem-sign { --sign-size: 18px; }
+/* Whose final score my points multiply: a mask chip under the card of my own seat, clear of its value. */
+.gem-mask-chip { display: inline-flex; align-items: center; gap: 2px; box-sizing: border-box; max-width: 100%; margin-top: 2px; padding: 0 6px 0 3px; border: 1px solid #c79a5c; border-radius: 999px; background: #1a0f0ce8; color: #ffe2a6; font-size: var(--type-note); font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.gem-mask-chip .gem-sign { --sign-size: 16px; }
 .gem-mask-chip b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-/* While cards are exchanged my seat's card wears a pin, so the chip stands under the card, inside the seat. */
-.gem-mask-chip[data-under] { position: relative; bottom: auto; left: auto; translate: none; max-width: 100%; margin-top: 2px; padding-right: 4px; letter-spacing: -.02em; }
-.gem-mask-chip[data-under] .gem-sign { --sign-size: 14px; }
 
-/* On a pinned slot the exchange icon takes the free lower-left corner under the pinned card, off the tag, and the slot
-   glows without hopping, so its pin never rises over the line above. */
-.gem-swap-tag.gem-swap-mini { left: 0; bottom: 2px; display: grid; padding: 2px; }
-.gem-swap-mini .gem-sign { --sign-size: 20px; }
 /* A pinned card I can exchange with wears a gold ring, so it reads apart from one I cannot use. */
 :is(button.gem-slot, button.gem-seat .gem-slot):has(> .gem-pin) > .gem-card { outline: 2px solid #ffd78a; outline-offset: 1px; border-radius: 6px; }
 button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
 @media (hover: hover) { button.gem-slot:has(> .gem-pin):hover { translate: none; } }
 @keyframes gem-invite { 50% { filter: brightness(1.18) drop-shadow(0 0 10px #ffc15a80); } }
 
-/* The pinned face and memo keep their place while the tag changes state. */
-.gem-pin { position: absolute; z-index: 2; top: 2px; left: 50%; translate: -50% 0; display: flex; align-items: flex-start; width: calc(100% + 16px); pointer-events: none; filter: drop-shadow(0 3px 4px #000c); }
-#game .gem .gem-slot .gem-pin > .gem-card { flex: none; width: 50%; rotate: -7deg; }
-.gem-pin .gem-card-value { font-size: 12px; }
-.gem-pin-tag { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; min-width: max-content; margin: 6px 0 0 -8%; padding: 5px 4px 4px; flex: 1; rotate: 5deg; border-width: 0; border-image: var(--kit-gem-memo); color: #3a2414; line-height: 1.15; text-align: center; white-space: nowrap; }
+/* A pin lies over the covered card: the gem and number I saw on one line, the paper saying when under it. Both are as wide
+   as their words and centred on the card. When the place has exchanged since, the paper turns dark and says so. */
+.gem-pin { position: absolute; z-index: 2; top: 0; left: 50%; translate: -50% 0; display: grid; justify-items: center; align-content: start; gap: 1px; pointer-events: none; filter: drop-shadow(0 3px 4px #000c); }
+#game .gem .gem-slot .gem-pin > .gem-card { display: flex; align-items: center; gap: 2px; width: auto; padding: 1px 4px; aspect-ratio: auto; }
+.gem-pin .gem-card-compact::before { inset: 0; border-radius: 5px; }
+.gem-pin .gem-card-compact .gem-sign { --sign-size: 16px; }
+/* The mark of an exchange I can make, inside the pin so that it covers no word. */
+.gem-pin .gem-card-compact .gem-swap-mini { display: grid; place-items: center; padding: 1px; border-radius: 50%; background: #f0ce9d; color: #2b1a10; }
+.gem-pin .gem-card-compact .gem-swap-mini .gem-sign { --sign-size: 13px; }
+.gem-pin-tag { padding: 3px 4px; border-width: 0; border-image: var(--kit-gem-memo); color: #3a2414; text-align: center; white-space: nowrap; }
 .gem-pin[data-stale] .gem-pin-tag { border-image: var(--kit-gem-memo-stale); }
-.gem-pin-tag b { font: 800 12px/1.15 var(--font-display); }
-.gem-pin-tag span { font-size: 11px; font-weight: 800; letter-spacing: -.03em; }
-.gem-pin-tag small { margin-top: 1px; padding: 0 1px; border-radius: 3px; background: #5a2f2a; color: #ffe2d6; font-size: 11px; font-weight: 800; letter-spacing: -.03em; }
-.gem-pin[data-stale] > .gem-card { filter: grayscale(.8) brightness(.7); opacity: .8; }
-/* A stale tag keeps two lines: "n번째" over "교환됨" (its name still reads the whole sentence), so it ends inside
-   the card like a fresh one. On the small cards of a full table the tag sits higher and tighter. */
-.gem-pin[data-stale] .gem-pin-tag span { display: none; }
-.gem-seats[data-crowd] .gem-pin { top: 0; }
-.gem-seats[data-crowd] .gem-pin-tag { margin-top: 3px; padding-bottom: 3px; }
-.gem-seats[data-crowd] .gem-swap-mini { left: -4px; bottom: -2px; padding: 1px; }
+.gem-pin-tag b { display: block; font: 800 var(--type-tight)/1.15 var(--font-display); }
+.gem-pin[data-stale] > .gem-card { filter: grayscale(.8) brightness(.8); }
 .gem-pin.gem-pin-waiting { visibility: hidden; }
 #game .gem .gem-slot > .gem-reveal { position: absolute; inset: 0; z-index: 3; width: 100%; filter: drop-shadow(0 0 14px #ffd78a); }
 
 /* The round-end settlement under each card: the product, then the result chip and a trap bonus token. */
-.gem-product { color: #fff1d0; font-size: 16px; line-height: 1.2; white-space: nowrap; text-shadow: 0 1px 3px #000; }
+.gem-product { color: #fff1d0; font-size: var(--type-body); line-height: 1.2; white-space: nowrap; text-shadow: 0 1px 3px #000; }
 .gem-product[data-trap] { color: #ffab98; }
 /* The result row wraps between its tokens, never inside one, so it stays inside its own seat. */
 .gem-result { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px; max-width: 100%; }
 .gem-result .gem-earn { padding: 1px 7px; white-space: nowrap; }
-.gem-bonus { display: inline-flex; align-items: center; padding: 1px 6px 1px 1px; border: 1px solid #e4523f99; border-radius: 999px; background: #3a1612e6; color: #ffd2c4; font: 800 13px/1.2 var(--font-display); white-space: nowrap; animation: fx-pop .5s cubic-bezier(.2, 1.7, .4, 1) both; }
+.gem-bonus { display: inline-flex; align-items: center; padding: 1px 6px 1px 1px; border: 1px solid #e4523f99; border-radius: 999px; background: #3a1612e6; color: #ffd2c4; font: 800 var(--type-note)/1.2 var(--font-display); white-space: nowrap; animation: fx-pop .5s cubic-bezier(.2, 1.7, .4, 1) both; }
 .gem-bonus .gem-sign { --sign-size: 20px; }
 /* Narrow seats of a full table: slimmer chips and tokens, so fewer of them drop to a second row. */
-.gem-seats[data-crowd] .gem-result .gem-earn { padding: 1px 5px; font-size: 12px; }
-.gem-seats[data-crowd] .gem-bonus { padding-right: 4px; font-size: 12px; }
+.gem-seats[data-crowd] .gem-result .gem-earn { padding: 1px 4px; font-size: var(--type-note); }
+.gem-seats[data-crowd] .gem-bonus { padding-right: 4px; }
 .gem-seats[data-crowd] .gem-bonus .gem-sign { --sign-size: 16px; }
-.gem-sold { position: absolute; z-index: 1; right: 2px; bottom: 30%; color: #fff1d0; border-radius: 50%; padding: 5px; background: #7e352a; --sign-size: clamp(26px, 34%, 40px); width: clamp(26px, 34%, 40px); height: auto; aspect-ratio: 1; rotate: -14deg; filter: drop-shadow(0 2px 3px #000b); pointer-events: none; }
+.gem-sold { position: absolute; z-index: 1; right: 0; top: 0; color: #fff1d0; border-radius: 50%; padding: 5px; background: #7e352a; --sign-size: clamp(26px, 34%, 40px); width: clamp(26px, 34%, 40px); height: auto; aspect-ratio: 1; rotate: -14deg; filter: drop-shadow(0 2px 3px #000b); pointer-events: none; }
 .gem-place.gem-lit .gem-tray { animation: gem-lit .9s ease-out; }
 @keyframes gem-lit { from { filter: brightness(1.8) drop-shadow(0 0 18px #ffc15a); } }
 .gem-settling .gem-place:not(.gem-stamped) > .gem-sold { opacity: 0; }
@@ -589,28 +591,26 @@ button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
 .gem-flying { --sprite-size: 30px; z-index: 70; }
 .gem-blast { position: absolute; z-index: 4; left: 50%; top: 50%; translate: -50% -50%; width: 140%; aspect-ratio: 1; background: center / contain no-repeat; pointer-events: none; animation: gem-blast .8s ease-out forwards; }
 @keyframes gem-blast { from { scale: .3; opacity: 1; } 60% { opacity: 1; } to { scale: 1.25; opacity: 0; } }
-.gem-track-next[data-lead] { grid-template-columns: auto auto; column-gap: 4px; align-items: center; }
-.gem-track-next[data-lead] small { grid-column: 2; }
-.gem-track-next[data-lead] b { grid-column: 2; }
-.gem-track-crown { grid-row: 1 / span 2; --sign-size: 28px; }
+.gem-track-crown { --sign-size: 20px; align-self: center; }
 
 .gem-history, .gem-deck { padding: 12px; border: 1px solid #e4d4af30; border-radius: 12px; background: #0006; }
 .gem-history ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.gem-history li { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 2px; border-radius: 999px; background: #ffffff0f; font-size: 12px; }
+.gem-history li { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 2px; border-radius: 999px; background: #ffffff0f; font-size: var(--type-note); }
 .gem-history .gem-sign { --sign-size: 24px; }
-.gem-history small { color: #cdbfa8; font-size: 10.5px; }
+.gem-history small { color: #cdbfa8; font-size: var(--type-tight); }
 .gem-deck-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .gem-deck-kind { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 4px; padding: 2px 10px 2px 2px; border-radius: 10px; background: #ffffff0f; }
 .gem-deck-kind .sprite { --sprite-size: 44px; grid-row: span 2; }
-.gem-deck-kind b { font-size: 13px; color: #fff1d0; }
-.gem-deck-kind small { color: #cdbfa8; font-size: 11px; }
+.gem-deck-kind b { font-size: var(--type-body); color: #fff1d0; }
+.gem-deck-kind small { color: #cdbfa8; font-size: var(--type-note); }
+.gem-deck > .gem-hint { margin-top: 8px; }
 
 .gem-bid { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(12px, 2vw, 22px); padding: 14px; border: 1px solid #c79a5c; border-radius: 14px; background: linear-gradient(180deg, #5c3a2440, #0007); }
 .gem-pouch { --sprite-size: clamp(90px, 16vw, 150px); animation: mode-float 2.8s ease-in-out infinite; }
 .gem-bid-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .gem-bid-choice { display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 76px; min-height: 76px; padding: 6px 10px; border: 1px solid #8f7a5c; border-radius: 12px; background: #000a; color: #fff1d0; font: inherit; font-weight: 800; cursor: pointer; transition: translate .15s, filter .15s, box-shadow .2s; }
 @media (hover: hover) { .gem-bid-choice:hover { translate: 0 -4px; filter: brightness(1.25); box-shadow: 0 0 16px #ffc15a66; } }
-.gem-bid-zero { color: #cdbfa8; font-size: 12px; }
+.gem-bid-zero { color: #cdbfa8; font-size: var(--type-note); }
 .gem-pile { display: inline-flex; }
 .gem-pile .gem-sign { --sign-size: 34px; margin-left: -18px; }
 .gem-pile .gem-sign:first-child { margin-left: 0; }
@@ -622,12 +622,12 @@ button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
 .gem-final-row:nth-child(n + 4) { animation-delay: .3s; }
 .gem-final-row:first-child { border-color: #f0ce9d; box-shadow: 0 0 22px #e9b56c55; }
 .gem-final-row[data-self] { background: #5c3a2455; }
-.gem-final-rank { color: var(--ink-amber); font-size: 20px; }
+.gem-final-rank { color: var(--ink-amber); font-size: var(--type-value); }
 .gem-final-text { display: grid; min-width: 0; }
-.gem-final-text b { color: #fff1d0; font-size: 18px; overflow-wrap: anywhere; }
-.gem-final-text small { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; color: #cdbfa8; font-size: 12.5px; }
+.gem-final-text b { color: #fff1d0; font-size: var(--type-body); overflow-wrap: anywhere; }
+.gem-final-text small { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; color: #cdbfa8; font-size: var(--type-note); }
 .gem-final-text .gem-sign { --sign-size: 22px; }
-.gem-final-total { color: #ffe2a6; font: 700 clamp(20px, 3vw, 28px)/1 var(--font-display); text-shadow: 0 0 14px #f0b65e80; }
+.gem-final-total { color: #ffe2a6; font: 700 var(--type-value)/1 var(--font-display); text-shadow: 0 0 14px #f0b65e80; }
 
 /* A wide stage: the plaque and the exchange order stand over my card in the second column, the market over the seats
    in the first. The overrides carry #game .gem and :has() to sit over the gem layout of play.css. */
@@ -640,12 +640,15 @@ button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
   #game .gem:has(> .gem-track):has(> .gem-mine) > .gem-seats { grid-area: seats; }
   #game .gem:has(> .gem-track):has(> .gem-mine) > .gem-mine { grid-area: mine; align-self: stretch; }
   #game .gem:has(> .gem-track) .gem-card:not(.gem-card-large) { --card-size: clamp(60px, 12cqh, 96px); }
-  /* Over my card the track takes two rows: the pawns, then the counter beside who is next. */
-  #game .gem .gem-track { --pawn: min(32px, calc(34cqw / var(--seats, 4) / 2)); display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 2px 22px; padding: 6px 12px; }
-  #game .gem .gem-track-pawns { grid-column: 1 / -1; justify-self: center; }
-  #game .gem .gem-seats[data-crowd] { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+  /* Over my card the track takes two rows: the pawns, then the counter beside who is next, each over its caption. */
+  #game .gem .gem-track { --pawn: min(32px, calc(34cqw / var(--seats, 4) / 2)); align-items: center; gap: 2px 12px; padding: 6px 12px; }
+  #game .gem :is(.gem-track-count, .gem-track-next) { display: grid; justify-items: center; gap: 0; }
+  #game .gem .gem-track-next b { max-width: 100%; }
+  #game .gem .gem-track-next[data-lead] { grid-template-columns: auto minmax(0, auto); column-gap: 4px; }
+  #game .gem .gem-track-next[data-lead] > :not(.gem-track-crown) { grid-column: 2; }
+  #game .gem .gem-track-crown { grid-area: 1 / 1 / 3 / 2; }
+  #game .gem .gem-seats[data-crowd] { grid-template-columns: repeat(auto-fill, minmax(calc(var(--type-note) * 6.6), 1fr)); gap: 6px; }
   #game .gem:has(> .gem-track) .gem-seats[data-crowd] .gem-card { --card-size: 60px; }
-  #game .gem .gem-seats[data-crowd] .gem-pawn { --sign-size: 26px; }
   /* The page row over the stage names the game, so the table drops its own title as on a narrow stage. */
   #game .gem:has(> .gem-track) .auc-title { display: none; }
   /* In the narrower second column the plaque puts the rule under the kinds. */
@@ -666,38 +669,95 @@ button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
   #game .gem:has(> .gem-track) .gem-mine > .gem-side { grid-area: 2 / 2; }
 }
 
+/* Between a phone and a broad stage the side-by-side market is narrow: the peek leaves its eye out. */
+@container stage (min-width: 560px) and (max-width: 859px) and (min-aspect-ratio: 5 / 4) {
+  #game .gem .gem-market { gap: 4px; padding: 8px 4px; }
+  #game .gem .gem-peek { gap: 2px; padding: 1px 4px; font-size: var(--type-note); }
+  #game .gem .gem-peek > .gem-sign { display: none; }
+}
+
+/* A broad and tall stage has the room to write the latest notes out under their caption. */
+@container stage (min-width: 860px) and (min-height: 680px) {
+  #game .gem .gem-notes ul { display: grid; margin-top: 4px; }
+  #game .gem .gem-notes-all[data-few] { display: none; }
+}
+
 /* A narrow stage: the in-table title gives way (the page row above names the game), the phase line, the round pips
    and the switch share one row, and the rules preview gives way to the plaque and the track; the whole help stays
    behind 자세히. */
 @container stage (max-width: 559px) {
-  #game .gem .auc-head { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; }
+  #game .gem .auc-head { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 8px; }
   #game .gem .auc-title { display: none; }
-  #game .gem .auc-head .auc-phase { grid-area: 1 / 1; font-size: 14px; line-height: 1.35; word-break: keep-all; }
+  /* Two lines from the start, so a longer name on turn moves nothing. */
+  #game .gem .auc-head .auc-phase { grid-area: 1 / 1; min-height: 2lh; align-content: center; font-size: var(--type-note); line-height: 1.25; }
   #game .gem .auc-rounds { grid-area: 1 / 2; }
   #game .gem .auc-head::after { grid-area: 1 / 3; }
   #game .gem:not(.help-open) .auc-help { display: none; }
-  #game .gem .gem-catalogue { gap: 2px 8px; min-height: 0; padding: 7px 14px; }
-  #game .gem .gem-catalogue-kinds { gap: 2px 7px; }
-  #game .gem .gem-catalogue-card { --sign-size: 24px; }
-  #game .gem .gem-catalogue-kind b { font-size: 15px; }
-  #game .gem .gem-catalogue-rule { --sign-size: 24px; font-size: 13px; }
-  #game .gem .gem-place > .gem-bin-note { padding: 0 4px; font-size: 11px; letter-spacing: -.03em; }
-  /* Pawns a little smaller so four seats, the counter and who is next share one row. */
-  #game .gem .gem-track { --pawn: min(26px, calc(100cqw / var(--seats, 4) / 2.3)); gap: 2px 10px; padding: 3px 8px; }
+  #game .gem .gem-catalogue { gap: 2px 8px; min-height: 0; padding: 6px 14px; }
+  #game .gem .gem-catalogue-kinds { gap: 0 7px; }
+  #game .gem .gem-catalogue-card { --sign-size: 22px; }
+  #game .gem .gem-catalogue-rule { --sign-size: 22px; }
+  #game .gem .gem-track { --pawn: min(26px, calc(100cqw / var(--seats, 4) / 2.3)); gap: 1px 10px; padding: 3px 8px; }
   #game .gem:has(> .gem-track) { gap: 6px; }
   #game .gem:has(> .gem-track) .gem-card:not(.gem-card-large) { --card-size: 58px; }
-  #game .gem:has(> .gem-track) .gem-seat-state:not([data-left]) { display: none; }
   #game .gem .gem-seats[data-crowd] { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
-  #game .gem .gem-seats[data-crowd] .gem-seat { padding: 4px 2px; }
-  #game .gem .gem-seats[data-crowd] .gem-seat-text b { font-size: 12px; }
+  #game .gem .gem-seats[data-crowd] .gem-seat { padding: 4px 1px; }
   #game .gem:has(> .gem-track) .gem-seats[data-crowd] .gem-card { --card-size: 46px; }
   /* My move area: my card on the left, the must-exchange note over my notebook on the right. */
-  #game .gem:has(> .gem-track) > .gem-mine { grid-template-columns: 84px minmax(0, 1fr); grid-auto-flow: column; grid-template-rows: auto minmax(0, 1fr); align-items: start; gap: 2px 12px; }
+  #game .gem:has(> .gem-track) > .gem-mine { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-items: start; gap: 2px 12px; }
   #game .gem:has(> .gem-track) .gem-hand { display: contents; }
   #game .gem:has(> .gem-track) .gem-hand .gem-caption { grid-area: 1 / 1; margin: 0; text-align: center; }
-  #game .gem:has(> .gem-track) .gem-hand .gem-card-large { grid-area: 2 / 1; justify-self: center; --card-size: 78px; }
-  #game .gem:has(> .gem-track) .gem-hand .gem-hint { grid-area: 1 / 2; margin: 0; font-size: 12px; line-height: 1.45; text-align: left; }
-  #game .gem:has(> .gem-track) .gem-mine > .gem-side { grid-area: 2 / 2; }
+  #game .gem:has(> .gem-track) .gem-hand .gem-card-large { grid-area: 2 / 1 / 4 / 2; justify-self: center; --card-size: 78px; }
+  #game .gem:has(> .gem-track) .gem-hand .gem-card-value { font-size: var(--type-body); }
+  #game .gem:has(> .gem-track) .gem-hand .gem-hint { grid-area: 1 / 2 / 3 / 3; margin: 0; line-height: 1.35; text-align: left; }
+  #game .gem:has(> .gem-track) .gem-mine > .gem-side { grid-area: 3 / 2; align-self: end; }
+}
+
+/* Both kinds of phone. */
+@container stage (max-width: 559px) or ((min-width: 640px) and (max-height: 340px)) {
+  /* A market card is 23 to 34px wide here, too small for its picture and its number: it takes the flat face of the seats. */
+  #game .gem .gem-slot > .gem-card:has(> .gem-card-flat) { display: grid; place-content: center; justify-items: center; isolation: isolate; }
+  #game .gem .gem-slot > .gem-card:has(> .gem-card-flat)::before { content: ""; position: absolute; inset: 6% 14%; z-index: -1; border: 1px solid #a58a62; border-radius: 14%; background: #30241b; }
+  :root[data-image-free] #game .gem .gem-slot > .gem-card:has(> .gem-card-flat)::before { content: none; }
+  #game .gem .gem-slot > .gem-card > .gem-card-flat { display: block; --sign-size: 18px; }
+  #game .gem .gem-slot > .gem-card:has(> .gem-card-flat) > .sprite { display: none; }
+  #game .gem .gem-slot > .gem-card:has(> .gem-card-flat) > .gem-card-value { position: static; min-width: 0; height: auto; border: 0; background: none; }
+  /* A card turned up for a moment is drawn over its neighbours, so its picture shows beside the number. */
+  #game .gem .gem-slot > .gem-reveal { inset: -20%; width: 140%; }
+  /* The peek names its action and its price: the eye gives way first. */
+  #game .gem .gem-peek { gap: 2px; padding: 1px 4px; font-size: var(--type-note); }
+  #game .gem .gem-peek > .gem-sign { display: none; }
+  #game .gem .gem-peek .gem-peek-cost .gem-sign { --sign-size: 14px; }
+  /* The track and the phase line say who leads and who is on turn, so a seat keeps its name, points and pieces. */
+  #game .gem .gem-seat { padding: 5px 1px; }
+  #game .gem .gem-lead { display: none; }
+  #game .gem:has(> .gem-track) .gem-seat-state:not([data-left]) { display: none; }
+  #game .gem .gem-seat-text b { font-size: var(--type-note); }
+  #game .gem .gem-seat-text small { gap: 0 2px; }
+  #game .gem .gem-seat-text .gem-sign { --sign-size: 12px; }
+  #game .gem .gem-seat-text .gem-stat { gap: 1px; }
+  #game .gem .gem-stat-points .gem-sign { display: none; }
+  #game .gem .gem-result .gem-earn { padding: 1px 4px; font-size: var(--type-note); }
+  #game .gem .gem-mask-chip { padding: 0 4px; font-size: var(--type-tight); }
+  #game .gem .gem-mask-chip .gem-sign { display: none; }
+  /* Five across: the name has a row of its own, and the number stands before the pieces. */
+  #game .gem .gem-seats[data-crowd] .gem-seat-text { display: flex; flex-wrap: wrap; gap: 0 3px; }
+  #game .gem .gem-seats[data-crowd] .gem-seat-text b { flex: 0 0 100%; }
+  #game .gem .gem-seats[data-crowd] .gem-seat-text small { display: contents; }
+  #game .gem .gem-seats[data-crowd] .gem-stat-points { flex: 0 0 100%; justify-content: center; font-size: var(--type-note); }
+  #game .gem .gem-seats[data-crowd] .gem-seat-no { order: 1; }
+  #game .gem .gem-seats[data-crowd] .gem-stat-pieces { order: 2; font-size: var(--type-note); }
+  /* The small cards of a full table. */
+  #game .gem .gem-seats[data-crowd] .gem-card-value { font-size: var(--type-note); }
+  #game .gem .gem-seats[data-crowd] .gem-pin .gem-card-compact .gem-sign { --sign-size: 12px; }
+  #game .gem .gem-seats[data-crowd] .gem-pin > .gem-card { gap: 1px; padding: 1px 2px; }
+  #game .gem .gem-seats[data-crowd] .gem-pin-more { display: none; }
+}
+
+/* A short phone: the rule of a score and the bin's note, which never change, wait in the game information, so they
+   leave the table. */
+@container stage (max-width: 559px) and (max-height: 599px) {
+  #game .gem:has(> .gem-track) :is(.gem-catalogue-rule, .gem-bin-note) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 /* A phone on its side: one row of head, then the market under its plaque, the exchange order over the seats, and my
@@ -705,49 +765,37 @@ button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
 @container stage (min-width: 640px) and (max-height: 340px) {
   #game .gem:has(> .gem-track):has(> .gem-mine) {
     grid-template-areas: "head head head" "cat track mine" "market seats mine";
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(160px, .62fr); grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(160px, .6fr); grid-template-rows: auto auto minmax(0, 1fr);
     align-items: start; gap: 6px 10px; padding: 6px 10px;
   }
   #game .gem .auc-head { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 10px; cursor: pointer; }
   #game .gem .auc-title { display: none; }
-  #game .gem .auc-head .auc-phase { grid-area: 1 / 1; font-size: 14px; }
+  #game .gem .auc-head .auc-phase { grid-area: 1 / 1; font-size: var(--type-note); line-height: 1.25; }
   #game .gem .auc-rounds { grid-area: 1 / 2; }
-  #game .gem .auc-head::after { content: "자세히"; grid-area: 1 / 3; padding: 1px 9px; border: 1px solid #dabd8560; border-radius: 999px; color: #ead6ae; font-size: 12px; font-weight: 700; }
+  #game .gem .auc-head::after { content: "자세히"; grid-area: 1 / 3; padding: 1px 9px; border: 1px solid #dabd8560; border-radius: 999px; color: #ead6ae; font-size: var(--type-note); font-weight: 700; line-height: 1.25; }
   #game .gem.help-open .auc-head::after { content: "접기"; }
   #game .gem:not(.help-open) .auc-help { display: none; }
   #game .gem .gem-market { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 6px 4px; }
   #game .gem .gem-catalogue { gap: 0 8px; min-height: 0; padding: 5px 16px; }
   #game .gem .gem-catalogue-kinds { gap: 0 8px; }
   #game .gem .gem-catalogue-card { --sign-size: 24px; }
-  #game .gem .gem-catalogue-kind b { font-size: 14px; }
   #game .gem .gem-catalogue-rule { --sign-size: 22px; }
   #game .gem:has(> .gem-track) .gem-card:not(.gem-card-large) { --card-size: 54px; }
-  #game .gem .gem-place-bin .gem-place-art { top: 20px; }
-  #game .gem .gem-place-name { margin-top: 4px; font-size: 12px; }
-  #game .gem .gem-peek { min-height: 28px; padding: 1px 8px 1px 2px; }
-  #game .gem .gem-peek .gem-sign { --sign-size: 22px; }
-  #game .gem .gem-peek-cost { display: none; }
+  #game .gem .gem-place-name { margin-top: 2px; font-size: var(--type-tight); }
+  #game .gem .gem-peek { min-height: 28px; padding: 1px 3px; }
+  /* A full table: the seats take the wider column, and the price of a peek stands under its word. */
+  #game .gem:has(> .gem-track):has(> .gem-mine):has(> .gem-seats[data-crowd]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(160px, .6fr); }
+  #game .gem:has(> .gem-seats[data-crowd]) .gem-peek { flex-direction: column; gap: 0; line-height: 1.2; }
   #game .gem .gem-track { --pawn: min(28px, calc(30cqw / var(--seats, 4) / 2.1)); gap: 0 10px; padding: 2px 8px; }
-  #game .gem .gem-seats { grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); gap: 4px; }
-  #game .gem .gem-seat { padding: 4px 2px; }
+  #game .gem .gem-seats { grid-template-columns: repeat(auto-fit, minmax(calc(var(--type-note) * 4.5), 1fr)); gap: 4px; }
   #game .gem .gem-seats[data-crowd] { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
-  #game .gem .gem-seats[data-crowd] .gem-seat-text b { font-size: 12px; }
   #game .gem:has(> .gem-track) .gem-seats[data-crowd] .gem-card { --card-size: 40px; }
-  #game .gem .gem-result .gem-earn { padding: 1px 5px; }
   #game .gem .gem-bonus .gem-sign { --sign-size: 16px; }
-  #game .gem .gem-pawn { display: none; }
-  #game .gem:has(> .gem-track) .gem-seat-state:not([data-left]) { display: none; }
-  #game .gem .gem-seat-text { text-align: center; }
-  #game .gem .gem-seat-text small { justify-content: center; }
-  #game .gem:has(> .gem-track) > .gem-mine { grid-template-columns: 72px minmax(0, 1fr); justify-items: stretch; gap: 8px; padding: 6px; }
+  #game .gem:has(> .gem-track) > .gem-mine { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; padding: 6px; }
   #game .gem .gem-hand .gem-caption { display: none; }
-  #game .gem .gem-hand .gem-hint { font-size: 11px; line-height: 1.4; }
-  #game .gem .gem-card-large { --card-size: 68px; }
-  #game .gem .gem-notes ul { padding-left: 14px; font-size: 11.5px; line-height: 1.4; }
+  #game .gem .gem-hand .gem-hint { line-height: 1.3; }
+  #game .gem .gem-card-large { --card-size: 84px; }
+  #game .gem .gem-card-large .gem-card-value { font-size: var(--type-body); }
+  #game .gem .gem-notes-icon { display: none; }
   #game .gem .gem-confirm { min-height: 40px; }
-}
-
-@media (max-width: 680px) {
-  .gem-market { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gem-mine, .gem-bid { grid-template-columns: minmax(0, 1fr); justify-items: center; }
 }

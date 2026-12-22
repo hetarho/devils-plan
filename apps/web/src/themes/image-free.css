@@ -179,7 +179,7 @@
 
 :root[data-image-free] .gem-card::after {
   content: attr(data-gem-label);
-  font: 650 clamp(9px, 1.2vmin, 12px) / 1.2 var(--font-text);
+  font: 650 var(--type-tight) / 1.2 var(--font-text);
 }
 
 :root[data-image-free] .gem-card:not([data-kind])::after {
@@ -189,14 +189,20 @@
 
 :root[data-image-free] .gem-card-value {
   position: static;
-  width: auto;
-  aspect-ratio: auto;
+  min-width: 0;
+  height: auto;
+  border: 0;
+  background: none;
   color: var(--ink-amber);
   text-shadow: none;
 }
 
+/* The label under the number names the kind. */
+:root[data-image-free] #game .gem .gem-card > .gem-card-flat {
+  display: none;
+}
+
 :root[data-image-free] .gem-pin-tag {
-  padding-top: 4px;
   border: 1px solid var(--plain-line);
   background: var(--plain-panel);
   color: var(--ink);
