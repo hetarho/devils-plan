@@ -29,6 +29,7 @@ import {
 } from './tournament-model.ts';
 import type { Announcement, TourGame } from './tournament-model.ts';
 import type { LogEntry, TournamentStage } from '@archive/engine/display';
+import './tour-final.css';
 
 // The tournament board between two matches (stage "interlude", PLAY-7): the day, the next stage and its stakes,
 // the last result, who stands in which house, and the log. Ported from the legacy tournament-view.js.
@@ -147,7 +148,11 @@ function Stage({
         </h2>
         <ol className="tour-standings">
           {game.standings.map((id, index) => (
-            <li key={id}>
+            <li
+              key={id}
+              {...(id === view.selfId ? { 'data-self': '' } : {})}
+              style={{ animationDelay: `${String(Math.min(index, 10) * 70)}ms` }}
+            >
               <span className="tour-rank">{`${String(index + 1)}위`}</span>
               <Chip view={view} id={id} />
             </li>
