@@ -4265,15 +4265,35 @@
         "verdict": "ok"
       },
       {
-        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6; GameCover selects engine cover first (boundary-classic uses boundary.webp)",
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; two columns (viewport over 540px). At 1440px 437.5px wide; the picture row is 150px plus however much shorter this caption is than its row partner (hold-bid and boundary-classic share a row): at most one 18.6px line at 405.5px, so 150-168.6px. Source is the crop at 437.5x168.6. Smallest is the 541px window (231.5px wide, row at least 108px); no narrower two-column window exceeds 168.6px (estimate from caption text: Hangul 0.8-1em, other characters 0.25-0.6em; not observed in a browser). Not drawn in tournaments. Drawn by the boundary-classic card: GameCover takes its engine cover.",
         "kind": "whole",
         "source": {
           "width": 448,
-          "height": 153.6
+          "height": 172.65
         },
         "largest": {
           "width": 437.5,
-          "height": 150
+          "height": 168.6
+        },
+        "smallest": {
+          "width": 231.5,
+          "height": 108
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; one column (viewport 540px or less), where the picture row is exactly 108px. Widest at 540px, 490px (wider than at 1440px, so a new original needs at least 980px width); 270px at 320px. Source is the crop at 490x108. Drawn by the boundary-classic card: GameCover takes its engine cover.",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 98.74
+        },
+        "largest": {
+          "width": 490,
+          "height": 108
         },
         "smallest": {
           "width": 270,
@@ -4281,7 +4301,8 @@
         },
         "informative": false,
         "growing": false,
-        "verdict": "fix"
+        "verdict": "fix",
+        "task": "T457"
       }
     ]
   },
@@ -5054,15 +5075,35 @@
         "verdict": "ok"
       },
       {
-        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6; GameCover selects this legend cover when no engine cover is defined",
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; two columns (viewport over 540px). At 1440px 437.5px wide; the picture row is 150px plus however much shorter this caption is than its row partner (hold-bid and boundary-classic share a row): at most one 18.6px line at 405.5px, so 150-168.6px. Source is the crop at 437.5x168.6. Smallest is the 541px window (231.5px wide, row at least 108px); no narrower two-column window exceeds 168.6px (estimate from caption text: Hangul 0.8-1em, other characters 0.25-0.6em; not observed in a browser). Not drawn in tournaments.",
         "kind": "whole",
         "source": {
           "width": 768,
-          "height": 263.31
+          "height": 295.96
         },
         "largest": {
           "width": 437.5,
-          "height": 150
+          "height": 168.6
+        },
+        "smallest": {
+          "width": 231.5,
+          "height": 108
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; one column (viewport 540px or less), where the picture row is exactly 108px. Widest at 540px, 490px (wider than at 1440px, so a new original needs at least 980px width); 270px at 320px. Source is the crop at 490x108.",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 169.27
+        },
+        "largest": {
+          "width": 490,
+          "height": 108
         },
         "smallest": {
           "width": 270,
@@ -5070,7 +5111,8 @@
         },
         "informative": false,
         "growing": false,
-        "verdict": "fix"
+        "verdict": "fix",
+        "task": "T457"
       }
     ]
   },
