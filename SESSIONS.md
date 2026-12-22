@@ -259,6 +259,7 @@
 - 261222 decided T470: DESIGN-20: which task fixes the hi-lo and lone-number inductee covers? → T457, whose acceptance names them (this corrects suggestion 9da882f6, T467: no task covers them). Their widest card is 490px at a 540px window, not 437.5px at 1440px, so new originals need at least 980px width (alt: leave task empty and keep the suggestion). T471 should check the same one-column width for bundle covers
 - 261222 suggest T456: T456 touches miss two sources of tabletop fixes found in T465: SymmetricGame.tsx stretches cut-grain unevenly over each piece (objectBoundingBox pattern), and games/vault/vault-art.ts draws puzzle-atlas neutral and the vault-atlas frames; add them if the stretch or frames change
 - 261222 suggest T466 DESIGN-20: No T447-T457 task owns Spot the Difference art (T457 leaves it to T238, which does not name DESIGN-20): spot/layers/camping.webp has 49 fix uses in the inventory, 0.91 image px per CSS px at the 1440px width bound and 24 of 48 thing states under 20px on a 320px screen. Add the DESIGN-20 limits to T238 or give the fix its own task.
+- 261222 suggest T466 DESIGN-20: T457 cannot fix the effects within its touches: the burst flare and glow are drawn up to 612px from 512px cells, the cell size is CELL in apps/web/src/ui/effects.ts, and that canvas caps its backing at 2x (games/garden/garden-3d.ts caps the 3D park at 1.6x), so a 3x phone upscales both.
 
 ## unlanded
 | id | tag | branch | commit | at |
