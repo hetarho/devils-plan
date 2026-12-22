@@ -3,9 +3,6 @@
   "corner": 14,
   "edge": "round",
   "ornaments": {
-    "crest": [
-      32,
-      18
-    ]
+    "crest": [32, 18]
   }
 }

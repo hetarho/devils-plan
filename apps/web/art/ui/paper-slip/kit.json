@@ -3,9 +3,6 @@
   "corner": 12,
   "edge": "round",
   "ornaments": {
-    "wax-seal": [
-      24,
-      24
-    ]
+    "wax-seal": [24, 24]
   }
 }

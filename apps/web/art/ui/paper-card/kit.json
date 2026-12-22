@@ -3,9 +3,6 @@
   "corner": 14,
   "edge": "round",
   "ornaments": {
-    "green-bow": [
-      28,
-      26
-    ]
+    "green-bow": [28, 26]
   }
 }
