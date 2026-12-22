@@ -4,6 +4,7 @@ import { SPOT_LAYER_SCENES } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
 import {
   atlasFrames,
+  ART_LIMITS,
   imageSize,
   kitNames,
   validateArtInventory,
@@ -230,5 +231,85 @@ describe('the committed inventory', () => {
     const { errors, fixes } = validateArtInventory(inventory, files, kits, atlases);
     process.stdout.write(`art inventory: ${String(fixes)} uses marked fix\n`);
     expect([...kitErrors, ...errors]).toEqual([]);
+  });
+});
+
+describe('the committed UI kits', () => {
+  const root = new URL('../../public/', import.meta.url);
+  interface Ornament {
+    name: string;
+    file: string;
+    width: number;
+    height: number;
+  }
+  interface Kit {
+    file: string;
+    scale: number;
+    slice: number;
+    corner: number;
+    edge: 'round' | 'stretch';
+    surface: 'panel' | 'control';
+    family: string;
+    ornaments: Ornament[];
+  }
+  const manifest = JSON.parse(
+    readFileSync(new URL('assets/ui/ui-kits.json', root), 'utf8'),
+  ) as Record<string, Kit>;
+
+  it('retains a middle and provides three image pixels per CSS pixel of every corner', () => {
+    expect(Object.keys(manifest)).toEqual(
+      expect.arrayContaining([
+        'paper-card',
+        'paper-slip',
+        'walnut-plate',
+        'walnut-plate-lit',
+        'brass-counter',
+        'ribbon',
+      ]),
+    );
+    for (const [name, kit] of Object.entries(manifest)) {
+      expect(kit.file).toBe(`assets/ui/${name}.webp`);
+      expect(['round', 'stretch']).toContain(kit.edge);
+      expect(kit.scale).toBe(ART_LIMITS.smallPixelsPerCss);
+      expect(Number.isInteger(kit.corner)).toBe(true);
+      expect(['panel', 'control']).toContain(kit.surface);
+      expect(kit.corner).toBeGreaterThanOrEqual(
+        kit.surface === 'panel' ? ART_LIMITS.panelCornerMinCss : ART_LIMITS.controlCornerMinCss,
+      );
+      expect(kit.slice).toBe(kit.corner * kit.scale);
+      const { width, height } = imageSize(readFileSync(new URL(kit.file, root)));
+      expect(Math.min(width, height)).toBeGreaterThan(2 * kit.slice);
+    }
+    expect(manifest['paper-slip']?.edge).toBe('round');
+  });
+
+  it('keeps the slices and corners aligned across states of every family', () => {
+    expect(manifest['walnut-plate-lit']?.family).toBe('walnut-plate');
+    for (const kit of Object.values(manifest)) {
+      const base = manifest[kit.family];
+      expect(base).toBeDefined();
+      expect(kit.slice).toBe(base?.slice);
+      expect(kit.corner).toBe(base?.corner);
+    }
+  });
+
+  it('ships ornaments as separate pictures at a fixed CSS size and triple resolution', () => {
+    const names = new Set<string>();
+    for (const kit of Object.values(manifest)) {
+      for (const ornament of kit.ornaments) {
+        expect(names.has(ornament.name)).toBe(false);
+        names.add(ornament.name);
+        expect(ornament.file).toBe(`assets/ui/orn-${ornament.name}.webp`);
+        expect(Number.isInteger(ornament.width) && Number.isInteger(ornament.height)).toBe(true);
+        expect(Math.min(ornament.width, ornament.height)).toBeGreaterThan(0);
+        expect(imageSize(readFileSync(new URL(ornament.file, root)))).toEqual({
+          width: ornament.width * kit.scale,
+          height: ornament.height * kit.scale,
+        });
+      }
+    }
+    expect([...names]).toEqual(
+      expect.arrayContaining(['green-bow', 'wax-seal', 'brass-rivet', 'crest']),
+    );
   });
 });

@@ -1,0 +1,11 @@
+{
+  "scale": 3,
+  "corner": 16,
+  "edge": "round",
+  "ornaments": {
+    "brass-rivet": [
+      16,
+      16
+    ]
+  }
+}

@@ -3,6 +3,7 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 @import '../../public/assets/design/hahmlet-display.css';
+@import '../../public/assets/ui/ui-kits.css';
 @import './design-system.css';
 @import './style.css';
 @import './modes.css';

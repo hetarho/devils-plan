@@ -19423,5 +19423,55 @@
         "task": "T447"
       }
     ]
+  },
+  {
+    "file": "assets/ui/brass-counter.webp",
+    "uses": [],
+    "unused": ["Built for the Hidden Word migration in T447."]
+  },
+  {
+    "file": "assets/ui/orn-brass-rivet.webp",
+    "uses": [],
+    "unused": ["Built for the Hidden Word migration in T447."]
+  },
+  {
+    "file": "assets/ui/orn-crest.webp",
+    "uses": [],
+    "unused": ["Built for the Hidden Word migration in T447."]
+  },
+  {
+    "file": "assets/ui/orn-green-bow.webp",
+    "uses": [],
+    "unused": ["Built for the Hidden Word migration in T447."]
+  },
+  {
+    "file": "assets/ui/orn-wax-seal.webp",
+    "uses": [],
+    "unused": ["Built for the Hidden Word migration in T447."]
+  },
+  {
+    "file": "assets/ui/paper-card.webp",
+    "uses": [],
+    "unused": ["Built for the Hidden Word migration in T447."]
+  },
+  {
+    "file": "assets/ui/paper-slip.webp",
+    "uses": [],
+    "unused": ["Built for the Hidden Word migration in T447."]
+  },
+  {
+    "file": "assets/ui/ribbon.webp",
+    "uses": [],
+    "unused": ["Built for the Hidden Word migration in T447."]
+  },
+  {
+    "file": "assets/ui/walnut-plate.webp",
+    "uses": [],
+    "unused": ["Built for the Hidden Word migration in T447."]
+  },
+  {
+    "file": "assets/ui/walnut-plate-lit.webp",
+    "uses": [],
+    "unused": ["Built for the Hidden Word migration in T447."]
   }
 ]

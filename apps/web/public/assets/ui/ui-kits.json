@@ -1,0 +1,90 @@
+{
+  "brass-counter": {
+    "file": "assets/ui/brass-counter.webp",
+    "scale": 3,
+    "slice": 42,
+    "corner": 14,
+    "edge": "round",
+    "surface": "panel",
+    "family": "brass-counter",
+    "ornaments": [
+      {
+        "name": "crest",
+        "file": "assets/ui/orn-crest.webp",
+        "width": 32,
+        "height": 18
+      }
+    ]
+  },
+  "paper-card": {
+    "file": "assets/ui/paper-card.webp",
+    "scale": 3,
+    "slice": 42,
+    "corner": 14,
+    "edge": "round",
+    "surface": "panel",
+    "family": "paper-card",
+    "ornaments": [
+      {
+        "name": "green-bow",
+        "file": "assets/ui/orn-green-bow.webp",
+        "width": 28,
+        "height": 26
+      }
+    ]
+  },
+  "paper-slip": {
+    "file": "assets/ui/paper-slip.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "paper-slip",
+    "ornaments": [
+      {
+        "name": "wax-seal",
+        "file": "assets/ui/orn-wax-seal.webp",
+        "width": 24,
+        "height": 24
+      }
+    ]
+  },
+  "ribbon": {
+    "file": "assets/ui/ribbon.webp",
+    "scale": 3,
+    "slice": 102,
+    "corner": 34,
+    "edge": "round",
+    "surface": "panel",
+    "family": "ribbon",
+    "ornaments": []
+  },
+  "walnut-plate": {
+    "file": "assets/ui/walnut-plate.webp",
+    "scale": 3,
+    "slice": 48,
+    "corner": 16,
+    "edge": "round",
+    "surface": "panel",
+    "family": "walnut-plate",
+    "ornaments": [
+      {
+        "name": "brass-rivet",
+        "file": "assets/ui/orn-brass-rivet.webp",
+        "width": 16,
+        "height": 16
+      }
+    ]
+  },
+  "walnut-plate-lit": {
+    "file": "assets/ui/walnut-plate-lit.webp",
+    "scale": 3,
+    "slice": 48,
+    "corner": 16,
+    "edge": "round",
+    "surface": "panel",
+    "family": "walnut-plate",
+    "ornaments": []
+  }
+}
