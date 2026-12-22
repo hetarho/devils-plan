@@ -7,7 +7,6 @@ import {
   FIT,
   FRAME,
   SHADE_KEYS,
-  TABLE_FRAME,
   cubeColumns,
   cubeLabel,
   dockOf,
@@ -51,15 +50,10 @@ export interface GradationParts {
 export type OnGradationPlay = (turn: string, action: GradationAction) => unknown;
 
 const ATLAS = '/assets/matches/gradation-atlas.webp';
-const TABLE_ATLAS = '/assets/matches/gradation-table-atlas.webp';
 
 const sprite = (frame: number, className?: string) => (
   <AtlasSprite url={ATLAS} frame={frame} {...(className ? { className } : {})} />
 );
-const prop = (frame: number, className?: string) => (
-  <AtlasSprite url={TABLE_ATLAS} frame={frame} {...(className ? { className } : {})} />
-);
-
 /** What is held: a cube to drop in a cup, or one of my cups to set on the stand. */
 type Held = { kind: 'cube'; value: number } | { kind: 'cup'; index: number };
 /** Where a held thing lands: a cup place, or the stand. */
@@ -88,9 +82,13 @@ export function GradationGame({
   const table = game.table;
   const root = useRef<HTMLElement>(null);
   const [held, setHeld] = useState<Held | null>(null);
-  const [ghost, setGhost] = useState<{ x: number; y: number; frame: number; text: string } | null>(
-    null,
-  );
+  const [ghost, setGhost] = useState<{
+    x: number;
+    y: number;
+    frame: number;
+    text: string;
+    lifted: boolean;
+  } | null>(null);
   const drag = useRef<{ held: Held; x: number; y: number; moved: boolean } | null>(null);
   const dragged = useRef(false);
   useTableFit(root, game);
@@ -140,7 +138,13 @@ export function GradationGame({
       if (!now.moved && Math.hypot(event.clientX - now.x, event.clientY - now.y) < DRAG_START_PX)
         return;
       now.moved = true;
-      setGhost({ x: event.clientX, y: event.clientY, frame, text });
+      setGhost({
+        x: event.clientX,
+        y: event.clientY,
+        frame,
+        text,
+        lifted: now.held.kind === 'cup',
+      });
     },
     onPointerUp: (event: ReactPointerEvent<HTMLElement>) => {
       const now = drag.current;
@@ -270,7 +274,6 @@ export function GradationGame({
         data-seat={seat.id}
         {...(table.actor === seat.id ? { 'data-turn': '' } : {})}
       >
-        {prop(TABLE_FRAME.screen, 'grad-screen-art')}
         <header className="grad-screen-head">
           {own ? (
             <b className="grad-screen-title">{`내 가림막 · 합 ${String(table.mine?.total ?? 0)}/${String(table.limit)}`}</b>
@@ -279,7 +282,6 @@ export function GradationGame({
           )}
           {lead && (
             <span className="grad-lead" aria-label="선">
-              {prop(TABLE_FRAME.lead, 'grad-lead-art')}
               <i>선</i>
             </span>
           )}
@@ -309,7 +311,6 @@ export function GradationGame({
   const middle = (
     <div className="grad-middle">
       <div className="grad-track" aria-label={roundLabel(table)}>
-        {prop(TABLE_FRAME.track, 'grad-track-art')}
         <b className="grad-round display-text">{roundLabel(table)}</b>
         <ol className="grad-pips">
           {pips.map((pip, index) => (
@@ -317,13 +318,7 @@ export function GradationGame({
               key={index}
               data-state={pip.state}
               title={pip.winner ? nameOf(table, pip.winner) : ''}
-            >
-              {prop(
-                pip.state === 'won' || pip.state === 'now'
-                  ? TABLE_FRAME.roundPipLit
-                  : TABLE_FRAME.roundPip,
-              )}
-            </li>
+            />
           ))}
         </ol>
       </div>
@@ -337,6 +332,7 @@ export function GradationGame({
               data-seat={shown.id}
               data-side={shown.id === near?.id ? 'near' : 'far'}
               data-shade={SHADE_KEYS[shadeOf(shown.cup)]}
+              data-state={shown.value === null ? 'down' : 'up'}
               {...(shown.won ? { 'data-won': '' } : {})}
             >
               {sprite(shown.frame, 'grad-cup-art')}
@@ -381,25 +377,17 @@ export function GradationGame({
           data-state={plate.state}
           {...(plate.self ? { 'data-self': '' } : {})}
         >
-          {prop(
-            plate.state === 'duel'
-              ? TABLE_FRAME.plateLit
-              : plate.state === 'away'
-                ? TABLE_FRAME.plateDim
-                : TABLE_FRAME.plate,
-            'grad-plate-art',
-          )}
           <b className="grad-name">{plate.name}</b>
           <span className="grad-plate-line">
             {`${String(plate.wins)}승`}
             <span className="grad-streak" aria-label={`${String(plate.streak)}연승`}>
               {Array.from({ length: plate.goal }, (_, index) => (
-                <span key={index} data-lit={index < plate.streak ? '' : undefined}>
-                  {prop(index < plate.streak ? TABLE_FRAME.streakLit : TABLE_FRAME.streak)}
-                </span>
+                <span key={index} data-lit={index < plate.streak ? '' : undefined} />
               ))}
             </span>
-            <small>{plate.note}</small>
+            <small>
+              <span>{plate.note}</span>
+            </small>
           </span>
         </li>
       ))}
@@ -461,7 +449,6 @@ export function GradationGame({
           <b className="grad-plaque-label display-text">{`${String(table.duel)}번째 대결`}</b>
           {table.pair.length === 2 && (
             <span className="grad-plaque-score" data-match-score="">
-              {prop(TABLE_FRAME.plaque, 'grad-plaque-art')}
               <span className="grad-name grad-plaque-left">{table.pair[0]?.name ?? ''}</span>{' '}
               <span className="grad-plaque-points">
                 {`${String(table.pair[0]?.captures ?? 0)} : ${String(table.pair[1]?.captures ?? 0)}`}
@@ -479,7 +466,12 @@ export function GradationGame({
       </div>
       {table.phase !== 'finished' && dockNode}
       {ghost && (
-        <span className="grad-ghost" style={{ left: ghost.x, top: ghost.y }} aria-hidden="true">
+        <span
+          className="grad-ghost"
+          data-state={ghost.lifted ? 'up' : undefined}
+          style={{ left: ghost.x, top: ghost.y }}
+          aria-hidden="true"
+        >
           {sprite(ghost.frame, 'grad-cup-art')}
           <b className="display-text">{ghost.text}</b>
         </span>
@@ -540,11 +532,14 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
   const big = largestFit(cup, Math.max(cup, caps.big), (size) => fits(cup, size));
   draw(cup, big);
   const left = over();
-  if (left > 1.005) {
-    const zoom = Math.max(MIN_ZOOM, Math.floor(100 / left) / 100);
+  const zoom = left > 1.005 ? Math.max(MIN_ZOOM, Math.floor(100 / left) / 100) : 1;
+  if (zoom < 1) {
     box.style.zoom = String(zoom);
     stage.style.setProperty('--stage-zoom', String(zoom));
   }
+  // Leave the value and shade visible when even the enlarged cup body would be under 20px.
+  node.toggleAttribute('data-small-cup-art', cup * zoom < FIT.minLiftedArtBox);
+  node.toggleAttribute('data-small-stand-art', big * zoom < FIT.minLiftedArtBox);
 }
 
 /** Fits the table after every drawing and whenever its stage changes size. */

@@ -172,6 +172,89 @@
     "family": "gem-tray",
     "ornaments": []
   },
+  "gradation-plaque": {
+    "file": "assets/ui/gradation-plaque.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "gradation-plaque",
+    "ornaments": []
+  },
+  "gradation-plate": {
+    "file": "assets/ui/gradation-plate.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "gradation-plate",
+    "ornaments": []
+  },
+  "gradation-plate-dim": {
+    "file": "assets/ui/gradation-plate-dim.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "gradation-plate",
+    "ornaments": []
+  },
+  "gradation-plate-lit": {
+    "file": "assets/ui/gradation-plate-lit.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "gradation-plate",
+    "ornaments": []
+  },
+  "gradation-queue": {
+    "file": "assets/ui/gradation-queue.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "gradation-queue",
+    "ornaments": []
+  },
+  "gradation-rail": {
+    "file": "assets/ui/gradation-rail.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "gradation-rail",
+    "ornaments": []
+  },
+  "gradation-ribbon": {
+    "file": "assets/ui/gradation-ribbon.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "gradation-ribbon",
+    "ornaments": [
+      {
+        "name": "gradation-ribbon-left",
+        "file": "assets/ui/orn-gradation-ribbon-left.webp",
+        "width": 14,
+        "height": 24
+      },
+      {
+        "name": "gradation-ribbon-right",
+        "file": "assets/ui/orn-gradation-ribbon-right.webp",
+        "width": 14,
+        "height": 24
+      }
+    ]
+  },
   "hit-plate": {
     "file": "assets/ui/hit-plate.webp",
     "scale": 3,
@@ -274,6 +357,26 @@
     "edge": "round",
     "surface": "panel",
     "family": "ribbon",
+    "ornaments": []
+  },
+  "roulette-plate": {
+    "file": "assets/ui/roulette-plate.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "roulette-plate",
+    "ornaments": []
+  },
+  "roulette-voucher": {
+    "file": "assets/ui/roulette-voucher.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "roulette-voucher",
     "ornaments": []
   },
   "walnut-plate": {

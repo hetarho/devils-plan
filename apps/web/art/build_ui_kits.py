@@ -94,6 +94,8 @@ def draw_box(image, kit, size, density):
             ys = tile_axis(dy[row + 1] - dy[row], natural_h, repeat and row == 1)
             for y0, y1 in ys:
                 for x0, x1 in xs:
+                    if x0 == x1 or y0 == y1:
+                        continue
                     tile = resize_piece(piece, (x1 - x0, y1 - y0))
                     box.paste(tile, (dx[col] + x0, dy[row] + y0))
     return box

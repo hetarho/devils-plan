@@ -35,8 +35,7 @@
   justify-content: center;
 }
 
-/* The duel plaque (T327): the brass picture sits behind the score line only. Its object fills the score box exactly:
-   the atlas is sized so the object's opaque bounds in its 512 cell (x 29-484, y 136-375 of cell 1,2) map onto the box. */
+/* The frame sits behind the score line without changing its padding. */
 .grad-plaque {
   display: flex;
   align-items: center;
@@ -62,22 +61,13 @@
   min-width: 0;
   max-width: 460px;
   padding: 7px 18px;
+  border: 0;
+  border-image: var(--kit-gradation-plaque);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   color: #fff8e8;
   text-shadow: 0 1px 2px #000;
   isolation: isolate;
-}
-
-.grad .sprite.grad-plaque-art {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: auto;
-  height: auto;
-  aspect-ratio: auto;
-  background-size: 450.1% 856.9%;
-  background-position: 33.96% 64.12% !important;
 }
 
 .grad-plaque-left {
@@ -109,8 +99,7 @@
   list-style: none;
 }
 
-/* A seat plate is as wide as its text and holds the name and the status line inside the picture (T327). The atlas is
-   sized per state so the plate object's opaque bounds in its cell map onto the box. */
+/* Each state has the same corner and occupies the same box. */
 .grad-plate {
   position: relative;
   display: grid;
@@ -119,6 +108,8 @@
   max-width: 100%;
   justify-items: center;
   padding: 6px 12px;
+  border: 0;
+  border-image: var(--kit-gradation-plate);
   font-size: 0.78rem;
   line-height: 1.25;
   color: #fff8e8;
@@ -130,23 +121,11 @@
   min-width: 0;
 }
 
-.grad .sprite.grad-plate-art {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  background-size: 461.3% 1211.8%;
-  background-position: 66.02% 9.1% !important;
+.grad-plate[data-state='duel'] {
+  border-image: var(--kit-gradation-plate-lit);
 }
-.grad-plate[data-state='duel'] .sprite.grad-plate-art {
-  background-size: 466.5% 1226.3%;
-  background-position: 97.7% 9.2% !important;
-}
-.grad-plate[data-state='away'] .sprite.grad-plate-art {
-  background-size: 469.7% 1219%;
-  background-position: 2.42% 36.44% !important;
+.grad-plate[data-state='away'] {
+  border-image: var(--kit-gradation-plate-dim);
 }
 .grad-plate[data-self] b {
   color: var(--gold, #e9c46a);
@@ -163,18 +142,50 @@
   white-space: nowrap;
 }
 .grad-plate-line > small {
+  position: relative;
   min-width: 0;
+  isolation: isolate;
+}
+.grad-plate-line > small > span {
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.grad-plate[data-state='waiting'] .grad-plate-line {
+  column-gap: 1px;
+}
+.grad-plate[data-state='waiting'] small {
+  padding-inline: 3px;
+}
+.grad-plate[data-state='waiting'] small::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  z-index: -1;
+  height: 16px;
+  translate: 0 -50%;
+  border: 0;
+  border-image: var(--kit-gradation-queue);
 }
 .grad-streak {
   display: inline-flex;
   gap: 1px;
 }
 .grad-streak > span {
-  display: inline-block;
+  display: grid;
   width: 12px;
   height: 12px;
+  place-items: center;
+}
+.grad-streak > span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.grad-streak > span[data-lit]::before {
+  background: currentColor;
 }
 
 .grad-duel {
@@ -193,18 +204,16 @@
   isolation: isolate;
 }
 
-.grad-screen-art {
+.grad-screen[data-seat]::before {
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  height: 100%;
+  background: var(--theme-asset-image, url('/assets/matches/gradation-screen.webp')) center top /
+    auto min(100%, 140px) no-repeat;
   opacity: 0.7;
 }
-.grad-screen .sprite.grad-screen-art {
-  width: 100%;
-  aspect-ratio: auto;
-  background-size: 400% 400%;
-}
+
 .grad-screen[data-turn] {
   box-shadow:
     0 0 0 2px var(--gold, #e9c46a),
@@ -228,16 +237,17 @@
   opacity: 0.85;
 }
 .grad-lead {
-  position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
-.grad-lead .sprite {
-  width: 20px;
-  height: 20px;
+  justify-content: center;
+  min-width: calc(22px + 1em);
 }
 .grad-lead i {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 50%;
+  background: #282018;
   font-style: normal;
   font-weight: 700;
   color: var(--gold, #e9c46a);
@@ -247,6 +257,8 @@
   display: grid;
   grid-template-columns: repeat(7, var(--grad-cup));
   gap: 3px;
+  border: 0;
+  border-image: var(--kit-gradation-rail);
 }
 
 .grad-cup,
@@ -276,6 +288,17 @@ button.grad-cup {
 .grad-stand-drop > *,
 .grad-cube > * {
   grid-area: 1 / 1;
+}
+
+:root:not([data-image-free])
+  :is(.grad-cup, .grad-stand-cup, .grad-ghost)[data-state='up']
+  > .grad-cup-art {
+  scale: 1.125;
+}
+
+.grad[data-small-cup-art] :is(.grad-cup, .grad-ghost)[data-state='up'] > .grad-cup-art,
+.grad[data-small-stand-art] .grad-stand-cup[data-state='up'] > .grad-cup-art {
+  visibility: hidden;
 }
 
 .grad-cup-value {
@@ -315,6 +338,12 @@ button.grad-cup {
 .grad-cup[data-shade='white'] .grad-cup-shade {
   color: #201a14;
   text-shadow: 0 0 4px #fffc;
+}
+
+.grad[data-small-cup-art] .grad-cup[data-state='up'] :is(.grad-cup-shade, .grad-cup-value) {
+  background: var(--plain-panel, #282018);
+  color: var(--ink);
+  text-shadow: none;
 }
 
 .grad-cup[data-state='used'] {
@@ -389,34 +418,51 @@ button.grad-cup {
   justify-items: center;
   gap: 2px;
   isolation: isolate;
-}
-.grad-track-art {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  height: 100%;
-  opacity: 0.5;
-}
-.grad-track .sprite.grad-track-art {
-  aspect-ratio: auto;
+  border: 0;
+  border-image: var(--kit-gradation-rail);
 }
 .grad-round {
+  position: relative;
+  top: 1px;
   font-size: 1rem;
   white-space: nowrap;
 }
 .grad-pips {
   display: flex;
+  justify-content: center;
   gap: 2px;
+  width: 110px;
+  max-width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 0 4px;
   list-style: none;
 }
 .grad-pips li {
-  width: 14px;
+  display: grid;
+  flex: 0 1 14px;
+  min-width: 0;
   height: 14px;
+  place-items: center;
 }
-.grad-pips li[data-state='draw'] {
-  opacity: 0.5;
+.grad-pips li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.grad-pips li[data-state='now']::before {
+  border-radius: 2px;
+  rotate: 45deg;
+}
+.grad-pips li[data-state='won']::before {
+  background: currentColor;
+}
+.grad-pips li[data-state='draw']::before {
+  height: 2px;
+  border: 0;
+  border-radius: 0;
+  background: currentColor;
 }
 
 .grad-stand {
@@ -426,16 +472,16 @@ button.grad-cup {
   min-width: calc(var(--grad-big) * 2.6);
   isolation: isolate;
 }
-.grad-stand-art {
+.grad .sprite.grad-stand-art {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  bottom: 0;
   z-index: -1;
-  height: 100%;
+  width: calc(var(--grad-big) * 1.1);
+  translate: -50% 0;
   opacity: 0.8;
 }
-.grad-stand .sprite.grad-stand-art {
-  aspect-ratio: auto;
-}
+
 .grad-stand-cups {
   display: flex;
   gap: 6px;
@@ -626,13 +672,25 @@ button.grad-cup {
   column-gap: 12px;
 }
 
-/* Image-free themes: the same layout in CSS and text, four plain lightness steps and a label per shade (DESIGN-14). */
-:root[data-image-free]
-  .grad
-  :is(.grad-screen-art, .grad-plate-art, .grad-plaque-art, .grad-track-art, .grad-stand-art) {
-  display: none;
+/* The gold duel and match banners use the game's ribbon. The fixed tails sit in the existing 42px side padding. */
+:root:not([data-image-free]):has(#game .grad) .fx-banner[data-tone='gold'] .fx-banner-plate {
+  border-image: var(--kit-gradation-ribbon);
+  background: none;
+}
+:root:not([data-image-free]):has(#game .grad)
+  .fx-banner[data-tone='gold']
+  .fx-banner-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    var(--orn-gradation-ribbon-left) left 4px center / var(--orn-gradation-ribbon-left-width)
+      var(--orn-gradation-ribbon-left-height) no-repeat,
+    var(--orn-gradation-ribbon-right) right 4px center / var(--orn-gradation-ribbon-right-width)
+      var(--orn-gradation-ribbon-right-height) no-repeat;
 }
 
+/* Image-free themes: the same layout in CSS and text, four plain lightness steps and a label per shade (DESIGN-14). */
 /* Without the picture the ivory-on-art text turns back to the theme's ink on the plain surface. */
 :root[data-image-free]
   .grad
@@ -712,18 +770,9 @@ button.grad-cup {
 :root[data-image-free] .grad-cup-value {
   text-shadow: none;
 }
-:root[data-image-free] .grad-pips li {
-  border: 1px solid var(--plain-line);
-  border-radius: 50%;
-}
-:root[data-image-free] .grad-pips li:is([data-state='won'], [data-state='now']) {
-  background: var(--ink);
-}
-:root[data-image-free] .grad-streak > span {
-  border: 1px solid var(--plain-line);
-}
-:root[data-image-free] .grad-streak > span[data-lit] {
-  background: var(--ink);
+:root[data-image-free] .grad-lead i {
+  background: var(--plain-panel);
+  color: var(--ink);
 }
 
 :root[data-image-free] .grad-stand-cup[data-shade='ink'] > .grad-cup-art {

@@ -12233,45 +12233,43 @@
       },
       {
         "frame": "cup-ink-up",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a up cup behind a screen and the drag ghost; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px the words stay visible",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 254,
+          "height": 438
         },
         "largest": {
-          "width": 88,
-          "height": 88
+          "width": 49.11,
+          "height": 84.69
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 20.09,
+          "height": 34.65
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T453"
+        "verdict": "ok"
       },
       {
         "frame": "cup-ink-up",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a up cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px the words stay visible",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 254,
+          "height": 438
         },
         "largest": {
-          "width": 110,
-          "height": 110
+          "width": 61.39,
+          "height": 105.86
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 20.09,
+          "height": 34.65
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T453"
+        "verdict": "ok"
       },
       {
         "frame": "cup-ink-used",
@@ -12335,45 +12333,43 @@
       },
       {
         "frame": "cup-dark-up",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a up cup behind a screen and the drag ghost; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px the words stay visible",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 255,
+          "height": 437
         },
         "largest": {
-          "width": 88,
-          "height": 88
+          "width": 49.31,
+          "height": 84.5
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 20.17,
+          "height": 34.57
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T453"
+        "verdict": "ok"
       },
       {
         "frame": "cup-dark-up",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a up cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px the words stay visible",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 255,
+          "height": 437
         },
         "largest": {
-          "width": 110,
-          "height": 110
+          "width": 61.63,
+          "height": 105.62
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 20.17,
+          "height": 34.57
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T453"
+        "verdict": "ok"
       },
       {
         "frame": "cup-dark-used",
@@ -12437,45 +12433,43 @@
       },
       {
         "frame": "cup-light-up",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a up cup behind a screen and the drag ghost; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px the words stay visible",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 258,
+          "height": 437
         },
         "largest": {
-          "width": 88,
-          "height": 88
+          "width": 49.89,
+          "height": 84.5
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 20.41,
+          "height": 34.57
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T453"
+        "verdict": "ok"
       },
       {
         "frame": "cup-light-up",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a up cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px the words stay visible",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 258,
+          "height": 437
         },
         "largest": {
-          "width": 110,
-          "height": 110
+          "width": 62.36,
+          "height": 105.62
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 20.41,
+          "height": 34.57
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T453"
+        "verdict": "ok"
       },
       {
         "frame": "cup-light-used",
@@ -12539,45 +12533,43 @@
       },
       {
         "frame": "cup-white-up",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a up cup behind a screen and the drag ghost; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px the words stay visible",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 258,
+          "height": 438
         },
         "largest": {
-          "width": 88,
-          "height": 88
+          "width": 49.89,
+          "height": 84.69
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 20.41,
+          "height": 34.65
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T453"
+        "verdict": "ok"
       },
       {
         "frame": "cup-white-up",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a up cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px the words stay visible",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 258,
+          "height": 438
         },
         "largest": {
-          "width": 110,
-          "height": 110
+          "width": 62.36,
+          "height": 105.86
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 20.41,
+          "height": 34.65
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T453"
+        "verdict": "ok"
       },
       {
         "frame": "cup-white-used",
@@ -12701,261 +12693,47 @@
       },
       {
         "frame": "stand",
-        "location": ".grad-stand .grad-stand-art: the whole cell stretched over the stand column (inset 0, 400% sheet); 1440px up to about 286x154, 320px about 96x50 (min-width 2.6 stand cups; height is a row estimate); visible object 462x221 of the 512px cell; fix: whole cell stretched out of its own proportions over a surface that grows with the cups, under 2 source px per CSS px at the largest",
+        "location": "gradation.css .grad-stand-art: unchanged square atlas cell, centered whole on the stand; cell width 39.6–121 CSS px",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 461,
+          "height": 220
         },
         "largest": {
-          "width": 286,
-          "height": 154
+          "width": 108.95,
+          "height": 51.99
         },
         "smallest": {
-          "width": 96,
-          "height": 50
+          "width": 35.66,
+          "height": 17.02
         },
         "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T453"
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
   {
-    "file": "assets/matches/gradation-table-atlas.webp",
-    "unused": ["cup-rail", "queue-tag", "point-pip", "point-pip-lit", "win-ribbon"],
+    "file": "assets/matches/gradation-screen.webp",
     "uses": [
       {
-        "frame": "screen-panel",
-        "location": ".grad-screen .grad-screen-art: the whole cell stretched over a seat screen (inset 0); 1440px about 642x150 (seven 88px cups), 320px about 285x90 (row estimate); visible object 408x334 of the 512px cell; fix: stretched out of its own proportions over a growing surface, under 2 source px per CSS px",
+        "location": "gradation.css .grad-screen::before: whole privacy screen, centered above the cup rail; constrained to 140px high",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 408,
+          "height": 334
         },
         "largest": {
-          "width": 642,
-          "height": 150
+          "width": 171,
+          "height": 140
         },
         "smallest": {
-          "width": 285,
-          "height": 90
+          "width": 65,
+          "height": 54
         },
         "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "seat-plate",
-        "location": ".grad-plate .grad-plate-art: waiting seat; the plate crop stretched to the seat's text box; 1440px about 170x44, 320px about 60x42 (text-metric estimate); fix: a growing plate drawn as one stretched picture, rivets included (DESIGN-19), under 3 source px per CSS px",
-        "kind": "whole",
-        "source": {
-          "width": 444,
-          "height": 169
-        },
-        "largest": {
-          "width": 170,
-          "height": 44
-        },
-        "smallest": {
-          "width": 60,
-          "height": 42
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "seat-plate-lit",
-        "location": ".grad-plate .grad-plate-art: in the duel seat; the plate crop stretched to the seat's text box; 1440px about 170x44, 320px about 60x42 (text-metric estimate); fix: a growing plate drawn as one stretched picture, rivets included (DESIGN-19), under 3 source px per CSS px",
-        "kind": "whole",
-        "source": {
-          "width": 439,
-          "height": 167
-        },
-        "largest": {
-          "width": 170,
-          "height": 44
-        },
-        "smallest": {
-          "width": 60,
-          "height": 42
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "seat-plate-dim",
-        "location": ".grad-plate .grad-plate-art: away seat; the plate crop stretched to the seat's text box; 1440px about 170x44, 320px about 60x42 (text-metric estimate); fix: a growing plate drawn as one stretched picture, rivets included (DESIGN-19), under 3 source px per CSS px",
-        "kind": "whole",
-        "source": {
-          "width": 436,
-          "height": 168
-        },
-        "largest": {
-          "width": 170,
-          "height": 44
-        },
-        "smallest": {
-          "width": 60,
-          "height": 42
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "lead-token",
-        "location": ".grad-lead .sprite: the leading duel seat, 20px at every width; visible object 320x331 of the 512px cell; fix: object 12.5px at the largest, under 24px, object 12.5px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 20,
-          "height": 20
-        },
-        "smallest": {
-          "width": 20,
-          "height": 20
-        },
-        "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "streak-mark",
-        "location": ".grad-streak > span: one win of the streak goal on a seat plate, 12px at every width; visible object 356x190 of the 512px cell; fix: object 4.45px at the largest, under 24px, object 4.45px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 12,
-          "height": 12
-        },
-        "smallest": {
-          "width": 12,
-          "height": 12
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "streak-mark-lit",
-        "location": ".grad-streak > span: one win of the streak goal on a seat plate, 12px at every width; visible object 356x190 of the 512px cell; fix: object 4.45px at the largest, under 24px, object 4.45px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 12,
-          "height": 12
-        },
-        "smallest": {
-          "width": 12,
-          "height": 12
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "duel-plaque",
-        "location": ".grad-plaque-score .grad-plaque-art: the object crop stretched behind the two names and score; max-width 460px (300px in the landscape layout), about 35px high; 320px about 200x33 (text-metric estimate); fix: a growing plaque drawn as one stretched picture, under 2 source px per CSS px at the largest",
-        "kind": "whole",
-        "source": {
-          "width": 455,
-          "height": 239
-        },
-        "largest": {
-          "width": 460,
-          "height": 35
-        },
-        "smallest": {
-          "width": 200,
-          "height": 33
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "round-track",
-        "location": ".grad-track .grad-track-art: the whole cell squeezed into the round counter box; about 110x38 at both 1440px and 320px (round label over seven 14px pips, estimate); visible object 468x139 of the 512px cell; fix: stretched out of its own proportions (the 468x139 track is drawn about 100x10), a growing surface without pieces",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 110,
-          "height": 38
-        },
-        "smallest": {
-          "width": 110,
-          "height": 36
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "round-pip",
-        "location": ".grad-pips li: one round of the duel, 14px at every width; visible object 277x300 of the 512px cell; fix: object 7.57px at the largest, under 24px, object 7.57px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 14,
-          "height": 14
-        },
-        "smallest": {
-          "width": 14,
-          "height": 14
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "round-pip-lit",
-        "location": ".grad-pips li: one round of the duel, 14px at every width; visible object 277x300 of the 512px cell; fix: object 7.57px at the largest, under 24px, object 7.57px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 14,
-          "height": 14
-        },
-        "smallest": {
-          "width": 14,
-          "height": 14
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
+        "verdict": "ok"
       }
     ]
   },
@@ -16008,23 +15786,22 @@
   },
   {
     "file": "assets/matches/roulette-atlas.webp",
-    "unused": ["swap-voucher"],
     "uses": [
       {
         "frame": "tile-back",
-        "location": "style.css .roulette-token: an unopened tile, --tile clamp(30px, 15cqw, 78px): 78px at 1440px, 33px at 320px; visible object 444x444",
+        "location": "style.css .roulette-token: tile-back in a 33–51px square at 15cqw; visible face at least 331px of its 384px cell",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 331,
+          "height": 333
         },
         "largest": {
-          "width": 78,
-          "height": 78
+          "width": 44,
+          "height": 44
         },
         "smallest": {
-          "width": 33,
-          "height": 33
+          "width": 28.4,
+          "height": 28.4
         },
         "informative": true,
         "growing": false,
@@ -16032,19 +15809,19 @@
       },
       {
         "frame": "tile-safe",
-        "location": "style.css .roulette-token.is-safe: a tile known safe, 78px at 1440px, 33px at 320px",
+        "location": "style.css .roulette-token: tile-safe in a 33–51px square at 15cqw; visible face at least 331px of its 384px cell",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 331,
+          "height": 333
         },
         "largest": {
-          "width": 78,
-          "height": 78
+          "width": 44,
+          "height": 44
         },
         "smallest": {
-          "width": 33,
-          "height": 33
+          "width": 28.4,
+          "height": 28.4
         },
         "informative": true,
         "growing": false,
@@ -16052,587 +15829,43 @@
       },
       {
         "frame": "tile-penalty",
-        "location": "style.css .roulette-token.is-penalty: a tile known to be a penalty, 78px at 1440px, 33px at 320px",
+        "location": "style.css .roulette-token: tile-penalty in a 33–51px square at 15cqw; visible face at least 331px of its 384px cell",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 331,
+          "height": 333
         },
         "largest": {
-          "width": 78,
-          "height": 78
+          "width": 44,
+          "height": 44
         },
         "smallest": {
-          "width": 33,
-          "height": 33
+          "width": 28.4,
+          "height": 28.4
         },
         "informative": true,
         "growing": false,
         "verdict": "ok"
-      },
-      {
-        "frame": "tile-penalty",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-hub-tile: the penalty count in the hub, 1.05em: 32.6px at 1440px, 22.8px at 320px; visible object 444x445, 19.8px at the smallest; fix: under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 32.55,
-          "height": 32.55
-        },
-        "smallest": {
-          "width": 22.79,
-          "height": 22.79
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
       },
       {
         "frame": "dial-hub",
-        "location": "style.css .roulette-hub background: the dial under the hub words, inset 31% of the ring: 198px at 1440px, 84px at 320px",
+        "location": "style.css .roulette-hub: whole dial face, inset 31% of the 220–340px play ring",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 333,
+          "height": 333
         },
         "largest": {
-          "width": 197.6,
-          "height": 197.6
+          "width": 112.1,
+          "height": 112.1
         },
         "smallest": {
-          "width": 83.6,
-          "height": 83.6
+          "width": 72.5,
+          "height": 72.5
         },
         "informative": false,
         "growing": false,
         "verdict": "ok"
-      },
-      {
-        "frame": "tool-public-check",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-tool-icon: the tool button, 26px at every width; visible object 393x270, 13.7px on its shorter side; fix: under 24px and a detailed picture at under 32px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 26,
-          "height": 26
-        },
-        "smallest": {
-          "width": 26,
-          "height": 26
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-public-check",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of the last action on a plate, 1.15em: 19.6px at 1440px, 13.8px at 320px; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 19.55,
-          "height": 19.55
-        },
-        "smallest": {
-          "width": 13.8,
-          "height": 13.8
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-public-check",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: the fresh action chip, 28px; visible object 393x270, 14.8px on its shorter side; fix: under 24px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 28,
-          "height": 28
-        },
-        "smallest": {
-          "width": 28,
-          "height": 28
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-private-check",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-tool-icon: the tool button, 26px at every width; visible object 386x387, 19.6px on its shorter side; fix: under 24px and a detailed picture at under 32px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 26,
-          "height": 26
-        },
-        "smallest": {
-          "width": 26,
-          "height": 26
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-private-check",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of the last action on a plate, 1.15em: 19.6px at 1440px, 13.8px at 320px; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 19.55,
-          "height": 19.55
-        },
-        "smallest": {
-          "width": 13.8,
-          "height": 13.8
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-private-check",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: the fresh action chip, 28px; visible object 386x387, 21.1px on its shorter side; fix: under 24px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 28,
-          "height": 28
-        },
-        "smallest": {
-          "width": 28,
-          "height": 28
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-rotate-1",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-tool-icon: the tool button, 26px at every width; visible object 382x383, 19.4px on its shorter side; fix: under 24px and a detailed picture at under 32px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 26,
-          "height": 26
-        },
-        "smallest": {
-          "width": 26,
-          "height": 26
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-rotate-1",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of the last action on a plate, 1.15em: 19.6px at 1440px, 13.8px at 320px; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 19.55,
-          "height": 19.55
-        },
-        "smallest": {
-          "width": 13.8,
-          "height": 13.8
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-rotate-1",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: the fresh action chip, 28px; visible object 382x383, 20.9px on its shorter side; fix: under 24px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 28,
-          "height": 28
-        },
-        "smallest": {
-          "width": 28,
-          "height": 28
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-rotate-2",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-tool-icon: the tool button, 26px at every width; visible object 362x398, 18.4px on its shorter side; fix: under 24px and a detailed picture at under 32px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 26,
-          "height": 26
-        },
-        "smallest": {
-          "width": 26,
-          "height": 26
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-rotate-2",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of the last action on a plate, 1.15em: 19.6px at 1440px, 13.8px at 320px; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 19.55,
-          "height": 19.55
-        },
-        "smallest": {
-          "width": 13.8,
-          "height": 13.8
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-rotate-2",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: the fresh action chip, 28px; visible object 362x398, 19.8px on its shorter side; fix: under 24px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 28,
-          "height": 28
-        },
-        "smallest": {
-          "width": 28,
-          "height": 28
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-swap",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-tool-icon: the tool button, 26px at every width; visible object 384x394, 19.5px on its shorter side; fix: under 24px and a detailed picture at under 32px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 26,
-          "height": 26
-        },
-        "smallest": {
-          "width": 26,
-          "height": 26
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-swap",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of the last action on a plate, 1.15em: 19.6px at 1440px, 13.8px at 320px; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 19.55,
-          "height": 19.55
-        },
-        "smallest": {
-          "width": 13.8,
-          "height": 13.8
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "tool-swap",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: the fresh action chip, 28px; visible object 384x394, 21.0px on its shorter side; fix: under 24px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 28,
-          "height": 28
-        },
-        "smallest": {
-          "width": 28,
-          "height": 28
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "credit-coin",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-cost-coin: the price of a tool, 15px; visible object 432x437, 12.7px; fix: under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 15,
-          "height": 15
-        },
-        "smallest": {
-          "width": 15,
-          "height": 15
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "credit-coin",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-coin-art: a credit amount button, 100% of the 44px button",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 44,
-          "height": 44
-        },
-        "smallest": {
-          "width": 44,
-          "height": 44
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "frame": "credit-stack",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of a pass, 19.6px at 1440px, 13.8px at 320px; visible object 362x374; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 19.55,
-          "height": 19.55
-        },
-        "smallest": {
-          "width": 13.8,
-          "height": 13.8
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "credit-stack",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: a fresh pass, 28px; visible object 19.8px wide; fix: under 24px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 28,
-          "height": 28
-        },
-        "smallest": {
-          "width": 28,
-          "height": 28
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "credit-stack",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-credits-art: my credits, 34px at every width; visible object 24x25",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 34,
-          "height": 34
-        },
-        "smallest": {
-          "width": 34,
-          "height": 34
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "frame": "start-marker",
-        "location": "style.css .roulette-token.is-start::after: the first tile to open, 52% of the tile: 40.6px at 1440px, 17.2px at 320px; visible object 288x390, 22.8px wide at the largest; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 40.56,
-          "height": 40.56
-        },
-        "smallest": {
-          "width": 17.16,
-          "height": 17.16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "seat-marker",
-        "location": "style.css .roulette-token.is-mine::before: my tile, 52% of the tile: 40.6px at 1440px, 17.2px at 320px; visible object 241x379, 19.1px wide at the largest; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 40.56,
-          "height": 40.56
-        },
-        "smallest": {
-          "width": 17.16,
-          "height": 17.16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "seat-plate",
-        "location": "circuit-model.ts plateArt -> .roulette-plate: a seat nameplate, the PLATE_BOX crop stretched to the name; about 177x35 at 1440px, 60x25 for a short name at 320px (estimate); fix: a growing nameplate drawn as one stretched crop (DESIGN-19)",
-        "kind": "whole",
-        "source": {
-          "width": 446,
-          "height": 164
-        },
-        "largest": {
-          "width": 176.8,
-          "height": 34.85
-        },
-        "smallest": {
-          "width": 60,
-          "height": 24.6
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "sealed-action",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of an action whose tool is hidden, 19.6px at 1440px, 13.8px at 320px; visible object 215x306; fix: under 24px at the largest and under 20px at the smallest",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 19.55,
-          "height": 19.55
-        },
-        "smallest": {
-          "width": 13.8,
-          "height": 13.8
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
-      },
-      {
-        "frame": "sealed-action",
-        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: a fresh hidden action, 28px; visible object 11.8px wide; fix: under 24px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 28,
-          "height": 28
-        },
-        "smallest": {
-          "width": 28,
-          "height": 28
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T453"
       }
     ]
   },
@@ -17442,7 +16675,7 @@
       }
     ]
   },
-    {
+  {
     "file": "assets/matches/gem-bomb-blast.webp",
     "uses": [
       {
@@ -17602,6 +16835,363 @@
           "size": 12,
           "surface": "panel"
         },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/gradation-plate.webp",
+    "uses": [
+      {
+        "location": "gradation.css .grad-plate plain: estimated seat boxes 64×43 to 184×43; fixed 12px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "gradation-plate",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/gradation-plate-lit.webp",
+    "uses": [
+      {
+        "location": "gradation.css .grad-plate in a duel: same box as plain; fixed 12px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "gradation-plate-lit",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/gradation-plate-dim.webp",
+    "uses": [
+      {
+        "location": "gradation.css .grad-plate away: same box as plain; fixed 12px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "gradation-plate-dim",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/gradation-plaque.webp",
+    "uses": [
+      {
+        "location": "gradation.css .grad-plaque-score: estimated 88×34 minimum, 460×36 maximum (300px cap in landscape); fixed 12px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "gradation-plaque",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/gradation-rail.webp",
+    "uses": [
+      {
+        "location": "gradation.css .grad-cups: 7 × 36–88px cups with six 3px gaps, 270×36 to 634×88; fixed 12px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "gradation-rail",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      },
+      {
+        "location": "gradation.css .grad-track: seven slots up to 14px wide with six 2px gaps; the row caps at 110px and fits narrower portrait columns; fixed 12px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "gradation-rail",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/gradation-queue.webp",
+    "uses": [
+      {
+        "location": "gradation.css .grad-plate[data-state=waiting] small::before: 16px high tag, width follows the queue label; fixed 8px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "gradation-queue",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/gradation-ribbon.webp",
+    "uses": [
+      {
+        "location": "gradation.css .fx-banner-plate of a Gradation win: game banner, estimated 244×106 to 720×154; fixed 12px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "gradation-ribbon",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/roulette-plate.webp",
+    "uses": [
+      {
+        "location": "style.css .roulette-plate: same box in every state, 24.6–34.85px high, width capped by max(34cqw, 9.3em); fixed 12px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "roulette-plate",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/roulette-voucher.webp",
+    "uses": [
+      {
+        "location": "style.css .roulette-tool[data-tool=swap]: enabled voucher, at least 44px high; fixed 8px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "roulette-voucher",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        },
+        "verdict": "ok"
+      },
+      {
+        "location": "style.css .roulette-chip.is-fresh[data-tool=swap]: fresh voucher above a seat, 39px high; fixed 8px corners",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "roulette-voucher",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/orn-gradation-ribbon-left.webp",
+    "uses": [
+      {
+        "location": "gradation.css .fx-banner-plate::before: fixed left ribbon tail centered in the banner padding",
+        "kind": "whole",
+        "source": {
+          "width": 42,
+          "height": 72
+        },
+        "largest": {
+          "width": 14,
+          "height": 24
+        },
+        "smallest": {
+          "width": 14,
+          "height": 24
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/orn-gradation-ribbon-right.webp",
+    "uses": [
+      {
+        "location": "gradation.css .fx-banner-plate::before: fixed right ribbon tail centered in the banner padding",
+        "kind": "whole",
+        "source": {
+          "width": 42,
+          "height": 72
+        },
+        "largest": {
+          "width": 14,
+          "height": 24
+        },
+        "smallest": {
+          "width": 14,
+          "height": 24
+        },
+        "informative": false,
+        "growing": false,
         "verdict": "ok"
       }
     ]

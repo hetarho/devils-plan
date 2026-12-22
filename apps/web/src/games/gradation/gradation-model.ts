@@ -41,26 +41,6 @@ export const shadeName = (cup: number): string => SHADES[shadeOf(cup)] ?? '';
 
 /** Frames of gradation-atlas.webp (T321). */
 export const FRAME = Object.freeze({ place: 12, cube: 13, cubeSpent: 14, stand: 15 });
-/** Frames of gradation-table-atlas.webp (T321). */
-export const TABLE_FRAME = Object.freeze({
-  screen: 0,
-  rail: 1,
-  plate: 2,
-  plateLit: 3,
-  plateDim: 4,
-  lead: 5,
-  streak: 6,
-  streakLit: 7,
-  queue: 8,
-  plaque: 9,
-  pip: 10,
-  pipLit: 11,
-  track: 12,
-  roundPip: 13,
-  roundPipLit: 14,
-  ribbon: 15,
-});
-
 export type CupState = 'down' | 'up' | 'used' | 'place';
 const STATE_STEP: Record<Exclude<CupState, 'place'>, number> = { down: 0, up: 1, used: 2 };
 
@@ -398,6 +378,8 @@ export const FIT = Object.freeze({
   /** The largest cup and the largest stand cup or cube. */
   maxCup: 88,
   maxBig: 110,
+  /** The narrowest lifted cup occupies 254 of 512 pixels, shown at 1.125×. A 36px box leaves 20px of art. */
+  minLiftedArtBox: 36,
   /** Fixed px across: the root's side padding, a screen's side padding with its six cup gaps, the dock's cube gaps. */
   rootPad: 16,
   screenRow: 8 + 6 * 3,

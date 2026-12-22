@@ -29,6 +29,19 @@
   --kit-gem-memo: var(--theme-asset-image, url("/assets/ui/gem-memo.webp")) 24 fill / 8px round;
   --kit-gem-memo-stale: var(--theme-asset-image, url("/assets/ui/gem-memo-stale.webp")) 24 fill / 8px round;
   --kit-gem-tray: var(--theme-asset-image, url("/assets/ui/gem-tray.webp")) 36 fill / 12px round;
+  --kit-gradation-plaque: var(--theme-asset-image, url("/assets/ui/gradation-plaque.webp")) 36 fill / 12px round;
+  --kit-gradation-plate: var(--theme-asset-image, url("/assets/ui/gradation-plate.webp")) 36 fill / 12px round;
+  --kit-gradation-plate-dim: var(--theme-asset-image, url("/assets/ui/gradation-plate-dim.webp")) 36 fill / 12px round;
+  --kit-gradation-plate-lit: var(--theme-asset-image, url("/assets/ui/gradation-plate-lit.webp")) 36 fill / 12px round;
+  --kit-gradation-queue: var(--theme-asset-image, url("/assets/ui/gradation-queue.webp")) 24 fill / 8px round;
+  --kit-gradation-rail: var(--theme-asset-image, url("/assets/ui/gradation-rail.webp")) 36 fill / 12px round;
+  --kit-gradation-ribbon: var(--theme-asset-image, url("/assets/ui/gradation-ribbon.webp")) 36 fill / 12px round;
+  --orn-gradation-ribbon-left: var(--theme-asset-image, url("/assets/ui/orn-gradation-ribbon-left.webp"));
+  --orn-gradation-ribbon-left-width: 14px;
+  --orn-gradation-ribbon-left-height: 24px;
+  --orn-gradation-ribbon-right: var(--theme-asset-image, url("/assets/ui/orn-gradation-ribbon-right.webp"));
+  --orn-gradation-ribbon-right-width: 14px;
+  --orn-gradation-ribbon-right-height: 24px;
   --kit-hit-plate: var(--theme-asset-image, url("/assets/ui/hit-plate.webp")) 36 fill / 12px round;
   --kit-hit-plate-dim: var(--theme-asset-image, url("/assets/ui/hit-plate-dim.webp")) 36 fill / 12px round;
   --kit-hit-plate-lit: var(--theme-asset-image, url("/assets/ui/hit-plate-lit.webp")) 36 fill / 12px round;
@@ -44,6 +57,8 @@
   --orn-wax-seal-width: 24px;
   --orn-wax-seal-height: 24px;
   --kit-ribbon: var(--theme-asset-image, url("/assets/ui/ribbon.webp")) 102 fill / 34px round;
+  --kit-roulette-plate: var(--theme-asset-image, url("/assets/ui/roulette-plate.webp")) 36 fill / 12px round;
+  --kit-roulette-voucher: var(--theme-asset-image, url("/assets/ui/roulette-voucher.webp")) 24 fill / 8px round;
   --kit-walnut-plate: var(--theme-asset-image, url("/assets/ui/walnut-plate.webp")) 48 fill / 16px round;
   --orn-brass-rivet: var(--theme-asset-image, url("/assets/ui/orn-brass-rivet.webp"));
   --orn-brass-rivet-width: 16px;

@@ -1,5 +1,3 @@
-import { assetImage } from '../../themes/assets.ts';
-
 // The screen entry reads these from select.ts, so the model stays out of the first download (ARCH-10).
 export { circuitOf, seatOf } from './select.ts';
 
@@ -8,24 +6,6 @@ export { circuitOf, seatOf } from './select.ts';
 // of the shared history. Ported from the legacy roulette-view.js; the wording is the legacy wording. The room view
 // checks this payload at the socket (packages/contracts/src/games/circuit.ts); this is the shape the screen reads.
 
-// The roulette atlas is a 4x4 sheet of 512 px cells (public/style.css cuts the tiles and the hub from it).
-export const ATLAS = '/assets/matches/roulette-atlas.webp';
-export const TOOL_FRAME: Readonly<Record<string, number>> = Object.freeze({
-  public: 4,
-  private: 5,
-  rotate1: 6,
-  rotate2: 7,
-  swap: 8,
-});
-export const PENALTY_FRAME = 2;
-export const COIN_FRAME = 9;
-export const STACK_FRAME = 10;
-export const PLATE_FRAME = 14;
-export const SEALED_FRAME = 15;
-/** The nameplate is a wide plaque in a square cell: its box inside the cell, cut out and stretched. */
-export const PLATE_BOX = Object.freeze({ left: 33, top: 179, width: 446, height: 164 });
-const CELL = 512;
-const SHEET = CELL * 4;
 /** Tiles sit on a circle at this share of the ring's width from its centre, in percent of the ring. */
 export const TILE_RADIUS = 34;
 
@@ -144,21 +124,6 @@ export function spot(index: number, count: number): Spot {
     y: 50 + Math.sin(radial) * TILE_RADIUS,
     upper: Math.sin(radial) < -0.2,
     side,
-  };
-}
-
-/** The plaque picture's CSS: cut out of its cell and stretched to the plate it backs. */
-export function plateArt(): {
-  backgroundImage: string;
-  backgroundSize: string;
-  backgroundPosition: string;
-} {
-  const column = PLATE_FRAME % 4;
-  const row = Math.floor(PLATE_FRAME / 4);
-  return {
-    backgroundImage: assetImage(ATLAS),
-    backgroundSize: `${String((SHEET / PLATE_BOX.width) * 100)}% ${String((SHEET / PLATE_BOX.height) * 100)}%`,
-    backgroundPosition: `${String(((column * CELL + PLATE_BOX.left) / (SHEET - PLATE_BOX.width)) * 100)}% ${String(((row * CELL + PLATE_BOX.top) / (SHEET - PLATE_BOX.height)) * 100)}%`,
   };
 }
 

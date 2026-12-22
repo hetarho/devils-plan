@@ -4,17 +4,11 @@ import { AtlasSprite } from '../../results/AtlasSprite.tsx';
 import { FX, FX_ATLAS, burst, sound } from '../../ui/effects.ts';
 import { still } from '../../ui/motion.ts';
 import {
-  ATLAS,
-  COIN_FRAME,
   FACE_SHOWS,
   OPENING_START,
   OPENING_STEP,
-  PENALTY_FRAME,
   RULES,
-  SEALED_FRAME,
-  STACK_FRAME,
   TILE_RADIUS,
-  TOOL_FRAME,
   actingOrder,
   actionFor,
   arrows,
@@ -22,7 +16,6 @@ import {
   costText,
   eventText,
   hintText,
-  plateArt,
   records,
   spot,
   turnKey,
@@ -49,15 +42,38 @@ const FRESH_MS = 2200;
 
 const label = (seat: CircuitSeat, selfId: string) => (seat.id === selfId ? '내 자리' : seat.name);
 
+// Unshaded silhouettes stay readable on the smallest action badge and use the same shapes in every theme.
+const signPaths: Partial<Record<string, string>> = {
+  public: 'M2 12Q12 2 22 12Q12 22 2 12Z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+  private: 'M6 11h12v10H6z M9 11V7a3 3 0 0 1 6 0v4 M12 15v2',
+  rotate1: 'M4 19A13 13 0 0 1 17 6h3 M16 2l4 4-4 4',
+  rotate2: 'M4 10a8 8 0 0 1 15-4l2 4 M21 4v6h-6 M20 14a8 8 0 0 1-15 4l-2-4 M3 20v-6h6',
+  swap: 'M3 8h17l-5-5 M21 16H4l5 5',
+  pass: 'M4 9c0 4 16 4 16 0 M4 13c0 4 16 4 16 0 M4 17c0 4 16 4 16 0V7 M4 7v10 M4 7c0-4 16-4 16 0S4 11 4 7Z',
+};
+const sealedSign = 'M3 6h18v12H3z M3 6l9 7 9-7';
+
+function RouletteSign({ tool, className }: { tool: string | undefined; className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d={(tool && Object.hasOwn(signPaths, tool) && signPaths[tool]) || sealedSign}
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function Chip({ entry, fresh }: { entry: CircuitEvent; fresh: boolean }) {
-  const frame =
-    entry.tool === 'pass' ? STACK_FRAME : (TOOL_FRAME[entry.tool ?? ''] ?? SEALED_FRAME);
   const classes = ['roulette-chip'];
   if (entry.tool === 'pass') classes.push('is-pass');
   if (fresh) classes.push('is-fresh');
   return (
-    <span className={classes.join(' ')}>
-      <AtlasSprite url={ATLAS} frame={frame} className="roulette-chip-art" />
+    <span className={classes.join(' ')} data-tool={entry.tool}>
+      <RouletteSign tool={entry.tool} className="roulette-chip-art" />
       <span className="roulette-chip-label">{entry.label}</span>
     </span>
   );
@@ -102,7 +118,7 @@ function SeatMark({
         />
       )}
       {acting && <i className="roulette-halo" />}
-      <span className="roulette-plate" style={plateArt()}>
+      <span className="roulette-plate">
         {!circuit.result && <b className="roulette-order">{String(actingOrder(circuit, seat))}</b>}
         <span className="roulette-plate-name">{label(seat, selfId)}</span>
         {latest?.actor === seat.id && <Chip entry={latest} fresh={fresh} />}
@@ -130,12 +146,9 @@ function Hub({ circuit, selfId }: { circuit: CircuitView; selfId: string }) {
     <div className="roulette-hub">
       <span className="roulette-hub-count">
         {Array.from({ length: circuit.penaltyCount }, (_, index) => (
-          <AtlasSprite
-            key={index}
-            url={ATLAS}
-            frame={PENALTY_FRAME}
-            className="roulette-hub-tile"
-          />
+          <span key={index} className="roulette-hub-tile" aria-hidden="true">
+            ×
+          </span>
         ))}
         <span className="roulette-hub-word">벌점 타일</span>
         <b>{String(circuit.penaltyCount)}</b>
@@ -454,6 +467,7 @@ export function CircuitGame({
                   key={id}
                   type="button"
                   className="roulette-tool"
+                  data-tool={id}
                   disabled={short}
                   aria-pressed={id === tool}
                   aria-label={`${item.label} ${costText(item)} 크레딧${short ? ' · 크레딧 부족' : ''}`}
@@ -462,21 +476,12 @@ export function CircuitGame({
                     setTile(undefined);
                   }}
                 >
-                  <AtlasSprite
-                    url={ATLAS}
-                    frame={TOOL_FRAME[id] ?? 0}
-                    className="roulette-tool-icon"
-                  />
+                  <RouletteSign tool={id} className="roulette-tool-icon" />
                   <span className="roulette-tool-name">{item.label}</span>
                   <span className="roulette-cost">
                     <span className="roulette-cost-coins">
                       {Array.from({ length: costOf(item) }, (_, index) => (
-                        <AtlasSprite
-                          key={index}
-                          url={ATLAS}
-                          frame={COIN_FRAME}
-                          className="roulette-cost-coin"
-                        />
+                        <i key={index} className="roulette-cost-coin" aria-hidden="true" />
                       ))}
                     </span>
                     <b>{costText(item)}</b>
@@ -511,7 +516,6 @@ export function CircuitGame({
                         setAmount(count);
                       }}
                     >
-                      <AtlasSprite url={ATLAS} frame={COIN_FRAME} className="roulette-coin-art" />
                       {String(count)}
                     </button>
                   ))}
@@ -541,7 +545,7 @@ export function CircuitGame({
           <p className="roulette-credits">
             {seated ? (
               <>
-                <AtlasSprite url={ATLAS} frame={STACK_FRAME} className="roulette-credits-art" />
+                <RouletteSign tool="pass" className="roulette-credits-art" />
                 <span className="roulette-credits-word">내 크레딧</span>
                 <b>{String(credits)}</b>개
               </>
