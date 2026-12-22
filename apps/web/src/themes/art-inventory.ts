@@ -9,9 +9,12 @@ export const ART_LIMITS = {
   controlCornerMinCss: 8,
 } as const;
 
-export type ImageSize = { width: number; height: number };
+export interface ImageSize {
+  width: number;
+  height: number;
+}
 
-export type ArtUse = {
+export interface ArtUse {
   location: string;
   kind: 'whole' | 'sliced' | 'texture' | 'scene';
   source: ImageSize;
@@ -23,9 +26,12 @@ export type ArtUse = {
   corner?: { size: number; surface: 'panel' | 'control' };
   verdict: 'ok' | 'fix';
   task?: string;
-};
+}
 
-export type ArtEntry = { file: string; uses: ArtUse[] };
+export interface ArtEntry {
+  file: string;
+  uses: ArtUse[];
+}
 
 /** Validate the inventory against the actual public files and committed kit names. */
 export function validateArtInventory(
@@ -105,7 +111,7 @@ export function imageSize(bytes: Uint8Array): ImageSize {
     const chunk = ascii(12, 4);
     if (chunk === 'VP8X' && bytes.length >= 30) {
       const u24 = (offset: number) =>
-        bytes[offset]! | (bytes[offset + 1]! << 8) | (bytes[offset + 2]! << 16);
+        view.getUint16(offset, true) | (view.getUint8(offset + 2) << 16);
       return size(u24(24) + 1, u24(27) + 1);
     }
     if (chunk === 'VP8L' && bytes.length >= 25 && bytes[20] === 0x2f) {

@@ -80,7 +80,7 @@
 | T455 | Cards and boards of the legend games at full resolution | DESIGN ARCH GAMES | T446 T448 | todo | - |
 | T456 | Puzzle tiles, vault and shared props at full resolution | DESIGN ARCH | T446 T448 | todo | - |
 | T457 | Legend covers and the last check that no picture is left to fix | DESIGN ARCH GAMES | T447 T448 T449 T450 T451 T452 T453 T454 T455 T456 | todo | - |
-| T469 | Fix phase 1 gate failure | ARCH | - | todo |
+| T469 | Fix phase 1 gate failure | ARCH | - | doing@261222.uiart |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
