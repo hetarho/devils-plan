@@ -10233,1160 +10233,6 @@
     "file": "assets/matches/auction-atlas.webp",
     "uses": [
       {
-        "frame": "circle-token",
-        "location": "AuctionGame .auc-box-name .sprite: lot name; 1440px 26px; hidden at 320px and on a sideways phone; visible object 349x368 of the 512px cell; fix: object 17.7px at the largest, under 24px, object 17.7px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 26,
-          "height": 26
-        },
-        "smallest": {
-          "width": 26,
-          "height": 26
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "triangle-token",
-        "location": "AuctionGame .auc-box-name .sprite: lot name; 1440px 26px; hidden at 320px and on a sideways phone; visible object 379x364 of the 512px cell; fix: object 18.5px at the largest, under 24px, object 18.5px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 26,
-          "height": 26
-        },
-        "smallest": {
-          "width": 26,
-          "height": 26
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "star-token",
-        "location": "AuctionGame .auc-box-name .sprite: lot name; 1440px 26px; hidden at 320px and on a sideways phone; visible object 389x379 of the 512px cell; fix: object 19.2px at the largest, under 24px, object 19.2px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 26,
-          "height": 26
-        },
-        "smallest": {
-          "width": 26,
-          "height": 26
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "circle-token",
-        "location": "AuctionGame .auc-lot .sprite: tokens a lot pays; 1440px 30px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 349x368 of the 512px cell; fix: object 20.4px at the largest, under 24px, object 8.8px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 30,
-          "height": 30
-        },
-        "smallest": {
-          "width": 13.0,
-          "height": 13.0
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "triangle-token",
-        "location": "AuctionGame .auc-lot .sprite: tokens a lot pays; 1440px 30px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 379x364 of the 512px cell; fix: object 21.3px at the largest, under 24px, object 9.2px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 30,
-          "height": 30
-        },
-        "smallest": {
-          "width": 13.0,
-          "height": 13.0
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "star-token",
-        "location": "AuctionGame .auc-lot .sprite: tokens a lot pays; 1440px 30px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 389x379 of the 512px cell; fix: object 22.2px at the largest, under 24px, object 9.6px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 30,
-          "height": 30
-        },
-        "smallest": {
-          "width": 13.0,
-          "height": 13.0
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "circle-token",
-        "location": "AuctionGame .auc-final .auc-slot .auc-token: 76% of a final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 10.6px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 349x368 of the 512px cell; fix: object 19.4px at the largest, under 24px, object 5.2px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 28.4,
-          "height": 28.4
-        },
-        "smallest": {
-          "width": 7.6,
-          "height": 7.6
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "triangle-token",
-        "location": "AuctionGame .auc-final .auc-slot .auc-token: 76% of a final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 10.6px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 379x364 of the 512px cell; fix: object 20.2px at the largest, under 24px, object 5.4px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 28.4,
-          "height": 28.4
-        },
-        "smallest": {
-          "width": 7.6,
-          "height": 7.6
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "star-token",
-        "location": "AuctionGame .auc-final .auc-slot .auc-token: 76% of a final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 10.6px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 389x379 of the 512px cell; fix: object 21px at the largest, under 24px, object 5.6px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 28.4,
-          "height": 28.4
-        },
-        "smallest": {
-          "width": 7.6,
-          "height": 7.6
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "circle-token",
-        "location": "AuctionGame .auc-final-text .sprite: final haul; 1440px 20px, 320px 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 349x368 of the 512px cell; fix: object 13.6px at the largest, under 24px, object 7.9px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 20,
-          "height": 20
-        },
-        "smallest": {
-          "width": 11.5,
-          "height": 11.5
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "triangle-token",
-        "location": "AuctionGame .auc-final-text .sprite: final haul; 1440px 20px, 320px 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 379x364 of the 512px cell; fix: object 14.2px at the largest, under 24px, object 8.2px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 20,
-          "height": 20
-        },
-        "smallest": {
-          "width": 11.5,
-          "height": 11.5
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "star-token",
-        "location": "AuctionGame .auc-final-text .sprite: final haul; 1440px 20px, 320px 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 389x379 of the 512px cell; fix: object 14.8px at the largest, under 24px, object 8.5px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 20,
-          "height": 20
-        },
-        "smallest": {
-          "width": 11.5,
-          "height": 11.5
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "circle-token",
-        "location": "AuctionGame Record .auc-record-head .sprite in the game information; 22px at 1440px and 320px; visible object 349x368 of the 512px cell; fix: object 15px at the largest, under 24px, object 15px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 22,
-          "height": 22
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "triangle-token",
-        "location": "AuctionGame Record .auc-record-head .sprite in the game information; 22px at 1440px and 320px; visible object 379x364 of the 512px cell; fix: object 15.6px at the largest, under 24px, object 15.6px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 22,
-          "height": 22
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "star-token",
-        "location": "AuctionGame Record .auc-record-head .sprite in the game information; 22px at 1440px and 320px; visible object 389x379 of the 512px cell; fix: object 16.3px at the largest, under 24px, object 16.3px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 22,
-          "height": 22
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "circle-token",
-        "location": "AuctionGame Record .auc-record-round .sprite: my bid shape in the game information; 16px; visible object 349x368 of the 512px cell; fix: object 10.9px at the largest, under 24px, object 10.9px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 16,
-          "height": 16
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "triangle-token",
-        "location": "AuctionGame Record .auc-record-round .sprite: my bid shape in the game information; 16px; visible object 379x364 of the 512px cell; fix: object 11.4px at the largest, under 24px, object 11.4px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 16,
-          "height": 16
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "star-token",
-        "location": "AuctionGame Record .auc-record-round .sprite: my bid shape in the game information; 16px; visible object 389x379 of the 512px cell; fix: object 11.8px at the largest, under 24px, object 11.8px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 16,
-          "height": 16
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "circle-box",
-        "location": "AuctionGame .auc-box-art: lot box, min(100%, 110px, 11cqh) with the 110px cap; 320px 40px; smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 385x379 of the 512px cell; fix: detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 110,
-          "height": 110
-        },
-        "smallest": {
-          "width": 28.8,
-          "height": 28.8
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "triangle-box",
-        "location": "AuctionGame .auc-box-art: lot box, min(100%, 110px, 11cqh) with the 110px cap; 320px 40px; smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 384x377 of the 512px cell; fix: detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 110,
-          "height": 110
-        },
-        "smallest": {
-          "width": 28.8,
-          "height": 28.8
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "star-box",
-        "location": "AuctionGame .auc-box-art: lot box, min(100%, 110px, 11cqh) with the 110px cap; 320px 40px; smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 384x375 of the 512px cell; fix: detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 110,
-          "height": 110
-        },
-        "smallest": {
-          "width": 28.8,
-          "height": 28.8
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "empty-circle-slot",
-        "location": "AuctionGame .auc-mine .auc-slot .sprite: shared card square; 1440px (236px card cap) 69px, 320px 21px; smallest is the 21px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x381 of the 512px cell; fix: object 11.1px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 68.7,
-          "height": 68.7
-        },
-        "smallest": {
-          "width": 15.1,
-          "height": 15.1
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "empty-triangle-slot",
-        "location": "AuctionGame .auc-mine .auc-slot .sprite: shared card square; 1440px (236px card cap) 69px, 320px 21px; smallest is the 21px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x384 of the 512px cell; fix: object 11.1px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 68.7,
-          "height": 68.7
-        },
-        "smallest": {
-          "width": 15.1,
-          "height": 15.1
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "empty-star-slot",
-        "location": "AuctionGame .auc-mine .auc-slot .sprite: shared card square; 1440px (236px card cap) 69px, 320px 21px; smallest is the 21px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x381 of the 512px cell; fix: object 11.1px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 68.7,
-          "height": 68.7
-        },
-        "smallest": {
-          "width": 15.1,
-          "height": 15.1
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "empty-circle-slot",
-        "location": "AuctionGame .auc-final .auc-slot .sprite: final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 14px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x381 of the 512px cell; fix: object 7.4px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 37.3,
-          "height": 37.3
-        },
-        "smallest": {
-          "width": 10.1,
-          "height": 10.1
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "empty-triangle-slot",
-        "location": "AuctionGame .auc-final .auc-slot .sprite: final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 14px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x384 of the 512px cell; fix: object 7.4px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 37.3,
-          "height": 37.3
-        },
-        "smallest": {
-          "width": 10.1,
-          "height": 10.1
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "empty-star-slot",
-        "location": "AuctionGame .auc-final .auc-slot .sprite: final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 14px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x381 of the 512px cell; fix: object 7.4px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 37.3,
-          "height": 37.3
-        },
-        "smallest": {
-          "width": 10.1,
-          "height": 10.1
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-1",
-        "location": "AuctionGame .auc-coin .sprite: purse and bid tray; 1440px clamp cap 58px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 301x313 of the 512px cell; fix: object 15.2px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 58,
-          "height": 58
-        },
-        "smallest": {
-          "width": 25.9,
-          "height": 25.9
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-2",
-        "location": "AuctionGame .auc-coin .sprite: purse and bid tray; 1440px clamp cap 58px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 319x332 of the 512px cell; fix: object 16.1px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 58,
-          "height": 58
-        },
-        "smallest": {
-          "width": 25.9,
-          "height": 25.9
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-3",
-        "location": "AuctionGame .auc-coin .sprite: purse and bid tray; 1440px clamp cap 58px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 339x351 of the 512px cell; fix: object 17.2px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 58,
-          "height": 58
-        },
-        "smallest": {
-          "width": 25.9,
-          "height": 25.9
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-5",
-        "location": "AuctionGame .auc-coin .sprite: purse and bid tray; 1440px clamp cap 58px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 346x371 of the 512px cell; fix: object 17.5px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 58,
-          "height": 58
-        },
-        "smallest": {
-          "width": 25.9,
-          "height": 25.9
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-10",
-        "location": "AuctionGame .auc-coin .sprite: purse and bid tray; 1440px clamp cap 58px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 382x398 of the 512px cell; fix: object 19.3px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 58,
-          "height": 58
-        },
-        "smallest": {
-          "width": 25.9,
-          "height": 25.9
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-1",
-        "location": "AuctionGame .auc-price .auc-stack .sprite: posted price stack; 1440px 36px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 301x313 of the 512px cell; fix: object 21.2px at the largest, under 24px, object 10.2px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 36,
-          "height": 36
-        },
-        "smallest": {
-          "width": 17.3,
-          "height": 17.3
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-2",
-        "location": "AuctionGame .auc-price .auc-stack .sprite: posted price stack; 1440px 36px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 319x332 of the 512px cell; fix: object 22.4px at the largest, under 24px, object 10.8px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 36,
-          "height": 36
-        },
-        "smallest": {
-          "width": 17.3,
-          "height": 17.3
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-3",
-        "location": "AuctionGame .auc-price .auc-stack .sprite: posted price stack; 1440px 36px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 339x351 of the 512px cell; fix: object 23.8px at the largest, under 24px, object 11.4px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 36,
-          "height": 36
-        },
-        "smallest": {
-          "width": 17.3,
-          "height": 17.3
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-5",
-        "location": "AuctionGame .auc-price .auc-stack .sprite: posted price stack; 1440px 36px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 346x371 of the 512px cell; fix: object 11.7px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 36,
-          "height": 36
-        },
-        "smallest": {
-          "width": 17.3,
-          "height": 17.3
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-10",
-        "location": "AuctionGame .auc-price .auc-stack .sprite: posted price stack; 1440px 36px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 382x398 of the 512px cell; fix: object 12.9px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 36,
-          "height": 36
-        },
-        "smallest": {
-          "width": 17.3,
-          "height": 17.3
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-1",
-        "location": "AuctionGame .auc-last .auc-stack .sprite: last price on its tag; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 301x313 of the 512px cell; fix: object 14.1px at the largest, under 24px, object 8.5px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 14.4,
-          "height": 14.4
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-2",
-        "location": "AuctionGame .auc-last .auc-stack .sprite: last price on its tag; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 319x332 of the 512px cell; fix: object 15px at the largest, under 24px, object 9px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 14.4,
-          "height": 14.4
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-3",
-        "location": "AuctionGame .auc-last .auc-stack .sprite: last price on its tag; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 339x351 of the 512px cell; fix: object 15.9px at the largest, under 24px, object 9.5px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 14.4,
-          "height": 14.4
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-5",
-        "location": "AuctionGame .auc-last .auc-stack .sprite: last price on its tag; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 346x371 of the 512px cell; fix: object 16.2px at the largest, under 24px, object 9.7px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 14.4,
-          "height": 14.4
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-10",
-        "location": "AuctionGame .auc-last .auc-stack .sprite: last price on its tag; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 382x398 of the 512px cell; fix: object 17.9px at the largest, under 24px, object 10.7px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 14.4,
-          "height": 14.4
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-1",
-        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 301x313 of the 512px cell; fix: object 12.9px at the largest, under 24px, object 12.9px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 22,
-          "height": 22
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-2",
-        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 319x332 of the 512px cell; fix: object 13.7px at the largest, under 24px, object 13.7px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 22,
-          "height": 22
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-3",
-        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 339x351 of the 512px cell; fix: object 14.6px at the largest, under 24px, object 14.6px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 22,
-          "height": 22
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-5",
-        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 346x371 of the 512px cell; fix: object 14.9px at the largest, under 24px, object 14.9px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 22,
-          "height": 22
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "coin-10",
-        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 382x398 of the 512px cell; fix: object 16.4px at the largest, under 24px, object 16.4px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 22,
-          "height": 22
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "name-ticket",
-        "location": "AuctionGame .auc-ticket .sprite: name tag on a lot (hidden past four tags); 1440px 32px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 396x213 of the 512px cell; fix: object 13.3px at the largest, under 24px, object 7.2px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 32,
-          "height": 32
-        },
-        "smallest": {
-          "width": 17.3,
-          "height": 17.3
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "name-ticket",
-        "location": "AuctionGame .auc-seat .sprite: seat not yet done; 1440px 26px (34px between breakpoints), 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 396x213 of the 512px cell; fix: object 10.8px at the largest, under 24px, object 5.4px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 26,
-          "height": 26
-        },
-        "smallest": {
-          "width": 13.0,
-          "height": 13.0
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "secret-seal",
-        "location": "AuctionGame .auc-seal .sprite in the seal button; 1440px 34px, 320px 26px; smallest is the 26px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 356x361 of the 512px cell; fix: object 23.6px at the largest, under 24px, object 13px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 34,
-          "height": 34
-        },
-        "smallest": {
-          "width": 18.7,
-          "height": 18.7
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "secret-seal",
-        "location": "AuctionGame .auc-sealed .sprite: my sealed bid; 64px at 1440px and 320px; smallest is the 64px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 356x361 of the 512px cell",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 64,
-          "height": 64
-        },
-        "smallest": {
-          "width": 46.1,
-          "height": 46.1
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "frame": "secret-seal",
-        "location": "AuctionGame .auc-price .sprite: secret price; 1440px 34px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 356x361 of the 512px cell; fix: object 23.6px at the largest, under 24px, object 12px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 34,
-          "height": 34
-        },
-        "smallest": {
-          "width": 17.3,
-          "height": 17.3
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "secret-seal",
-        "location": "AuctionGame .auc-last .sprite: last secret price; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 356x361 of the 512px cell; fix: object 16.7px at the largest, under 24px, object 10px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 14.4,
-          "height": 14.4
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "secret-seal",
-        "location": "AuctionGame .auc-seat .sprite: seat done; 1440px 26px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 356x361 of the 512px cell; fix: object 18.1px at the largest, under 24px, object 9px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 26,
-          "height": 26
-        },
-        "smallest": {
-          "width": 13.0,
-          "height": 13.0
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "secret-seal",
-        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 356x361 of the 512px cell; fix: object 15.3px at the largest, under 24px, object 15.3px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 22,
-          "height": 22
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
         "frame": "secret-seal",
         "location": "market-art.ts -> .match-prop-secret-seal in the Mystery Exchange dock (match.css crop of the object); 1440px 24px, 320px 18px, 15px on a sideways phone; visible object 356x361 of the 512px cell; fix: object 16.7px at the largest, under 24px, object 10.4px at the smallest, under 20px",
         "kind": "whole",
@@ -11469,222 +10315,421 @@
         "growing": false,
         "verdict": "fix",
         "task": "T456"
+      },
+      {
+        "location": "AuctionGame .auc-box-art, raster only at stage ≥560×582 CSS px; 64–110px cell at 0.72–1 zoom, compact stages use a CSS sign; sizes exclude the transparent margin",
+        "kind": "whole",
+        "source": {
+          "width": 385,
+          "height": 379
+        },
+        "largest": {
+          "width": 82.71,
+          "height": 81.43
+        },
+        "smallest": {
+          "width": 34.65,
+          "height": 34.11
+        },
+        "informative": true,
+        "growing": false,
+        "frame": "circle-box",
+        "verdict": "ok"
+      },
+      {
+        "location": "AuctionGame .auc-box-art, raster only at stage ≥560×582 CSS px; 64–110px cell at 0.72–1 zoom, compact stages use a CSS sign; sizes exclude the transparent margin",
+        "kind": "whole",
+        "source": {
+          "width": 384,
+          "height": 377
+        },
+        "largest": {
+          "width": 82.5,
+          "height": 81.0
+        },
+        "smallest": {
+          "width": 34.56,
+          "height": 33.93
+        },
+        "informative": true,
+        "growing": false,
+        "frame": "triangle-box",
+        "verdict": "ok"
+      },
+      {
+        "location": "AuctionGame .auc-box-art, raster only at stage ≥560×582 CSS px; 64–110px cell at 0.72–1 zoom, compact stages use a CSS sign; sizes exclude the transparent margin",
+        "kind": "whole",
+        "source": {
+          "width": 384,
+          "height": 375
+        },
+        "largest": {
+          "width": 82.5,
+          "height": 80.57
+        },
+        "smallest": {
+          "width": 34.56,
+          "height": 33.75
+        },
+        "informative": true,
+        "growing": false,
+        "frame": "star-box",
+        "verdict": "ok"
+      }
+    ],
+    "unused": [
+      "spare:0",
+      "spare:1",
+      "spare:6",
+      "spare:7",
+      "spare:8",
+      "spare:9",
+      "spare:10",
+      "spare:11",
+      "spare:12",
+      "spare:13",
+      "spare:14"
+    ]
+  },
+  {
+    "file": "assets/ui/auc-tray.webp",
+    "uses": [
+      {
+        "location": "tables.css .auc-tray-bed; 175×43 to 520×76 audit boxes (more coin rows can deepen the tray); fixed corner, scaled with the stage",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 8.64,
+          "height": 8.64
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "auc-tray",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
       }
     ]
   },
   {
-    "file": "assets/matches/auction-table-atlas.webp",
-    "unused": ["spare:10", "spare:11", "spare:12", "spare:13", "spare:14", "spare:15"],
+    "file": "assets/ui/auc-seat.webp",
     "uses": [
       {
-        "frame": "bid-tray",
-        "location": "AuctionGame .auc-tray-bed wear(TRAY): my bid; 1440px about 297x76 (text-metric estimate), 320px about 288x43; smallest is the 43px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
-        "kind": "whole",
+        "location": "tables.css .auc-seat; 70×41 to 245×74 audit boxes across the wrapped and compact seat grid; fixed corner, scaled with the stage",
+        "kind": "sliced",
         "source": {
-          "width": 445,
-          "height": 156
+          "width": 36,
+          "height": 36
         },
         "largest": {
-          "width": 297,
-          "height": 76
+          "width": 12,
+          "height": 12
         },
         "smallest": {
-          "width": 207.4,
-          "height": 31.0
+          "width": 8.64,
+          "height": 8.64
         },
         "informative": false,
         "growing": true,
-        "verdict": "fix",
-        "task": "T451"
-      },
+        "kit": "auc-seat",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/auc-seat-lit.webp",
+    "uses": [
       {
-        "frame": "purse-pouch",
-        "location": "AuctionGame .auc-pouch: beside my coin total; 1440px 34px, 320px 30px (28px on a sideways phone); smallest is the 28px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 289x379 of the 512px cell; fix: object 19.2px at the largest, under 24px, object 11.4px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
+        "location": "tables.css .auc-seat[data-self]; same 70×41 to 245×74 audit boxes as the plain plate; fixed corner, scaled with the stage",
+        "kind": "sliced",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 36,
+          "height": 36
         },
         "largest": {
-          "width": 34,
-          "height": 34
+          "width": 12,
+          "height": 12
         },
         "smallest": {
-          "width": 20.2,
-          "height": 20.2
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "exchange-plaque",
-        "location": "AuctionGame .auc-plaque wear(PLAQUE): exchange button, min 200x52px; 1440px about 297x52, 320px about 200x46 (text-metric estimate); smallest is the 46px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
-        "kind": "whole",
-        "source": {
-          "width": 447,
-          "height": 146
-        },
-        "largest": {
-          "width": 297,
-          "height": 52
-        },
-        "smallest": {
-          "width": 144.0,
-          "height": 33.1
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "forfeit-flag",
-        "location": "AuctionGame .auc-pass .sprite: give-up button; 1440px 34px, 320px 30px (28px on a sideways phone); smallest is the 28px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 327x417 of the 512px cell; fix: object 21.7px at the largest, under 24px, object 12.9px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 34,
-          "height": 34
-        },
-        "smallest": {
-          "width": 20.2,
-          "height": 20.2
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "seat-plate",
-        "location": "AuctionGame .auc-seat wear(PLATE): another seat; 1440px about 240x52 for a long name, 320px about 70x42 four a row (text-metric estimate); smallest is the 42px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
-        "kind": "whole",
-        "source": {
-          "width": 442,
-          "height": 149
-        },
-        "largest": {
-          "width": 240,
-          "height": 52
-        },
-        "smallest": {
-          "width": 50.4,
-          "height": 30.2
+          "width": 8.64,
+          "height": 8.64
         },
         "informative": false,
         "growing": true,
-        "verdict": "fix",
-        "task": "T451"
-      },
+        "kit": "auc-seat-lit",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/auc-ticket.webp",
+    "uses": [
       {
-        "frame": "seat-plate-lit",
-        "location": "AuctionGame .auc-seat wear(PLATE_LIT): my seat; 1440px about 240x52, 320px about 70x42 (text-metric estimate); smallest is the 42px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
-        "kind": "whole",
+        "location": "tables.css .auc-ticket; 17–21px rows, 20–195px audit widths; fixed corner, scaled with the stage",
+        "kind": "sliced",
         "source": {
-          "width": 442,
-          "height": 160
+          "width": 24,
+          "height": 24
         },
         "largest": {
-          "width": 240,
-          "height": 52
+          "width": 8,
+          "height": 8
         },
         "smallest": {
-          "width": 50.4,
-          "height": 30.2
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "round-token",
-        "location": "AuctionGame .auc-round-token: round track; 1440px 22px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 366x366 of the 512px cell; fix: object 15.7px at the largest, under 24px, object 9.3px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 13.0,
-          "height": 13.0
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "round-token-lit",
-        "location": "AuctionGame .auc-round-token: round track; 1440px 22px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 376x377 of the 512px cell; fix: object 16.2px at the largest, under 24px, object 9.5px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 13.0,
-          "height": 13.0
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "round-token-done",
-        "location": "AuctionGame .auc-round-token: round track; 1440px 22px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 366x366 of the 512px cell; fix: object 15.7px at the largest, under 24px, object 9.3px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 22,
-          "height": 22
-        },
-        "smallest": {
-          "width": 13.0,
-          "height": 13.0
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T451"
-      },
-      {
-        "frame": "price-tag",
-        "location": "AuctionGame .auc-last wear(PRICE_TAG): last price; 1440px about 168x60, 320px about 92x38 (text-metric estimate); smallest is the 38px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box, cord and eyelet included",
-        "kind": "whole",
-        "source": {
-          "width": 447,
-          "height": 190
-        },
-        "largest": {
-          "width": 168,
-          "height": 60
-        },
-        "smallest": {
-          "width": 66.2,
-          "height": 27.4
+          "width": 5.76,
+          "height": 5.76
         },
         "informative": false,
         "growing": true,
-        "verdict": "fix",
-        "task": "T451"
+        "kit": "auc-ticket",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/orn-auc-eyelet.webp",
+    "uses": [
+      {
+        "location": "tables.css .auc-ticket::before (hidden in crowded rows); ornament auc-eyelet, fixed box 11×5 CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 33,
+          "height": 13
+        },
+        "largest": {
+          "width": 10.99,
+          "height": 4.32
+        },
+        "smallest": {
+          "width": 7.92,
+          "height": 3.12
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/auc-price-tag.webp",
+    "uses": [
+      {
+        "location": "tables.css .auc-last; narrow 83×38 and wide 168×60 audit boxes; fixed corner, scaled with the stage",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 8.64,
+          "height": 8.64
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "auc-price-tag",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/auc-exchange.webp",
+    "uses": [
+      {
+        "location": "tables.css .auc-plaque; 94×46 to 297×64 audit boxes; fixed corner, scaled with the stage",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 8.64,
+          "height": 8.64
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "auc-exchange",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/orn-auc-arrow.webp",
+    "uses": [
+      {
+        "location": "tables.css .auc-exchange-ornaments; ornament auc-arrow, fixed box 8×8 CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 24,
+          "height": 16
+        },
+        "largest": {
+          "width": 7.99,
+          "height": 5.32
+        },
+        "smallest": {
+          "width": 5.76,
+          "height": 3.84
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/orn-auc-exchange-coin.webp",
+    "uses": [
+      {
+        "location": "tables.css .auc-exchange-ornaments; ornament auc-exchange-coin, fixed box 8×8 CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 7.99,
+          "height": 7.99
+        },
+        "smallest": {
+          "width": 5.76,
+          "height": 5.76
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/orn-auc-piece.webp",
+    "uses": [
+      {
+        "location": "tables.css .auc-exchange-ornaments; ornament auc-piece, fixed box 8×8 CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 24,
+          "height": 23
+        },
+        "largest": {
+          "width": 7.99,
+          "height": 7.66
+        },
+        "smallest": {
+          "width": 5.76,
+          "height": 5.52
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/auc-coin.webp",
+    "uses": [
+      {
+        "location": "tables.css .auc-coin-face; 84% of its 36–58px sprite box; live denomination text; 0.72 zoom floor, sizes exclude the transparent margin",
+        "kind": "whole",
+        "source": {
+          "width": 215,
+          "height": 216
+        },
+        "largest": {
+          "width": 48.49,
+          "height": 48.72
+        },
+        "smallest": {
+          "width": 21.67,
+          "height": 21.77
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/auc-pouch.webp",
+    "uses": [
+      {
+        "location": "tables.css .auc-pouch; 35px square with centered contain, compact margins return the added space; 0.72 zoom floor, sizes exclude the transparent margin",
+        "kind": "whole",
+        "source": {
+          "width": 216,
+          "height": 177
+        },
+        "largest": {
+          "width": 35.0,
+          "height": 28.68
+        },
+        "smallest": {
+          "width": 25.2,
+          "height": 20.65
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/auc-seal.webp",
+    "uses": [
+      {
+        "location": "tables.css .auc-sealed-art; 64px square with centered contain, small seals are CSS signs; 0.72 zoom floor, sizes exclude the transparent margin",
+        "kind": "whole",
+        "source": {
+          "width": 216,
+          "height": 215
+        },
+        "largest": {
+          "width": 64.0,
+          "height": 63.7
+        },
+        "smallest": {
+          "width": 46.08,
+          "height": 45.87
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },

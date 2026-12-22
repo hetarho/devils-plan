@@ -458,13 +458,12 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-box-name .sprite { display: none; }
   #game .auc .auc-lot { grid-area: lot; flex-wrap: nowrap; gap: 0; min-height: 0; }
   #game .auc .auc-lot .sprite { --sprite-size: 18px; }
-  #game .auc .auc-lot .sprite:nth-of-type(n + 2) { display: none; }
+  #game .auc .auc-lot > .sprite:nth-of-type(n + 2) { display: none; }
   #game .auc .auc-count { margin-left: 2px; font-size: 21px; }
   #game .auc .auc-box > .auc-hint { grid-area: tickets; align-self: start; font-size: 13px; }
   #game .auc .auc-box > .auc-pays { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #game .auc .auc-tickets { grid-area: tickets; align-self: start; justify-items: start; gap: 0; }
   #game .auc .auc-ticket { gap: 3px; height: 17px; }
-  #game .auc .auc-ticket .sprite { --sprite-size: 24px; margin: -3px -3px -3px -4px; }
   #game .auc .auc-ticket b { font-size: 13px; }
   /* A crowded lot keeps its column: its tags stand two to a line at 13px. */
   #game .auc .auc-box[data-crowd] .auc-ticket b { font-size: 13px; }
@@ -473,7 +472,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-box .auc-price .auc-stack .sprite:nth-child(n + 2) { display: none; }
   #game .auc .auc-box .auc-price span { font-size: 13.5px; line-height: 1.25; word-break: keep-all; }
   /* The words stand clear of the tag's eyelet on the left and of the paper's edge on the right. */
-  #game .auc .auc-box .auc-last { display: grid; align-content: center; gap: 0 4px; padding: 1px 6px 1px 35%; }
+  #game .auc .auc-box .auc-last { display: grid; align-content: center; gap: 0 2px; padding: 1px 6px; }
   #game .auc .auc-box .auc-last > small { font-size: 13px; line-height: 1.1; }
   #game .auc .auc-box .auc-last .sprite { --sprite-size: 20px; margin: -2px; }
   #game .auc .auc-box .auc-last > span { line-height: 1.15; white-space: nowrap; }
@@ -494,7 +493,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-coin .sprite { --sprite-size: 36px; }
   #game .auc .auc-coins { gap: 1px; min-height: 37px; }
   #game .auc .auc-tray-bed { padding: 3px 12px; }
-  #game .auc .auc-pouch { --sprite-size: 28px; }
+  #game .auc .auc-pouch { --sprite-size: 35px; margin: -12px -5px -11px -10px; }
   #game .auc .auc-actions > .auc-plaque { display: grid; min-width: 0; padding: 3px 6px 3px 0; }
   #game .auc .auc-actions > .auc-pass { grid-template-columns: auto auto; column-gap: 2px; align-items: center; }
   #game .auc .auc-pass .sprite { grid-row: span 2; --sprite-size: 28px; margin: -6px -2px -6px -6px; }
@@ -621,15 +620,13 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-box-name { grid-area: name; font-size: 16px; }
   #game .auc .auc-box-name .sprite { display: none; }
   #game .auc .auc-lot { grid-area: lot; flex-wrap: nowrap; gap: 0; min-height: 0; }
-  #game .auc .auc-lot .sprite { --sprite-size: 18px; margin-left: -9px; }
-  #game .auc .auc-lot .sprite:first-child { margin-left: 0; }
-  #game .auc .auc-lot .sprite:nth-of-type(n + 2) { display: none; }
+  #game .auc .auc-lot .sprite { --sprite-size: 18px; }
+  #game .auc .auc-lot > .sprite:nth-of-type(n + 2) { display: none; }
   #game .auc .auc-count { margin-left: 2px; font-size: 21px; }
   #game .auc .auc-box > .auc-hint { grid-area: tickets; align-self: start; font-size: 13.5px; }
   #game .auc .auc-box > .auc-pays { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #game .auc .auc-tickets { grid-area: tickets; align-self: start; justify-items: start; gap: 0; }
   #game .auc .auc-ticket { gap: 3px; height: 17px; }
-  #game .auc .auc-ticket .sprite { --sprite-size: 24px; margin: -3px -3px -3px -4px; }
   #game .auc .auc-ticket b { font-size: 13.5px; }
   /* A crowded lot keeps its column: its tags stand two to a line at 13px. */
   #game .auc .auc-box[data-crowd] .auc-ticket b { font-size: 13px; }
@@ -637,7 +634,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-box .auc-price .sprite { --sprite-size: 24px; margin: -2px; }
   #game .auc .auc-box .auc-price .auc-stack .sprite:nth-child(n + 2) { display: none; }
   #game .auc .auc-box .auc-price span { font-size: 13.5px; line-height: 1.25; word-break: keep-all; }
-  #game .auc .auc-box .auc-last { display: grid; align-content: center; gap: 0 4px; padding: 1px 3px 1px 30%; }
+  #game .auc .auc-box .auc-last { display: grid; align-content: center; gap: 0 2px; padding: 1px 6px; }
   #game .auc .auc-box .auc-last > small { font-size: 13px; line-height: 1.1; }
   #game .auc .auc-box .auc-last .sprite { --sprite-size: 20px; margin: -2px; }
   #game .auc .auc-box .auc-last > span { line-height: 1.15; white-space: nowrap; }
@@ -669,7 +666,7 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .auc .auc-coin .sprite { --sprite-size: 36px; }
   #game .auc .auc-coins { gap: 1px; min-height: 37px; }
   #game .auc .auc-tray-bed { padding: 3px 12px; }
-  #game .auc .auc-pouch { --sprite-size: 30px; }
+  #game .auc .auc-pouch { --sprite-size: 35px; margin: -11px -4px -10px -9px; }
   /* At nine coins the amount can use two lines beside them, within the height of the tray. */
   #game .auc .auc-tray:has(.auc-coin:nth-child(9)) { grid-template-columns: minmax(0, max-content) minmax(220px, 1fr); }
   /* Keep the first coin whole and share the remaining space between steps, keeping each picture at 36px. */
@@ -688,7 +685,6 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
     grid-auto-flow: row; grid-template-columns: 36px repeat(9, minmax(0, 20px)); margin-block: -14px -9px;
   }
   #game .auc .auc-tray-bed .auc-coin:nth-child(n + 11) { margin-top: -13px; }
-  :root[data-image-free] #game .auc .auc-tray-bed .auc-coin .sprite { font-size: 16px; }
   #game .auc .auc-actions > .auc-plaque { display: grid; min-width: 0; padding: 3px 6px 3px 0; }
   /* Giving up has two lines inside a thick frame: they sit closer so the button stays the height of the others and the
      table keeps its zoom when I am out of coins. */

@@ -25,7 +25,7 @@
 /* Auction Bingo's head: the round as text beside its track. */
 .auc .auc-rounds { align-items: center; gap: 8px; }
 .auc-track { display: flex; gap: 2px; }
-/* The round track is brass markers: stamped for rounds played, glowing for this one. */
+/* Rings mark upcoming rounds; the current and completed rounds have distinct signs. */
 .auc .auc-round-token { --sprite-size: 22px; margin: -3px; }
 .auc .auc-round-token[data-state="now"] { animation: fx-urgent .9s ease-in-out infinite alternate; }
 .auc-round-text { color: #fff1d0; font-size: 18px; line-height: 1; white-space: nowrap; }
@@ -59,7 +59,11 @@
   grid-template-rows: auto auto 30px minmax(18px, auto) minmax(calc(min(var(--seats, 4), 4) * 21px), auto) minmax(66px, auto);
   grid-template-areas: "art" "name" "lot" "hint" "tickets" "price";
 }
-.auc-box-art { grid-area: art; }
+.auc-box-art {
+  grid-area: art;
+  display: inline-grid;
+  place-items: center;
+}
 .auc-box-name { grid-area: name; }
 .auc-box > .auc-hint { grid-area: hint; }
 .auc-box .auc-tickets { grid-area: tickets; align-self: start; }
@@ -74,24 +78,31 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 .auc-box-name .sprite { --sprite-size: 26px; }
 .auc-lot { grid-area: lot; display: flex; flex-wrap: nowrap; justify-content: center; gap: 2px; min-width: 0; max-width: 100%; min-height: 30px; }
 /* The tokens stay on one line inside the lot: two pictures at most, the "×N" beside them gives the number. */
-.auc-lot .sprite:nth-of-type(n + 3) { display: none; }
+.auc-lot > .sprite:nth-of-type(n + 3) { display: none; }
 .auc-lot { align-items: center; }
 .auc-lot .sprite { --sprite-size: 30px; }
 .auc-arrive .auc-lot .sprite { animation: fx-pop .4s cubic-bezier(.2, 1.7, .4, 1) both; }
-/* The name tags on a lot: one tag a line, the tag picture beside the name, so a crowded lot stays short. */
+/* Name tickets have a slim rim so they fit the existing lot rows. */
 /* A name keeps to one line inside its lot: whole when it fits the lot's width, cut with "…" only when it does not. */
 .auc-tickets { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; width: 100%; min-width: 0; }
 .auc-ticket { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; height: 21px; }
-.auc-ticket .sprite { --sprite-size: 32px; margin: -4px -4px -4px -6px; }
-.auc-ticket b { min-width: 0; overflow: hidden; color: #f1e6d0; font-size: 14px; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
-/* More than four tags on one lot stand two to a line, without the tag picture, in the lot's own width. */
+.auc-ticket::before {
+  content: "";
+  flex: none;
+  width: var(--orn-auc-eyelet-width);
+  height: var(--orn-auc-eyelet-height);
+  background: var(--orn-auc-eyelet) center / contain no-repeat;
+}
+.auc-ticket b { min-width: 0; overflow: hidden; color: #2c1a0c; font-size: 14px; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
+/* More than four tags stand two to a line; their eyelets give way to the names. */
 .auc-box[data-crowd] .auc-tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; column-gap: 4px; }
-.auc-box[data-crowd] .auc-ticket .sprite { display: none; }
-.auc-ticket[data-self] b { color: #ffd27a; }
+.auc-box[data-crowd] .auc-ticket { padding-inline: 2px; }
+.auc-box[data-crowd] .auc-ticket::before { display: none; }
+.auc-ticket[data-self] b { color: #663300; text-decoration: underline; }
 .auc-price { display: grid; justify-items: center; gap: 0; margin-top: 0; padding: 4px 10px; border-radius: 10px; background: #000a; color: #ffe2a6; font-size: 13px; font-weight: 800; }
 .auc-price .sprite { --sprite-size: 34px; }
-/* The last round's price stands on a paper tag: its cord on the left, the words on the paper. */
-.auc-last { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 4px; row-gap: 0; padding: 4px 10px 4px 46px; border-radius: 0; background-color: transparent; color: #2c1a0c; font-size: 14px; }
+/* The last round’s price sits on a sand-colored tag. */
+.auc-last { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 4px; row-gap: 0; padding: 4px 6px; border-radius: 0; background-color: transparent; color: #2c1a0c; font-size: 14px; }
 .auc-last > small { grid-column: 1 / -1; color: #5d4129; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .auc-last > :last-child:nth-child(2) { grid-column: 1 / -1; }
 .auc-last > span { white-space: nowrap; }
@@ -107,6 +118,7 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 .auc-slot { position: relative; aspect-ratio: 1; }
 .auc-arrive .auc-slot { animation: fx-rise .4s ease-out both; }
 .auc-slot .sprite { position: absolute; inset: 0; width: 100%; }
+.auc-slot .auc-empty-token { inset: 12%; width: 76%; }
 .auc-slot .auc-token { inset: 12%; width: 76%; animation: fx-pop .5s cubic-bezier(.2, 1.7, .4, 1) both; }
 .auc-slot[data-line]::after { content: ""; position: absolute; inset: 2px; border-radius: 10px; box-shadow: 0 0 0 2px #ffe2a6, 0 0 18px 4px #ffc15a99; pointer-events: none; animation: fx-urgent 1s ease-in-out infinite alternate; }
 .auc-bingo-small { width: clamp(84px, 16vw, 132px); flex: none; }
@@ -115,7 +127,7 @@ button.auc-box:nth-child(3) { animation-delay: .4s; }
 /* My purse and the bid tray are objects on the table, not panels: the pouch by the caption, the coins on the tray. */
 .auc-purse, .auc-tray { min-width: 0; padding: 4px 0; }
 .auc-purse > .auc-caption { display: flex; align-items: center; gap: 4px; }
-.auc-pouch { --sprite-size: 34px; margin: -8px -2px -8px -6px; }
+.auc-pouch { --sprite-size: 35px; margin: -9px -2px -8px -7px; }
 .auc-tray-bed { min-width: 0; padding: 8px 18px; }
 .auc-tray-space { display: none; }
 .auc-tray-bed .auc-hint { color: #f0dcc0; text-shadow: 0 1px 2px #000; }
@@ -134,7 +146,31 @@ button.auc-coin:active { scale: .9; }
 .auc-pass .sprite { --sprite-size: 34px; margin: -8px -4px -8px -8px; }
 /* The exchange is the brass plaque: piece, arrow and coin on its left, the words on its dark field. */
 .auc-plaque { display: grid; grid-template-columns: 31% minmax(0, 1fr); align-content: center; justify-items: center; min-width: 200px; min-height: 52px; padding: 4px 10px 4px 0; border: 0; background-color: transparent; color: #f6e6c2; font-size: 14px; font-weight: 720; line-height: 1.2; text-shadow: 0 1px 2px #000; transition: filter .15s, scale .12s; }
-.auc-plaque > * { grid-column: 2; }
+.auc-plaque > * { grid-column: 2; min-width: 0; }
+.auc-plaque > .auc-exchange-ornaments {
+  display: flex;
+  align-self: center;
+  gap: 1px;
+  margin-inline-start: 4px;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.auc-exchange-ornaments i { background: var(--auc-ornament) center / contain no-repeat; }
+.auc-exchange-ornaments i:nth-child(1) {
+  --auc-ornament: var(--orn-auc-piece);
+  width: var(--orn-auc-piece-width);
+  height: var(--orn-auc-piece-height);
+}
+.auc-exchange-ornaments i:nth-child(2) {
+  --auc-ornament: var(--orn-auc-arrow);
+  width: var(--orn-auc-arrow-width);
+  height: var(--orn-auc-arrow-height);
+}
+.auc-exchange-ornaments i:nth-child(3) {
+  --auc-ornament: var(--orn-auc-exchange-coin);
+  width: var(--orn-auc-exchange-coin-width);
+  height: var(--orn-auc-exchange-coin-height);
+}
 @media (hover: hover) { .auc-plaque:hover { filter: brightness(1.15); } }
 .auc-plaque:active { scale: .97; }
 .auc-sealed { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #c79a5c; border-radius: 12px; background: linear-gradient(180deg, #5c3a2440, #0007); color: #ead6ae; font-size: 14px; }
@@ -176,6 +212,134 @@ button.auc-coin:active { scale: .9; }
 .auc-final-text b { font-size: clamp(16px, 2.4vw, 21px); color: #fff1d0; overflow-wrap: anywhere; }
 .auc-final-text small { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; color: #cdbfa8; font-size: 12.5px; }
 .auc-final-text .sprite { --sprite-size: 20px; }
+
+/* The rim paints inside the existing box, including in the compact stage layouts. */
+:is(.auc-tray-bed, .auc-seat, .auc-ticket, .auc-last, .auc-plaque) { border-width: 0; }
+.auc-tray-bed { border-image: var(--kit-auc-tray); }
+.auc-seat { border-image: var(--kit-auc-seat); }
+.auc-seat[data-self] { border-image: var(--kit-auc-seat-lit); }
+.auc-ticket { border-image: var(--kit-auc-ticket); padding-inline: 3px 5px; }
+.auc-last { border-image: var(--kit-auc-price-tag); }
+.auc-plaque { border-image: var(--kit-auc-exchange); }
+
+.auc-slot {
+  border-radius: 12%;
+  background: #dbc399;
+  box-shadow: inset 0 0 0 1px #65492a;
+}
+.auc-shape::before {
+  content: "";
+  display: block;
+  width: 76%;
+  aspect-ratio: 1;
+  margin: 12%;
+  background: var(--auc-shape-light);
+  clip-path: var(--auc-shape);
+}
+.auc-shape[data-shape="0"] { --auc-shape: circle(50%); --auc-shape-light: #9bc2f4; --auc-shape-ink: #254d85; }
+.auc-shape[data-shape="1"] { --auc-shape: polygon(50% 2%, 100% 96%, 0 96%); --auc-shape-light: #9ed8ae; --auc-shape-ink: #205939; }
+.auc-shape[data-shape="2"] {
+  --auc-shape-light: #efc36c;
+  --auc-shape-ink: #673808;
+  --auc-shape: polygon(50% 0, 64% 34%, 100% 38%, 73% 63%, 81% 100%, 50% 80%, 19% 100%, 27% 63%, 0 38%, 36% 34%);
+}
+.auc-slot .auc-shape::before { width: 100%; margin: 0; background: #725745; }
+.auc-slot .auc-token::before { background: var(--auc-shape-ink); }
+.auc-slot .auc-token { box-shadow: inset 0 0 0 1px #79531f; border-radius: 10%; background: #f6c668; }
+.auc-slot .auc-shape { filter: none; }
+.auc-box-art::before { margin: 0; width: 58%; }
+
+@container stage (min-width: 560px) and (min-height: 582px) {
+  .auc-box-art {
+    background-image: var(--theme-asset-image, url("/assets/matches/auction-atlas.webp"));
+  }
+  :root:not([data-image-free]) .auc-box-art::before { display: none; }
+}
+
+.auc-round-token { display: inline-grid; place-items: center; }
+.auc-round-token::before {
+  content: "";
+  box-sizing: border-box;
+  width: 68%;
+  aspect-ratio: 1;
+  border: 2px solid #ab8b56;
+  border-radius: 50%;
+}
+.auc-round-token[data-state="now"]::before { background: #ffe2a6; border-color: #ffe2a6; }
+.auc-round-token[data-state="past"]::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  color: #201610;
+  background: #c5a477;
+  font: 800 11px/1 var(--font-text);
+}
+.auc-coin-face, .auc-coin-sign, .auc-seal-sign, .auc-ticket-sign, .auc-flag-sign {
+  display: inline-grid;
+  place-items: center;
+}
+.auc-coin-face, .auc-coin-sign {
+  position: relative;
+  isolation: isolate;
+  color: #2c1a0c;
+  font: 850 16px/1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+}
+.auc-coin-face::before, .auc-coin-sign::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: #eac476;
+}
+.auc-coin-face::before {
+  background: #eac476 var(--theme-asset-image, url("/assets/matches/auc-coin.webp")) center / contain no-repeat;
+}
+.auc-coin-sign { font-size: 11px; }
+.auc-coin-sign::before { inset: 14%; box-shadow: inset 0 0 0 1px #914f29; }
+.auc-seal-sign::before, .auc-ticket-sign::before, .auc-flag-sign::before {
+  content: "";
+  display: grid;
+  place-items: center;
+  width: 72%;
+  aspect-ratio: 1;
+}
+.auc-seal-sign::before {
+  content: "✓";
+  border-radius: 50%;
+  background: #9a382f;
+  color: #fff0d7;
+  font: 800 12px/1 var(--font-text);
+}
+.auc-ticket-sign::before {
+  aspect-ratio: 1.45;
+  background: #dec394;
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 22% 100%, 0 50%);
+}
+.auc-flag-sign::before {
+  background: #eed8a9;
+  clip-path: polygon(11% 0, 91% 0, 75% 27%, 91% 55%, 23% 55%, 23% 100%, 11% 100%);
+}
+.auc-pouch {
+  background: var(--theme-asset-image, url("/assets/matches/auc-pouch.webp")) center / contain no-repeat;
+}
+.auc-sealed-art {
+  background: var(--theme-asset-image, url("/assets/matches/auc-seal.webp")) center / contain no-repeat;
+}
+
+:root[data-image-free] :is(.auc-tray-bed, .auc-seat, .auc-ticket, .auc-last, .auc-plaque) {
+  border-radius: 8px;
+  background: var(--plain-panel);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--plain-line);
+}
+:root[data-image-free] .auc-seat[data-self] { box-shadow: inset 0 0 0 2px var(--ink-amber); }
+:root[data-image-free] .auc-last > small { color: inherit; }
+:root[data-image-free] .auc-ticket b { color: inherit; }
+:root[data-image-free] .auc-ticket::before { visibility: hidden; }
+:root[data-image-free] .auc-sealed-art { display: inline-grid; place-items: center; }
+:root[data-image-free] .auc-sealed-art::before { content: "✓"; color: var(--ink-success); font-size: 32px; }
 
 @media (max-width: 680px) {
   .auc-floor, .auc-desk { grid-template-columns: minmax(0, 1fr); }

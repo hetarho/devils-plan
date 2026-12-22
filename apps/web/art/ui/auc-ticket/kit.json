@@ -1,0 +1,9 @@
+{
+  "scale": 3,
+  "corner": 8,
+  "edge": "round",
+  "surface": "control",
+  "ornaments": {
+    "auc-eyelet": [11, 5]
+  }
+}

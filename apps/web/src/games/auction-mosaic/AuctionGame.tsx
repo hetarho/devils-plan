@@ -1,8 +1,6 @@
-import { assetImage } from '../../themes/assets.ts';
 import { useLayoutEffect, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { AtlasSprite } from '../../results/AtlasSprite.tsx';
-import { animateClass, burst, sound } from '../../ui/effects.ts';
+import { atlasPosition, animateClass, burst, sound } from '../../ui/effects.ts';
 import type { SoundName } from '../../ui/effects.ts';
 import { places, resettle } from '../../ui/motion.ts';
 import { useStageFit } from '../gem-exchange/stage-fit.ts';
@@ -46,68 +44,28 @@ export interface AuctionParts {
 /** Sends one action for the turn the table was drawn for; the server refuses it privately when it is late (PLAY-8). */
 export type OnAuctionPlay = (turn: string, action: AuctionAction) => unknown;
 
-const ATLAS = '/assets/matches/auction-atlas.webp';
-const TOKEN = [0, 1, 2];
-const SHAPE_MARK = ['○', '△', '☆'];
 const BOX = [3, 4, 5];
-const SLOT = [6, 7, 8];
-const COIN: Record<number, number> = { 1: 9, 2: 10, 3: 11, 5: 12, 10: 13 };
-const TICKET = 14;
-const SEAL = 15;
-// The second sheet: what I make my move with and the seats around the table.
-const TABLE_ATLAS = '/assets/matches/auction-table-atlas.webp';
-const TRAY = 0;
-const PURSE = 1;
-const PLAQUE = 2;
-const FLAG = 3;
-const PLATE = 4;
-const PLATE_LIT = 5;
-const ROUND = 6;
-const ROUND_LIT = 7;
-const ROUND_DONE = 8;
-const PRICE_TAG = 9;
-// Where a stretched picture's object sits in its cell (left, top, width, height as parts of the cell).
-const BOUNDS: Record<number, readonly [number, number, number, number]> = {
-  [TRAY]: [0.066, 0.352, 0.869, 0.305],
-  [PLAQUE]: [0.064, 0.361, 0.873, 0.285],
-  [PLATE]: [0.074, 0.359, 0.857, 0.291],
-  [PLATE_LIT]: [0.068, 0.346, 0.865, 0.313],
-  [PRICE_TAG]: [0.064, 0.318, 0.873, 0.371],
-};
 
-const sprite = (frame: number, className?: string) => (
-  <AtlasSprite
-    url={ATLAS}
-    frame={frame}
-    fallback={frame <= (SLOT.at(-1) ?? 0) ? SHAPE_MARK[frame % SHAPES.length] : undefined}
-    {...(className ? { className } : {})}
-  />
-);
-const prop = (frame: number, className?: string) => (
-  <AtlasSprite url={TABLE_ATLAS} frame={frame} {...(className ? { className } : {})} />
+const ShapeMark = ({ shape, className = '' }: { shape: number; className?: string }) => (
+  <i className={`sprite auc-shape ${className}`.trim()} data-shape={shape} aria-hidden="true" />
 );
 const coinFace = (value: number) => (
-  <AtlasSprite url={ATLAS} frame={COIN[value] ?? 9} fallback={String(value)} />
+  <i className="sprite auc-coin-face" aria-hidden="true">
+    {value}
+  </i>
 );
-
-/** Lays one object of the second sheet over a whole element, its edges on the element's edges. */
-function wear(frame: number): CSSProperties {
-  const [left, top, width, height] = BOUNDS[frame] ?? [0, 0, 1, 1];
-  return {
-    backgroundImage: assetImage(TABLE_ATLAS),
-    backgroundSize: `${String(400 / width)}% ${String(400 / height)}%`,
-    backgroundPosition: `${String((100 * ((frame % 4) + left)) / (4 - width))}% ${String((100 * (Math.floor(frame / 4) + top)) / (4 - height))}%`,
-    backgroundRepeat: 'no-repeat',
-  };
-}
+const CoinSign = ({ value }: { value: number }) => (
+  <i className="sprite auc-coin-sign" aria-hidden="true">
+    {value}
+  </i>
+);
+const seal = <i className="sprite auc-seal-sign" aria-hidden="true" />;
 
 function CoinStack({ amount }: { amount: number }) {
   return (
     <span className="auc-stack">
       {stackOf(amount).map((value, index) => (
-        <span key={index} style={{ display: 'contents' }}>
-          {sprite(COIN[value] ?? 9)}
-        </span>
+        <CoinSign key={index} value={value} />
       ))}
     </span>
   );
@@ -129,8 +87,7 @@ function Bingo({ card, mask, small = false }: { card: number[]; mask: number; sm
             aria-label={`${SHAPES[shape] ?? ''}${filled ? ' 채움' : ' 빈칸'}`}
             style={{ animationDelay: `${String(index * 45)}ms` }}
           >
-            {sprite(SLOT[shape] ?? 6)}
-            {filled && sprite(TOKEN[shape] ?? 0, 'auc-token')}
+            <ShapeMark shape={shape} className={filled ? 'auc-token' : 'auc-empty-token'} />
           </div>
         );
       })}
@@ -143,7 +100,7 @@ function Price({ lot, last = false }: { lot: Lot; last?: boolean }) {
   const { words, secret, coin } = priceWords(lot, last);
   return (
     <>
-      {secret && sprite(SEAL)}
+      {secret && seal}
       {coin !== null && <CoinStack amount={coin} />}
       <span>{words}</span>
     </>
@@ -158,7 +115,7 @@ function Record({ table }: { table: AuctionTable }) {
       <div className="auc-record-grid">
         {SHAPES.map((name, shape) => (
           <span key={name} className="auc-record-head">
-            {sprite(TOKEN[shape] ?? 0)}
+            <ShapeMark shape={shape} />
             {name}
           </span>
         ))}
@@ -167,7 +124,7 @@ function Record({ table }: { table: AuctionTable }) {
             <b>{`${String(index + 1)}라운드`}</b>
             {entry.mine && (
               <small>
-                내 입찰 {sprite(TOKEN[entry.mine.shape] ?? 0)}
+                내 입찰 <ShapeMark shape={entry.mine.shape} />
                 {`${String(entry.mine.bid)}원`}
               </small>
             )}
@@ -184,12 +141,12 @@ function Record({ table }: { table: AuctionTable }) {
                 <>
                   <b>
                     {lot.secret ? (
-                      <>{sprite(SEAL)}비공개</>
+                      <>{seal}비공개</>
                     ) : lot.cost === null ? (
                       '입찰 없음'
                     ) : (
                       <>
-                        {sprite(COIN[recordCoin(lot.cost)] ?? 9)}
+                        <CoinSign value={recordCoin(lot.cost)} />
                         {`${String(lot.cost)}원`}
                       </>
                     )}
@@ -234,7 +191,7 @@ function Finals({ table, selfId }: { table: AuctionTable; selfId: string }) {
             <small>
               {SHAPES.map((name, shape) => (
                 <span key={name} style={{ display: 'contents' }}>
-                  {sprite(TOKEN[shape] ?? 0)}
+                  <ShapeMark shape={shape} />
                   {`${String(seat.final.stock[shape] ?? 0)} `}
                 </span>
               ))}
@@ -325,11 +282,11 @@ export function AuctionGame({
           {Array.from({ length: table.limit }, (_, index) => {
             const state = roundState(game, index + 1);
             return (
-              <AtlasSprite
+              <i
                 key={index}
-                url={TABLE_ATLAS}
-                frame={state === 'past' ? ROUND_DONE : state === 'now' ? ROUND_LIT : ROUND}
-                className="auc-round-token"
+                className="sprite auc-round-token"
+                data-state={state}
+                aria-hidden="true"
               />
             );
           })}
@@ -357,9 +314,14 @@ export function AuctionGame({
         const prior = lastLots?.[shape];
         const inside = (
           <>
-            {sprite(BOX[shape] ?? 3, 'auc-box-art')}
+            <i
+              className="sprite auc-shape auc-box-art"
+              data-shape={shape}
+              style={{ backgroundPosition: atlasPosition(BOX[shape] ?? 3) }}
+              aria-hidden="true"
+            />
             <strong className="auc-box-name display-text">
-              {sprite(TOKEN[shape] ?? 0)}
+              <ShapeMark shape={shape} />
               {name}
             </strong>
             {me?.canTag ? (
@@ -370,9 +332,7 @@ export function AuctionGame({
               <>
                 <div className="auc-lot">
                   {pickers.map((seat) => (
-                    <span key={seat.id} style={{ display: 'contents' }}>
-                      {sprite(TOKEN[shape] ?? 0)}
-                    </span>
+                    <ShapeMark key={seat.id} shape={shape} />
                   ))}
                   {pickers.length > 0 && (
                     <b
@@ -391,7 +351,6 @@ export function AuctionGame({
                       className="auc-ticket"
                       {...(seat.id === selfId ? { 'data-self': '' } : {})}
                     >
-                      {sprite(TICKET)}
                       <b>{seat.name}</b>
                     </span>
                   ))}
@@ -404,7 +363,7 @@ export function AuctionGame({
               </div>
             )}
             {prior && (
-              <span className="auc-price auc-last" style={wear(PRICE_TAG)}>
+              <span className="auc-price auc-last">
                 <small>지난 라운드</small>
                 <Price lot={prior} last />
               </span>
@@ -458,7 +417,7 @@ export function AuctionGame({
       <div className="auc-desk">
         <div className="auc-purse">
           <h3 className="auc-caption">
-            {prop(PURSE, 'auc-pouch')}
+            <i className="sprite auc-pouch" aria-hidden="true" />
             {`내 동전 ${String(sumCoins(held))}원 · ${String(held.length)}개`}
           </h3>
           <div className="auc-coins">
@@ -495,7 +454,7 @@ export function AuctionGame({
           <div className="auc-tray">
             <h3 className="auc-caption">{`입찰함 · ${String(sumCoins(loaded))}원`}</h3>
             {/* My loaded coins lie on the tray picture. */}
-            <div className="auc-tray-bed" style={wear(TRAY)}>
+            <div className="auc-tray-bed">
               <div className="auc-coins">
                 {loaded.map((coin) => (
                   <button
@@ -526,7 +485,7 @@ export function AuctionGame({
                     send({ type: 'bid' }, 'place');
                   }}
                 >
-                  {sprite(SEAL)}
+                  {seal}
                   {`${String(sumCoins(loaded))}원으로 봉인`}
                 </button>
               )}
@@ -535,11 +494,15 @@ export function AuctionGame({
                 <button
                   type="button"
                   className="auc-plaque"
-                  style={wear(PLAQUE)}
                   onClick={() => {
                     send({ type: 'redeem' }, 'coin');
                   }}
                 >
+                  <span className="auc-exchange-ornaments" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
                   <span>피스 1개 → 1원</span>{' '}
                   <small>{`(남은 피스 ${String(mine.pieces)}개)`}</small>
                 </button>
@@ -552,7 +515,7 @@ export function AuctionGame({
                     send({ type: 'pass' });
                   }}
                 >
-                  {prop(FLAG)}
+                  <i className="sprite auc-flag-sign" aria-hidden="true" />
                   <span>입찰 포기</span> <small>(바로 최하위)</small>
                 </button>
               )}
@@ -560,7 +523,7 @@ export function AuctionGame({
           </div>
         ) : game.phase === 'auction' && mine.bid !== null ? (
           <div className="auc-tray auc-sealed">
-            {sprite(SEAL)}
+            <i className="sprite auc-sealed-art" aria-hidden="true" />
             <p>{`${String(mine.bid)}원으로 봉인했어요. 다른 참가자를 기다리는 중이에요.`}</p>
           </div>
         ) : (
@@ -581,12 +544,11 @@ export function AuctionGame({
           <li
             key={seat.id}
             className="auc-seat"
-            style={wear(own ? PLATE_LIT : PLATE)}
             {...(own ? { 'data-self': '' } : {})}
             {...(seat.dropped || seat.left ? { 'data-out': '' } : {})}
             {...(done ? { 'data-done': '' } : {})}
           >
-            {sprite(done ? SEAL : TICKET)}
+            {done ? seal : <i className="sprite auc-ticket-sign" aria-hidden="true" />}
             <b>{seat.name}</b>
             <small>{seatState(game, seat)}</small>
           </li>

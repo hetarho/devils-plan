@@ -1,4 +1,90 @@
 {
+  "auc-exchange": {
+    "file": "assets/ui/auc-exchange.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "auc-exchange",
+    "ornaments": [
+      {
+        "name": "auc-arrow",
+        "file": "assets/ui/orn-auc-arrow.webp",
+        "width": 8,
+        "height": 8
+      },
+      {
+        "name": "auc-exchange-coin",
+        "file": "assets/ui/orn-auc-exchange-coin.webp",
+        "width": 8,
+        "height": 8
+      },
+      {
+        "name": "auc-piece",
+        "file": "assets/ui/orn-auc-piece.webp",
+        "width": 8,
+        "height": 8
+      }
+    ]
+  },
+  "auc-price-tag": {
+    "file": "assets/ui/auc-price-tag.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "auc-price-tag",
+    "ornaments": []
+  },
+  "auc-seat": {
+    "file": "assets/ui/auc-seat.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "auc-seat",
+    "ornaments": []
+  },
+  "auc-seat-lit": {
+    "file": "assets/ui/auc-seat-lit.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "auc-seat",
+    "ornaments": []
+  },
+  "auc-ticket": {
+    "file": "assets/ui/auc-ticket.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "auc-ticket",
+    "ornaments": [
+      {
+        "name": "auc-eyelet",
+        "file": "assets/ui/orn-auc-eyelet.webp",
+        "width": 11,
+        "height": 5
+      }
+    ]
+  },
+  "auc-tray": {
+    "file": "assets/ui/auc-tray.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "auc-tray",
+    "ornaments": []
+  },
   "brass-counter": {
     "file": "assets/ui/brass-counter.webp",
     "scale": 3,

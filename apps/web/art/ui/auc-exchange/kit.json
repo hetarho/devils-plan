@@ -1,0 +1,11 @@
+{
+  "scale": 3,
+  "corner": 12,
+  "edge": "round",
+  "surface": "panel",
+  "ornaments": {
+    "auc-piece": [8, 8],
+    "auc-arrow": [8, 8],
+    "auc-exchange-coin": [8, 8]
+  }
+}
