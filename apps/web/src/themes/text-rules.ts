@@ -38,7 +38,8 @@ export interface KitBox {
   kits: string[];
   /** The rules that set the room for words, from the weakest to the strongest. */
   padding: string[];
-  ornaments?: { name: string; side: Side }[];
+  /** `size` names the variable of an ornament that is drawn smaller than its file. */
+  ornaments?: { name: string; side: Side; size?: string }[];
   /** How far the frame starts inside the box. */
   offset?: Partial<Record<Side, number>>;
   /** The fixed grid rows of the padding rules hold one line of words each. */
@@ -68,17 +69,32 @@ const GAUGE = "[data-match-style='word-gauge']";
 export const TEXT_RULES: TextRules = {
   boxes: [
     {
-      draws: ['.match-prop-hint-card', '.match-prop-hint-card-hot'],
+      draws: ['.match-prop-hint-card'],
       kits: ['paper-card'],
       padding: [`${WORD_CELL}:is(.match-prop-hint-card, .match-prop-hint-card-hot)`],
+    },
+    {
+      draws: ['.match-prop-hint-card-hot'],
+      kits: ['paper-card'],
+      padding: [
+        `${WORD_CELL}:is(.match-prop-hint-card, .match-prop-hint-card-hot)`,
+        `${WORD_CELL}.match-prop-hint-card-hot`,
+      ],
       ornaments: [{ name: 'green-bow', side: 'right' }],
     },
     {
-      draws: ['.match-prop-answer-slip', '.match-prop-answer-slip-correct'],
+      draws: ['.match-prop-answer-slip'],
       kits: ['paper-slip'],
       padding: [`${WORD_CELL}:is(.match-prop-answer-slip, .match-prop-answer-slip-correct)`],
+    },
+    {
+      draws: ['.match-prop-answer-slip-correct'],
+      kits: ['paper-slip'],
+      padding: [
+        `${WORD_CELL}:is(.match-prop-answer-slip, .match-prop-answer-slip-correct)`,
+        `${WORD_CELL}.match-prop-answer-slip-correct`,
+      ],
       ornaments: [{ name: 'wax-seal', side: 'right' }],
-      textRows: true,
     },
     {
       draws: [
@@ -90,8 +106,8 @@ export const TEXT_RULES: TextRules = {
       kits: ['walnut-plate', 'walnut-plate-lit'],
       padding: [`#game ${WORD} [data-match-style='word-players'] .match-cell.match-prop`],
       ornaments: [
-        { name: 'brass-rivet', side: 'left' },
-        { name: 'brass-rivet', side: 'right' },
+        { name: 'brass-rivet', side: 'left', size: '--word-rivet-size' },
+        { name: 'brass-rivet', side: 'right', size: '--word-rivet-size' },
       ],
       textRows: true,
     },
@@ -104,7 +120,7 @@ export const TEXT_RULES: TextRules = {
       draws: ['.match-prop-hint-counter'],
       kits: ['brass-counter'],
       padding: [`${WORD} ${GAUGE} .match-prop-hint-counter > .match-token-label`],
-      ornaments: [{ name: 'crest', side: 'top' }],
+      ornaments: [{ name: 'crest', side: 'left' }],
     },
     {
       draws: ['.match-prop-result-banner'],
@@ -622,9 +638,9 @@ export function checkSheets(
           report(source, selector, 'padding', `${name}: ${text}`);
         }
       }
-      for (const { name, side } of box.ornaments ?? []) {
+      for (const { name, side, size: drawn } of box.ornaments ?? []) {
         const axis = side === 'left' || side === 'right' ? 'width' : 'height';
-        const size = values.length(`var(--orn-${name}-${axis})`).high;
+        const size = values.length(`var(${drawn ?? `--orn-${name}-${axis}`})`).high;
         const rim = Math.max(0, ...box.kits.map((kit) => kits.get(kit)?.inset[side] ?? 0));
         if (room(side) < rim + size) {
           report(source, selector, 'ornament', `${name} ${side}: ${padding[side] ?? '0'}`);

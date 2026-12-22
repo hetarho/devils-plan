@@ -15688,7 +15688,7 @@
     ],
     "uses": [
       {
-        "location": "word-compass.css: setting seat quill; visible bounds at 50% alpha",
+        "location": "word-compass.css: setting seat quill; visible bounds at 50% alpha; drawn in a seat at least 173px wide",
         "kind": "whole",
         "source": {
           "width": 383,
@@ -15699,8 +15699,8 @@
           "height": 28
         },
         "smallest": {
-          "width": 20,
-          "height": 23
+          "width": 25,
+          "height": 28
         },
         "informative": true,
         "growing": false,
@@ -15709,7 +15709,7 @@
         "task": "T447"
       },
       {
-        "location": "word-compass.css: done seat stamp; visible bounds at 50% alpha",
+        "location": "word-compass.css: done seat stamp; visible bounds at 50% alpha; drawn in a seat at least 173px wide",
         "kind": "whole",
         "source": {
           "width": 390,
@@ -15720,8 +15720,8 @@
           "height": 26
         },
         "smallest": {
-          "width": 21,
-          "height": 21
+          "width": 25,
+          "height": 26
         },
         "informative": true,
         "growing": false,
@@ -15819,7 +15819,7 @@
     "file": "assets/ui/brass-counter.webp",
     "uses": [
       {
-        "location": "word-compass.css: stage tab in hints or answers; fixed corner shown, in an estimated 46x29 to 58x29 CSS px box at 320–1440px",
+        "location": "word-compass.css: stage tab in hints or answers; fixed corner shown, in an estimated 46x33 to 50x33 CSS px box at 320–1440px",
         "kind": "sliced",
         "source": {
           "width": 42,
@@ -15844,7 +15844,7 @@
         "task": "T447"
       },
       {
-        "location": "word-compass.css: window for the hint count; fixed corner shown, in an estimated 58x41 to 64x41 CSS px box at 320–1440px",
+        "location": "word-compass.css: window for the hint count; fixed corner shown, in an estimated 110x36 to 112x36 CSS px box at 320–1440px",
         "kind": "sliced",
         "source": {
           "width": 42,
@@ -15874,19 +15874,19 @@
     "file": "assets/ui/orn-brass-rivet.webp",
     "uses": [
       {
-        "location": "word-compass.css: two rivets in each seat plate",
+        "location": "word-compass.css: two rivets on the rim of each seat plate",
         "kind": "whole",
         "source": {
           "width": 48,
           "height": 48
         },
         "largest": {
-          "width": 16,
-          "height": 16
+          "width": 8,
+          "height": 8
         },
         "smallest": {
-          "width": 16,
-          "height": 16
+          "width": 8,
+          "height": 8
         },
         "informative": false,
         "growing": false,
@@ -15899,7 +15899,7 @@
     "file": "assets/ui/orn-crest.webp",
     "uses": [
       {
-        "location": "word-compass.css: crest above the hint count",
+        "location": "word-compass.css: crest left of the hint count",
         "kind": "whole",
         "source": {
           "width": 96,
@@ -15974,7 +15974,7 @@
     "file": "assets/ui/paper-card.webp",
     "uses": [
       {
-        "location": "word-compass.css: hint card, plain or hot; fixed corner shown, in an estimated 60x29 to 1080x41 CSS px box at 320–1440px",
+        "location": "word-compass.css: hint card, plain or hot; fixed corner shown, in an estimated 60x32 to 1080x48 CSS px box at 320–1440px",
         "kind": "sliced",
         "source": {
           "width": 42,
@@ -16004,7 +16004,7 @@
     "file": "assets/ui/paper-slip.webp",
     "uses": [
       {
-        "location": "word-compass.css: answer slip, plain or correct; fixed corner shown, in an estimated 53x49 to 1080x67 CSS px box at 320–1440px",
+        "location": "word-compass.css: answer slip, plain or correct; fixed corner shown, in an estimated 60x46 to 1080x66 CSS px box at 320–1440px",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16029,7 +16029,7 @@
         "task": "T447"
       },
       {
-        "location": "word-compass.css: slip under my word or the last answer; fixed corner shown, in an estimated 43x27 to 1062x28 CSS px box at 320–1440px",
+        "location": "word-compass.css: slip under my word or the last answer; fixed corner shown, in an estimated 47x29 to 1062x49 CSS px box at 320–1440px",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16054,7 +16054,7 @@
         "task": "T447"
       },
       {
-        "location": "word-compass.css: slip under my first answer; fixed corner shown, in an estimated 43x27 to 224x27 CSS px box at 320–1440px",
+        "location": "word-compass.css: slip under my first answer; fixed corner shown, in an estimated 43x29 to 224x29 CSS px box at 320–1440px",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16114,7 +16114,7 @@
     "file": "assets/ui/walnut-plate.webp",
     "uses": [
       {
-        "location": "word-compass.css: plain and done seat plates; fixed corner shown, in an estimated 81x52 to 360x52 CSS px box at 320–1440px",
+        "location": "word-compass.css: plain and done seat plates; fixed corner shown, in an estimated 121x56 to 420x56 CSS px box at 320–1440px",
         "kind": "sliced",
         "source": {
           "width": 48,
@@ -16144,7 +16144,7 @@
     "file": "assets/ui/walnut-plate-lit.webp",
     "uses": [
       {
-        "location": "word-compass.css: seat plate for the current presenter; fixed corner shown, in an estimated 81x52 to 360x52 CSS px box at 320–1440px",
+        "location": "word-compass.css: seat plate for the current presenter; fixed corner shown, in an estimated 121x56 to 420x56 CSS px box at 320–1440px",
         "kind": "sliced",
         "source": {
           "width": 48,

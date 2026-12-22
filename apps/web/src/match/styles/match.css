@@ -594,48 +594,44 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 /* Hidden Word: the hints, the answers and the reveal are records on the table, every value at a size that reads.
    A record packs its cells at their own width, in the order given, so that more stand in a row before rows are added. */
 #game .match-panel[data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"], [data-match-style="word-result"], [data-match-style="word-secret"]) { padding: 5px 7px; overflow: visible; }
-[data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"], [data-match-style="word-result"], [data-match-style="word-secret"]) > .match-caption { margin: 0 0 3px; font-size: 12px; line-height: 1.2; }
+[data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"], [data-match-style="word-result"], [data-match-style="word-secret"]) > .match-caption { margin: 0 0 3px; }
+#game .match-panel[data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"], [data-match-style="word-result"], [data-match-style="word-secret"]) > .match-caption { font-size: var(--type-note); line-height: 1.2; }
 [data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"]) > .match-grid { display: flex; flex-wrap: wrap; gap: 4px; }
-[data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"]) .match-cell { flex: 1 0 auto; max-width: 100%; min-height: 0; padding: 1px 5px; font-size: clamp(13px, 1.5vw, 15px); line-height: 1.15; word-break: keep-all; overflow-wrap: anywhere; }
-[data-match-layout="word"] [data-match-style="word-hints"] .match-cell { flex-basis: 92px; }
-[data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"]) .match-cell.match-prop {
-  min-width: min-content;
-}
-[data-match-layout="word"] [data-match-style="word-hints"] .match-cell > .match-token-label { white-space: nowrap; }
-/* A two-word answer can wrap at its separator, with neither answer broken into syllables. */
-[data-match-layout="word"] [data-match-style="word-answers"] .match-cell > .match-token-label { overflow-wrap: normal; }
-[data-match-layout="word"] [data-match-style="word-hints"] .match-cell > .match-token-detail { font-size: max(13px, .74em); line-height: 1.15; }
+[data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"]) .match-cell { flex: 1 0 auto; max-width: 100%; min-height: 0; font-size: var(--type-body); line-height: 1.15; word-break: keep-all; overflow-wrap: anywhere; }
+/* A record is as wide as its words, up to the whole row: only then do they wrap, two answers at their separator first. */
+[data-match-layout="word"][data-density="2"] :is([data-match-style="word-hints"], [data-match-style="word-answers"]) .match-cell { font-size: var(--type-note); }
+[data-match-layout="word"] [data-match-style="word-hints"] .match-cell > .match-token-detail { font-size: inherit; line-height: inherit; }
 #game .match-panel[data-match-layout="word"]:is([data-density="1"], [data-density="2"]) :is([data-match-style="word-hints"], [data-match-style="word-answers"]) > .match-grid { gap: 3px; }
-[data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"]) .match-cell[data-role="stage"] { flex: 0 0 auto; font-size: 13px; }
+[data-match-layout="word"] :is([data-match-style="word-hints"], [data-match-style="word-answers"]) .match-cell[data-role="stage"] { flex: 0 0 auto; font-size: var(--type-note); white-space: nowrap; }
 /* At the tighter faces a hint is one line where it fits: the word and its similarity side by side. */
-.match-panel[data-match-layout="word"]:is([data-density="1"], [data-density="2"]) [data-match-style="word-hints"] .match-cell { flex-flow: row wrap; flex-basis: auto; justify-content: center; align-content: center; gap: 0 4px; }
-@media (max-width: 599px) { [data-match-layout="word"] [data-match-style="word-hints"] .match-cell { flex-flow: row wrap; flex-basis: auto; justify-content: center; align-content: center; gap: 0 4px; } }
-[data-match-layout="word"] [data-match-style="word-answers"] .match-cell { flex-basis: 104px; align-items: stretch; }
-[data-match-layout="word"] [data-match-style="word-answers"] .match-cell > .match-token-detail { font-size: max(11px, .74em); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-[data-match-layout="word"] [data-match-style="word-answers"] .match-cell > .match-card-caption { align-self: center; font-size: 11px; color: #f6efd9; background: #1f3a2c; }
+.match-panel[data-match-layout="word"]:is([data-density="1"], [data-density="2"]) [data-match-style="word-hints"] .match-cell { flex-flow: row wrap; justify-content: center; align-content: center; gap: 0 4px; }
+@media (max-width: 599px) { [data-match-layout="word"] [data-match-style="word-hints"] .match-cell { flex-flow: row wrap; justify-content: center; align-content: center; gap: 0 4px; } }
+[data-match-layout="word"] [data-match-style="word-answers"] .match-cell > .match-token-detail { font-size: var(--type-note); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-match-layout="word"] [data-match-style="word-answers"] .match-cell > .match-card-caption { order: 1; font-size: var(--type-note); line-height: 1.2; padding-block: 0; white-space: nowrap; color: #f6efd9; background: #1f3a2c; }
 #game .match-panel[data-match-layout="word"] .match-table .match-surfaces { grid-template-columns: minmax(0, 1fr); gap: 5px; justify-items: stretch; }
 [data-match-layout="word"] [data-match-style="word-secret"] { display: flex; align-items: center; gap: 8px; }
 [data-match-layout="word"] [data-match-style="word-secret"] > .match-caption { margin: 0; flex: none; }
 [data-match-layout="word"] [data-match-style="word-secret"] > .match-grid { flex: 1 1 max-content; }
-[data-match-layout="word"] [data-match-style="word-secret"] .match-cell { min-height: 0; font-size: 15px; padding: 2px 8px; }
+[data-match-layout="word"] [data-match-style="word-secret"] .match-cell { min-height: 0; font-size: var(--type-body); }
 /* Give the full word and its envelope a row when the hint header is narrow. */
 #game .match-panel[data-match-layout="word"] .match-table { container-name: word-table; }
 [data-match-layout="word"] [data-match-style="word-secret"] { flex-wrap: wrap; }
-@container word-table (min-width: 460px) {
+@container word-table (min-width: 500px) {
   #game .match-panel[data-match-layout="word"] .match-surfaces > [data-match-style="word-secret"]:has(+ [data-match-style="word-hints"]) {
-    position: relative; z-index: 1; justify-self: end; width: auto; max-width: calc(100% - 96px); height: 29px; margin: 0 6px -35px 0; translate: 0 4px;
+    position: relative; z-index: 1; justify-self: end; width: auto; max-width: calc(100% - 96px); height: 33px; margin: 0 6px -39px 0; translate: 0 4px;
     padding: 0; border: 0; background: none;
   }
-  [data-match-layout="word"] [data-match-style="word-secret"] + [data-match-style="word-hints"] > .match-caption { min-height: 29px; display: flex; align-items: center; margin-bottom: 4px; }
+  [data-match-layout="word"] [data-match-style="word-secret"] + [data-match-style="word-hints"] > .match-caption { min-height: 33px; display: flex; align-items: center; margin-bottom: 4px; }
 }
 #game .match-panel[data-match-layout="word"] [data-match-style="word-result"] { padding-inline: 4px; }
 [data-match-layout="word"] [data-match-style="word-result"] > .match-grid { display: flex; flex-wrap: wrap; gap: 4px 6px; }
-[data-match-layout="word"] [data-match-style="word-result"] .match-cell { flex: 1 1 auto; min-height: 0; flex-flow: row wrap; gap: 0 6px; padding: 1px 6px; font-size: 14px; line-height: 1.3; }
-[data-match-layout="word"] [data-match-style="word-result"] .match-cell > .match-token-detail { font-size: 14px; color: #f2e2b8; }
-[data-match-layout="word"] [data-match-style="word-result"] .match-cell[data-role="result"] { flex-basis: 100%; font: 650 clamp(20px, 3vw, 26px)/1.2 var(--font-display, inherit); padding: 4px 8px; word-break: keep-all; }
+[data-match-layout="word"] [data-match-style="word-result"] .match-cell { flex: 1 1 auto; min-height: 0; flex-flow: row wrap; gap: 0 6px; padding: 1px 6px; font-size: var(--type-body); line-height: 1.3; }
+[data-match-layout="word"] [data-match-style="word-result"] .match-cell > .match-token-detail { font-size: inherit; line-height: inherit; color: #f2e2b8; }
+[data-match-layout="word"] [data-match-style="word-result"] .match-cell[data-role="result"] { flex-basis: 100%; font: 650 clamp(var(--type-body), calc((100cqw - 92px) / 15), 26px)/1.2 var(--font-display, inherit); word-break: keep-all; }
 /* The gauge: the hints of this stage against the limit with the threshold beside them, then the points at stake. It is
    kept on the table and reads at a glance; its name stays for assistive technology. The seats' name does too. */
-#game .match-panel[data-match-layout="word"] :is([data-match-style="word-gauge"], [data-match-style="word-players"]) { padding: 3px 6px; overflow: visible; }
+/* The seats keep this padding at every density, so that they keep one size. */
+#game .match-panel[data-match-layout="word"][data-match-layout] .match-surface[data-match-style="word-players"] { padding: 3px 2px; }
 /* The gauge is a strip over the hints, not a box: a rule under it, no frame. */
 #game .match-panel[data-match-layout="word"][data-match-layout] .match-surface[data-match-style="word-gauge"] { padding: 0 4px 2px; border: 0; border-bottom: 1px solid #c9a25855; border-radius: 0; background: none; box-shadow: none; }
 #game .match-panel[data-match-layout="word"][data-density="2"] .match-surface[data-match-style="word-hints"] { padding-block: 2px 3px; }
@@ -644,32 +640,34 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 [data-match-layout="word"] :is([data-match-style="word-gauge"], [data-match-style="word-players"]) > .match-caption {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-[data-match-layout="word"] [data-match-style="word-gauge"] > .match-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
-[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell { flex: 0 1 auto; flex-flow: row nowrap; align-items: center; gap: 5px; min-height: 0;
-  padding: 0; border: 0; background: none; box-shadow: none; line-height: 1.2; white-space: nowrap; }
-[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell[data-role="count"] { order: -1; font: 650 18px/1 var(--font-display, inherit); color: #f3d79a; }
-[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell[data-role="count"] > .match-token-detail { order: -1; font: 650 13px/1.2 system-ui, sans-serif; color: #d8c8a6; }
-[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell[data-role="threshold"] { font-size: 16px; color: #f4ead8; }
-[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell[data-role="stake"] { font-size: 14px; line-height: 1.1; color: #f2e2b8; }
+[data-match-layout="word"] [data-match-style="word-gauge"] > .match-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell { flex: 0 1 auto; flex-flow: row nowrap; gap: 3px; min-height: 0;
+  padding: 0; border: 0; background: none; box-shadow: none; font-size: var(--type-body); line-height: 1.2; word-break: keep-all; overflow-wrap: normal; }
+[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell[data-role="count"] { order: -1; font: 650 var(--type-value)/1 var(--font-display, inherit); white-space: nowrap; }
+[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell[data-role="count"] > .match-token-detail { font: 650 var(--type-note)/1.2 var(--font-text); }
+[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell[data-role="threshold"] { color: #f4ead8; }
+[data-match-layout="word"] [data-match-style="word-gauge"] .match-cell[data-role="stake"] { color: #f2e2b8; }
+[data-match-layout="word"][data-density="2"] [data-match-style="word-gauge"] .match-cell[data-role="stake"] { font-size: var(--type-note); }
 [data-match-layout="word"] [data-match-style="word-gauge"] .match-cell[data-role="stake"][data-tone="mint"] { color: #bfe8c8; }
-/* The seats: each name on one line inside its seat, its match points under it, the seat setting now and the seats that
-   have set this round marked; three to a row on a phone, four seats as two by two. */
+/* On a phone the short stake shares the row of the count. */
+@container word-table (max-width: 459px) {
+  [data-match-layout="word"] [data-match-style="word-gauge"] > .match-grid { column-gap: 8px; }
+  [data-match-layout="word"] [data-match-style="word-gauge"] .match-cell[data-role="stake"][data-tone="mint"] { order: -1; }
+}
+/* The seats: a name and its match points on one row, the mark of my seat and of the seats that set under them. A seat is
+   at least 139px wide where more than two share a row, so that its longest mark stays whole; on a phone they stand in
+   twos. A seat is drawn in word-compass.css. */
 [data-match-layout="word"] .match-surfaces > [data-match-style="word-players"] { order: -1; }
-[data-match-layout="word"] [data-match-style="word-players"] > .match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 3px; }
-@container (max-width: 660px) {
+[data-match-layout="word"] [data-match-style="word-players"] > .match-grid { grid-template-columns: repeat(auto-fit, minmax(139px, 1fr)); gap: 3px; }
+@container word-table (max-width: 863px) {
   [data-match-layout="word"] [data-match-style="word-players"]:has(.match-cell:nth-child(5)) > .match-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@container (max-width: 440px) {
+@container word-table (max-width: 579px) {
   [data-match-layout="word"] [data-match-style="word-players"]:has(.match-cell:nth-child(4):last-child) > .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-[data-match-layout="word"] [data-match-style="word-players"] .match-cell { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: start;
-  gap: 0 4px; min-height: 0; padding: 1px 3px; text-align: start; font-weight: 600; }
-[data-match-layout="word"] [data-match-style="word-players"] .match-cell > .match-token-label { grid-area: 1 / 1 / 2 / -1; width: 100%; font-size: 12px; font-weight: 500; line-height: 1.15;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-[data-match-layout="word"] [data-match-style="word-players"] .match-cell > .match-token-detail { grid-area: 2 / 1; font-size: 13px; line-height: 1.1; color: #f2e2b8; }
-[data-match-layout="word"] [data-match-style="word-players"] .match-cell > .match-card-caption { grid-area: 2 / 2; justify-self: end; padding: 0 4px; font-size: 11px; line-height: 1.15; white-space: nowrap; }
-[data-match-layout="word"] [data-match-style="word-players"] .match-cell[data-role="me"] { outline: 2px solid #e8c985; outline-offset: -2px; }
-[data-match-layout="word"] [data-match-style="word-players"] .match-cell[data-role="me"] > .match-card-caption { color: #2a1d08; background: #e8c985; }
+@container word-table (max-width: 439px) {
+  #game [data-match-layout="word"] [data-match-style="word-players"] > .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 [data-match-layout="word"] [data-match-style="word-practice"] > .match-caption { margin: 0 0 4px; font-size: 13px; }
 [data-match-layout="word"] [data-match-style="word-practice"] > .match-grid {
   gap: 4px; max-block-size: min(11rem, 28dvh); overflow-y: auto; overscroll-behavior: contain;

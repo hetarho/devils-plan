@@ -2,6 +2,7 @@
 [data-match-layout='word'] {
   --word-mark-size: 34px;
   --word-envelope-size: 34px;
+  --word-rivet-size: 8px;
   --word-marks: var(--theme-asset-image, url('/assets/matches/word-atlas.webp'));
 }
 
@@ -72,49 +73,33 @@
   filter: drop-shadow(0 1px 2px #000a);
 }
 
-/* Reserve room for the ornament in both versions of a card or slip, so a reveal keeps its row. */
+/* A record starts its words inside the rim of its paper. Only a hot hint and a correct answer carry an ornament, and it
+   has a column of its own at their end. */
 #game
   [data-match-layout='word']
   .match-cell.match-prop:is(.match-prop-hint-card, .match-prop-hint-card-hot) {
-  min-block-size: 31px;
-  padding: 2px calc(var(--orn-green-bow-width) + 4px) 2px 13px;
+  min-block-size: 34px;
+  padding: 4px 7px;
   justify-content: center;
+}
+#game [data-match-layout='word'] .match-cell.match-prop.match-prop-hint-card-hot {
+  padding-inline-end: calc(var(--inset-paper-card-right) + var(--orn-green-bow-width) + 2px);
 }
 #game
   [data-match-layout='word']
   .match-cell.match-prop:is(.match-prop-answer-slip, .match-prop-answer-slip-correct) {
-  display: grid;
-  grid-template-columns: minmax(min-content, 1fr);
-  grid-template-rows: auto auto 13px;
-  padding: 4px calc(var(--orn-wax-seal-width) + 4px) 4px 12px;
+  padding: 6px 10px;
+  justify-content: center;
 }
-
-[data-match-layout='word']
-  [data-match-style='word-answers']
-  .match-cell.match-prop
-  > .match-token-label {
-  grid-row: 1;
+#game [data-match-layout='word'] .match-cell.match-prop.match-prop-answer-slip-correct {
+  padding-inline-end: calc(var(--inset-paper-slip-right) + var(--orn-wax-seal-width) + 3px);
 }
-[data-match-layout='word']
-  [data-match-style='word-answers']
-  .match-cell.match-prop
-  > .match-token-detail {
-  grid-row: 2;
-}
-[data-match-layout='word']
-  [data-match-style='word-answers']
-  .match-cell.match-prop
-  > .match-card-caption {
-  grid-row: 3;
-  justify-self: center;
-  padding-block: 0;
-  line-height: 13px;
-  white-space: nowrap;
-}
+/* The tab is its brass rims plus one line. */
 #game [data-match-layout='word'] .match-cell.match-prop-stage-tab {
-  min-block-size: 31px;
+  min-block-size: 35px;
   align-self: center;
-  padding-inline: 13px;
+  padding: var(--inset-brass-counter-top) 12px var(--inset-brass-counter-bottom);
+  line-height: 17px;
   background: none;
 }
 [data-match-layout='word']
@@ -126,7 +111,7 @@
   > .match-picture::after {
   content: '';
   position: absolute;
-  inset: 50% 2px auto auto;
+  inset: 50% 4px auto auto;
   translate: 0 -50%;
   width: var(--word-ornament-width);
   height: var(--word-ornament-height);
@@ -148,39 +133,79 @@
   --word-ornament-height: var(--orn-crest-height);
 }
 
-/* The seat colors share geometry. The name line keeps room for the mark in all three states. */
+/* A seat is two rows inside its plate at every state, density and width: the name and points, then the mark of my own
+   seat and of the seat's state. The words start past the notched corners; the rivets sit on the wooden rim. */
 #game [data-match-layout='word'] [data-match-style='word-players'] .match-cell.match-prop {
-  min-block-size: 54px;
-  padding: 8px 10px 7px;
-  grid-template-rows: 13px 13px 11px;
+  container: word-seat / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 20px 18px;
+  gap: 1px 4px;
+  align-items: center;
+  min-block-size: 58px;
+  padding: 9px 17px 8px;
+  text-align: start;
+  font-size: var(--type-body);
+  font-weight: 600;
+  white-space: nowrap;
 }
 [data-match-layout='word']
   [data-match-style='word-players']
   .match-cell.match-prop
   > .match-token-label {
-  padding-inline-end: calc(var(--word-mark-size) - 6px);
+  grid-area: 1 / 1;
+  overflow: hidden;
+  line-height: 20px;
+  text-overflow: ellipsis;
 }
 [data-match-layout='word']
   [data-match-style='word-players']
   .match-cell.match-prop
   > .match-token-detail {
-  padding-inline-start: 7px;
+  grid-area: 1 / 2;
+  font-size: inherit;
+  line-height: 20px;
 }
+/* A seat that was left without a mark writes that in the row of the marks, clear of the name. */
+[data-match-layout='word']
+  [data-match-style='word-players']
+  .match-cell.match-tone-empty:not(:has(> .match-card-caption))
+  > .match-token-label {
+  grid-column: 1 / -1;
+}
+[data-match-layout='word']
+  [data-match-style='word-players']
+  .match-cell.match-tone-empty:not(:has(> .match-card-caption))
+  > .match-token-detail {
+  grid-area: 2 / 1 / 3 / -1;
+}
+[data-match-layout='word']
+  [data-match-style='word-players']
+  .match-cell.match-tone-empty
+  > .match-token-detail {
+  font-size: var(--type-note);
+}
+/* The longest mark is 86px. It may reach 3px into the side padding, which is still clear of the corners. */
 [data-match-layout='word']
   [data-match-style='word-players']
   .match-cell.match-prop
   > .match-card-caption {
-  grid-area: 3 / 1 / 4 / -1;
+  grid-area: 2 / 1 / 3 / -1;
   justify-self: center;
-  padding-inline: 0;
-  font-size: 10px;
-}
-[data-match-layout='word']
-  [data-match-style='word-players']
-  .match-cell.match-prop[data-role='seat']
-  > .match-card-caption {
+  margin-inline: -3px;
+  padding: 0 2px;
+  font-size: var(--type-note);
+  line-height: 18px;
   color: #3a2614;
   background: none;
+}
+:root:not([data-image-free])
+  [data-match-layout='word']
+  [data-match-style='word-players']
+  .match-cell.match-prop[data-role='me']
+  > .match-card-caption {
+  color: #2a1d08;
+  background: #e8c985;
 }
 #game
   [data-match-layout='word']
@@ -192,27 +217,47 @@
 [data-match-layout='word'] [data-match-style='word-players'] .match-picture::before {
   content: '';
   position: absolute;
-  inset: 17px 0 auto;
-  height: var(--orn-brass-rivet-height);
+  inset: calc(50% - var(--word-rivet-size) / 2) 0 auto;
+  height: var(--word-rivet-size);
   background:
-    var(--orn-brass-rivet) left / var(--orn-brass-rivet-width) 100% no-repeat,
-    var(--orn-brass-rivet) right / var(--orn-brass-rivet-width) 100% no-repeat;
+    var(--orn-brass-rivet) left / var(--word-rivet-size) 100% no-repeat,
+    var(--orn-brass-rivet) right / var(--word-rivet-size) 100% no-repeat;
 }
-[data-match-layout='word']
-  :is(.match-prop-word-seat-setting, .match-prop-word-seat-done)
-  > .match-picture::after {
-  content: '';
-  position: absolute;
-  inset: -5px 6px auto auto;
-  width: var(--word-mark-size);
-  height: var(--word-mark-size);
-  background: var(--word-marks) 0 0 / 400% 400% no-repeat;
+/* Where the longest mark leaves room for it, every seat keeps a column at its end for the quill or the stamp. A
+   narrower seat says its state in words alone. */
+@container word-seat (min-width: 137px) {
+  [data-match-layout='word']
+    [data-match-style='word-players']
+    .match-cell.match-prop
+    > :is(.match-token-detail, .match-card-caption) {
+    margin-inline-end: 30px;
+  }
+  [data-match-layout='word']
+    :is(.match-prop-word-seat-setting, .match-prop-word-seat-done)
+    > .match-picture::after {
+    content: '';
+    position: absolute;
+    inset: 50% 10px auto auto;
+    translate: 0 -50%;
+    width: 34px;
+    height: 34px;
+    background: var(--word-marks) 0 0 / 400% 400% no-repeat;
+  }
+  [data-match-layout='word'] .match-prop-word-seat-done > .match-picture::after {
+    background-position: 33.3333% 0;
+  }
 }
-[data-match-layout='word'] .match-prop-word-seat-done > .match-picture::after {
-  background-position: 33.3333% 0;
+/* At 320px a name keeps four letters beside its points. */
+@container word-seat (max-width: 99px) {
+  [data-match-layout='word']
+    [data-match-style='word-players']
+    .match-cell.match-prop
+    > :is(.match-token-label, .match-token-detail) {
+    font-size: var(--type-note);
+  }
 }
 
-/* The crest sits above the count without stretching the counter’s brass. */
+/* The crest has the left column of the counter, so the count never reaches it. */
 #game
   [data-match-layout='word']
   [data-match-style='word-gauge']
@@ -235,15 +280,16 @@
   justify-self: stretch;
 }
 [data-match-layout='word'] .match-cell.match-prop-hint-counter > .match-picture::after {
-  inset: 0 auto auto 50%;
-  translate: -50% 0;
+  inset: 50% auto auto var(--inset-brass-counter-left);
 }
 [data-match-layout='word']
   [data-match-style='word-gauge']
   .match-prop-hint-counter
   > .match-token-label {
   grid-area: 1 / 2;
-  padding: 17px 13px 6px;
+  /* Room for 10/10 from the first hint. */
+  min-inline-size: 110px;
+  padding: 8px 8px 8px calc(var(--inset-brass-counter-left) + var(--orn-crest-width) + 2px);
   color: #3a2614;
   text-shadow: none;
 }
@@ -253,15 +299,6 @@
   > .match-token-detail {
   grid-area: 1 / 1;
   color: #d8c8a6;
-}
-[data-match-layout='word'] [data-match-style='word-gauge'] > .match-grid {
-  column-gap: 10px;
-}
-[data-match-layout='word']
-  [data-match-style='word-gauge']
-  .match-cell.match-prop:is(.match-prop-threshold-ring, .match-prop-stake-token) {
-  align-items: center;
-  gap: 3px;
 }
 [data-match-layout='word']
   [data-match-style='word-gauge']
@@ -281,23 +318,32 @@
   [data-match-style='word-result']
   .match-cell.match-prop-result-banner {
   min-block-size: 82px;
-  padding: 35px 34px 7px;
-  font-size: clamp(13px, calc((100cqw - 92px) / 15), 26px);
+  padding: var(--inset-ribbon-top) 34px var(--inset-ribbon-bottom);
   justify-content: center;
-  overflow-wrap: normal;
+}
+/* The art is empty over the ribbon, so the caption above keeps to that place. */
+:root:not([data-image-free])
+  #game
+  [data-match-layout='word']
+  [data-match-style='word-result']
+  .match-cell.match-prop-result-banner {
+  margin-block-start: -24px;
 }
 /* The word slip grows with the text and the opened envelope stays a whole mark at its left. */
 #game [data-match-layout='word'] .match-cell.match-prop-word-envelope,
 [data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-word {
   min-block-size: 27px;
-  padding: 3px 12px 3px calc(var(--word-envelope-size) + 3px);
+  padding: 5px 12px 5px calc(var(--word-envelope-size) + 3px);
   justify-content: center;
   color: #3a2614;
   text-shadow: none;
-  white-space: nowrap;
 }
 #game [data-match-layout='word'] .match-cell.match-prop-word-envelope {
-  font-size: clamp(13px, calc((100cqw - 70px) / 15), 15px);
+  font-size: var(--type-body);
+  line-height: 1.2;
+}
+#game [data-match-layout='word'][data-density='2'] .match-cell.match-prop-word-envelope {
+  font-size: var(--type-note);
 }
 [data-match-layout='word'] .match-prop-word-envelope::before,
 [data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-word::after {
@@ -375,6 +421,7 @@
   display: inline-flex;
   align-items: center;
   max-width: 100%;
+  white-space: nowrap;
 }
 [data-match-layout='word'] .match-entry[data-role='first-answer'] .match-entry-word::before {
   content: '';

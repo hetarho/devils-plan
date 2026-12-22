@@ -139,6 +139,14 @@ describe('text rules', () => {
     const room = 'calc(var(--inset-plate-right) + var(--orn-seal-width))';
     expect(run(css(room), { boxes })).toEqual({ violations: [], stale: [] });
     expect(kinds('.a::after { background: var(--orn-seal) }')).toEqual(['ornament']);
+    // An ornament drawn smaller than its file needs the room of the size it is drawn at.
+    const small = boxes.map((box) => ({
+      ...box,
+      ornaments: [{ name: 'seal', side: 'right' as const, size: '--seal' }],
+    }));
+    expect(kinds(`:root { --seal: 8px } ${css('17px')}`, { boxes: small })).toEqual([]);
+    expect(kinds(`:root { --seal: 8px } ${css('16px')}`, { boxes: small })).toEqual(['ornament']);
+    expect(kinds(css('17px'), { boxes: small })).toEqual(['ornament']);
   });
 
   it('fails a fixed height smaller than its lines', () => {
