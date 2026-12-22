@@ -257,6 +257,7 @@
 - 261222 decided T467: Split the audit into legend frame, inductee covers, then bundle covers; T468 waits for all three. Alternative: split by individual cover; these groups keep each unit bounded while retaining renderer context.
 - 261222 decided T470: How to make the inductee audit fit a unit? → Split two covers, two covers, then fallback and coverage reconciliation; serialize bundle audit after all three (alt: repeat the whole audit | split measurements from inventory). This retains every use and fixing obligation.
 - 261222 decided T470: DESIGN-20: which task fixes the hi-lo and lone-number inductee covers? → T457, whose acceptance names them (this corrects suggestion 9da882f6, T467: no task covers them). Their widest card is 490px at a 540px window, not 437.5px at 1440px, so new originals need at least 980px width (alt: leave task empty and keep the suggestion). T471 should check the same one-column width for bundle covers
+- 261222 suggest T456: T456 touches miss two sources of tabletop fixes found in T465: SymmetricGame.tsx stretches cut-grain unevenly over each piece (objectBoundingBox pattern), and games/vault/vault-art.ts draws puzzle-atlas neutral and the vault-atlas frames; add them if the stretch or frames change
 
 ## unlanded
 | id | tag | branch | commit | at |
