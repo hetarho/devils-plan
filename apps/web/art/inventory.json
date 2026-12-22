@@ -142,5 +142,4004 @@
         "verdict": "fix"
       }
     ]
+  },
+  {
+    "file": "assets/flags/ad.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 224
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 162.4
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 159.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 224
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 91.23
+        },
+        "smallest": {
+          "width": 36.0,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ae.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/al.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 229
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 166.03
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 163.16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 229
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 93.27
+        },
+        "smallest": {
+          "width": 35.21,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/am.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ar.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 200
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 145.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 142.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 200
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 81.46
+        },
+        "smallest": {
+          "width": 40.32,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/at.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/au.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/bd.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 139.2
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 136.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 78.2
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 24.96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/be.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 277
+        },
+        "largest": {
+          "width": 194.08,
+          "height": 168.0
+        },
+        "smallest": {
+          "width": 194.08,
+          "height": 168.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 277
+        },
+        "largest": {
+          "width": 109.46,
+          "height": 94.75
+        },
+        "smallest": {
+          "width": 29.11,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/bg.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 139.2
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 136.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 78.2
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 24.96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/bh.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 139.2
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 136.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 78.2
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 24.96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/bj.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/bo.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 218
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 158.05
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 155.33
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 218
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 88.79
+        },
+        "smallest": {
+          "width": 36.99,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/br.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 224
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 162.4
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 159.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 224
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 91.23
+        },
+        "smallest": {
+          "width": 36.0,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ch.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 168.0,
+          "height": 168.0
+        },
+        "smallest": {
+          "width": 168.0,
+          "height": 168.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 94.75,
+          "height": 94.75
+        },
+        "smallest": {
+          "width": 25.2,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ci.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/cl.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/cm.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/cn.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/co.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/cr.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 139.2
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 136.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 78.2
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 24.96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/cu.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/cz.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/de.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 139.2
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 136.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 78.2
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 24.96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/dk.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 242
+        },
+        "largest": {
+          "width": 222.15,
+          "height": 168.0
+        },
+        "smallest": {
+          "width": 222.15,
+          "height": 168.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 242
+        },
+        "largest": {
+          "width": 125.29,
+          "height": 94.75
+        },
+        "smallest": {
+          "width": 33.32,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/do.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ec.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/es.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/et.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/fi.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 196
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 142.1
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 139.65
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 196
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 79.83
+        },
+        "smallest": {
+          "width": 41.14,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/fj.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/fo.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 233
+        },
+        "largest": {
+          "width": 230.73,
+          "height": 168.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 166.01
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 233
+        },
+        "largest": {
+          "width": 130.13,
+          "height": 94.75
+        },
+        "smallest": {
+          "width": 34.61,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/fr.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/gb.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/gh.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/gn.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/gr.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/gt.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 200
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 145.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 142.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 200
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 81.46
+        },
+        "smallest": {
+          "width": 40.32,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/hn.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/hr.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/hu.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/id.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ie.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/in.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ir.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 183
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 132.67
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 130.39
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 183
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 74.53
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 23.79
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/is.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 230
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 166.75
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 163.88
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 230
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 93.68
+        },
+        "smallest": {
+          "width": 35.06,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/it.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/jo.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/jp.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/kr.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/kw.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/lr.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 168
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 121.8
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 119.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 168
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 68.42
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 21.84
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/lt.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 139.2
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 136.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 78.2
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 24.96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/lu.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 139.2
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 136.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 78.2
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 24.96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/lv.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/mc.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 256
+        },
+        "largest": {
+          "width": 210.0,
+          "height": 168.0
+        },
+        "smallest": {
+          "width": 210.0,
+          "height": 168.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 256
+        },
+        "largest": {
+          "width": 118.44,
+          "height": 94.75
+        },
+        "smallest": {
+          "width": 31.5,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/md.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ml.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/mm.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/mx.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 183
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 132.67
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 130.39
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 183
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 74.53
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 23.79
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/my.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ne.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 274
+        },
+        "largest": {
+          "width": 196.2,
+          "height": 168.0
+        },
+        "smallest": {
+          "width": 196.2,
+          "height": 168.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 274
+        },
+        "largest": {
+          "width": 110.66,
+          "height": 94.75
+        },
+        "smallest": {
+          "width": 29.43,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ng.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ni.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 139.2
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 136.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 192
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 78.2
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 24.96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/nl.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/no.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 233
+        },
+        "largest": {
+          "width": 230.73,
+          "height": 168.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 166.01
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 233
+        },
+        "largest": {
+          "width": 130.13,
+          "height": 94.75
+        },
+        "smallest": {
+          "width": 34.61,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/nz.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/om.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 183
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 132.67
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 130.39
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 183
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 74.53
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 23.79
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/pa.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ph.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/pl.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 200
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 145.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 142.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 200
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 81.46
+        },
+        "smallest": {
+          "width": 40.32,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/pr.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ps.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/pt.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/py.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 176
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 127.6
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 125.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 176
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 71.68
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 22.88
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/qa.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 126
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 91.35
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 89.78
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 126
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 51.32
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 16.38
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ro.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/rs.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ru.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/se.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 200
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 145.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 142.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 200
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 81.46
+        },
+        "smallest": {
+          "width": 40.32,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/si.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/sk.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/sn.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/so.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/sv.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 181
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 131.22
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 128.96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 181
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 73.72
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 23.53
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/tn.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/tr.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/us.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 168
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 121.8
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 119.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 168
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 68.42
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 21.84
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/uy.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ve.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/vn.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/ws.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 116.0
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 114.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 160
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 65.17
+        },
+        "smallest": {
+          "width": 41.6,
+          "height": 20.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/flags/za.png",
+    "uses": [
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid.is-observation .puzzle-tile img; 1440x tall: 240px tile less 2px border and 4px padding, 320x tall: 2px horizontal padding; object-fit contain; vector-original replacement suggested inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 232.0,
+          "height": 154.42
+        },
+        "smallest": {
+          "width": 228.0,
+          "height": 151.76
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "location": "ObservationGame PuzzleGrids .flag-grid:not(.is-observation) .puzzle-tile img; 1440px: 3 columns, 435px grid cap; 320px portrait: 5 columns, 264px available; object-fit contain; suggestion inbox 2b3b9af7",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 213
+        },
+        "largest": {
+          "width": 130.33,
+          "height": 86.75
+        },
+        "smallest": {
+          "width": 37.86,
+          "height": 25.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
   }
 ]
