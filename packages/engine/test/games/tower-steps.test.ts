@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import engine, { type TowerState } from '../../src/games/equation-tower.ts';
 import { GAME_LEVEL_IDS, levelValues } from '../../src/levels.ts';
 import type { SeatInfo } from '../../src/types.ts';
+import { cpuNow, SLOW_TIMEOUT } from '../timing.ts';
 
 // GAMES-10 / T216: at every step a goal's true shortest route lies in the step's range of moves. The check below
 // shares no code with the generator: its own move list, its own evaluator and an iterative-deepening search without a
@@ -104,14 +105,14 @@ describe('equation-tower step goals', () => {
       const [low, high] = bounds(step);
       const times: number[] = [];
       for (let seed = 1; seed <= SEEDS; seed += 1) {
-        const begin = performance.now();
+        const begin = cpuNow();
         let state = engine.create(
           { difficulty: step, botDifficulty: 'expert' },
           seed,
           seats,
           0,
         ).state;
-        times.push(performance.now() - begin);
+        times.push(cpuNow() - begin);
         check(state, step, low, high);
         // Play the bots on to the next round: its goal is drawn from the tower they built.
         const first = state.round;
@@ -132,11 +133,11 @@ describe('equation-tower step goals', () => {
         times.sort((a, b) => a - b);
         const p95 = times[Math.ceil(times.length * 0.95) - 1] ?? Infinity;
         console.log(
-          `step 5 goal draw p95 ${p95.toFixed(1)} ms, median ${(times[times.length >> 1] ?? 0).toFixed(1)} ms`,
+          `step 5 goal draw CPU time p95 ${p95.toFixed(1)} ms, median ${(times[times.length >> 1] ?? 0).toFixed(1)} ms`,
         );
         expect(p95).toBeLessThan(200);
       }
     },
-    120_000,
+    SLOW_TIMEOUT,
   );
 });

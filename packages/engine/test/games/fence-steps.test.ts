@@ -4,6 +4,7 @@ import type * as FencePuzzle from '../../src/games/loop-fence/fence-puzzle.ts';
 import { GAME_LEVEL_IDS, levelValues } from '../../src/levels.ts';
 import { BOT_LEVEL_IDS, type BotLevel } from '../../src/bots.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
+import { SLOW_TIMEOUT } from '../timing.ts';
 import { defined } from './replay.ts';
 
 // A deal depends only on the board size, the clue floor and the RNG state, never on the bot level, and a
@@ -91,6 +92,8 @@ describe('loop-fence steps', () => {
         expect(share).toBeLessThan(100);
       }
     },
+    // Five real deals: at 10×10 about 3 s in all, past the 5 s default in a full suite.
+    SLOW_TIMEOUT,
   );
 
   it('deals a 10×10 board with zeros among its clues to a 4-seat room at step 5, and judges it', () => {

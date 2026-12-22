@@ -6,6 +6,7 @@ import type { Cell } from '../../src/games/shared/fit.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
+import { cpuNow } from '../timing.ts';
 import { asRecorded, defined, goldenRecords, recordName, roundTripping } from './replay.ts';
 
 const records = goldenRecords('vault');
@@ -102,9 +103,9 @@ describe('vault key shapes by step', { timeout: SWEEP_TIMEOUT }, () => {
   it('deals every shape within 50 ms at the 95th percentile over 200 seeds', () => {
     for (const step of STEPS) {
       const times = Array.from({ length: 200 }, (_, index) => {
-        const started = performance.now();
+        const started = cpuNow();
         deal(step, index + 1);
-        return performance.now() - started;
+        return cpuNow() - started;
       }).sort((a, b) => a - b);
       expect(times[189]).toBeLessThan(50);
     }

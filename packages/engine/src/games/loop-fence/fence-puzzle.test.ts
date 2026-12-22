@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { cpuNow, SLOW_TIMEOUT } from '../../../test/timing.ts';
 import { createRng } from '../../rng.ts';
 import { countFenceSolutions, dealFence, type Clue } from './fence-puzzle.ts';
 
@@ -190,9 +191,9 @@ describe('dealFence', () => {
       let dented = 0;
       const times: number[] = [];
       for (let seed = 1; seed <= SEEDS; seed += 1) {
-        const started = performance.now();
+        const started = cpuNow();
         const { outer, hints } = dealFence(size, size, floor, createRng(seed));
-        times.push(performance.now() - started);
+        times.push(cpuNow() - started);
         const loop = new Set(outer);
         if (Object.values(hints).some(({ hint }) => hint === 0)) zeroBoards += 1;
         expect(singleLoop(outer)).toBe(true);
@@ -223,15 +224,15 @@ describe('dealFence', () => {
         `${String(size)}×${String(size)} floor ${String(floor)}%: clue share mean ${mean.toFixed(1)}%, ` +
           `min ${Math.min(...shares).toFixed(1)}%, max ${Math.max(...shares).toFixed(1)}%, at floor ${String(atFloor)}/${String(SEEDS)}, ` +
           `zeros ${String(zeros)} on ${String(zeroBoards)} boards, 3+ dented sides ${String(dented)}/${String(SEEDS)}, ` +
-          `deal p50 ${percentile(times, 0.5).toFixed(1)} ms p95 ${percentile(times, 0.95).toFixed(1)} ms`,
+          `deal CPU time p50 ${percentile(times, 0.5).toFixed(1)} ms p95 ${percentile(times, 0.95).toFixed(1)} ms`,
       );
       if (size === 10) {
         expect(zeroBoards).toBeGreaterThan(SEEDS / 2);
         expect(dented).toBeGreaterThanOrEqual(SEEDS * 0.8);
-        // The 300 ms bound is checked in the task's own measurement; this guard leaves room for a loaded CI runner.
+        // The 300 ms bound is checked in the task's own measurement; this guard leaves room for a slower machine.
         expect(percentile(times, 0.95)).toBeLessThan(1000);
       }
     },
-    120_000,
+    SLOW_TIMEOUT,
   );
 });

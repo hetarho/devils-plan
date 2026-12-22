@@ -15,6 +15,7 @@ import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { BOT_LEVELS } from '../../src/bots.ts';
 import { isRejection } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
+import { SLOW_TIMEOUT } from '../timing.ts';
 import {
   asRecorded,
   defined,
@@ -26,10 +27,12 @@ import {
 
 // The association data is the server's: apps/server/word-data, read by the shared calibration reader.
 
+// Registering the current edition hashes all of its shards, about 4 s of CPU: past the 10 s hook default in a full
+// suite.
 beforeAll(() => {
   registerWordEdition();
   registerWordEdition(CURRENT_WORD_EDITION);
-});
+}, SLOW_TIMEOUT);
 
 const records = goldenRecords('word-compass');
 // The fixture holds each shape twice, first on the original table and then on the current edition (T272).
