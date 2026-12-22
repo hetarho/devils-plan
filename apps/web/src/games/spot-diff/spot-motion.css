@@ -1,0 +1,82 @@
+/* The motion of Spot the Difference (T523, DESIGN-13): a new mark stamps in, and at the review the changed places land
+   one after another while each mark pops as a hit or shakes as a miss. The quiet themes and reduced motion get none of
+   it. Every keyframe leaves out its end, so a mark always lands on the look spot.css gives it. */
+@media (prefers-reduced-motion: no-preference) {
+  /* `scale` acts outside the marks' own translate(-50%, -50%), so the middle of a mark sits on the top left corner of
+     its box. Scaling about that corner keeps the middle still; about the box's centre the mark would slide. */
+  :root:not([data-quiet-theme]) :is(.spot-x, .spot-place) {
+    transform-origin: 0 0;
+  }
+  :root:not([data-quiet-theme]) .spot-x {
+    animation: spot-stamp 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  :root:not([data-quiet-theme]) .spot-x[data-state='hit'] {
+    animation: spot-pop 0.32s ease-out;
+  }
+  :root:not([data-quiet-theme]) .spot-x[data-state='miss'] {
+    animation: spot-shake 0.32s ease-in-out;
+  }
+
+  /* A ring stays unseen until its turn. A picture has at most five changes; any further ring shares the last turn. */
+  :root:not([data-quiet-theme]) .spot-place {
+    animation: spot-ring 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+  :root:not([data-quiet-theme]) .spot-place:nth-child(2 of .spot-place) {
+    animation-delay: 0.12s;
+  }
+  :root:not([data-quiet-theme]) .spot-place:nth-child(3 of .spot-place) {
+    animation-delay: 0.24s;
+  }
+  :root:not([data-quiet-theme]) .spot-place:nth-child(4 of .spot-place) {
+    animation-delay: 0.36s;
+  }
+  :root:not([data-quiet-theme]) .spot-place:nth-child(5 of .spot-place) {
+    animation-delay: 0.48s;
+  }
+  :root:not([data-quiet-theme]) .spot-place:nth-child(n + 6 of .spot-place) {
+    animation-delay: 0.6s;
+  }
+
+  :root:not([data-quiet-theme]) .spot-button:enabled {
+    transition:
+      filter 0.12s,
+      translate 0.12s;
+  }
+  @media (hover: hover) {
+    :root:not([data-quiet-theme]) .spot-button:hover:enabled {
+      filter: brightness(1.1);
+    }
+  }
+  :root:not([data-quiet-theme]) .spot-button:active:enabled {
+    filter: brightness(0.9);
+    translate: 0 1px;
+  }
+
+  @keyframes spot-stamp {
+    from {
+      opacity: 0;
+      scale: 1.7;
+    }
+  }
+  @keyframes spot-pop {
+    45% {
+      scale: 1.3;
+    }
+  }
+  @keyframes spot-shake {
+    20%,
+    60% {
+      translate: -4px 0;
+    }
+    40%,
+    80% {
+      translate: 4px 0;
+    }
+  }
+  @keyframes spot-ring {
+    from {
+      opacity: 0;
+      scale: 1.5;
+    }
+  }
+}
