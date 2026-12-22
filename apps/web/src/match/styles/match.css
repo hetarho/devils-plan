@@ -885,7 +885,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   [data-match-style="bank-table"] > .match-grid > :nth-child(11) { --bank-area: lower-c; }
   [data-match-style="bank-table"] > .match-grid > :nth-child(12) { --bank-area: lower-d; }
   [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > .match-cell[data-role="seat"] {
-    height: 50px; display: grid; grid-template: auto auto / minmax(0, 1fr) auto; align-content: center; padding-inline: 6px;
+    height: 50px; display: grid; grid-template: auto auto / minmax(0, 1fr) auto; align-content: center; padding-inline: 9px;
   }
   [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > [data-role="seat"] > .match-token-label { grid-column: 1 / -1; }
   [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > [data-role="seat"] > .match-token-detail { grid-column: 1; grid-row: 2; }
@@ -900,32 +900,77 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   [data-match-layout="bank"] [data-match-style="bank-notice"] .match-cell:not([data-role="goal"]) { height: 44px; }
   [data-match-layout="bank"] [data-match-style="bank-buzzers"] .match-prop-buzzer { --prop-scale: .58; }
 }
-/* T107: the table drawn as objects from bank-atlas (match-art.js names the frames). The wide frames are cropped here
-   to their measured box and stretched under the words, which stay text in dark ink on the blank panels. */
-[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) { position: relative; isolation: isolate; color: #3a2614; --plate-at: 2.299% 8.839%; }
-[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead).match-tone-gold { --plate-at: 34.1% 8.839%; }
-[data-match-style="bank-table"] .match-cell.match-prop:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-picture {
-  position: absolute; inset: 0; z-index: 0; width: auto; height: auto; max-width: none; margin: 0; aspect-ratio: auto;
-  background-size: 467.617% 1131.542% !important; background-position: var(--plate-at) !important; filter: drop-shadow(0 2px 3px #000a); }
-[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > :is(.match-token-label, .match-token-detail) { color: #3a2614; text-shadow: 0 0 3px #fff3d6; line-height: 1.15; }
-[data-match-style="bank-table"] :is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 2px; padding: 0 5px 0 1px; }
-[data-match-style="bank-table"] button[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead):not(:disabled) { box-shadow: none; }
-[data-match-style="bank-table"] button[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead):not(:disabled) > .match-picture { filter: drop-shadow(0 0 2px #9ec3dc) drop-shadow(0 2px 3px #000a); }
-/* The marks, each 16px: the lead's brass token after its 선, a reset request's flag, the hand that passes a bank. */
+/* The kit is a paint layer, so the seat and notice keep their reserved row heights. */
+[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead),
+[data-match-style="bank-notice"] .match-cell.match-prop-call-plaque {
+  position: relative; isolation: isolate; color: #3a2614; background: #e5c891;
+}
+[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) {
+  --bank-frame: var(--kit-bank-seat); padding-inline: 9px;
+}
+[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead).match-tone-gold {
+  --bank-frame: var(--kit-bank-seat-lit); background: #ffd68a;
+}
+[data-match-style="bank-notice"] .match-cell.match-prop-call-plaque {
+  --bank-frame: var(--kit-bank-call); justify-content: center; padding-inline: max(7px, 9%);
+}
+[data-match-style="bank-table"] .match-cell.match-prop:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-picture,
+[data-match-style="bank-notice"] .match-cell.match-prop.match-prop-call-plaque > .match-picture {
+  position: absolute; inset: -1px; z-index: 0; width: auto; height: auto; max-width: none; margin: 0; aspect-ratio: auto;
+  background-image: none !important; border: 0 solid; border-image: var(--bank-frame);
+}
+[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > :is(.match-token-label, .match-token-detail),
+[data-match-style="bank-notice"] .match-prop-call-plaque > :is(.match-token-label, .match-token-detail) {
+  color: #3a2614; text-shadow: none;
+}
+[data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > :is(.match-token-label, .match-token-detail) { line-height: 1.15; }
+[data-match-style="bank-table"] :is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 2px; padding: 0 5px 0 1px;
+}
+[data-match-style="bank-table"] button[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead):not(:disabled) {
+  outline: 2px solid #9ec3dc; outline-offset: -2px;
+}
+[data-match-style="bank-table"] button[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead):focus-visible {
+  outline-color: #ffd482;
+}
+/* The small seat marks are flat signs cut to the line height. */
 [data-match-style="bank-table"] :is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge::before,
 [data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-detail::after {
-  content: ""; display: inline-block; flex: none; width: 16px; height: 16px; margin-block: -1px; background: var(--theme-asset-image, url("/assets/matches/bank-atlas.webp")) no-repeat; }
-[data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-detail::after { margin: 0 0 0 2px; vertical-align: -3px; background-size: 504.414% 467.617%; background-position: 65.591% 2.299%; }
-[data-match-style="bank-table"] div[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge::before { background-size: 494.682% 467.617%; background-position: 97.001% 2.299%; }
-[data-match-style="bank-table"] button[data-role="seat"]:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge::before { background-size: 616.903% 467.617%; background-position: 5.245% 34.1%; }
-/* An empty place is the felt cradle a bank sits in. */
+  content: ""; display: inline-block; flex: none; width: 14px; height: 14px; margin-block: -1px;
+  background: var(--bank-sign) center / contain no-repeat;
+}
+[data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-detail::after {
+  --bank-sign: var(--theme-asset-image, url("/assets/matches/bank-lead.svg"));
+  margin: 0 0 0 2px; vertical-align: -2px;
+}
+[data-match-style="bank-table"] div[data-role="seat"] > .match-badge {
+  --bank-sign: var(--theme-asset-image, url("/assets/matches/bank-flag.svg"));
+}
+[data-match-style="bank-table"] button[data-role="seat"] > .match-badge {
+  --bank-sign: var(--theme-asset-image, url("/assets/matches/bank-hand.svg"));
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  [data-match-layout="bank"] [data-match-style="bank-table"] .match-cell[data-role="seat"].match-prop {
+    padding: 3px 7px; gap: 0;
+  }
+  [data-match-style="bank-table"] .match-cell[data-role="seat"].match-prop:has(> .match-badge) > :is(.match-token-label, .match-token-detail) {
+    font-size: 12px; line-height: 1;
+  }
+  [data-match-style="bank-table"] .match-cell[data-role="seat"].match-prop > .match-badge {
+    min-height: 12px; font-size: 10px; line-height: 1;
+  }
+  [data-match-style="bank-table"] .match-cell[data-role="seat"].match-prop > .match-badge::before,
+  [data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-detail::after { width: 10px; height: 10px; }
+  @container (max-width: 379px) {
+    [data-match-style="bank-table"] .match-grid:has(> [data-role="seat"]:nth-child(3)) > .match-prop-bank-seat-lead > .match-token-detail::after {
+      content: none;
+    }
+  }
+}
+[data-match-style="bank-table"] .match-cell.match-prop-bank-cradle > .match-picture {
+  aspect-ratio: 4 / 3; background-size: contain !important; background-position: center; filter: none;
+}
 [data-match-style="bank-table"] .match-cell.match-prop-bank-cradle > .match-token-detail { color: #e8dcc0; }
-/* The announcement and the answer under doubt on the blank plaque. */
-[data-match-style="bank-notice"] .match-cell.match-prop-call-plaque { position: relative; isolation: isolate; justify-content: center; padding-inline: 9%; }
-[data-match-style="bank-notice"] .match-cell.match-prop.match-prop-call-plaque > .match-picture {
-  position: absolute; inset: 0; z-index: 0; width: auto; height: auto; margin: 0; aspect-ratio: auto;
-  background-size: 467.617% 1061.008% !important; background-position: 97.701% 36.172% !important; filter: drop-shadow(0 2px 3px #000a); }
-[data-match-style="bank-notice"] .match-prop-call-plaque > :is(.match-token-label, .match-token-detail) { color: #3a2614; text-shadow: none; }
 [data-match-style="bank-notice"] .match-prop-call-plaque[data-role="answer"] > .match-token-label { color: #7d1f16; }
 /* Narrow banks and the opening notice show simple signs at the existing picture size. */
 [data-match-style="bank-table"] :is(.match-prop-piggy-bank, .match-prop-piggy-bank-passed) > .match-picture {
@@ -946,7 +991,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 #game .match-panel[data-match-layout="bank"] [data-match-style="bank-coins"] .match-prop.match-prop-coin-tray { --prop-scale: 1; min-width: 30px; min-height: 0; padding: 0 4px; position: relative; isolation: isolate; overflow: visible; }
 [data-match-style="bank-coins"] .match-prop-coin-tray > .match-picture {
   position: absolute; left: -2px; right: -2px; bottom: -3px; z-index: -1; width: auto; height: 18px; margin: 0; aspect-ratio: auto;
-  background-size: 467.617% 1157.073% !important; background-position: 65.9% 36.291% !important; }
+  background-image: none !important; border: 0 solid; border-image: var(--kit-bank-coin-tray); }
 /* A reset I have asked for: the reset button pressed down and unlit, not a greyed box. */
 [data-match-layout="bank"] [data-match-style="bank-reset"] .match-prop-reset-button-pressed { --prop-size: 40px; --prop-scale: 1; --prop-trim: 2px; flex-direction: row; gap: 6px; }
 [data-match-layout="bank"] [data-match-style="bank-reset"] .match-prop-reset-button-pressed:disabled { opacity: 1; filter: none; cursor: default; }
@@ -1624,62 +1669,44 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
    stays whole beside it or under it. */
 #game .match-panel[data-match-layout="market"]:not([data-overflow="scroll"]) .match-table .match-surfaces { max-height: 100cqh; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
 
-/* Mystery Exchange's objects (market-atlas). Every picture lies under the words as a background cut from its sheet to
-   the object's own box, so it never takes a line of its own and no tile, readout or button grows for it. The plaques and
-   the ledger keep their ends unstretched: the plain middle of the object is stretched to the place and its two ends are
-   drawn over it. A plaque is drawn as its two halves, each half the tile wide, meeting on the flat centre of its glow,
-   so a lit plaque never shows a seam or a stretched band; the ledger's ends are 0.8 as wide as it is tall. Each `!important` on
-   a market picture's sheet size or position beats the 400% sheet size the shared view writes on the picture itself. */
+/* The kit layer fills the stock tile beneath its text and retains the same corners in all four states. */
 #game .match-panel[data-match-layout="market"] .match-prop > .match-picture {
   position: absolute; z-index: 0; inset: 0; width: auto; aspect-ratio: auto; margin: 0; filter: none; pointer-events: none;
 }
 #game .match-panel[data-match-layout="market"] .match-prop > :not(.match-picture) { position: relative; z-index: 1; }
-#game .match-panel[data-match-layout="market"] :is([data-match-style="market"], [data-match-style="market-rule"]) .match-prop > .match-picture::before,
-#game .match-panel[data-match-layout="market"] :is([data-match-style="market"], [data-match-style="market-rule"]) .match-prop > .match-picture::after {
-  content: ""; position: absolute; top: 0; bottom: 0; aspect-ratio: var(--cap, 1); background-image: inherit; background-repeat: no-repeat;
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-prop {
+  border: 0; background: #262422; box-shadow: none; color: #f4ead8; --stock-frame: var(--kit-market-stock);
 }
-#game .match-panel[data-match-layout="market"] :is([data-match-style="market"], [data-match-style="market-rule"]) .match-prop > .match-picture::before { left: 0; }
-#game .match-panel[data-match-layout="market"] :is([data-match-style="market"], [data-match-style="market-rule"]) .match-prop > .match-picture::after { right: 0; }
-
-/* A stock: a ticker plaque, plain, lit red after a rise, lit blue after a fall, or shut under the seal. The plaque runs
-   a little past the tile into the gap, so its brass rim stays clear of the words (the pictures lie under every word,
-   so a rim that meets its neighbour's never covers one). */
-#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-prop { border: 0; background: none; box-shadow: none; color: #f4ead8; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-prop-stock-plaque-sealed { color: #d8cdb4; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-prop > .match-picture { background-size: 6400.000% 1612.598% !important; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-prop > .match-picture::before,
-#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-prop > .match-picture::after { width: 50%; aspect-ratio: auto; background-size: 922.523% 1612.598%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque > .match-picture { background-position: 11.905% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque > .match-picture::before { background-position: 1.862% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque > .match-picture::after { background-position: 14.020% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-up > .match-picture { background-position: 37.302% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-up > .match-picture::before { background-position: 29.901% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-up > .match-picture::after { background-position: 42.059% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-down > .match-picture { background-position: 62.698% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-down > .match-picture::before { background-position: 57.941% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-down > .match-picture::after { background-position: 70.099% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-sealed > .match-picture { background-position: 88.095% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-sealed > .match-picture::before { background-position: 85.980% 9.943%; }
-#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-sealed > .match-picture::after { background-position: 98.138% 9.943%; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-prop-stock-plaque-up { --stock-frame: var(--kit-market-stock-up); background: #552422; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-prop-stock-plaque-down { --stock-frame: var(--kit-market-stock-down); background: #203653; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-prop-stock-plaque-sealed {
+  --stock-frame: var(--kit-market-stock-sealed); background: #33291f; color: #d8cdb4;
+}
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-prop > .match-picture {
+  background-image: none !important; border: 0 solid; border-image: var(--stock-frame);
+}
+#game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-sealed > .match-picture::after {
+  content: ""; position: absolute; inset: 50% 6px auto auto; translate: 0 -50%;
+  width: var(--orn-market-seal-width); height: var(--orn-market-seal-height);
+  background: var(--orn-market-seal) center / contain no-repeat;
+}
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > :is(.match-token-label, .match-token-detail, .match-card-caption, .match-card-symbol, .match-prop-mark) { text-shadow: 0 1px 2px #000; }
-/* The stock I am trading: a gold frame and a brighter plaque, over whatever its move lit. */
+/* The stock I am trading keeps its outline and light above the movement state. */
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-market-picked { box-shadow: 0 0 0 2px #ffd482, 0 0 10px 1px #ffd48288; border-radius: 6px; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-market-picked > .match-picture { filter: var(--plaque-filter); }
-/* Last round's move: the plaque's light, the ▲/▼ the view puts before the price and, from 1000px wide, an enamel
-   arrow right after the price, lifted off the lit plaque by a pale rim. Below that the price line has no room for it. */
+/* The price already includes ▲/▼. There is room for the additional flat sign on wide tiles. */
 @media (min-width: 1000px) {
   #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell:is(.match-tone-red, .match-tone-blue) > .match-token-detail::after {
     content: ""; display: inline-block; width: 18px; height: 20px; margin-left: 6px; vertical-align: -2px;
-    background: var(--theme-asset-image, url("/assets/matches/market-atlas.webp")) 6.149% 35.329% / 683.761% 606.061% no-repeat;
-    filter: drop-shadow(0 0 1px #fff4d8) drop-shadow(0 0 1px #fff4d8) drop-shadow(0 1px 2px #000c);
+    background: var(--price-arrow) center / contain no-repeat;
   }
-  #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-tone-blue > .match-token-detail::after { background-position: 35.432% 34.731%; }
+  [data-match-style="market"] .match-tone-red { --price-arrow: var(--theme-asset-image, url("/assets/matches/market-up.svg")); }
+  [data-match-style="market"] .match-tone-blue { --price-arrow: var(--theme-asset-image, url("/assets/matches/market-down.svg")); }
 }
-/* My holding: a small share certificate on its badge. */
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > .match-badge { display: inline-flex; align-items: center; gap: 3px; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-badge::before {
   content: ""; flex: none; width: 14px; height: 10px;
-  background: var(--theme-asset-image, url("/assets/matches/market-atlas.webp")) 97.319% 35.606% / 481.928% 704.225% no-repeat;
+  background: var(--theme-asset-image, url("/assets/matches/market-certificate.svg")) center / contain no-repeat;
 }
 
 /* My account: the ivory readout with the cash tray at its lower right, beside the pieces; under the blackout the reason
@@ -1695,33 +1722,35 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop { align-content: start; padding-top: 3px; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop:not(:has(> .match-card-caption)) > .match-token-detail { flex-basis: 100%; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-prop > .match-picture {
-  inset: auto 3px 3px auto; width: 38px; height: 26px; background-size: 465.116% 683.761% !important; background-position: 65.924% 35.871%; filter: drop-shadow(0 1px 1px #0006);
+  inset: auto 3px 3px auto; width: 38px; height: 26px; background-size: contain !important; background-position: center; filter: drop-shadow(0 1px 1px #0006);
 }
 @media (min-width: 1000px) {
   #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-prop > .match-picture { right: 5px; bottom: 4px; width: 42px; height: 28px; }
   #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop > .match-card-caption { padding-right: 46px; }
 }
 
-/* The rule of the stock I trade on a ledger page; what a piece showed me alone is framed in gold. The page's red margin
-   and curled corner stay in its unstretched ends, clear of the words. */
+/* The ledger follows the rule box, or its containing strip when the cell displays as contents. */
 #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop {
-  --cap: .8; color: #3a2a17; border: 0; background: none; box-shadow: none; padding: 3px 12px 3px 18px;
+  color: #3a2a17; border: 0; background: #ebd1a0; box-shadow: none; padding: 3px 12px 3px 18px; overflow: visible;
 }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop > * { text-shadow: none; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop.match-tone-gold { color: #3a2a17; box-shadow: 0 0 0 2px #e7c56d, 0 0 9px #e7c56d88; border-radius: 4px; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture { background-size: 1142.857% 1219.048% !important; background-position: 91.096% 63.564%; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture::before,
-#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture::after { background-size: 1523.810% 1219.048%; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture::before { background-position: 81.940% 63.564%; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture::after { background-position: 98.328% 63.564%; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop.match-tone-gold { box-shadow: 0 0 0 2px #e7c56d, 0 0 9px #e7c56d88; border-radius: 4px; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture {
+  inset-block: -1px; background-image: none !important; border: 0 solid; border-image: var(--kit-market-ledger);
+}
+#game .match-panel[data-match-layout="market"] .match-prop-rule-ledger > .match-picture::after {
+  content: ""; position: absolute; inset: auto 1px 1px auto;
+  width: var(--orn-market-ledger-curl-width); height: var(--orn-market-ledger-curl-height);
+  background: var(--orn-market-ledger-curl) center / contain no-repeat;
+}
 /* The rule facts: the lock of what is still closed before them, the prize token after them. */
 #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"].match-prop { padding-left: 17px; color: #e9dcbf; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-disclosure-lock > .match-picture {
-  inset: 2px auto auto 1px; width: 12px; height: 17px; background-size: 869.565% 606.061% !important; background-position: 7.627% 95.509%;
+  inset: 2px auto auto 1px; width: 12px; height: 17px; background-size: contain !important; background-position: center;
 }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-label::after {
   content: ""; display: inline-block; width: 14px; height: 15px; margin-left: 3px; vertical-align: -3px;
-  background: var(--theme-asset-image, url("/assets/matches/market-atlas.webp")) 34.769% 97.678% / 533.333% 492.005% no-repeat;
+  background: var(--theme-asset-image, url("/assets/matches/market-prize.svg")) center / contain no-repeat;
 }
 
 /* The desk: each button keeps its face and carries its object at its left — a stamp for buying and selling, the wax
@@ -1734,13 +1763,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop:is(.match-tone-amber, .match-tone-gold) { background: linear-gradient(160deg, #8d7241, #58482c); }
 #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop.match-tone-purple { background: linear-gradient(160deg, #72638a, #493954); }
 #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop > .match-picture {
-  inset: 50% auto auto 3px; width: 21px; height: 21px; translate: 0 -50%; filter: drop-shadow(0 1px 1px #0008);
+  inset: 50% auto auto 3px; width: 21px; height: 21px; translate: 0 -50%; background-size: contain !important; background-position: center;
 }
-#game .match-panel[data-match-layout="market"] .match-dock .match-prop-buy-stamp > .match-picture { background-size: 544.218% 540.541% !important; background-position: 4.594% 65.337%; }
-#game .match-panel[data-match-layout="market"] .match-dock .match-prop-sell-stamp > .match-picture { background-size: 544.218% 540.541% !important; background-position: 35.222% 65.337%; }
-#game .match-panel[data-match-layout="market"] .match-dock .match-prop-market-bell > .match-picture { background-size: 563.38% 529.801% !important; background-position: 65.198% 65.948%; }
-#game .match-panel[data-match-layout="market"] .match-dock .match-prop-secret-seal > .match-picture { background-size: 558.659% 551.724% !important; background-position: 95.676% 95.939%; }
-#game .match-panel[data-match-layout="market"] .match-dock .match-prop-piece-token > .match-picture { background-size: 547.945% 536.193% !important; background-position: 4.128% 65.489%; }
 @media (min-width: 1000px) {
   #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop { padding-left: 30px; }
   #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop > .match-picture { left: 5px; width: 24px; height: 24px; }
@@ -1774,13 +1798,6 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock .match-control.match-prop > .match-picture { left: 2px; width: 15px; height: 15px; }
 }
 
-/* Every word of a stock tile sits inside the plaque's dark panel, clear of its brass rim: the plaque runs a little
-   past the tile above and below. */
-#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-prop > .match-picture { inset: -4px -2px; }
-@media (min-width: 1000px) {
-  #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-prop > .match-picture { inset: -2px; }
-}
-
 /* A phone held upright with a short screen (390×664): the panel must hold every phase with nothing scrolling inside it,
    so the help sentence goes behind "규칙" (as the shared view folds it) and the zones stand closer. Prices, my cash, my
    badges, the rule and the facts stay on the table. */
@@ -1811,9 +1828,10 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout] .match-dock:has(> .match-entry) > [data-match-style="market-desk"],
   #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout] .match-dock:has(> .match-entry) [data-match-style="market-order"] .match-control.match-tone-gold { display: none; }
   #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] {
-    position: relative; display: block; padding: 4px 8px 4px 18px; border: 0; background: none; box-shadow: none; color: #3a2a17;
+    position: relative; display: block; padding: 4px 8px 4px 18px; border: 0; background: #ebd1a0; box-shadow: none; color: #3a2a17;
     font-size: 13px; line-height: 1.28;
   }
+  #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture { inset-block: 0; }
   /* What a piece showed me alone: a gold frame over the ledger (drawn above the page, which lies over the board). */
   #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"]:has(.match-tone-gold)::after {
     content: ""; position: absolute; z-index: 2; inset: 0; border: 2px solid #e7c56d; border-radius: 4px; box-shadow: inset 0 0 7px #e7c56d88; pointer-events: none;
@@ -1831,7 +1849,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail { display: inline; max-width: none; color: inherit; font-size: 12px; font-weight: 650; line-height: 1.3; }
   #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail::after {
     content: ""; display: inline-block; width: 14px; height: 15px; margin-left: 3px; vertical-align: -3px;
-    background: var(--theme-asset-image, url("/assets/matches/market-atlas.webp")) 34.769% 97.678% / 533.333% 492.005% no-repeat;
+    background: var(--theme-asset-image, url("/assets/matches/market-prize.svg")) center / contain no-repeat;
   }
   #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-disclosure-lock > .match-picture { top: 0; }
 }

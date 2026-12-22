@@ -1,0 +1,13 @@
+{
+  "scale": 3,
+  "corner": 12,
+  "edge": "stretch",
+  "surface": "panel",
+  "family": "market-stock",
+  "ornaments": {
+    "market-seal": [
+      10,
+      10
+    ]
+  }
+}

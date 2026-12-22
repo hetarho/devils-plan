@@ -1,0 +1,12 @@
+{
+  "scale": 3,
+  "corner": 12,
+  "edge": "stretch",
+  "surface": "panel",
+  "ornaments": {
+    "market-ledger-curl": [
+      9,
+      9
+    ]
+  }
+}

@@ -85,6 +85,46 @@
     "family": "auc-tray",
     "ornaments": []
   },
+  "bank-call": {
+    "file": "assets/ui/bank-call.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "stretch",
+    "surface": "panel",
+    "family": "bank-call",
+    "ornaments": []
+  },
+  "bank-coin-tray": {
+    "file": "assets/ui/bank-coin-tray.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "bank-coin-tray",
+    "ornaments": []
+  },
+  "bank-seat": {
+    "file": "assets/ui/bank-seat.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "stretch",
+    "surface": "panel",
+    "family": "bank-seat",
+    "ornaments": []
+  },
+  "bank-seat-lit": {
+    "file": "assets/ui/bank-seat-lit.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "stretch",
+    "surface": "panel",
+    "family": "bank-seat",
+    "ornaments": []
+  },
   "board-tray": {
     "file": "assets/ui/board-tray.webp",
     "scale": 3,
@@ -363,6 +403,70 @@
     "edge": "round",
     "surface": "panel",
     "family": "inductee-card",
+    "ornaments": []
+  },
+  "market-ledger": {
+    "file": "assets/ui/market-ledger.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "stretch",
+    "surface": "panel",
+    "family": "market-ledger",
+    "ornaments": [
+      {
+        "name": "market-ledger-curl",
+        "file": "assets/ui/orn-market-ledger-curl.webp",
+        "width": 9,
+        "height": 9
+      }
+    ]
+  },
+  "market-stock": {
+    "file": "assets/ui/market-stock.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "stretch",
+    "surface": "panel",
+    "family": "market-stock",
+    "ornaments": []
+  },
+  "market-stock-down": {
+    "file": "assets/ui/market-stock-down.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "stretch",
+    "surface": "panel",
+    "family": "market-stock",
+    "ornaments": []
+  },
+  "market-stock-sealed": {
+    "file": "assets/ui/market-stock-sealed.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "stretch",
+    "surface": "panel",
+    "family": "market-stock",
+    "ornaments": [
+      {
+        "name": "market-seal",
+        "file": "assets/ui/orn-market-seal.webp",
+        "width": 10,
+        "height": 10
+      }
+    ]
+  },
+  "market-stock-up": {
+    "file": "assets/ui/market-stock-up.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "stretch",
+    "surface": "panel",
+    "family": "market-stock",
     "ornaments": []
   },
   "match-card-slot": {

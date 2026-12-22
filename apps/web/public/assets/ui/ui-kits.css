@@ -18,6 +18,10 @@
   --orn-auc-eyelet-width: 11px;
   --orn-auc-eyelet-height: 5px;
   --kit-auc-tray: var(--theme-asset-image, url("/assets/ui/auc-tray.webp")) 36 fill / 12px round;
+  --kit-bank-call: var(--theme-asset-image, url("/assets/ui/bank-call.webp")) 36 fill / 12px stretch;
+  --kit-bank-coin-tray: var(--theme-asset-image, url("/assets/ui/bank-coin-tray.webp")) 24 fill / 8px round;
+  --kit-bank-seat: var(--theme-asset-image, url("/assets/ui/bank-seat.webp")) 36 fill / 12px stretch;
+  --kit-bank-seat-lit: var(--theme-asset-image, url("/assets/ui/bank-seat-lit.webp")) 36 fill / 12px stretch;
   --kit-board-tray: var(--theme-asset-image, url("/assets/ui/board-tray.webp")) 36 fill / 12px round;
   --kit-brass-counter: var(--theme-asset-image, url("/assets/ui/brass-counter.webp")) 42 fill / 14px round;
   --orn-crest: var(--theme-asset-image, url("/assets/ui/orn-crest.webp"));
@@ -53,6 +57,17 @@
   --kit-hit-tray: var(--theme-asset-image, url("/assets/ui/hit-tray.webp")) 36 fill / 12px round;
   --kit-hold-bid-clock: var(--theme-asset-image, url("/assets/ui/hold-bid-clock.webp")) 36 fill / 12px round;
   --kit-inductee-card: var(--theme-asset-image, url("/assets/ui/inductee-card.webp")) 36 fill / 12px round;
+  --kit-market-ledger: var(--theme-asset-image, url("/assets/ui/market-ledger.webp")) 36 fill / 12px stretch;
+  --orn-market-ledger-curl: var(--theme-asset-image, url("/assets/ui/orn-market-ledger-curl.webp"));
+  --orn-market-ledger-curl-width: 9px;
+  --orn-market-ledger-curl-height: 9px;
+  --kit-market-stock: var(--theme-asset-image, url("/assets/ui/market-stock.webp")) 36 fill / 12px stretch;
+  --kit-market-stock-down: var(--theme-asset-image, url("/assets/ui/market-stock-down.webp")) 36 fill / 12px stretch;
+  --kit-market-stock-sealed: var(--theme-asset-image, url("/assets/ui/market-stock-sealed.webp")) 36 fill / 12px stretch;
+  --orn-market-seal: var(--theme-asset-image, url("/assets/ui/orn-market-seal.webp"));
+  --orn-market-seal-width: 10px;
+  --orn-market-seal-height: 10px;
+  --kit-market-stock-up: var(--theme-asset-image, url("/assets/ui/market-stock-up.webp")) 36 fill / 12px stretch;
   --kit-match-card-slot: var(--theme-asset-image, url("/assets/ui/match-card-slot.webp")) 24 fill / 8px round;
   --kit-match-card-stock: var(--theme-asset-image, url("/assets/ui/match-card-stock.webp")) 24 fill / 8px round;
   --kit-match-word-slip: var(--theme-asset-image, url("/assets/ui/match-word-slip.webp")) 24 fill / 8px round;

@@ -10707,27 +10707,6 @@
     "file": "assets/matches/auction-atlas.webp",
     "uses": [
       {
-        "frame": "secret-seal",
-        "location": "market-art.ts -> .match-prop-secret-seal in the Mystery Exchange dock (match.css crop of the object); 1440px 24px, 320px 18px, 15px on a sideways phone; visible object 356x361 of the 512px cell; fix: object 16.7px at the largest, under 24px, object 10.4px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 366,
-          "height": 371
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 15,
-          "height": 15
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
         "location": "AuctionGame .auc-box-art, raster only at stage ≥560×582 CSS px; 64–110px cell at 0.72–1 zoom, compact stages use a CSS sign; sizes exclude the transparent margin",
         "kind": "whole",
         "source": {
@@ -10791,7 +10770,6 @@
     "unused": [
       "spare:0",
       "spare:1",
-      "star-token",
       "spare:6",
       "spare:7",
       "spare:8",
@@ -10800,7 +10778,8 @@
       "spare:11",
       "spare:12",
       "spare:13",
-      "spare:14"
+      "spare:14",
+      "spare:15"
     ]
   },
   {
@@ -11147,176 +11126,24 @@
   },
   {
     "file": "assets/matches/bank-atlas.webp",
-    "unused": ["spare:9", "spare:10", "spare:11", "spare:12", "spare:13", "spare:14", "spare:15"],
+    "unused": [
+      "spare:0",
+      "spare:1",
+      "spare:2",
+      "spare:3",
+      "spare:4",
+      "spare:5",
+      "spare:6",
+      "spare:7",
+      "spare:9",
+      "spare:10",
+      "spare:11",
+      "spare:12",
+      "spare:13",
+      "spare:14",
+      "spare:15"
+    ],
     "uses": [
-      {
-        "frame": "bank-seat-plate",
-        "location": "match.css bank-table .match-prop-bank-seat(-lead) > .match-picture: seat plate; 1440px up to about 320x60 (two seats, dock beside), 320px about 95x60 (three seats), 46px high on a sideways phone (text-metric estimate); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
-        "kind": "whole",
-        "source": {
-          "width": 438,
-          "height": 181
-        },
-        "largest": {
-          "width": 320,
-          "height": 60
-        },
-        "smallest": {
-          "width": 95,
-          "height": 46
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "bank-seat-plate-lit",
-        "location": "match.css bank-table .match-prop-bank-seat(-lead) > .match-picture: seat plate; 1440px up to about 320x60 (two seats, dock beside), 320px about 95x60 (three seats), 46px high on a sideways phone (text-metric estimate); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
-        "kind": "whole",
-        "source": {
-          "width": 438,
-          "height": 181
-        },
-        "largest": {
-          "width": 320,
-          "height": 60
-        },
-        "smallest": {
-          "width": 95,
-          "height": 46
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "lead-marker",
-        "location": "match.css .match-prop-bank-seat-lead > .match-token-detail::after: lead mark; 16px; the 406x438 crop is squeezed into a square; visible object 406x438 of the 512px cell; fix: object 12.7px at the largest, under 24px, object 12.7px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 406,
-          "height": 438
-        },
-        "largest": {
-          "width": 16,
-          "height": 16
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "reset-flag",
-        "location": "match.css div[data-role=seat] > .match-badge::before: reset request; 16px; the 414x438 crop is squeezed into a square; visible object 414x438 of the 512px cell; fix: object 12.9px at the largest, under 24px, object 12.9px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 414,
-          "height": 438
-        },
-        "largest": {
-          "width": 16,
-          "height": 16
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "pass-hand",
-        "location": "match.css button[data-role=seat] > .match-badge::before: pass the bank; 16px; the 332x438 crop is widened into a square; visible object 332x438 of the 512px cell; fix: object 10.4px at the largest, under 24px, object 10.4px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 332,
-          "height": 438
-        },
-        "largest": {
-          "width": 16,
-          "height": 16
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "bank-cradle",
-        "location": "match.css bank-table .match-prop-bank-cradle > .match-picture: empty place, height --bank-height less 21px; 1440x900 79px, 320px 25px; visible object 438x329 of the 512px cell; fix: object 16.1px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 79,
-          "height": 79
-        },
-        "smallest": {
-          "width": 25,
-          "height": 25
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "coin-tray",
-        "location": "match.css bank-coins .match-prop-coin-tray > .match-picture: coins I put in; 18px high over the count cell, about 48px wide at 1440px and 34px at 320px; fix: whole frame stretched out of its own proportions to the box",
-        "kind": "whole",
-        "source": {
-          "width": 438,
-          "height": 177
-        },
-        "largest": {
-          "width": 48,
-          "height": 18
-        },
-        "smallest": {
-          "width": 34,
-          "height": 18
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "call-plaque",
-        "location": "match.css bank-notice .match-prop-call-plaque > .match-picture: announcement and answer; 1440px about 320x52, 320px about 140x44 (text-metric estimate); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
-        "kind": "whole",
-        "source": {
-          "width": 438,
-          "height": 193
-        },
-        "largest": {
-          "width": 320,
-          "height": 52
-        },
-        "smallest": {
-          "width": 140,
-          "height": 44
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T450"
-      },
       {
         "frame": "reset-button-pressed",
         "location": "match.css bank-reset .match-prop-reset-button-pressed: my reset request; 40px at 1440px and 320px; visible object 438x362 of the 512px cell",
@@ -11334,6 +11161,102 @@
           "height": 40
         },
         "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/bank-cradle.webp",
+    "uses": [
+      {
+        "location": "match.css empty bank slot, alpha-trimmed at the original aspect ratio",
+        "kind": "whole",
+        "source": {
+          "width": 436,
+          "height": 320
+        },
+        "largest": {
+          "width": 107.64,
+          "height": 79
+        },
+        "smallest": {
+          "width": 34.06,
+          "height": 25
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/bank-flag.svg",
+    "uses": [
+      {
+        "location": "match.css seat reset request, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 16,
+          "height": 16
+        },
+        "largest": {
+          "width": 14,
+          "height": 14
+        },
+        "smallest": {
+          "width": 10,
+          "height": 10
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/bank-hand.svg",
+    "uses": [
+      {
+        "location": "match.css seat pass control, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 16,
+          "height": 16
+        },
+        "largest": {
+          "width": 14,
+          "height": 14
+        },
+        "smallest": {
+          "width": 10,
+          "height": 10
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/bank-lead.svg",
+    "uses": [
+      {
+        "location": "match.css seat lead after score, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 16,
+          "height": 16
+        },
+        "largest": {
+          "width": 14,
+          "height": 14
+        },
+        "smallest": {
+          "width": 10,
+          "height": 10
+        },
+        "informative": false,
         "growing": false,
         "verdict": "ok"
       }
@@ -12137,27 +12060,6 @@
         "informative": true,
         "growing": false,
         "verdict": "ok"
-      },
-      {
-        "frame": "piece-token",
-        "location": "market-art.ts -> .match-prop-piece-token in the Mystery Exchange dock (match.css crop of the object); 1440px 24px, 320px 18px, 15px on a sideways phone; visible object 364x372 of the 512px cell; fix: object 17.1px at the largest, under 24px, object 10.7px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 373,
-          "height": 382
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 15,
-          "height": 15
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
       },
       {
         "frame": "piece-token",
@@ -14328,301 +14230,24 @@
   },
   {
     "file": "assets/matches/market-atlas.webp",
-    "unused": ["spare:14", "spare:15"],
+    "unused": [
+      "spare:0",
+      "spare:1",
+      "spare:2",
+      "spare:3",
+      "spare:4",
+      "spare:5",
+      "spare:6",
+      "spare:7",
+      "spare:8",
+      "spare:9",
+      "spare:10",
+      "spare:11",
+      "spare:12",
+      "spare:14",
+      "spare:15"
+    ],
     "uses": [
-      {
-        "frame": "stock-plaque",
-        "location": "match.css market .match-prop-stock-plaque > .match-picture: a stock tile plain, two half plaques over a stretched 32px middle; 1440px about 174x80, 320px about 74x64 (estimate); visible object 447x138 of the 512px cell; fix: sliced pieces under 3 source px per CSS px, cut by CSS rather than a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 444,
-          "height": 127
-        },
-        "largest": {
-          "width": 174,
-          "height": 80
-        },
-        "smallest": {
-          "width": 74,
-          "height": 64
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "stock-plaque-up",
-        "location": "match.css market .match-prop-stock-plaque-up > .match-picture: a stock tile after a rise, two half plaques over a stretched 32px middle; 1440px about 174x80, 320px about 74x64 (estimate); visible object 447x138 of the 512px cell; fix: sliced pieces under 3 source px per CSS px, cut by CSS rather than a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 444,
-          "height": 127
-        },
-        "largest": {
-          "width": 174,
-          "height": 80
-        },
-        "smallest": {
-          "width": 74,
-          "height": 64
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "stock-plaque-down",
-        "location": "match.css market .match-prop-stock-plaque-down > .match-picture: a stock tile after a fall, two half plaques over a stretched 32px middle; 1440px about 174x80, 320px about 74x64 (estimate); visible object 447x138 of the 512px cell; fix: sliced pieces under 3 source px per CSS px, cut by CSS rather than a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 444,
-          "height": 127
-        },
-        "largest": {
-          "width": 174,
-          "height": 80
-        },
-        "smallest": {
-          "width": 74,
-          "height": 64
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "stock-plaque-sealed",
-        "location": "match.css market .match-prop-stock-plaque-sealed > .match-picture: a stock tile sealed, two half plaques over a stretched 32px middle; 1440px about 174x80, 320px about 74x64 (estimate); visible object 447x138 of the 512px cell; fix: sliced pieces under 3 source px per CSS px, cut by CSS rather than a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 444,
-          "height": 127
-        },
-        "largest": {
-          "width": 174,
-          "height": 80
-        },
-        "smallest": {
-          "width": 74,
-          "height": 64
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "arrow-up",
-        "location": ".match-token-detail::after: last move after the price, 18x20, only from 1000px wide; visible object 288x327 of the 512px cell; fix: object 17.31px at the largest, under 24px, object 17.31px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 299.5,
-          "height": 337.9
-        },
-        "largest": {
-          "width": 18,
-          "height": 20
-        },
-        "smallest": {
-          "width": 18,
-          "height": 20
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "arrow-down",
-        "location": ".match-token-detail::after: last move after the price, 18x20, only from 1000px wide; visible object 288x327 of the 512px cell; fix: object 17.31px at the largest, under 24px, object 17.31px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 299.5,
-          "height": 337.9
-        },
-        "largest": {
-          "width": 18,
-          "height": 20
-        },
-        "smallest": {
-          "width": 18,
-          "height": 20
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "cash-tray",
-        "location": "market-account .match-prop > .match-picture: tray beside my cash; 42x28 from 1000px, 38x26 below; visible object 432x289 of the 512px cell",
-        "kind": "whole",
-        "source": {
-          "width": 440.32,
-          "height": 299.52
-        },
-        "largest": {
-          "width": 42,
-          "height": 28
-        },
-        "smallest": {
-          "width": 38,
-          "height": 26
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "frame": "share-certificate",
-        "location": ".match-badge::before: my holding on a stock tile, 14x10; visible object 416x280 of the 512px cell; fix: object 9.63px at the largest, under 24px, object 9.63px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 424.96,
-          "height": 290.82
-        },
-        "largest": {
-          "width": 14,
-          "height": 10
-        },
-        "smallest": {
-          "width": 14,
-          "height": 10
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "buy-stamp",
-        "location": "match-dock .match-prop > .match-picture: on a desk or order button; 24px from 1000px, 21px below, 18px under 520px, 15px on a phone held sideways; visible object 214x369 of the 512px cell; fix: object 13.65px at the largest, under 24px, object 8.53px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 376.3,
-          "height": 378.88
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 15,
-          "height": 15
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "sell-stamp",
-        "location": "match-dock .match-prop > .match-picture: on a desk or order button; 24px from 1000px, 21px below, 18px under 520px, 15px on a phone held sideways; visible object 214x369 of the 512px cell; fix: object 13.65px at the largest, under 24px, object 8.53px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 376.3,
-          "height": 378.88
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 15,
-          "height": 15
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "market-bell",
-        "location": "match-dock .match-prop > .match-picture: on a desk or order button; 24px from 1000px, 21px below, 18px under 520px, 15px on a phone held sideways; visible object 352x378 of the 512px cell; fix: object 23.24px at the largest, under 24px, object 14.53px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 363.5,
-          "height": 386.56
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 15,
-          "height": 15
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "rule-ledger",
-        "location": "market-rule .match-prop-rule-ledger > .match-picture: the rule page, a stretched middle and two ends .8 as wide as high; 1440px about 690x60, 320px about 288x40, about 288x75 on a short phone (estimate); visible object 448x178 of the 512px cell; fix: sliced pieces under 3 source px per CSS px, the middle stretched, cut by CSS rather than a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 448,
-          "height": 168
-        },
-        "largest": {
-          "width": 690,
-          "height": 75
-        },
-        "smallest": {
-          "width": 288,
-          "height": 40
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "disclosure-lock",
-        "location": ".match-prop-disclosure-lock > .match-picture: before the rule facts, 12x17; visible object 225x327 of the 512px cell; fix: object 11.46px at the largest, under 24px, object 11.46px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 235.52,
-          "height": 337.92
-        },
-        "largest": {
-          "width": 12,
-          "height": 17
-        },
-        "smallest": {
-          "width": 12,
-          "height": 17
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "prize-token",
-        "location": "market-rule facts .match-token-label::after and the short-screen detail ::after, 14x15; visible object 373x406 of the 512px cell; fix: object 13.6px at the largest, under 24px, object 13.6px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 384,
-          "height": 416.26
-        },
-        "largest": {
-          "width": 14,
-          "height": 15
-        },
-        "smallest": {
-          "width": 14,
-          "height": 15
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
       {
         "frame": "prize-token",
         "location": "match.css .match-inset-prize-token: reward token in wide vault cells, inside a 44px inset",
@@ -14640,6 +14265,270 @@
           "height": 34.89
         },
         "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-bell.svg",
+    "uses": [
+      {
+        "location": "match.css desk market-bell, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-buy-stamp.svg",
+    "uses": [
+      {
+        "location": "match.css desk buy-stamp, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-cash-tray.webp",
+    "uses": [
+      {
+        "location": "match.css market-account cash readout, whole tray at its original proportions",
+        "kind": "whole",
+        "source": {
+          "width": 180,
+          "height": 117
+        },
+        "largest": {
+          "width": 42,
+          "height": 28
+        },
+        "smallest": {
+          "width": 30,
+          "height": 20
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-certificate.svg",
+    "uses": [
+      {
+        "location": "match.css holding badge, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 14,
+          "height": 10
+        },
+        "largest": {
+          "width": 14,
+          "height": 10
+        },
+        "smallest": {
+          "width": 14,
+          "height": 10
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-down.svg",
+    "uses": [
+      {
+        "location": "match.css fall after price, 1000px and up, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 18,
+          "height": 20
+        },
+        "largest": {
+          "width": 18,
+          "height": 20
+        },
+        "smallest": {
+          "width": 18,
+          "height": 20
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-lock.svg",
+    "uses": [
+      {
+        "location": "match.css rule facts, omitted in short portrait mode, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 12,
+          "height": 17
+        },
+        "largest": {
+          "width": 12,
+          "height": 17
+        },
+        "smallest": {
+          "width": 12,
+          "height": 17
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-piece-token.svg",
+    "uses": [
+      {
+        "location": "match.css desk piece-token, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-prize.svg",
+    "uses": [
+      {
+        "location": "match.css rule reward line, omitted in short portrait mode, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 14,
+          "height": 15
+        },
+        "largest": {
+          "width": 14,
+          "height": 15
+        },
+        "smallest": {
+          "width": 14,
+          "height": 15
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-secret-seal.svg",
+    "uses": [
+      {
+        "location": "match.css desk secret-seal, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-sell-stamp.svg",
+    "uses": [
+      {
+        "location": "match.css desk sell-stamp, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-up.svg",
+    "uses": [
+      {
+        "location": "match.css rise after price, 1000px and up, flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 18,
+          "height": 20
+        },
+        "largest": {
+          "width": 18,
+          "height": 20
+        },
+        "smallest": {
+          "width": 18,
+          "height": 20
+        },
+        "informative": false,
         "growing": false,
         "verdict": "ok"
       }
@@ -16849,6 +16738,315 @@
         },
         "verdict": "ok",
         "task": "T455"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/bank-call.webp",
+    "uses": [
+      {
+        "location": "match.css bank-notice call and answer, audit boxes 106×40 to 320×52 CSS px, fixed corner",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "bank-call",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/bank-coin-tray.webp",
+    "uses": [
+      {
+        "location": "match.css bank-coins deposit count, audit boxes 34×18 to 48×18 CSS px, fixed corner",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "bank-coin-tray",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/bank-seat-lit.webp",
+    "uses": [
+      {
+        "location": "match.css bank-table seat (lit), audit boxes 70×46 to 320×60 CSS px, fixed corner",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "bank-seat-lit",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/bank-seat.webp",
+    "uses": [
+      {
+        "location": "match.css bank-table seat (plain), audit boxes 70×46 to 320×60 CSS px, fixed corner",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "bank-seat",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/market-ledger.webp",
+    "uses": [
+      {
+        "location": "match.css market-rule page and short-screen strip, audit boxes 288×40 to 690×75 CSS px, fixed corner",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "market-ledger",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/market-stock-down.webp",
+    "uses": [
+      {
+        "location": "match.css market stock tile (fall), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "market-stock-down",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/market-stock-sealed.webp",
+    "uses": [
+      {
+        "location": "match.css market stock tile (sealed), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "market-stock-sealed",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/market-stock-up.webp",
+    "uses": [
+      {
+        "location": "match.css market stock tile (rise), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "market-stock-up",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/market-stock.webp",
+    "uses": [
+      {
+        "location": "match.css market stock tile (plain), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "market-stock",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/orn-market-ledger-curl.webp",
+    "uses": [
+      {
+        "location": "match.css ledger, fixed paper curl",
+        "kind": "whole",
+        "source": {
+          "width": 27,
+          "height": 27
+        },
+        "largest": {
+          "width": 9,
+          "height": 9
+        },
+        "smallest": {
+          "width": 9,
+          "height": 9
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/orn-market-seal.webp",
+    "uses": [
+      {
+        "location": "match.css sealed plaque, fixed wax seal",
+        "kind": "whole",
+        "source": {
+          "width": 30,
+          "height": 30
+        },
+        "largest": {
+          "width": 10,
+          "height": 10
+        },
+        "smallest": {
+          "width": 10,
+          "height": 10
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   }
