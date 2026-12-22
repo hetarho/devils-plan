@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| uiart | hq-dev1-pve2-vm2 | autopilot | 2026-12-22T00:53Z | 2026-12-22T01:01Z | T445 | gusta-session-start-uiart-993c33b8 | 87103d689dab | d1a1fd4d16b05f92e7887800 |
+| uiart | hq-dev1-pve2-vm2 | autopilot | 2026-12-22T00:53Z | 2026-12-22T01:01Z | - | gusta-session-start-uiart-993c33b8 | 87103d689dab | d1a1fd4d16b05f92e7887800 |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -264,8 +264,10 @@
 | T409 | work | gusta-session-self-improve-slots13-27740df7 | c4da3f6e7efe | 2026-12-13T19:43Z |
 | T422 | work | gusta-session-self-improve-slots13-27740df7 | f7d076e06a4e | 2026-12-13T21:46Z |
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
+| T445 | uiart | gusta-session-start-uiart-993c33b8 | 87103d689dab | 2026-12-22T01:01Z |
 
 ## log
+- 261222 T445 done
 - 261222 gusta-create-task DESIGN r21 ARCH r18 → T445–T457
 - 261222 gusta-update-ssot DESIGN ARCH start
 - 261216 T444 done
@@ -285,4 +287,3 @@
 - 261216 gusta-create-task GAMES start
 - 261216 ideation word-expansion converted
 - 261216 GAMES r56 prioritizes ten familiar hints for new Hidden Word candidates, same deal and scores
-- 261216 gusta-update-ssot GAMES start for word-expansion
