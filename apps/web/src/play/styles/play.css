@@ -127,6 +127,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 @media (max-width: 400px) {
   /* The panel's 8px border and 4px clear the 12px corner of its frame. */
   #game .table-layout > .answer-panel { gap: 2px 6px; padding-inline: 4px; }
+  /* The two syllables left on it make the button 44px wide. */
+  #game .table-layout > .answer-panel > .info-toggle { padding-inline: 7px; }
   #game .table-layout .info-toggle .shell-long { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 /* A wide window keeps the status panel beside the table. It shows what fits; the rest opens in the sheet. */
