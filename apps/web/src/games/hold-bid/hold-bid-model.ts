@@ -45,8 +45,14 @@ export function holdBidClock({ stage, countEndsAt, last }: HoldBidView['table'],
   return { count, tenths };
 }
 
-export function holdBidResult({ stage, seats, last }: HoldBidView['table']): string {
-  if ((stage !== 'result' && stage !== 'finished') || !last) return '';
+/** The verdict of a closed auction in two parts, so that only the winner's name ever gives way. */
+export function holdBidVerdict({ stage, seats, last }: HoldBidView['table']) {
+  if ((stage !== 'result' && stage !== 'finished') || !last) return { name: '', verdict: '' };
   const winner = seats.find((seat) => seat.id === last.winner);
-  return winner ? `${winner.name} 승리` : '승자 없음';
+  return winner ? { name: winner.name, verdict: ' 승리' } : { name: '', verdict: '승자 없음' };
+}
+
+export function holdBidResult(table: HoldBidView['table']): string {
+  const { name, verdict } = holdBidVerdict(table);
+  return name + verdict;
 }

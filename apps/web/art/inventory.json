@@ -8133,7 +8133,7 @@
     "file": "assets/ui/hit-tray.webp",
     "uses": [
       {
-        "location": "match.css .match-prop-pot-tray > .match-picture: empty pot; fixed 12px corner shown, in 38px, 42px and 54px square boxes",
+        "location": "match.css .match-prop-pot-tray > .match-picture: empty pot; fixed 12px corner shown, in 36px, 38px, 42px and 54px square boxes",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -8158,7 +8158,7 @@
         "task": "T449"
       },
       {
-        "location": "match.css .match-prop-deck-empty > .match-picture: empty deck; fixed 12px corner shown, in 38px, 42px and 54px square boxes",
+        "location": "match.css .match-prop-deck-empty > .match-picture: empty deck; fixed 12px corner shown, in 36px, 38px, 42px and 54px square boxes",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -10861,7 +10861,7 @@
     "file": "assets/ui/auc-seat.webp",
     "uses": [
       {
-        "location": "tables.css .auc-seat; 70×41 to 245×74 audit boxes across the wrapped and compact seat grid; fixed corner, scaled with the stage",
+        "location": "tables.css .auc-seat; 69×27 to 245×74 audit boxes across the wrapped and compact seat grid; fixed corner, scaled with the stage",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -10891,7 +10891,7 @@
     "file": "assets/ui/auc-seat-lit.webp",
     "uses": [
       {
-        "location": "tables.css .auc-seat[data-self]; same 70×41 to 245×74 audit boxes as the plain plate; fixed corner, scaled with the stage",
+        "location": "tables.css .auc-seat[data-self]; same 69×27 to 245×74 audit boxes as the plain plate; fixed corner, scaled with the stage",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -10921,7 +10921,7 @@
     "file": "assets/ui/auc-ticket.webp",
     "uses": [
       {
-        "location": "tables.css .auc-ticket; 17–21px rows, 20–195px audit widths; fixed corner, scaled with the stage",
+        "location": "tables.css .auc-ticket; 22–26px rows, 47–195px audit widths, no paper in a crowded lot of a compact stage; also the last price .auc-last on compact stages and beside the board under 760px, from 80×42; fixed corner, scaled with the stage",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -10976,7 +10976,7 @@
     "file": "assets/ui/auc-price-tag.webp",
     "uses": [
       {
-        "location": "tables.css .auc-last; narrow 83×38 and wide 168×60 audit boxes; fixed corner, scaled with the stage",
+        "location": "tables.css .auc-last on stages of 560px or more, 98×44 to 168×60 audit boxes (compact stages draw auc-ticket); fixed corner, scaled with the stage",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -11006,7 +11006,7 @@
     "file": "assets/ui/auc-exchange.webp",
     "uses": [
       {
-        "location": "tables.css .auc-plaque; 94×46 to 297×64 audit boxes; fixed corner, scaled with the stage",
+        "location": "tables.css .auc-plaque; 114×46 to 297×64 audit boxes; fixed corner, scaled with the stage",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -11036,7 +11036,7 @@
     "file": "assets/ui/orn-auc-arrow.webp",
     "uses": [
       {
-        "location": "tables.css .auc-exchange-ornaments; ornament auc-arrow, fixed box 8×8 CSS px",
+        "location": "tables.css .auc-exchange-ornaments (stacked stages of 560px or more, beside the board from 760px); ornament auc-arrow, fixed box 8×8 CSS px",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -11061,7 +11061,7 @@
     "file": "assets/ui/orn-auc-exchange-coin.webp",
     "uses": [
       {
-        "location": "tables.css .auc-exchange-ornaments; ornament auc-exchange-coin, fixed box 8×8 CSS px",
+        "location": "tables.css .auc-exchange-ornaments (stacked stages of 560px or more, beside the board from 760px); ornament auc-exchange-coin, fixed box 8×8 CSS px",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -11086,7 +11086,7 @@
     "file": "assets/ui/orn-auc-piece.webp",
     "uses": [
       {
-        "location": "tables.css .auc-exchange-ornaments; ornament auc-piece, fixed box 8×8 CSS px",
+        "location": "tables.css .auc-exchange-ornaments (stacked stages of 560px or more, beside the board from 760px); ornament auc-piece, fixed box 8×8 CSS px",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -11253,7 +11253,7 @@
     "file": "assets/matches/bank-flag.svg",
     "uses": [
       {
-        "location": "match.css seat reset request, flat sign",
+        "location": "match.css seat reset request, flat sign, where the bank table is 460px or wider",
         "kind": "whole",
         "source": {
           "width": 16,
@@ -11264,8 +11264,8 @@
           "height": 14
         },
         "smallest": {
-          "width": 10,
-          "height": 10
+          "width": 14,
+          "height": 14
         },
         "informative": false,
         "growing": false,
@@ -11278,7 +11278,7 @@
     "file": "assets/matches/bank-hand.svg",
     "uses": [
       {
-        "location": "match.css seat pass control, flat sign",
+        "location": "match.css seat pass control, flat sign, where the bank table is 460px or wider",
         "kind": "whole",
         "source": {
           "width": 16,
@@ -11289,8 +11289,8 @@
           "height": 14
         },
         "smallest": {
-          "width": 10,
-          "height": 10
+          "width": 14,
+          "height": 14
         },
         "informative": false,
         "growing": false,
@@ -11303,7 +11303,7 @@
     "file": "assets/matches/bank-lead.svg",
     "uses": [
       {
-        "location": "match.css seat lead after score, flat sign",
+        "location": "match.css seat lead after the score, or before the name where the bank table is narrower than 460px, flat sign",
         "kind": "whole",
         "source": {
           "width": 16,
@@ -11314,8 +11314,8 @@
           "height": 14
         },
         "smallest": {
-          "width": 10,
-          "height": 10
+          "width": 14,
+          "height": 14
         },
         "informative": false,
         "growing": false,
@@ -13142,7 +13142,7 @@
     "file": "assets/matches/hi-lo-atlas.webp",
     "uses": [
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat or the equation row. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "gold",
         "kind": "whole",
         "source": {
@@ -13154,8 +13154,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13163,7 +13163,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat or the equation row. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "silver",
         "kind": "whole",
         "source": {
@@ -13175,8 +13175,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13184,7 +13184,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat or the equation row. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "bronze",
         "kind": "whole",
         "source": {
@@ -13196,8 +13196,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13205,7 +13205,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat or the equation row. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "black",
         "kind": "whole",
         "source": {
@@ -13217,8 +13217,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13226,7 +13226,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat foot, the equation row or the discard. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "root",
         "kind": "whole",
         "source": {
@@ -13238,8 +13238,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13247,7 +13247,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat foot, the equation row or the discard. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "multiply",
         "kind": "whole",
         "source": {
@@ -13259,8 +13259,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13268,7 +13268,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat foot, the equation row or the discard. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "plus",
         "kind": "whole",
         "source": {
@@ -13280,8 +13280,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13289,7 +13289,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat foot, the equation row or the discard. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "minus",
         "kind": "whole",
         "source": {
@@ -13301,8 +13301,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13310,7 +13310,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat foot, the equation row or the discard. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "divide",
         "kind": "whole",
         "source": {
@@ -13322,8 +13322,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13331,7 +13331,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat or the equation row. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "back",
         "kind": "whole",
         "source": {
@@ -13343,8 +13343,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13680,7 +13680,7 @@
     "uses": [
       {
         "frame": "limit-plaque",
-        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 66px below, 58px at density 1 and 2; visible object 436x438 of the 512px cell",
+        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 62px below, 56px at density 1 and 2 and on a strip under 290px; visible object 436x438 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13691,8 +13691,8 @@
           "height": 90
         },
         "smallest": {
-          "width": 58,
-          "height": 58
+          "width": 56,
+          "height": 56
         },
         "informative": true,
         "growing": false,
@@ -13700,7 +13700,7 @@
       },
       {
         "frame": "limit-plaque-exact",
-        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 66px below, 58px at density 1 and 2; visible object 444x444 of the 512px cell",
+        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 62px below, 56px at density 1 and 2 and on a strip under 290px; visible object 444x444 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13711,8 +13711,8 @@
           "height": 90
         },
         "smallest": {
-          "width": 58,
-          "height": 58
+          "width": 56,
+          "height": 56
         },
         "informative": true,
         "growing": false,
@@ -13720,7 +13720,7 @@
       },
       {
         "frame": "limit-plaque-over",
-        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 66px below, 58px at density 1 and 2; visible object 442x443 of the 512px cell",
+        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 62px below, 56px at density 1 and 2 and on a strip under 290px; visible object 442x443 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13731,8 +13731,8 @@
           "height": 90
         },
         "smallest": {
-          "width": 58,
-          "height": 58
+          "width": 56,
+          "height": 56
         },
         "informative": true,
         "growing": false,
@@ -13740,7 +13740,7 @@
       },
       {
         "frame": "pot-pile-small",
-        "location": "[data-role=\"pot\"] > .match-picture, under 12 chips: the pot or deck tray on the gauge strip; 54px from 900px, 38px at density 1 and 2; visible object 316x318 of the 512px cell",
+        "location": "[data-role=\"pot\"] > .match-picture, under 12 chips: the pot or deck tray on the gauge strip; 54px from 900px, 42px below, 38px at density 1 and 2, 36px for the pot on a strip under 290px (the deck is words alone there); visible object 316x318 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13751,8 +13751,8 @@
           "height": 54
         },
         "smallest": {
-          "width": 38,
-          "height": 38
+          "width": 36,
+          "height": 36
         },
         "informative": true,
         "growing": false,
@@ -13760,7 +13760,7 @@
       },
       {
         "frame": "pot-pile-large",
-        "location": "[data-role=\"pot\"] > .match-picture, 12 chips or more: the pot or deck tray on the gauge strip; 54px from 900px, 38px at density 1 and 2; visible object 442x373 of the 512px cell",
+        "location": "[data-role=\"pot\"] > .match-picture, 12 chips or more: the pot or deck tray on the gauge strip; 54px from 900px, 42px below, 38px at density 1 and 2, 36px for the pot on a strip under 290px (the deck is words alone there); visible object 442x373 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13771,8 +13771,8 @@
           "height": 54
         },
         "smallest": {
-          "width": 38,
-          "height": 38
+          "width": 36,
+          "height": 36
         },
         "informative": true,
         "growing": false,
@@ -13780,7 +13780,7 @@
       },
       {
         "frame": "stay-plaque",
-        "location": ".match-prop-stay-plaque > .match-picture: my stay button; 100px, 52px at density 1 and 2; visible object 437x276 of the 512px cell",
+        "location": ".match-prop-stay-plaque > .match-picture: my stay button; 100px, 80px under a 480px window, 52px at density 1 and 2; visible object 437x276 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13800,7 +13800,7 @@
       },
       {
         "frame": "stay-plaque-lit",
-        "location": ".match-prop-stay-plaque hover and press frame; 100px, 52px at density 1 and 2; visible object 444x284 of the 512px cell",
+        "location": ".match-prop-stay-plaque hover and press frame; 100px, 80px under a 480px window, 52px at density 1 and 2; visible object 444x284 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -14348,7 +14348,7 @@
     "file": "assets/matches/market-bell.svg",
     "uses": [
       {
-        "location": "match.css desk market-bell, flat sign",
+        "location": "match.css desk market-bell, flat sign; narrow docks show the words alone",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -14359,8 +14359,8 @@
           "height": 24
         },
         "smallest": {
-          "width": 15,
-          "height": 15
+          "width": 24,
+          "height": 24
         },
         "informative": false,
         "growing": false,
@@ -14373,7 +14373,7 @@
     "file": "assets/matches/market-buy-stamp.svg",
     "uses": [
       {
-        "location": "match.css desk buy-stamp, flat sign",
+        "location": "match.css desk buy-stamp, flat sign; narrow docks show the words alone",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -14384,8 +14384,8 @@
           "height": 24
         },
         "smallest": {
-          "width": 15,
-          "height": 15
+          "width": 24,
+          "height": 24
         },
         "informative": false,
         "growing": false,
@@ -14423,7 +14423,7 @@
     "file": "assets/matches/market-certificate.svg",
     "uses": [
       {
-        "location": "match.css holding badge, flat sign",
+        "location": "match.css holding badge, flat sign, tables of 556px and up",
         "kind": "whole",
         "source": {
           "width": 14,
@@ -14448,7 +14448,7 @@
     "file": "assets/matches/market-down.svg",
     "uses": [
       {
-        "location": "match.css fall after price, 1000px and up, flat sign",
+        "location": "match.css fall after price, tables of 556px and up, flat sign",
         "kind": "whole",
         "source": {
           "width": 18,
@@ -14473,7 +14473,7 @@
     "file": "assets/matches/market-lock.svg",
     "uses": [
       {
-        "location": "match.css rule facts, omitted in short portrait mode, flat sign",
+        "location": "match.css rule facts, omitted on phones, flat sign",
         "kind": "whole",
         "source": {
           "width": 12,
@@ -14498,7 +14498,7 @@
     "file": "assets/matches/market-piece-token.svg",
     "uses": [
       {
-        "location": "match.css desk piece-token, flat sign",
+        "location": "match.css desk piece-token, flat sign; narrow docks show the words alone",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -14509,8 +14509,8 @@
           "height": 24
         },
         "smallest": {
-          "width": 15,
-          "height": 15
+          "width": 24,
+          "height": 24
         },
         "informative": false,
         "growing": false,
@@ -14523,7 +14523,7 @@
     "file": "assets/matches/market-prize.svg",
     "uses": [
       {
-        "location": "match.css rule reward line, omitted in short portrait mode, flat sign",
+        "location": "match.css rule reward line, omitted on phones, flat sign",
         "kind": "whole",
         "source": {
           "width": 14,
@@ -14548,7 +14548,7 @@
     "file": "assets/matches/market-secret-seal.svg",
     "uses": [
       {
-        "location": "match.css desk secret-seal, flat sign",
+        "location": "match.css desk secret-seal, flat sign; narrow docks show the words alone",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -14559,8 +14559,8 @@
           "height": 24
         },
         "smallest": {
-          "width": 15,
-          "height": 15
+          "width": 24,
+          "height": 24
         },
         "informative": false,
         "growing": false,
@@ -14573,7 +14573,7 @@
     "file": "assets/matches/market-sell-stamp.svg",
     "uses": [
       {
-        "location": "match.css desk sell-stamp, flat sign",
+        "location": "match.css desk sell-stamp, flat sign; narrow docks show the words alone",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -14584,8 +14584,8 @@
           "height": 24
         },
         "smallest": {
-          "width": 15,
-          "height": 15
+          "width": 24,
+          "height": 24
         },
         "informative": false,
         "growing": false,
@@ -14598,7 +14598,7 @@
     "file": "assets/matches/market-up.svg",
     "uses": [
       {
-        "location": "match.css rise after price, 1000px and up, flat sign",
+        "location": "match.css rise after price, tables of 556px and up, flat sign",
         "kind": "whole",
         "source": {
           "width": 18,
@@ -14750,19 +14750,19 @@
       },
       {
         "frame": "piggy-bank",
-        "location": "match.css bank-table bank and passed bank pictures; 47–79px canvas outside the compact bank layouts",
+        "location": "match.css bank-table bank and passed bank pictures; 46–78px canvas outside the compact bank layouts",
         "kind": "whole",
         "source": {
           "width": 193,
           "height": 160
         },
         "largest": {
-          "width": 59.56,
-          "height": 49.38
+          "width": 58.79,
+          "height": 48.75
         },
         "smallest": {
-          "width": 35.43,
-          "height": 29.38
+          "width": 34.67,
+          "height": 28.75
         },
         "informative": true,
         "growing": false,
@@ -14771,7 +14771,7 @@
       },
       {
         "frame": "piggy-bank-open",
-        "location": "match.css [data-match-style=bank-dare] .match-prop-piggy-bank-open > .match-picture: a faded pig behind an opened bank, height 100% of its cell, about 50px at 1440px and 40px at 320px (estimate)",
+        "location": "match.css [data-match-style=bank-dare] .match-prop-piggy-bank-open > .match-picture: a faded pig behind an opened bank, height 100% of its cell, about 45px to 64px (estimate)",
         "kind": "whole",
         "source": {
           "width": 222,
@@ -15134,19 +15134,19 @@
       },
       {
         "frame": "piggy-bank",
-        "location": "match.css bank-table piggy-bank and passed bank: compact flat sign in the existing bank picture box",
+        "location": "match.css bank-table piggy-bank and passed bank: compact flat sign, 20px (the asked bank on a short or sideways phone) to 34px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 29,
-          "height": 29
+          "width": 34,
+          "height": 34
         },
         "smallest": {
-          "width": 25,
-          "height": 25
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,
@@ -16907,7 +16907,7 @@
     "file": "assets/ui/bank-call.webp",
     "uses": [
       {
-        "location": "match.css bank-notice call and answer, audit boxes 106×40 to 320×52 CSS px, fixed corner",
+        "location": "match.css bank-notice call and answer, audit boxes 106×56 to 320×90 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16937,7 +16937,7 @@
     "file": "assets/ui/bank-coin-tray.webp",
     "uses": [
       {
-        "location": "match.css bank-coins deposit count, audit boxes 34×18 to 48×18 CSS px, fixed corner",
+        "location": "match.css bank-coins deposit count, audit boxes 34×22 to 80×26 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -16967,7 +16967,7 @@
     "file": "assets/ui/bank-seat-lit.webp",
     "uses": [
       {
-        "location": "match.css bank-table seat (lit), audit boxes 70×46 to 320×60 CSS px, fixed corner",
+        "location": "match.css bank-table seat (lit), audit boxes 88×50 to 320×70 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16997,7 +16997,7 @@
     "file": "assets/ui/bank-seat.webp",
     "uses": [
       {
-        "location": "match.css bank-table seat (plain), audit boxes 70×46 to 320×60 CSS px, fixed corner",
+        "location": "match.css bank-table seat (plain), audit boxes 88×50 to 320×70 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -17027,7 +17027,7 @@
     "file": "assets/ui/market-ledger.webp",
     "uses": [
       {
-        "location": "match.css market-rule page and short-screen strip, audit boxes 288×40 to 690×75 CSS px, fixed corner",
+        "location": "match.css market-rule page and phone strip, audit boxes 288×40 to 690×75 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -17057,7 +17057,7 @@
     "file": "assets/ui/market-stock-down.webp",
     "uses": [
       {
-        "location": "match.css market stock tile (fall), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "location": "match.css market stock tile (fall), audit boxes 132×64 to 260×72 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -17087,7 +17087,7 @@
     "file": "assets/ui/market-stock-sealed.webp",
     "uses": [
       {
-        "location": "match.css market stock tile (sealed), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "location": "match.css market stock tile (sealed), audit boxes 132×64 to 260×72 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -17117,7 +17117,7 @@
     "file": "assets/ui/market-stock-up.webp",
     "uses": [
       {
-        "location": "match.css market stock tile (rise), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "location": "match.css market stock tile (rise), audit boxes 132×64 to 260×72 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -17147,7 +17147,7 @@
     "file": "assets/ui/market-stock.webp",
     "uses": [
       {
-        "location": "match.css market stock tile (plain), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "location": "match.css market stock tile (plain), audit boxes 132×64 to 260×72 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,

@@ -57,7 +57,7 @@ export function litMask(mask: number): number {
 export const sumCoins = (coins: readonly { value: number }[]) =>
   coins.reduce((sum, coin) => sum + coin.value, 0);
 
-/** The coin values a price is drawn with, largest first, at most `STACK_MAX` of them. */
+/** The coins a price is drawn with, largest first, at most `STACK_MAX` of them. */
 export function stackOf(amount: number): number[] {
   const values: number[] = [];
   let rest = amount;
@@ -69,9 +69,6 @@ export function stackOf(amount: number): number[] {
   }
   return values;
 }
-
-/** The one coin a record cell shows beside a price: the largest value that fits it. */
-export const recordCoin = (cost: number) => COIN_VALUES.find((value) => value <= cost) ?? 1;
 
 /** The state of one round's pip in the track: past, the one being played, or still to come. */
 export function roundState(view: AuctionView, round: number): 'past' | 'now' | undefined {

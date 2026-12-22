@@ -439,17 +439,24 @@
 .wall-cell.wall-claimed { animation: wall-claim .6s ease-out both; animation-delay: calc(var(--wave) * 85ms + .3s); }
 @keyframes wall-claim { from { background: #a9a08a; border-color: #897d61; } 40% { filter: brightness(1.4); } }
 /* The turn line is one line: the stage gives way first, then a long name. The step and whose turn it is stay whole. */
-.wall-turn { display: flex; align-items: baseline; gap: .35em; min-width: 0; white-space: nowrap; }
+.wall-turn { display: flex; align-items: baseline; gap: .25em; min-width: 0; white-space: nowrap; }
 .wall-turn > * { flex: none; }
-.wall-turn > .wall-stage { flex: 0 100 auto; min-width: 2.2em; overflow: hidden; text-overflow: ellipsis; }
-.wall-turn > .wall-stage:only-child { min-width: 0; }
+.wall-turn > .wall-stage { flex: 0 100 auto; min-width: 2.2em; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-note); }
+/* The line of a settled round is the stage alone: it is set a little closer so it stays whole in a narrow column. */
+.wall-turn > .wall-stage:only-child { min-width: 0; letter-spacing: -.02em; }
 .wall-turn > .wall-who { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; }
 .wall-whose { font-weight: inherit; color: #ffd98a; }
-/* Seats are tags of one height: the name on one line and one line kept for the note, filled or not. */
-.wall-roster { container: seats / inline-size; display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 5px 3px; margin: 0 0 16px; font-size: 12px; color: #eadcc4; }
+/* Seats are tags of one height: the name on one line and one line kept for the note, filled or not. The gap between
+   two tags and their rims hold the order arrow, clear of the words. */
+.wall-roster { container: seats / inline-size; display: grid; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); grid-auto-rows: 1fr; gap: 3px 6px; margin: 0 0 16px; font-size: var(--type-body); color: #eadcc4; }
+/* Four seats stand in one row, or two by two where four tags do not fit across. */
+.wall-roster.wall-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container seats (max-width: 393px) {
+  .wall-four .wall-seat { grid-column: span 2; }
+}
 .wall-seat {
-  display: grid; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; align-items: center; gap: 0 3px;
-  min-width: 0; padding: 3px 3px 4px; border: 1px solid #ffffff26; border-radius: 6px; background: #0000002e; line-height: 1.4;
+  display: grid; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 3px;
+  min-width: 0; padding: 3px; border: 1px solid #ffffff26; border-radius: 6px; background: #0000002e; line-height: 18px;
 }
 .wall-seat.active { border-color: var(--wall-highlight); background: #e5d0951c; box-shadow: 0 0 0 1px #e5d09566; }
 .wall-seat { position: relative; }
@@ -469,7 +476,7 @@
 }
 .wall-seat i, .wall-score i {
   position: relative; isolation: isolate; display: grid; place-items: center; width: 16px; height: 16px; margin-right: 6px;
-  font: 800 12px/1 var(--font-display); font-style: normal; color: #fff8e8; text-shadow: 0 1px 1px #000, 0 0 3px #000c;
+  font: 800 var(--type-note)/1 var(--font-display); font-style: normal; color: #fff8e8; text-shadow: 0 1px 1px #000, 0 0 3px #000c;
 }
 .wall-seat i { grid-area: mark; }
 :is(.wall-seat, .wall-score) i::before, :is(.wall-seat, .wall-score) i::after {
@@ -480,31 +487,50 @@
 :is(.wall-seat, .wall-score) i::after { left: 0; border-radius: 2px; }
 /* The order sign turns with the direction of play. */
 :is(.wall-pass-on, .wall-pass-back) .wall-then::after {
-  content: "➜"; position: absolute; z-index: 1; top: calc(50% + 1.5px); right: -9px;
-  width: 13px; height: 13px; translate: 0 -50%; color: #f3cc82; text-align: center;
-  font: 900 13px/13px var(--font-text); text-shadow: 0 1px 2px #000; pointer-events: none;
+  content: "➜"; position: absolute; z-index: 1; top: calc(50% + 1.5px); right: -11px;
+  width: 14px; height: 14px; translate: 0 -50%; color: #f3cc82; text-align: center;
+  font: 900 var(--type-note)/14px var(--font-text); text-shadow: 0 1px 2px #000; pointer-events: none;
 }
 .wall-pass-back .wall-then::after { scale: -1 1; }
 .wall-seat b { grid-area: name; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wall-seat em { grid-area: who; min-width: 0; max-width: 9ch; font-style: normal; font-size: 11px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wall-seat small { grid-area: note; min-height: 15.4px; font-size: 12px; line-height: 15.4px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wall-seat em { grid-area: who; font-style: normal; font-size: var(--type-note); color: #cfc3a6; white-space: nowrap; }
+/* An AI seat's label has a line of its own and is read whole, broken between its words where the tag is narrow. */
+.wall-ai .wall-seat { grid-template: "mark name who" auto "note note note" auto "label label label" auto / auto minmax(0, 1fr) auto; }
+.wall-seat em.wall-label { grid-area: label; min-width: 0; line-height: 16px; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+.wall-seat small { grid-area: note; min-height: 16px; font-size: var(--type-note); line-height: 16px; color: #cfc3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall-seat small.wall-breaker::after {
   content: ""; display: inline-block; width: 15px; height: 8.2px; margin-left: 2px; vertical-align: 0;
   background: linear-gradient(112deg, #ecc589 43%, transparent 44% 54%, #ecc589 55%) center / 100% 60% no-repeat;
 }
-/* Where three tags do not fit across, as beside the board, each seat is one row with its note at the end. */
-@container seats (max-width: 261px) {
-  .wall-seat { grid-column: 1 / -1; grid-template: "mark name who note" auto / auto minmax(0, max-content) auto minmax(max-content, 1fr); }
-  .wall-seat small { min-height: 0; text-align: end; }
-  :is(.wall-pass-on, .wall-pass-back) .wall-then::after { top: auto; right: auto; bottom: -9px; left: -6.5px; translate: 0; rotate: 90deg; }
+/* In a tag too narrow for the sign after the words, the words stand alone. Three narrow tags also draw one pawn sign,
+   so a name of three syllables stands whole beside the mark of my own seat. */
+@container seats (min-width: 294px) and (max-width: 345px) {
+  .wall-roster:not(.wall-four) .wall-seat small.wall-breaker::after { content: none; }
+  .wall-roster:not(.wall-four, .wall-ai) .wall-seat i { margin-right: 0; }
+  .wall-roster:not(.wall-four, .wall-ai) .wall-seat i::before { content: none; }
 }
-.wall-tray { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 21px; font-size: 13px; color: #e4dac8; }
+@container seats (min-width: 394px) and (max-width: 461px) {
+  .wall-four .wall-seat small.wall-breaker::after { content: none; }
+}
+/* Where three tags do not fit across, as on a small phone, each seat is one row with its note at the end. */
+@container seats (max-width: 293px) {
+  .wall-seat, .wall-four .wall-seat { grid-column: 1 / -1; grid-template: "mark name who note" auto / auto minmax(0, max-content) auto minmax(max-content, 1fr); }
+  .wall-seat small { min-height: 0; text-align: end; }
+  :is(.wall-pass-on, .wall-pass-back) .wall-then::after { top: auto; right: auto; bottom: -9px; left: -7px; translate: 0; rotate: 90deg; }
+}
+/* A table with an AI seat keeps one row for each seat until its labels fit a column. */
+@container seats (max-width: 559px) {
+  .wall-roster.wall-ai .wall-seat { grid-column: 1 / -1; grid-template: "mark name who note" auto "label label label label" auto / auto minmax(0, max-content) auto minmax(max-content, 1fr); }
+  .wall-ai .wall-seat small { min-height: 0; text-align: end; }
+  .wall-ai:is(.wall-pass-on, .wall-pass-back) .wall-then::after { top: auto; right: auto; bottom: -9px; left: -7px; translate: 0; rotate: 90deg; }
+}
+.wall-tray { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px; font-size: var(--type-body); color: #e4dac8; }
 .wall-tray p { flex-basis: 100%; margin: 0; }
 .wall-tray .wall-skip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* A settled round: one row for each seat. */
 .wall-score {
-  container: score / inline-size; flex: 1 1 100%; display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 7px;
-  border: 1px solid #ffffff3a; border-radius: 4px; white-space: nowrap; animation: wall-settle .4s ease-out both;
+  container: score / inline-size; flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; min-width: 0; padding: 0 6px;
+  border: 1px solid #ffffff3a; border-radius: 4px; font-size: var(--type-body); line-height: 18px; white-space: nowrap; animation: wall-settle .4s ease-out both;
 }
 /* The rows come in from above: a row that started below its place would reach past the table's foot, and the shell
    would take that for a table too tall for the stage and draw it smaller. */
@@ -513,10 +539,11 @@
 .wall-score:nth-of-type(3) { animation-delay: .2s; }
 .wall-score i { flex: none; }
 .wall-score b { flex: none; }
-/* Only a long name gives way. The largest area, which decides between equal areas, shows whole or not at all: a row
-   too narrow for it leaves it to the game information. */
-.wall-score-name { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; }
+/* Only a long name gives way, and a row too narrow for the outcome takes a second line. The largest area, which
+   decides between equal areas, shows whole or not at all: a row too narrow for it leaves it to the game information. */
+.wall-score-name { flex: 1 1 3em; min-width: 3em; overflow: hidden; text-overflow: ellipsis; }
 .wall-score-area, .wall-score-top { flex: none; color: #cfc3a6; }
+.wall-score-top { font-size: var(--type-note); }
 @container score (max-width: 329px) {
   .wall-score-top { display: none; }
 }
@@ -528,9 +555,9 @@
   /* Four seats beside the board on a phone held sideways: two columns of two-line tags take two rows of height, so the
      prompt and both buttons under them stay inside the frame. The board keeps its size and place. */
   @container seats (max-width: 261px) {
-    .wall-roster.wall-four { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 6px; }
-    .wall-roster.wall-four .wall-seat { grid-column: auto; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; }
-    .wall-roster.wall-four .wall-seat small { min-height: 15.4px; text-align: start; }
+    .wall-roster.wall-four:not(.wall-ai) { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 6px; }
+    .wall-roster.wall-four:not(.wall-ai) .wall-seat { grid-column: auto; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; }
+    .wall-roster.wall-four:not(.wall-ai) .wall-seat small { min-height: 16px; text-align: start; }
   }
   @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
     #game .wall-table.wall-over > .wall-roster { display: none; }
@@ -547,19 +574,18 @@
 }
 .wall-cell.breaking::before { background: #8c3f2f; }
 .wall-kind[aria-pressed="true"] { outline: 2px solid var(--wall-highlight); outline-offset: 1px; }
-/* The pawn-kind buttons show my own pawn of that kind and are a thumb tall; the prompt over them closes its lines up so
-   the tray keeps its height. */
-#game .wall-table .wall-tray .wall-kind { display: inline-flex; align-items: center; gap: 7px; height: 44px; min-height: 44px; padding: 0 14px 0 8px; }
-#game .wall-table .wall-tray:has(.wall-kind) p { line-height: 18px; }
-#game .wall-table .wall-tray .wall-stay { min-height: 44px; }
+/* The pawn-kind buttons show my own pawn of that kind and are a thumb tall. The button that stays put shares their
+   row and takes a second line of words where the row is narrow. */
+#game .wall-table .wall-tray .wall-kind { display: inline-flex; align-items: center; gap: 6px; height: 44px; min-height: 44px; padding: 0 10px 0 6px; }
+#game .wall-table .wall-tray .wall-stay { flex: 1 1 7em; min-height: 44px; padding: 0 6px; line-height: 18px; }
 .wall-kind-pawn {
   flex: none; width: 30px; height: 30px;
   background: var(--wall-pawn-image, var(--boards-atlas)) var(--square-art) / var(--wall-pawn-size, 400% 400%) no-repeat;
   filter: drop-shadow(0 2px 2px #0009);
 }
 .wall-kind-pawn.circle { background-position: var(--circle-art); }
-.wall-note { flex-basis: 100%; margin: 0; color: #cfc3a6; font-size: 12px; }
-.wall-rules { margin-top: 14px; color: #cfc6b2; font-size: 12px; }
+.wall-note { flex-basis: 100%; margin: 0; color: #cfc3a6; }
+.wall-rules { margin-top: 14px; color: #cfc6b2; font-size: var(--type-body); }
 .wall-rules summary { cursor: pointer; }
 .wall-rules p { margin: 5px 0 0; }
 

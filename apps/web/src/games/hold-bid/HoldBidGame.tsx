@@ -8,6 +8,7 @@ import {
   holdBidClock,
   holdBidResult,
   holdBidTenth,
+  holdBidVerdict,
   mayHold,
 } from './hold-bid-model.ts';
 import type { HoldBidView } from './hold-bid-model.ts';
@@ -168,6 +169,7 @@ export function HoldBidGame({
   children: (parts: { table?: ReactNode; info?: ReactNode }) => ReactNode;
 }) {
   const { table } = game;
+  const { name, verdict } = holdBidVerdict(table);
   return children({
     table:
       table.stage === 'finished' ? undefined : (
@@ -175,7 +177,8 @@ export function HoldBidGame({
           <div className="hold-bid-board">
             <ElapsedBoard table={table} serverTime={serverTime} />
             <p className="hold-bid-result" role="status">
-              {holdBidResult(table)}
+              {name && <b title={name}>{name}</b>}
+              {verdict && <span>{verdict}</span>}
             </p>
           </div>
           <HoldButton game={game} onPlay={onPlay} send={send} />

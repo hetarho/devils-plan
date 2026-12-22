@@ -12,7 +12,6 @@ import {
   litMask,
   placeWords,
   priceWords,
-  recordCoin,
   roundState,
   seatDone,
   seatState,
@@ -54,18 +53,15 @@ const coinFace = (value: number) => (
     {value}
   </i>
 );
-const CoinSign = ({ value }: { value: number }) => (
-  <i className="sprite auc-coin-sign" aria-hidden="true">
-    {value}
-  </i>
-);
+/** A coin beside an amount in words. It is too small for a number of its own (DESIGN-21). */
+const coinSign = <i className="sprite auc-coin-sign" aria-hidden="true" />;
 const seal = <i className="sprite auc-seal-sign" aria-hidden="true" />;
 
 function CoinStack({ amount }: { amount: number }) {
   return (
     <span className="auc-stack">
-      {stackOf(amount).map((value, index) => (
-        <CoinSign key={index} value={value} />
+      {stackOf(amount).map((_, index) => (
+        <i key={index} className="sprite auc-coin-sign" aria-hidden="true" />
       ))}
     </span>
   );
@@ -146,7 +142,7 @@ function Record({ table }: { table: AuctionTable }) {
                       '입찰 없음'
                     ) : (
                       <>
-                        <CoinSign value={recordCoin(lot.cost)} />
+                        {coinSign}
                         {`${String(lot.cost)}원`}
                       </>
                     )}
@@ -402,7 +398,7 @@ export function AuctionGame({
     <div className="auc-floor">
       {boxes}
       <div className="auc-mine">
-        <h3 className="auc-caption">빙고판 · 모두 같은 판이에요</h3>
+        <h3 className="auc-caption">공용 빙고판</h3>
         <Bingo card={table.card} mask={0} />
       </div>
     </div>
@@ -549,6 +545,10 @@ export function AuctionGame({
             {...(done ? { 'data-done': '' } : {})}
           >
             {done ? seal : <i className="sprite auc-ticket-sign" aria-hidden="true" />}
+            {/* On a small stage the lot's tags give way, and this mark says which lot the seat named. */}
+            {seat.shape !== null && game.phase !== 'tag' && (
+              <ShapeMark shape={seat.shape} className="auc-seat-lot" />
+            )}
             <b>{seat.name}</b>
             <small>{seatState(game, seat)}</small>
           </li>

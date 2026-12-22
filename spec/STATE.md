@@ -60,13 +60,6 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T482 | Results, tournament and announcements | ARCH DESIGN | T480 | todo | - |
-| T486 | Piggy Bank seats, banks and notices | ARCH DESIGN | T483 | todo | - |
-| T487 | HIT, STAY table and dock | ARCH DESIGN | T483 | todo | - |
-| T488 | Mystery Exchange tiles, account and orders | ARCH DESIGN | T483 | todo | - |
-| T489 | 하나와 스물: seats, cards and the equation dock | ARCH DESIGN | T483 | todo | - |
-| T490 | 외로운 숫자 and 버티는 손 | ARCH DESIGN | T483 | todo | - |
-| T491 | Wall Go seats, turn line, dock and result | ARCH DESIGN | T480 | todo | - |
-| T492 | Auction Bingo and words in a scaled table | ARCH DESIGN | T480 | todo | - |
 | T493 | Gem Exchange: cards, seats, track and notes | ARCH DESIGN | T492 | todo | - |
 | T494 | Point Gomoku board marks, seats and stakes | ARCH DESIGN | T480 | todo | - |
 | T495 | Garden choices, order line and tiles | ARCH DESIGN | T480 | todo | - |
@@ -88,7 +81,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
-- gusta-implement-task T486
+- gusta-implement-task T493
 - gusta-implement-task T482
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405

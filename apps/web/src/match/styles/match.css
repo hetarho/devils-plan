@@ -845,7 +845,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 /* Piggy Bank's table (T105): the seats, both rows of banks and one kept notice row keep one place and one size through
    every phase; the help stays behind 규칙 and the dock under or beside the table takes what changes. */
 #game .match-panel[data-match-layout="bank"][data-match-layout] { gap: 6px; padding: 8px 6px; }
-#game .match-panel[data-match-layout="bank"] .match-action-heading { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 17px; }
+#game .match-panel[data-match-layout="bank"] .match-action-heading { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--type-body); }
 #game .match-panel[data-match-layout="bank"] .match-head { grid-template-columns: minmax(0, 1fr) auto auto; }
 #game .match-panel[data-match-layout="bank"] .match-help { display: none; }
 #game .match-panel[data-match-layout="bank"] .match-help:not([hidden]) + .match-help-toggle { display: inline-flex; grid-row: 1; grid-column: 3; }
@@ -854,28 +854,32 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 #game .match-panel[data-match-layout="bank"] .match-table .match-surfaces { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 #game .match-panel[data-match-layout="bank"] :is([data-match-style="bank-table"], [data-match-style="bank-notice"])[data-match-style] { padding: 4px 3px; overflow: visible; }
 [data-match-style="bank-table"] .match-caption, [data-match-style="bank-notice"] .match-caption { display: none; }
-[data-match-style="bank-table"] .match-cell { font-size: 14px; }
-[data-match-style="bank-table"] .match-cell[data-role="seat"] { height: 60px; min-height: 44px; padding: 3px 2px; gap: 1px; justify-content: center; overflow: hidden; }
+/* The banks and seats follow the width of this surface, not of the window: beside my move it is as narrow as a phone. */
+[data-match-style="bank-table"] { container: bank-table / inline-size; }
+[data-match-style="bank-table"] .match-cell { font-size: var(--type-body); }
+/* A seat is tall enough for its name, its points and its badge, so nothing moves when the badge arrives. */
+[data-match-style="bank-table"] .match-cell[data-role="seat"] { height: 70px; min-height: 44px; gap: 0; justify-content: flex-start; overflow: hidden; }
 [data-match-style="bank-table"] [data-role="seat"] > :is(.match-token-label, .match-token-detail) {
   display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
-[data-match-style="bank-table"] [data-role="seat"] > .match-token-label { font-size: 13px; line-height: 1.25; letter-spacing: -.02em; }
-[data-match-style="bank-table"] [data-role="seat"] > .match-token-detail { font-size: 13px; line-height: 1.25; color: #f0e3c8; }
+[data-match-style="bank-table"] [data-role="seat"] > .match-token-label { font-size: var(--type-body); letter-spacing: -.02em; }
+[data-match-style="bank-table"] [data-role="seat"] > .match-token-detail { font-size: var(--type-body); letter-spacing: -.02em; color: #f0e3c8; }
 [data-match-style="bank-table"] [data-role="seat"] > .match-badge {
-  position: static; order: 3; min-height: 15px; padding: 0 5px; font-size: 11.5px; background: #1d3b52; border-color: #9ec3dc; }
+  position: static; order: 3; min-height: 15px; padding: 0 5px; font-size: var(--type-note); white-space: nowrap; background: #1d3b52; border-color: #9ec3dc; }
 [data-match-style="bank-table"] button[data-role="seat"]:not(:disabled) { cursor: pointer; box-shadow: inset 0 0 0 2px #9ec3dc99, 0 2px #12151166; }
 [data-match-style="bank-table"] .match-cell:is([data-role="bank"], [data-role="asked"]) { height: var(--bank-height, 68px); min-height: 0; padding: 2px; gap: 0; }
-[data-match-style="bank-table"] .match-cell:is([data-role="bank"], [data-role="asked"]) > .match-token-detail { font-size: 12px; line-height: 15px; white-space: nowrap; }
-[data-match-style="bank-table"] .match-cell.match-prop > .match-picture { flex: none; width: auto; max-width: 100%; height: calc(var(--bank-height, 68px) - 21px); aspect-ratio: 1; }
+[data-match-style="bank-table"] .match-cell:is([data-role="bank"], [data-role="asked"]) > .match-token-detail { font-size: var(--type-note); line-height: 16px; white-space: nowrap; }
+[data-match-style="bank-table"] .match-cell.match-prop > .match-picture { flex: none; width: auto; max-width: 100%; height: calc(var(--bank-height, 68px) - 22px); aspect-ratio: 1; }
 [data-match-style="bank-table"] .match-cell[data-role="asked"] { outline: 3px solid #ffd482; outline-offset: -3px; border-radius: 9px; background: #ffd48226; }
+/* A notice keeps two lines under its value and grows only for a name too long for them: nothing is cut. */
+[data-match-style="bank-notice"] { container: bank-notice / inline-size; }
 [data-match-style="bank-notice"] .match-grid { gap: 5px; }
-[data-match-style="bank-notice"] .match-cell { height: 52px; min-height: 0; padding: 2px 5px; gap: 1px; overflow: hidden; }
-[data-match-style="bank-notice"] .match-cell > .match-token-label { font-size: 14px; line-height: 1.15; word-break: keep-all; }
-[data-match-style="bank-notice"] .match-cell > .match-token-detail { font-size: 11.5px; line-height: 1.2; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-[data-match-style="bank-notice"] .match-cell[data-role="answer"] > .match-token-label { font-size: 17px; }
+[data-match-style="bank-notice"] .match-cell { min-height: 66px; padding: 2px 5px; gap: 1px; }
+[data-match-style="bank-notice"] .match-cell > .match-token-label { font-size: var(--type-body); line-height: 1.15; word-break: keep-all; }
+[data-match-style="bank-notice"] .match-cell > .match-token-detail { font-size: var(--type-note); line-height: 1.2; width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
 [data-match-style="bank-notice"] .match-cell.match-tone-empty { background: #10161140; border-style: dashed; box-shadow: none; }
 #game .match-panel[data-match-layout="bank"] .match-dock { gap: 6px; }
 #game .match-panel[data-match-layout="bank"] .match-dock > .match-controls[data-match-style] { padding: 4px 8px; }
-#game .match-panel[data-match-layout="bank"] .match-dock .match-caption { margin: 0 0 2px; font-size: 12.5px; }
+#game .match-panel[data-match-layout="bank"] .match-dock .match-caption { margin: 0 0 2px; font-size: var(--type-note); }
 [data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list { flex-wrap: nowrap; justify-content: space-around; gap: 4px; }
 [data-match-layout="bank"] :is([data-match-style="bank-coins"], [data-match-style="bank-buzzers"]) .match-prop { --prop-scale: .72; min-height: 0; padding: 0 2px; }
 [data-match-layout="bank"] [data-match-style="bank-buzzers"] .match-control-list { flex-wrap: nowrap; align-items: center; justify-content: space-around; }
@@ -884,39 +888,57 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-layout="bank"] [data-match-style="bank-reset"] .match-control { min-height: 40px; }
 [data-match-layout="bank"] [data-match-style="bank-reset"] .match-prop-reset-button { --prop-size: 40px; --prop-scale: 1; flex-direction: row; gap: 6px; }
 #game .match-panel[data-match-layout="bank"] .match-dock > .match-entry { gap: 6px; }
+@container bank-notice (max-width: 319px) {
+  [data-match-style="bank-notice"] .match-cell:not([data-role="opened"]) > .match-token-detail { font-size: var(--type-tight); }
+}
 /* T106: the notice row is two notices over the latest opening, which runs the width so its outcome and the points it
-   moved read whole. One line under the seats and banks gives the score that ends the game. */
+   moved read whole beside the open pig. One line under the seats and banks gives the score that ends the game. */
 [data-match-layout="bank"] [data-match-style="bank-notice"] > .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-[data-match-style="bank-notice"] .match-cell[data-role="opened"] { grid-column: 1 / -1; }
-[data-match-style="bank-notice"] .match-cell[data-role="opened"] > .match-token-detail { font-size: 14px; line-height: 1.25; letter-spacing: -.02em; color: #3a2a1a; }
-[data-match-style="bank-notice"] .match-cell.match-bank-dare > .match-token-label { font: 650 19px/1.15 var(--font-display); white-space: nowrap; }
-[data-match-style="bank-notice"] .match-cell.match-bank-dare > .match-token-detail { font-size: 12.5px; white-space: nowrap; }
+[data-match-style="bank-notice"] .match-cell[data-role="opened"] { grid-column: 1 / -1; justify-content: center; padding-left: 34px; }
+[data-match-style="bank-notice"] .match-cell[data-role="opened"] > .match-token-detail { font-size: var(--type-body); letter-spacing: -.02em; color: #3a2a1a; }
+[data-match-style="bank-notice"] .match-cell.match-bank-dare > .match-token-label { font: 650 clamp(var(--type-body), 5cqw, var(--type-value))/1.15 var(--font-display); white-space: nowrap; }
+[data-match-style="bank-notice"] .match-cell.match-bank-dare > .match-token-detail { font-size: var(--type-note); }
 [data-match-style="bank-table"] .match-cell[data-role="goal"] { grid-column: 1 / -1; --bank-area: goal; height: auto; min-height: 0; padding: 1px 4px 0; border: 0; background: none; box-shadow: none; }
-[data-match-style="bank-table"] .match-cell[data-role="goal"] > .match-token-label { font-size: 12.5px; font-weight: 600; line-height: 1.3; color: #ead6ae; white-space: nowrap; }
+[data-match-style="bank-table"] .match-cell[data-role="goal"] > .match-token-label { font-size: var(--type-note); font-weight: 600; line-height: 1.2; color: #ead6ae; }
+/* The opened banks of a dare take as many columns as hold "검정 12" whole. */
+[data-match-layout="bank"] [data-match-style="bank-dare"] > .match-grid { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); }
 [data-match-style="bank-dare"] .match-cell { min-height: 0; padding: 3px 2px; }
-[data-match-style="bank-dare"] .match-cell > .match-token-detail { font-size: 13px; line-height: 1.25; word-break: keep-all; }
+[data-match-style="bank-dare"] .match-cell > .match-token-detail { font-size: var(--type-body); line-height: 1.2; word-break: keep-all; }
 /* The coins I put in: minus, the count of that colour and plus for each colour, the total against five between them. */
-#game .match-panel[data-match-layout="bank"][data-match-layout][data-match-layout] .match-dock > .match-controls[data-match-style="bank-coins"] { display: block; }
+#game .match-panel[data-match-layout="bank"][data-match-layout][data-match-layout] .match-dock > .match-controls[data-match-style="bank-coins"] { display: block; width: 100%; padding-inline: 4px; container: bank-coins / inline-size; }
 #game .match-panel[data-match-layout="bank"][data-match-layout][data-match-layout] .match-dock > [data-match-style="bank-coins"] > .match-caption {
   max-width: none; margin: 0 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list { align-items: center; }
 #game .match-panel[data-match-layout="bank"] [data-match-style="bank-coins"] .match-prop { --prop-scale: .8; min-width: 48px; min-height: 48px; }
-[data-match-style="bank-coins"] .match-prop > .match-token-label { font-size: 22px; line-height: 1; }
-[data-match-style="bank-coins"] .match-prop:disabled > .match-token-label { font-size: 13px; }
-[data-match-style="bank-coins"] .match-bank-count { min-width: 30px; min-height: 0; padding: 0 2px; gap: 1px; border: 0; background: none; box-shadow: none; }
-[data-match-style="bank-coins"] .match-bank-count > .match-token-label { font: 700 20px/1 var(--font-display); white-space: nowrap; }
-[data-match-style="bank-coins"] .match-bank-count > .match-token-detail { font-size: 12px; line-height: 1.1; white-space: nowrap; }
+[data-match-style="bank-coins"] .match-prop > .match-token-label { font-size: var(--type-value); line-height: 1; }
+[data-match-style="bank-coins"] .match-prop:disabled > .match-token-label { font-size: var(--type-body); }
+[data-match-style="bank-coins"] .match-bank-count { min-width: 30px; min-height: 0; border: 0; background: none; box-shadow: none; }
+[data-match-style="bank-coins"] .match-bank-count > .match-token-label { font: 700 var(--type-value)/1 var(--font-display); white-space: nowrap; }
+[data-match-style="bank-coins"] .match-bank-count > .match-token-detail { font-size: var(--type-note); line-height: 1.1; white-space: nowrap; }
 [data-match-style="bank-coins"] .match-bank-count.match-tone-red > .match-token-label { color: #ffb4a2; }
 @media (min-height: 760px) { #game .match-panel[data-match-layout="bank"] { --bank-height: 84px; } }
-@media (min-width: 900px) and (min-height: 700px) {
-  #game .match-panel[data-match-layout="bank"] { --bank-height: 100px; }
-  [data-match-style="bank-table"] .match-cell { font-size: 15px; }
-  [data-match-style="bank-table"] [data-role="seat"] > .match-token-label { font-size: 15px; }
-  [data-match-style="bank-table"] [data-role="seat"] > .match-token-detail { font-size: 13.5px; }
+@media (min-width: 900px) and (min-height: 700px) { #game .match-panel[data-match-layout="bank"] { --bank-height: 100px; } }
+/* The four coin buttons and three counts share one row where it holds them, a little narrower first; else the total has
+   its own row under them. */
+@container bank-coins (max-width: 325px) {
+  #game .match-panel[data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list > .match-prop { min-width: 46px; }
+  [data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list { gap: 1px; }
+  #game .match-panel[data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list > .match-prop-coin-tray { min-width: 30px; }
+}
+@container bank-coins (max-width: 299px) {
+  [data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 2px 1px; }
+  [data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list > :nth-child(4) { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  #game .match-panel[data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list > .match-prop-coin-tray:nth-child(4) { flex-direction: row; align-items: center; gap: 6px; padding-inline: 10px; }
+  [data-match-style="bank-coins"] .match-control-list > :nth-child(4) > .match-picture { height: 100%; }
+}
+/* The side column holds one colour to a row. */
+@container bank-coins (max-width: 264px) {
+  [data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list { grid-template-columns: repeat(3, auto); justify-content: space-evenly; }
+  [data-match-layout="bank"] [data-match-style="bank-coins"] .match-control-list > :nth-child(4) { grid-row: 3; }
 }
 /* A phone held sideways keeps my move beside the table; the table scrolls inside its column as one piece. */
 @media (orientation: landscape) and (max-height: 500px) {
-  #game .match-panel[data-match-layout="bank"][data-match-layout][data-match-layout] { overflow: hidden; --bank-height: 50px;
+  #game .match-panel[data-match-layout="bank"][data-match-layout][data-match-layout] { overflow: hidden; --bank-height: 52px;
     --bank-pig-picture: var(--theme-asset-image, url("/assets/matches/match-marks.svg"));
     grid-template: "head head" auto "table dock" minmax(0, 1fr) / minmax(0, 1fr) clamp(240px, 38cqw, 340px) !important; }
   #game .match-panel[data-match-layout="bank"][data-match-layout] .match-table { overflow: hidden auto; min-height: 0; container-type: inline-size; overscroll-behavior: contain; scrollbar-width: thin; }
@@ -925,24 +947,25 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   /* The notice row stands as a column beside the seats and banks, so all of it stays in view with the table. */
   #game .match-panel[data-match-layout="bank"] .match-table .match-surfaces { grid-template-columns: minmax(0, 1fr) minmax(112px, 30%); align-items: start; }
   #game .match-panel[data-match-layout="bank"] .match-surfaces > :not([data-match-style="bank-table"], [data-match-style="bank-notice"]) { grid-column: 1 / -1; }
-  [data-match-layout="bank"] [data-match-style="bank-notice"] > .match-grid { grid-template-columns: minmax(0, 1fr); }
-  [data-match-layout="bank"] [data-match-style="bank-table"] .match-cell[data-role="seat"] { height: 46px; }
-  /* In the narrow column the notices are lower and the latest opening wraps rather than cut what the rules moved. */
-  [data-match-layout="bank"] [data-match-style="bank-notice"] .match-cell:not([data-role="opened"]) { height: 40px; }
-  [data-match-layout="bank"] [data-match-style="bank-notice"] > .match-grid { gap: 4px; }
-  [data-match-style="bank-notice"] .match-cell[data-role="opened"] { height: auto; min-height: 40px; }
-  [data-match-style="bank-notice"] .match-cell[data-role="opened"] > .match-token-detail { white-space: normal; word-break: keep-all; }
+  [data-match-layout="bank"] [data-match-style="bank-notice"] > .match-grid { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  /* In the narrow column the notices take the tight steps, and the opening is read as words without the open pig. */
+  [data-match-style="bank-notice"] .match-cell { min-height: 58px; }
+  [data-match-style="bank-notice"] .match-cell > .match-token-label { font-size: var(--type-note); }
+  [data-match-style="bank-notice"] .match-cell > .match-token-detail { font-size: var(--type-tight); }
+  [data-match-style="bank-notice"] .match-cell[data-role="opened"] { padding-left: 5px; }
+  [data-match-style="bank-notice"] .match-cell[data-role="opened"] > .match-token-detail { font-size: var(--type-note); }
+  [data-match-style="bank-notice"] .match-cell.match-prop.match-prop-piggy-bank-open > .match-picture { display: none; }
   [data-match-style="bank-notice"] .match-cell.match-bank-dare > .match-token-label { white-space: normal; word-break: keep-all; }
 }
-/* An upright phone cannot give four names a quarter of the width each: four seats become two by two, each seat a
-   name line over its points, its upper and lower bank side by side under it. The table keeps this one shape in every phase. */
-@media (orientation: portrait) and (max-width: 450px) {
-  [data-match-layout="bank"] [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) {
-    --bank-height: 50px;
+/* Where four names cannot have a quarter of the width each, four seats become two by two, each seat a name line over
+   its points and badge, its upper and lower bank side by side under it. The table keeps this one shape in every phase. */
+@container bank-table (max-width: 459px) {
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) {
+    --bank-height: 56px;
     --bank-pig-picture: var(--theme-asset-image, url("/assets/matches/match-marks.svg"));
     grid-template-areas: "seat-a seat-a seat-b seat-b" "upper-a lower-a upper-b lower-b" "seat-c seat-c seat-d seat-d" "upper-c lower-c upper-d lower-d" "goal goal goal goal";
   }
-  [data-match-layout="bank"] [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > * {
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > * {
     grid-area: var(--bank-area);
   }
   [data-match-style="bank-table"] > .match-grid > :nth-child(1) { --bank-area: seat-a; }
@@ -958,19 +981,38 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   [data-match-style="bank-table"] > .match-grid > :nth-child(11) { --bank-area: lower-c; }
   [data-match-style="bank-table"] > .match-grid > :nth-child(12) { --bank-area: lower-d; }
   [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > .match-cell[data-role="seat"] {
-    height: 50px; display: grid; grid-template: auto auto / minmax(0, 1fr) auto; align-content: center; padding-inline: 9px;
+    height: 54px; display: grid; grid-template: auto auto / minmax(0, 1fr) auto; align-content: center; column-gap: 2px;
   }
   [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > [data-role="seat"] > .match-token-label { grid-column: 1 / -1; }
   [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > [data-role="seat"] > .match-token-detail { grid-column: 1; grid-row: 2; }
   [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > [data-role="seat"] > .match-badge { grid-column: 2; grid-row: 2; }
+  /* "아래 칸 · 질문 중" takes two lines and the pig above it gives up the room. */
+  [data-match-style="bank-table"] .match-cell[data-role="asked"] > .match-token-detail { font-size: var(--type-tight); letter-spacing: -.03em; line-height: 13px; white-space: normal; }
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > .match-cell.match-prop[data-role="asked"] > .match-picture { height: calc(var(--bank-height, 68px) - 32px); }
 }
-/* T106: on a short upright phone the notice row and the closing score fit by trimming the seats, banks, notices and
-   the doubt buzzer a few pixels each; every control stays 44px or more. */
-@media (orientation: portrait) and (max-width: 450px) and (max-height: 740px) {
-  [data-match-layout="bank"] [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) { --bank-height: 46px; }
-  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > .match-cell[data-role="seat"] { height: 46px; }
+@container bank-table (max-width: 329px) {
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > .match-cell[data-role="seat"] { height: 52px; }
+  [data-match-style="bank-table"] [data-role="seat"] > .match-token-detail { font-size: var(--type-note); }
+  [data-match-style="bank-table"] [data-role="seat"] > .match-badge { font-size: var(--type-tight); }
+  [data-match-style="bank-table"] .match-cell:is([data-role="bank"], [data-role="asked"]) { font-size: var(--type-note); }
+}
+/* T106: a short upright phone, and a phone held sideways, take the tight steps, and the seats, banks, notices, gaps and
+   the doubt buzzer give a few pixels each; every control stays 44px or more. */
+@media (orientation: portrait) and (max-width: 450px) and (max-height: 740px), (orientation: landscape) and (max-height: 500px) {
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) { --bank-height: 52px; }
+  #game .match-panel[data-match-layout="bank"][data-match-layout] { gap: 4px; padding-block: 4px; }
+  #game .match-panel[data-match-layout="bank"] [data-match-style="bank-table"][data-match-style] { padding-block: 2px; }
+  [data-match-style="bank-table"] .match-cell[data-role="seat"] { height: 66px; }
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > .match-cell[data-role="seat"] { height: 50px; }
+  [data-match-style="bank-table"] [data-role="seat"] > :is(.match-token-label, .match-token-detail) { font-size: var(--type-note); }
+  [data-match-style="bank-table"] [data-role="seat"] > .match-badge { font-size: var(--type-tight); }
+  [data-match-style="bank-table"] .match-cell:is([data-role="bank"], [data-role="asked"]) { font-size: var(--type-note); }
+  [data-match-style="bank-table"] .match-cell[data-role="goal"] > .match-token-label { font-size: var(--type-tight); letter-spacing: -.03em; }
   [data-match-layout="bank"] [data-match-style="bank-notice"] > .match-grid { gap: 4px; }
-  [data-match-layout="bank"] [data-match-style="bank-notice"] .match-cell:not([data-role="goal"]) { height: 44px; }
+  [data-match-style="bank-notice"] .match-cell { min-height: 58px; }
+  [data-match-style="bank-notice"] .match-cell > .match-token-label { font-size: var(--type-note); }
+  [data-match-style="bank-notice"] .match-cell > .match-token-detail { font-size: var(--type-tight); }
+  [data-match-style="bank-notice"] .match-cell[data-role="opened"] > .match-token-detail { font-size: var(--type-note); }
   [data-match-layout="bank"] [data-match-style="bank-buzzers"] .match-prop-buzzer { --prop-scale: .58; }
 }
 /* The kit is a paint layer, so the seat and notice keep their reserved row heights. */
@@ -979,13 +1021,15 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   position: relative; isolation: isolate; color: #3a2614; background: #e5c891;
 }
 [data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) {
-  --bank-frame: var(--kit-bank-seat); padding-inline: 9px;
+  --bank-frame: var(--kit-bank-seat);
+  padding: var(--inset-bank-seat-top) var(--inset-bank-seat-right) var(--inset-bank-seat-bottom) var(--inset-bank-seat-left);
 }
 [data-match-style="bank-table"] .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead).match-tone-gold {
   --bank-frame: var(--kit-bank-seat-lit); background: #ffd68a;
 }
 [data-match-style="bank-notice"] .match-cell.match-prop-call-plaque {
-  --bank-frame: var(--kit-bank-call); justify-content: center; padding-inline: max(7px, 9%);
+  --bank-frame: var(--kit-bank-call); justify-content: center;
+  padding: var(--inset-bank-call-top) var(--inset-bank-call-right) var(--inset-bank-call-bottom) var(--inset-bank-call-left);
 }
 [data-match-style="bank-table"] .match-cell.match-prop:is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-picture,
 [data-match-style="bank-notice"] .match-cell.match-prop.match-prop-call-plaque > .match-picture {
@@ -1022,23 +1066,21 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-style="bank-table"] button[data-role="seat"] > .match-badge {
   --bank-sign: var(--theme-asset-image, url("/assets/matches/bank-hand.svg"));
 }
-@media (orientation: landscape) and (max-height: 500px) {
-  [data-match-layout="bank"] [data-match-style="bank-table"] .match-cell[data-role="seat"].match-prop {
-    padding: 3px 7px; gap: 0;
+/* In narrow seats the badge's words stand alone, and the lead's brass token goes before the name, which may be cut. */
+@container bank-table (max-width: 459px) {
+  [data-match-style="bank-table"] :is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge { padding-inline: 2px; }
+  [data-match-style="bank-table"] :is(.match-prop-bank-seat, .match-prop-bank-seat-lead) > .match-badge::before,
+  [data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-detail::after { content: none; }
+  [data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-label::before {
+    content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 2px; vertical-align: -2px;
+    background: var(--theme-asset-image, url("/assets/matches/bank-lead.svg")) center / contain no-repeat;
   }
-  [data-match-style="bank-table"] .match-cell[data-role="seat"].match-prop:has(> .match-badge) > :is(.match-token-label, .match-token-detail) {
-    font-size: 12px; line-height: 1;
-  }
-  [data-match-style="bank-table"] .match-cell[data-role="seat"].match-prop > .match-badge {
-    min-height: 12px; font-size: 10px; line-height: 1;
-  }
-  [data-match-style="bank-table"] .match-cell[data-role="seat"].match-prop > .match-badge::before,
-  [data-match-style="bank-table"] .match-prop-bank-seat-lead > .match-token-detail::after { width: 10px; height: 10px; }
-  @container (max-width: 379px) {
-    [data-match-style="bank-table"] .match-grid:has(> [data-role="seat"]:nth-child(3)) > .match-prop-bank-seat-lead > .match-token-detail::after {
-      content: none;
-    }
-  }
+}
+/* The narrowest table gives points and badge a line each. */
+@container bank-table (max-width: 299px) {
+  [data-match-style="bank-table"] .match-cell[data-role="seat"],
+  [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > .match-cell[data-role="seat"] { display: flex; height: 66px; }
+  [data-match-style="bank-table"] [data-role="seat"] > .match-token-label { font-size: var(--type-note); }
 }
 [data-match-style="bank-table"] .match-cell.match-prop-bank-cradle > .match-picture {
   aspect-ratio: 4 / 3; background-size: contain !important; background-position: center; filter: none;
@@ -1061,9 +1103,9 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-style="bank-dare"] .match-cell.match-prop.match-prop-piggy-bank-open > .match-picture {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: -1; width: auto; height: 100%; margin: 0; opacity: .45; }
 /* The coins I put in, counted on their tray. */
-#game .match-panel[data-match-layout="bank"] [data-match-style="bank-coins"] .match-prop.match-prop-coin-tray { --prop-scale: 1; min-width: 30px; min-height: 0; padding: 0 4px; position: relative; isolation: isolate; overflow: visible; }
+#game .match-panel[data-match-layout="bank"] [data-match-style="bank-coins"] .match-prop.match-prop-coin-tray { --prop-scale: 1; min-width: 30px; min-height: 0; padding: var(--inset-bank-coin-tray-top) var(--inset-bank-coin-tray-right) var(--inset-bank-coin-tray-bottom) var(--inset-bank-coin-tray-left); gap: 4px; position: relative; isolation: isolate; overflow: visible; }
 [data-match-style="bank-coins"] .match-prop-coin-tray > .match-picture {
-  position: absolute; left: -2px; right: -2px; bottom: -3px; z-index: -1; width: auto; height: 18px; margin: 0; aspect-ratio: auto;
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; width: auto; height: 22px; margin: 0; aspect-ratio: auto;
   background-image: none !important; border: 0 solid; border-image: var(--kit-bank-coin-tray); }
 /* A reset I have asked for: the reset button pressed down and unlit, not a greyed box. */
 [data-match-layout="bank"] [data-match-style="bank-reset"] .match-prop-reset-button-pressed { --prop-size: 40px; --prop-scale: 1; --prop-trim: 2px; flex-direction: row; gap: 6px; }
@@ -1303,35 +1345,36 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 }
 
 /* The strip. The limit on its medallion and my sum beside it are the largest numbers on the table. */
-#game .match-panel [data-match-style="hit-gauge"] {
-  padding: 3px 10px 2px; border: 1px solid #c9a25866; border-radius: 10px;
+#game .match-panel [data-match-style="hit-gauge"][data-match-style] {
+  container: hit-gauge / inline-size; padding: 3px 6px 2px; border: 1px solid #c9a25866; border-radius: 10px;
   background: radial-gradient(ellipse at 30% 0, #8a6a3236, transparent 70%), linear-gradient(#141a15e6, #0f1310e6);
   box-shadow: inset 0 1px #f3d79a26, 0 3px 8px #0007;
 }
-[data-match-style="hit-gauge"] .match-grid { display: flex; align-items: center; justify-content: flex-start; gap: 6px; }
+[data-match-style="hit-gauge"] .match-grid { display: flex; align-items: center; justify-content: flex-start; gap: 4px; }
 /* The limit and my sum stand together; the pot takes the middle of what is left and the deck the end. */
 [data-match-style="hit-gauge"] .match-cell[data-role="pot"] { margin-inline: auto; }
 [data-match-style="hit-gauge"] .match-cell {
   flex: 0 1 auto; min-width: 0; min-height: 0; padding: 0; gap: 0; background: none; border: 0; box-shadow: none; overflow: visible;
-  color: #f6ecd6; font-size: 13px; line-height: 1.15;
+  color: #f6ecd6; font-size: var(--type-note); line-height: 1.15;
 }
 [data-match-style="hit-gauge"] .match-cell.match-prop { --prop-scale: 1; }
-[data-match-style="hit-gauge"] .match-token-label { font: 650 17px/1.1 var(--font-display); color: #f8edd4; }
-[data-match-style="hit-gauge"] .match-token-detail { font-size: 12px; line-height: 1.2; color: #ddcfb2; font-weight: 650; }
-.match-cell[data-role="limit"] { --prop-size: 66px; flex: none; width: var(--prop-size); }
+[data-match-style="hit-gauge"] .match-token-label { font: 650 var(--type-body)/1.1 var(--font-display); color: #f8edd4; }
+[data-match-style="hit-gauge"] .match-token-detail { font-size: var(--type-note); line-height: 1.2; color: #ddcfb2; font-weight: 650; }
+.match-cell[data-role="limit"] { --prop-size: 62px; flex: none; width: var(--prop-size); }
 .match-cell[data-role="limit"] > .match-picture { margin: 0; }
 [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-label {
-  font: 650 32px/1 var(--font-display); color: #fff6df; text-shadow: 0 2px 3px #000, 0 0 10px #000c; translate: 0 1px;
+  font: 650 var(--type-heading)/1 var(--font-display); color: #fff6df; text-shadow: 0 2px 3px #000, 0 0 10px #000c; translate: 0 1px;
 }
-/* "제한" sits on a small dark ribbon over the medallion's lower rim. */
+/* "제한" has a small dark ribbon of its own under the medallion: it rises only into the empty edge of the picture. */
 [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-detail {
-  z-index: 1; margin-top: -15px; padding: 1px 7px; border: 1px solid #c9a25899; border-radius: 4px; background: #191512e6;
+  z-index: 1; margin-top: -4px; padding: 0 7px; border: 1px solid #c9a25899; border-radius: 4px; background: #191512e6;
   color: #f3dc9c; letter-spacing: .08em;
 }
-.match-cell[data-role="sum"] { flex: 0 0 auto; padding-inline: 4px 8px; border-inline-end: 1px solid #c9a25840; }
-.match-cell[data-role="sum"]::before { content: "내 합"; font-size: 12px; color: #d8c8a6; font-weight: 650; }
-[data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-label { font: 650 32px/1.05 var(--font-display); color: #fff6df; text-shadow: 0 2px 3px #000; }
-[data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-detail { font-size: 13px; color: #e7dcc4; white-space: nowrap; }
+/* My sum keeps room for its longest line ("17 남음"), so the pot and the deck stay where they are. */
+.match-cell[data-role="sum"] { flex: 0 0 auto; min-width: 59px; padding-inline: 2px 4px; border-inline-end: 1px solid #c9a25840; }
+.match-cell[data-role="sum"]::before { content: "내 합"; font-size: var(--type-note); color: #d8c8a6; font-weight: 650; }
+[data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-label { font: 650 var(--type-title)/1.05 var(--font-display); color: #fff6df; text-shadow: 0 2px 3px #000; }
+[data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-detail { color: #e7dcc4; white-space: nowrap; }
 /* At my limit exactly the medallion lights up; over it, it cracks and the words say how far over. */
 [data-match-style="hit-gauge"] .match-cell[data-role="sum"].match-tone-exact > .match-token-label { color: #ffd76a; }
 [data-match-style="hit-gauge"] .match-cell[data-role="sum"].match-tone-exact > .match-token-detail { color: #ffd76a; }
@@ -1339,28 +1382,41 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-style="hit-gauge"] .match-cell[data-role="sum"].match-tone-over > .match-token-detail { color: #ffb19f; }
 .match-cell[data-role="pot"], .match-cell[data-role="deck"] { --prop-size: 42px; --prop-trim: 6px; }
 .match-cell[data-role="deck"] { flex: none; width: 58px; }
-/* The pot lies beside its words: the chips over the base bet and when it rises. */
+/* The pot takes what is left: its chips beside the amount, and under both the base bet and when it rises. */
 [data-match-style="hit-gauge"] .match-cell[data-role="pot"] {
-  flex: 0 1 150px; display: grid; grid-template-columns: var(--prop-size) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 4px; align-items: center; justify-items: start; text-align: start;
+  flex: 1 1 0; max-width: 190px; display: grid; grid-template-columns: var(--prop-size) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 3px; align-items: center; justify-items: start; text-align: start;
 }
 /* The picture column has the pot's own size: the generic `min(100%, …)` width would come to nothing in an auto column. */
-[data-match-style="hit-gauge"] .match-cell[data-role="pot"] > .match-picture { grid-row: 1 / span 2; width: var(--prop-size); }
-.match-cell[data-role="pot"] > .match-token-label { align-self: end; }
-.match-cell[data-role="pot"] > .match-token-detail { align-self: start; font-size: 11px; word-break: keep-all; overflow-wrap: normal; }
+[data-match-style="hit-gauge"] .match-cell[data-role="pot"] > .match-picture { width: var(--prop-size); }
+.match-cell[data-role="pot"] > .match-token-detail { grid-column: 1 / -1; word-break: keep-all; overflow-wrap: normal; }
 .match-cell.match-prop-pot-tray { --prop-trim: 11px; }
 [data-match-style="hit-gauge"] :is(.match-prop-pot-tray, .match-prop-deck-empty) > .match-picture {
   border-width: 0; border-image: var(--kit-hit-tray);
 }
 @media (min-width: 900px) {
+  #game .match-panel [data-match-style="hit-gauge"][data-match-style] { padding-inline: 10px; }
   .match-cell[data-role="limit"] { --prop-size: 90px; }
-  [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-label,
-  [data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-label { font-size: 44px; }
-  [data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-detail { font-size: 15px; }
-  .match-cell[data-role="sum"]::before { font-size: 13px; }
+  [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-label { font-size: var(--type-title); }
+  [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-detail { margin-top: -6px; }
+  .match-cell[data-role="sum"] { min-width: 76px; }
+  [data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-label { font-size: var(--type-result); }
+  [data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-detail { font-size: var(--type-body); }
   .match-cell[data-role="pot"], .match-cell[data-role="deck"] { --prop-size: 54px; --prop-trim: 8px; }
-  [data-match-style="hit-gauge"] .match-cell[data-role="pot"] { flex-basis: 260px; column-gap: 8px; }
-  [data-match-style="hit-gauge"] :is([data-role="pot"], [data-role="deck"]) > .match-token-label { font-size: 21px; }
-  .match-cell[data-role="pot"] > .match-token-detail { font-size: 12px; }
+  [data-match-style="hit-gauge"] .match-cell[data-role="pot"] { max-width: 270px; column-gap: 8px; }
+  [data-match-style="hit-gauge"] .match-cell[data-role="pot"] > .match-picture { grid-row: 1 / span 2; }
+  .match-cell[data-role="pot"] > .match-token-label { align-self: end; }
+  .match-cell[data-role="pot"] > .match-token-detail { grid-column: 2; align-self: start; }
+  [data-match-style="hit-gauge"] :is([data-role="pot"], [data-role="deck"]) > .match-token-label { font-size: var(--type-value); }
+}
+/* A narrow strip (a 320px phone): the medallion and the pot draw a little smaller and the deck is its words alone. Its
+   picture stays in place with no height, so a card I draw still slides in from there. */
+@container hit-gauge (max-width: 289px) {
+  [data-match-style="hit-gauge"] .match-grid { gap: 3px; }
+  #game .match-panel[data-match-layout="hit"] .match-cell[data-role="limit"] { --prop-size: 56px; }
+  #game .match-panel[data-match-layout="hit"] .match-cell[data-role="limit"] > .match-token-detail { margin-top: -3px; }
+  #game .match-panel[data-match-layout="hit"] .match-cell[data-role="pot"] { --prop-size: 36px; --prop-trim: 6px; column-gap: 2px; }
+  #game .match-panel[data-match-layout="hit"] .match-cell[data-role="deck"] { width: 46px; }
+  #game .match-panel[data-match-layout="hit"] [data-match-style="hit-gauge"] [data-role="deck"] > .match-picture { aspect-ratio: auto; height: 0; margin: 0; visibility: hidden; }
 }
 
 /* The seats: two walnut nameplates per row. */
@@ -1370,7 +1426,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-cell.match-seat {
   container: hit-seat / inline-size;
   display: block; min-height: 0; padding: 0; border: 0; border-radius: 8px; background: none; box-shadow: none; overflow: visible;
-  text-align: start; color: #f6ead2; font-size: 14px;
+  text-align: start; color: #f6ead2; font-size: var(--type-note);
 }
 .match-seat-plate {
   position: relative; display: grid; align-content: center; gap: 2px; min-height: 54px; padding: 5px 11px;
@@ -1381,21 +1437,21 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border-image: var(--kit-hit-plate-dim);
 }
 .match-seat[data-seat-turn] .match-seat-plate { border-image: var(--kit-hit-plate-lit); }
-.match-seat-head { display: flex; align-items: center; gap: 5px; min-width: 0; line-height: 1.2; }
-.match-seat-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: #f8ecd2; text-shadow: 0 1px 2px #000; }
-.match-seat-chips { flex: none; margin-left: auto; padding-left: 4px; white-space: nowrap; font: 650 14px/1 var(--font-display); color: #f3d68f; text-shadow: 0 1px 2px #000; }
+.match-seat-head { display: flex; align-items: center; gap: 5px; min-width: 0; min-height: 22px; line-height: 1.2; }
+.match-seat-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--type-body); color: #f8ecd2; text-shadow: 0 1px 2px #000; }
+.match-seat-chips { flex: none; margin-left: auto; padding-left: 4px; white-space: nowrap; font: 650 var(--type-body)/1 var(--font-display); color: #f3d68f; text-shadow: 0 1px 2px #000; }
 .match-seat-dealer {
-  flex: none; display: grid; place-items: center; width: 21px; height: 21px; font: 650 12px/1 var(--font-display); font-style: normal;
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px; font: 650 var(--type-note)/1 var(--font-display); font-style: normal;
   color: #3a2a17; border-radius: 50%; background-color: #e4c88b;
   background-repeat: no-repeat; background-position: center; background-size: contain;
   filter: drop-shadow(0 1px 1px #000a);
 }
-.match-seat-me { flex: none; padding: 1px 4px; border-radius: 3px; background: #f1e2bd; color: #3a2a17; font-size: 12px; line-height: 1.2; }
+.match-seat-me { flex: none; padding: 1px 4px; border-radius: 3px; background: #f1e2bd; color: #3a2a17; font-size: var(--type-note); line-height: 1.2; }
 .match-seat-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-height: 27px; }
-.match-seat-hand { --card-width: 19px; --card-pad: 2px; display: flex; flex: none; flex-wrap: wrap; row-gap: 3px; max-width: 100%; align-items: end; }
+.match-seat-hand { --card-width: 22px; --card-pad: 2px; display: flex; flex: none; flex-wrap: wrap; row-gap: 3px; max-width: 100%; align-items: end; }
 .match-mini-card {
-  flex: none; display: grid; place-items: start; width: var(--card-width); height: 27px; padding: var(--card-pad) 0 0 var(--card-pad); box-sizing: border-box; letter-spacing: -.04em;
-  font: 650 12px/1 var(--font-display); font-style: normal; color: #2e2116;
+  flex: none; display: grid; place-items: start; width: var(--card-width); height: 30px; padding: var(--card-pad) 0 0 var(--card-pad); box-sizing: border-box; letter-spacing: -.04em;
+  font: 650 var(--type-body)/1 var(--font-display); font-style: normal; color: #2e2116;
   background: #efe1be; border-radius: 3px; outline: 1px solid #805c36; outline-offset: -1px;
   filter: drop-shadow(-1px 1px 1px #0008);
 }
@@ -1413,7 +1469,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-mini-card:not([data-drawn]) + .match-mini-card[data-drawn] { margin-left: 5px; }
 .match-seat-hand[data-fan] > .match-mini-card:not([data-drawn]) + .match-mini-card[data-drawn] { margin-left: 3px; }
 .match-mini-card[data-drawn] { translate: 0 -2px; }
-.match-seat-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.2; color: #eadcc0; text-shadow: 0 1px 2px #000; }
+.match-seat-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-width: 0; min-height: max(19px, var(--seat-mark-size, 18px)); font-size: var(--type-note); font-weight: 700; line-height: 1.2; color: #eadcc0; text-shadow: 0 1px 2px #000; }
 .match-seat-mark { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 :where(:root[data-theme]:not([data-image-free])) :is(.match-seat-stayed, .match-seat-folded)::before {
   content: ""; flex: none; width: var(--seat-mark-size, 18px); aspect-ratio: 1;
@@ -1422,7 +1478,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-seat-stayed { --seat-mark: var(--theme-asset-image, url("/assets/matches/hit/stayed-flat.svg")); }
 .match-seat-folded { --seat-mark: var(--theme-asset-image, url("/assets/matches/hit/folded-flat.svg")); }
 .match-seat-turn { color: #ffe08a; }
-.match-seat-turn::before { content: "▶"; font-size: 10px; }
+.match-seat-turn::before { content: "▶"; font-size: var(--type-tight); }
 .match-seat-bet { color: #f6d2c4; }
 .match-seat-sum { font-family: var(--font-display); color: #fff1cf; }
 .match-seat-place, .match-seat-award { font-family: var(--font-display); color: #ffe08a; }
@@ -1435,12 +1491,11 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 @media (min-width: 900px) {
   [data-match-style="hit-gauge"] .match-grid { gap: 18px; }
   .match-seat-plate { min-height: 72px; padding: 7px 18px 7px 16px; gap: 3px; }
-  .match-seat-name, .match-seat-chips { font-size: 16px; }
-  .match-seat-dealer { width: 24px; height: 24px; font-size: 13px; }
+  .match-seat-head { min-height: 24px; }
+  .match-seat-dealer { width: 24px; height: 24px; }
   .match-seat-row { min-height: 34px; }
-  .match-mini-card { height: 33px; font-size: 15px; }
+  .match-mini-card { height: 33px; }
   .match-seat-hand { --card-width: 23px; --card-pad: 3px; }
-  .match-seat-marks { font-size: 14px; }
   .match-seat-marks { --seat-mark-size: 22px; }
   @container hit-seat (min-width: 160px) {
     :where(:root[data-theme]:not([data-image-free])) [data-match-layout="hit"]:not([data-density="2"]) .match-seat-hand {
@@ -1466,29 +1521,70 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   }
 }
 
+/* A narrow nameplate has three lines that keep their height through a game: the marks of dealer and me with the name,
+   the hand with the chips, and what sets the seat apart. */
+@container hit-seat (max-width: 239px) {
+  .match-seat-plate {
+    grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-rows: minmax(22px, auto) minmax(30px, auto) auto;
+    row-gap: 1px; column-gap: 0; padding-inline: 6px;
+  }
+  .match-seat-head, .match-seat-row { display: contents; }
+  .match-seat-dealer { grid-area: 1 / 1; margin-right: 3px; }
+  .match-seat-me { grid-area: 1 / 2; margin-right: 3px; }
+  .match-seat-name { grid-area: 1 / 3 / 2 / -1; align-self: center; }
+  .match-seat-hand { grid-area: 2 / 1 / 3 / 4; align-self: center; }
+  .match-seat-chips { grid-area: 2 / 4; align-self: center; justify-self: end; margin: 0; padding-left: 3px; }
+  .match-seat-marks { grid-area: 3 / 1 / 4 / -1; column-gap: 6px; }
+}
+/* The lines of a wide window hold its larger dealer mark and cards, whether a seat has them or not. */
+@media (min-width: 900px) {
+  @container hit-seat (max-width: 239px) {
+    .match-seat-plate { grid-template-rows: minmax(24px, auto) minmax(33px, auto) auto; }
+  }
+}
+
 /* My cards: the hidden ones carry a violet ribbon and a shut eye, the open one is plain; the values are large. */
 /* My cards and the reveal place keep their caption beside them, not over them, so the table gives the seats that line. */
-#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); align-items: center; gap: 6px; }
-#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] > .match-caption { margin: 0; font-size: 12px; line-height: 1.3; word-break: keep-all; }
-/* My cards stand in one row that narrows each card to 50px before a sixth one wraps. */
+#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] { container: hit-cards / inline-size; display: grid; grid-template-columns: 3.6em minmax(0, 1fr); align-items: center; gap: 6px; font-size: var(--type-note); }
+#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] > .match-caption { margin: 0; font-size: var(--type-note); line-height: 1.3; word-break: keep-all; }
+/* My cards stand in one row that narrows each card to 46px before a sixth one wraps. */
 [data-match-layout="hit"] [data-match-style="card-board"] .match-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-[data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-cell { flex: 0 1 62px; min-width: 50px; }
+[data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-cell { flex: 0 1 62px; min-width: 46px; }
+/* "비공개" stays on one line under the narrowest card. */
+[data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-cell.match-prop:not(.match-drop) { padding-inline: 0; }
 /* The reveal place is one wide slot whose words run beside the picture's width, not squeezed under it. */
 [data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-drop { flex: 1 1 100%; }
 [data-match-layout="hit"] [data-match-style="card-board"] .match-drop { word-break: keep-all; }
-#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] .match-drop > .match-token-label { font-size: 13px; }
+#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] .match-drop > .match-token-label { font-size: var(--type-body); }
+/* A narrow place gives the caption's column to the five cards; the caption stays as their name. */
+@container hit-cards (max-width: 299px) {
+  #game .match-panel[data-match-layout="hit"] [data-match-style="card-board"][data-match-style] > .match-caption {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  #game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] > .match-grid { grid-column: 1 / -1; }
+}
 [data-match-layout="hit"] [data-match-style="card-board"] .match-prop { --prop-size: 58px; --prop-scale: 1; }
 @media (min-width: 900px) { [data-match-layout="hit"] [data-match-style="card-board"] .match-prop { --prop-size: 76px; } }
 /* The value fills the card face at every size and never runs past it: 22px on a 58px card, 18px or more on the smallest. */
-.match-prop:is(.match-prop-card-face, .match-prop-card-face-private) > .match-token-label { color: #33261a; text-shadow: none; font: 650 clamp(18px, calc(var(--prop-size) * .38), 26px)/1 var(--font-display); }
-[data-match-layout="hit"] [data-match-style="card-board"] .match-prop > .match-token-detail { font-size: 12px; }
+.match-prop:is(.match-prop-card-face, .match-prop-card-face-private) > .match-token-label { color: #33261a; text-shadow: none; font: 650 clamp(var(--type-value), calc(var(--prop-size) * .38), 26px)/1 var(--font-display); }
+[data-match-layout="hit"] [data-match-style="card-board"] .match-prop > .match-token-detail { font-size: var(--type-note); }
 [data-match-layout="hit"] [data-match-style="card-board"] .match-prop-card-face-private > .match-token-detail { color: #d9c4ef; }
 
 /* My move: the deck and the stay plaque side by side, each a drawn object whose label stays under it. */
 .match-prop-stay-plaque { --prop-size: 100px; --prop-trim: 22px; }
 [data-match-layout="hit"] .match-dock .match-control-list { flex-wrap: nowrap; justify-content: space-around; }
 [data-match-layout="hit"] .match-dock .match-control { flex: 1 1 0; min-width: 0; }
-[data-match-layout="hit"] .match-dock .match-token-detail { font-size: 12px; }
+[data-match-layout="hit"] .match-dock .match-token-detail { font-size: var(--type-note); }
+/* On a phone the section's name stays for assistive technology and the objects draw smaller, so each has room for its words. */
+@media (max-width: 479px) {
+  #game .match-panel[data-match-layout="hit"] .match-dock .match-controls > .match-caption {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  [data-match-layout="hit"] .match-dock .match-prop-card-deck { --prop-size: 60px; }
+  [data-match-layout="hit"] .match-dock .match-prop-stay-plaque { --prop-size: 80px; --prop-trim: 18px; }
+  [data-match-layout="hit"] .match-dock .match-prop-chip { --prop-size: 44px; }
+  [data-match-layout="hit"] .match-dock :is(.match-prop-chip-stack, .match-prop-card-back) { --prop-size: 52px; }
+}
 
 /* When even the tightest faces leave the seats taller than their zone, the seats scroll as one piece, never the page:
    the strip and my cards (with the reveal place) stay in view, and my move stays whole beside the table or under it.
@@ -1517,21 +1613,16 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="hit"][data-match-layout] .match-head:not(.match-help-whole) > .match-help:not([hidden]) + .match-help-toggle { grid-row: 1; grid-column: 2; }
 }
 /* Tighter faces at any width, chosen by the height there is. The seats, the strip and my cards are never put away (the
-   view marks them `keep`), so when the comfortable faces do not fit, these do: a lower strip with numerals still 30px,
-   slimmer plates, smaller cards of mine whose values stay 18px or more, and my move as one row of objects with their
-   words beside them and the raise on one line. */
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"][data-match-style] { padding: 2px 8px 1px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="limit"] { --prop-size: 58px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell:is([data-role="limit"], [data-role="sum"]) > .match-token-label { font-size: 30px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="limit"] > .match-token-detail { margin-top: -13px; }
-/* "내 합" stands beside my sum instead of over it. */
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell[data-role="sum"] {
-  display: grid; grid-template-columns: auto auto; column-gap: 5px; align-items: center; justify-items: center;
-}
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="sum"]::before { grid-row: 1 / span 2; width: 2em; line-height: 1.2; text-align: center; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="sum"] > .match-token-detail { grid-column: 2; }
+   view marks them `keep`), so when the comfortable faces do not fit, these do: a lower strip, slimmer plates, smaller cards of mine
+   and my move as one row of objects with their words beside them and the raise on one line. Only the tightest face
+   takes the smaller step of names, values and buttons. */
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"][data-match-style] { padding: 2px 6px 1px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="limit"] { --prop-size: 56px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-label { font-size: var(--type-heading); }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-detail { margin-top: -3px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-label { font-size: var(--type-title); }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell:is([data-role="pot"], [data-role="deck"]) { --prop-size: 38px; --prop-trim: 5px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-plate { min-height: 48px; padding: 4px 8px; gap: 1px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-plate { min-height: 48px; padding: 5px 6px; gap: 1px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-marks { gap: 2px 4px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-table"] .match-grid { gap: 5px; }
 /* A flat sign carries stay and fold on the tightest illustrated face. */
@@ -1539,9 +1630,9 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 .match-panel[data-match-layout="hit"][data-density="2"] .match-seat-marks { --seat-mark-size: 19px; }
-.match-panel[data-match-layout="hit"][data-density="2"] .match-mini-card { height: 25px; }
-.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-hand { --card-width: 18px; --card-pad: 2px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) :is(.match-seat-name, .match-seat-chips) { font-size: 13px; }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-mini-card { height: 27px; font-size: var(--type-note); }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-hand { --card-width: 20px; --card-pad: 2px; }
+.match-panel[data-match-layout="hit"][data-density="2"] :is(.match-seat-name, .match-seat-chips) { font-size: var(--type-note); }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-row { min-height: 27px; gap: 2px 5px; }
 .match-panel[data-match-layout="hit"][data-density="1"] [data-match-style="card-board"] .match-prop { --prop-size: 52px; }
 .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-prop { --prop-size: 44px; }
@@ -1555,7 +1646,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-prop:not(.match-drop) > .match-token-detail {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-dealer { width: 18px; height: 18px; font-size: 11px; }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-dealer { width: 20px; height: 20px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-grid > .match-cell { min-width: 44px; }
 /* My move: the section's name stays for assistive technology; each object stands left of its words. */
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-controls > .match-caption {
@@ -1567,30 +1658,44 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   flex: 1 1 0; min-width: 0; column-gap: 4px; min-height: 48px; padding: 2px 3px; text-align: start; word-break: keep-all; overflow-wrap: normal;
 }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-picture { grid-row: 1 / span 2; margin-block: 0; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-label { align-self: end; font-size: 13px; line-height: 1.15; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-detail { align-self: start; font-size: 11px; line-height: 1.15; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-label { align-self: end; line-height: 1.15; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-detail { align-self: start; line-height: 1.15; }
+#game .match-panel[data-match-layout="hit"][data-density="2"] .match-dock .match-token-detail { font-size: var(--type-tight); }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-label:last-child { grid-row: 1 / span 2; align-self: center; }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-prop-stay-plaque { --prop-size: 52px; --prop-trim: 11px; }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry { flex-wrap: nowrap; align-items: center; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry input { box-sizing: border-box; width: 84px; min-width: 0; height: 44px; padding-block: 0; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry label { display: flex; align-items: center; gap: 6px; font-size: var(--type-note); }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry input { box-sizing: border-box; width: 76px; min-width: 0; height: 44px; padding-block: 0; }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry button { min-height: 44px; }
 /* Beside the table (a phone on its side, a short window) my move is two objects to a row, each whole with its words. */
 #game .match-panel[data-match-layout="hit"][data-arrange="side"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 #game .match-panel[data-match-layout="hit"][data-arrange="side"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry { justify-content: space-between; }
-/* The reveal place is one low row: the empty slot, then its words beside it at 12px or more. */
+/* Three bets on a narrow phone: each object stands over its words, and the line that explains it stays for assistive
+   technology. */
+@media (max-width: 479px) {
+  #game .match-panel[data-match-layout="hit"][data-arrange="stack"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list:has(> :nth-child(3)) > .match-control.match-prop {
+    display: flex; flex-direction: column; justify-content: flex-start; text-align: center;
+  }
+  #game .match-panel[data-match-layout="hit"][data-arrange="stack"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list:has(> :nth-child(3)) > .match-control.match-prop > .match-token-label { align-self: center; }
+  #game .match-panel[data-match-layout="hit"][data-arrange="stack"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list:has(> :nth-child(3)) > .match-control.match-prop > .match-token-detail {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+}
+/* The reveal place is one low row: the empty slot, then its words beside it. */
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop {
   display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; justify-items: start;
   column-gap: 8px; min-height: 48px; padding: 2px 8px; text-align: start;
 }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-picture { grid-row: 1 / span 2; width: 34px; margin-block: 0; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-token-label { align-self: end; font-size: 13px; line-height: 1.2; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-token-detail { align-self: start; font-size: 12px; line-height: 1.2; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-token-label { align-self: end; line-height: 1.2; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-token-detail { align-self: start; line-height: 1.2; }
+#game .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-drop.match-prop > .match-token-label { font-size: var(--type-note); }
+#game .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-drop.match-prop > .match-token-detail { font-size: var(--type-tight); }
 
 /* HIT, STAY cues (public/match-view.js, matchCues["draw-limit"]): the seat that took the pot glows, and a card I draw
    turns over from its back as it slides in from the deck. Still with reduced motion. */
 .match-seat[data-seat-award] .match-seat-plate { filter: drop-shadow(0 0 8px #ffd76acc) drop-shadow(0 3px 4px #000a); }
-.match-seat[data-seat-award] .match-seat-award { padding: 0 4px; border-radius: 3px; background: #2a1e0ccc; font-size: 14px; }
+.match-seat[data-seat-award] .match-seat-award { padding: 0 4px; border-radius: 3px; background: #2a1e0ccc; }
 @media (prefers-reduced-motion: no-preference) {
   .match-seat.hit-win { animation: hit-win 1.3s ease-out; }
   .match-cell.hit-card-turn { animation: hit-card-turn .5s cubic-bezier(.3, .8, .4, 1); }
@@ -1612,7 +1717,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 #game .match-panel[data-match-layout="market"][data-match-layout] .match-dock { gap: 3px; }
 .match-panel[data-match-layout="market"] .match-table .match-surfaces { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, auto); justify-items: stretch; align-items: stretch; }
 @container (min-width: 480px) { .match-panel[data-match-layout="market"] .match-table .match-surfaces { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@container (min-width: 700px) { .match-panel[data-match-layout="market"] .match-table .match-surfaces { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (min-width: 750px) { .match-panel[data-match-layout="market"] .match-table .match-surfaces { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* On a wide screen the board and my order window start at the top instead of floating in the middle of the felt. */
 @media (min-width: 1000px) {
   #game .match-panel[data-match-layout="market"] .match-table { align-content: start; }
@@ -1622,90 +1727,118 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-layout="market"] .match-surfaces > :is([data-match-style="market"], [data-match-style="market-account"]) > .match-grid { display: contents; }
 [data-match-layout="market"] .match-surfaces > :not([data-match-style="market"], [data-match-style="market-account"]),
 [data-match-layout="market"] [data-match-style="market"] > .match-caption { grid-column: 1 / -1; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market"] > .match-caption { margin: 0 0 1px; font-size: 12px; line-height: 1.3; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] > .match-caption { margin: 0 0 1px; font-size: var(--type-tight); line-height: 1.3; }
 /* The account readout's name stays for assistive technology; on screen the cash says what it is. */
 [data-match-layout="market"] [data-match-style="market-account"] > .match-caption {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-/* A stock tile, the same three lines on every tile, held or not, sealed or not: the name (my holding's badge at its
-   right), the price in the display face, and last round's counts as figures in the order the board's label names them
-   (total held · buys / sells), the buys tinted warm and the sells cool. The tile has one height at each size, and no
-   line wraps for prices up to 999,999원 and counts up to 99,999주. */
+/* A stock tile, the same lines on every tile, held or not, sealed or not: the name (my holding's badge at its right),
+   the price in the display face, and last round's counts as figures in the order the board's label names them (total
+   held · buys / sells), the buys tinted warm and the sells cool. The tile has one height at each size, and no line wraps
+   or meets the badge for prices up to 999,999원 and counts up to 99,999주. */
 [data-match-style="market"] .match-cell {
-  display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); grid-template-areas: "name name name name" "price price price price" "held buys sells .";
-  grid-template-rows: auto auto auto; align-content: center; align-items: baseline; justify-items: start; gap: 1px 0;
-  height: 50px; min-height: 0; padding: 2px 9px; text-align: start; word-break: keep-all;
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "name name name" "price price price" "held buys sells";
+  grid-template-rows: auto auto auto; align-content: center; align-items: baseline; justify-items: start; gap: 2px 0;
+  height: 64px; min-height: 0; padding: 4px 6px; text-align: start; word-break: keep-all;
 }
-[data-match-style="market"] .match-cell > .match-token-label { grid-area: name; font-size: 13px; line-height: 1; white-space: nowrap; }
-[data-match-style="market"] .match-cell > .match-token-detail { grid-area: price; max-width: none; font: 650 17px/1 var(--font-display); color: #fff3d8; white-space: nowrap; }
+[data-match-style="market"] .match-cell > .match-token-label { grid-area: name; font-size: var(--type-body); line-height: 17px; white-space: nowrap; }
+[data-match-style="market"] .match-cell > .match-token-detail { grid-area: price; max-width: none; font: 650 var(--type-value)/1 var(--font-display); color: #fff3d8; white-space: nowrap; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > :is(.match-card-caption, .match-card-symbol, .match-prop-mark) {
-  position: relative; inset: auto; translate: none; padding: 0; background: none; font-family: inherit; font-size: 11px; font-weight: 650; line-height: 1.1; white-space: nowrap; overflow-wrap: normal;
+  position: relative; inset: auto; translate: none; padding: 0; background: none; font-family: inherit; font-size: var(--type-tight); font-weight: 650; line-height: 1.1; white-space: nowrap; overflow-wrap: normal;
 }
 [data-match-style="market"] .match-cell > .match-card-caption { grid-area: held; color: #efe3c6; }
 [data-match-style="market"] .match-cell > .match-card-symbol { grid-area: buys; color: #ffb3a1; }
 [data-match-style="market"] .match-cell > .match-prop-mark { grid-area: sells; color: #a9c9ff; }
-[data-match-style="market"] .match-cell > .match-card-symbol::before { content: "·"; margin: 0 4px; color: #e6d8ba; }
-[data-match-style="market"] .match-cell > .match-prop-mark::before { content: "/"; margin: 0 3px; color: #e6d8ba; }
+[data-match-style="market"] .match-cell > .match-card-symbol::before { content: "·"; margin: 0 2px; color: #e6d8ba; }
+[data-match-style="market"] .match-cell > .match-prop-mark::before { content: "/"; margin: 0 1px; color: #e6d8ba; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > .match-badge {
-  position: absolute; z-index: 2; inset: 3px 8px auto auto; min-height: 0; padding: 0 5px; border-color: #d2b77a; border-radius: 3px;
-  background: #f1e2bd; color: #3a2a17; font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap;
+  position: absolute; z-index: 2; inset: 5px 4px auto auto; min-height: 0; padding: 1px 2px; border-color: #d2b77a; border-radius: 3px;
+  background: #f1e2bd; color: #3a2a17; font-size: var(--type-tight); font-weight: 700; line-height: 1; white-space: nowrap;
 }
-@media (min-width: 1000px) {
-  [data-match-style="market"] .match-cell { row-gap: 2px; height: 62px; padding: 5px 12px; }
-  [data-match-style="market"] .match-cell > .match-token-label { font-size: 14px; }
-  [data-match-style="market"] .match-cell > .match-token-detail { font-size: 19px; }
-  #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > :is(.match-card-caption, .match-card-symbol, .match-prop-mark) { font-size: 12px; }
-  #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > .match-badge { inset: 5px 11px auto auto; }
+/* The narrowest pair of tiles has no room beside the name: the badge stands beside the total and the trades take a line
+   of their own. */
+@container (max-width: 299px) {
+  [data-match-style="market"] .match-cell { grid-template-areas: "name name name" "price price price" "held held held" "buys sells sells"; grid-template-rows: auto auto auto auto; height: 78px; }
+  [data-match-style="market"] .match-cell > .match-token-detail { font-size: var(--type-body); }
+  [data-match-style="market"] .match-cell > .match-card-symbol::before { content: none; }
+  #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > .match-badge { inset: auto 4px 20px auto; }
+}
+@container (min-width: 480px) { #game .match-panel[data-match-layout="market"] [data-match-style="market"] > .match-caption { font-size: var(--type-note); } }
+@container (min-width: 545px) {
+  [data-match-style="market"] .match-cell { height: 72px; }
+  #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > :is(.match-card-caption, .match-card-symbol, .match-prop-mark, .match-badge) { font-size: var(--type-note); }
 }
 /* My account: the cash in the display face, the pieces under it, and why the cash is hidden while it is. */
 /* The cash and the pieces share a line when they fit (the "???" of the blackout does), so the reason fits under them. */
 [data-match-style="market-account"] .match-cell {
-  flex-flow: row wrap; align-content: center; align-items: baseline; justify-content: start; gap: 0 8px; min-height: 44px; padding: 1px 7px; text-align: start; word-break: keep-all;
+  flex-flow: row wrap; align-content: center; align-items: baseline; justify-content: start; gap: 0 6px; min-height: 44px; padding: 3px 5px; text-align: start; word-break: keep-all;
 }
-[data-match-style="market-account"] .match-cell > .match-token-label { order: 1; font: 650 15px/1.2 var(--font-display); }
-[data-match-style="market-account"] .match-cell > .match-token-detail { order: 2; max-width: none; font-size: 12px; font-weight: 650; line-height: 1.2; }
-[data-match-style="market-account"] .match-cell > .match-card-caption { order: 3; flex: 1 0 100%; padding: 0; background: none; color: #6a3a24; font-size: 11px; line-height: 1.2; }
-[data-match-style="market-account"] .match-cell > .match-token-label { white-space: nowrap; }
-@media (min-width: 1000px) { [data-match-style="market-account"] .match-cell > .match-token-label { font-size: 17px; } }
+[data-match-style="market-account"] .match-cell > .match-token-label { order: 1; font: 650 var(--type-body)/17px var(--font-display); }
+[data-match-style="market-account"] .match-cell > .match-token-detail { order: 2; max-width: none; font-size: var(--type-note); font-weight: 650; line-height: 1.15; }
+[data-match-style="market-account"] .match-cell > .match-card-caption { order: 3; flex: 1 0 100%; padding: 0; background: none; color: #6a3a24; font-size: var(--type-tight); line-height: 13px; }
+@container (max-width: 299px) { [data-match-style="market-account"] .match-cell > .match-token-detail { font-size: var(--type-tight); } }
+@container (min-width: 545px) { [data-match-style="market-account"] .match-cell > .match-card-caption { font-size: var(--type-note); line-height: 15px; } }
 
 /* The rule of the stock I am about to trade, on a ledger strip, and the rule facts under it as one line of figures. */
 #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] { padding: 3px 6px; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] > .match-caption { margin: 0 0 2px; font-size: 12px; line-height: 1.25; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] > .match-caption { margin: 0 0 2px; font-size: var(--type-note); line-height: 1.25; }
 [data-match-style="market-rule"] .match-grid { gap: 2px; }
 [data-match-style="market-rule"] .match-cell {
   align-items: flex-start; justify-content: center; min-height: 0; padding: 3px 8px; text-align: start; word-break: keep-all; overflow-wrap: normal;
 }
-[data-match-style="market-rule"] .match-cell[data-role="rule"] > .match-token-label { font-size: 13px; font-weight: 650; line-height: 1.35; }
+[data-match-style="market-rule"] .match-cell[data-role="rule"] > .match-token-label { font-size: var(--type-body); font-weight: 650; line-height: 1.3; }
 [data-match-style="market-rule"] .match-cell[data-role="rule"].match-tone-gold { color: #fff1cf; border-color: #e7c56d; }
 [data-match-style="market-rule"] .match-cell[data-role="facts"] { padding: 1px 2px; border: 0; background: none; box-shadow: none; color: #e9dcbf; }
-[data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-label { font-size: 12px; font-weight: 650; line-height: 1.3; }
-@media (min-width: 1000px) {
-  [data-match-style="market-rule"] .match-cell[data-role="rule"] > .match-token-label { font-size: 15px; }
-  [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-label { font-size: 13px; }
-}
+[data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-label { font-size: var(--type-note); font-weight: 650; line-height: 1.3; }
 
 /* My move: the window's name over its buttons, the buttons in a grid, the desk as one row, the entry as one row. */
 #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout] .match-dock > .match-controls:is([data-match-style="market-order"], [data-match-style="market-desk"]) { display: block; padding: 2px 4px; }
 #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout] .match-dock > .match-controls[data-match-style="market-desk"] { padding: 0; border: 0; background: none; }
-#game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout] .match-dock > [data-match-style="market-order"] > .match-caption { max-width: none; margin: 0 0 2px; font-size: 12px; line-height: 1.25; }
+#game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout] .match-dock > [data-match-style="market-order"] > .match-caption { max-width: none; margin: 0 0 2px; font-size: var(--type-note); line-height: 1.2; }
 #game .match-panel[data-match-layout="market"] .match-dock > [data-match-style="market-desk"] > .match-caption {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-/* Three to a row: the plain orders (buy, sell, buy all I can, sell all) a third each; the secret and the piece preview,
-   whose words are long, half each unless all six are there; the desk's two buttons half each. */
-[data-match-layout="market"] .match-dock :is([data-match-style="market-order"], [data-match-style="market-desk"]) > .match-control-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
-[data-match-layout="market"] .match-dock [data-match-style="market-order"] .match-control { grid-column: span 2; }
-[data-match-layout="market"] .match-dock :is([data-match-style="market-order"] > .match-control-list:not(:has(> :nth-child(6))) > :is(.match-tone-purple, .match-tone-gold), [data-match-style="market-desk"] .match-control) { grid-column: span 3; }
+/* The buttons follow the width of the dock. Under the table the plain orders (buy, sell, buy all I can, sell all) stand
+   three to a row, and the secret and the piece preview, whose words are long, take the rest of theirs. Beside the
+   table they stand two to a row. The desk's two buttons take half each. */
+#game .match-panel[data-match-layout="market"] .match-dock { container: market-dock / inline-size; }
+[data-match-layout="market"] .match-dock :is([data-match-style="market-order"], [data-match-style="market-desk"]) > .match-control-list { display: flex; flex-wrap: wrap; gap: 4px; }
+[data-match-layout="market"] .match-dock [data-match-style="market-order"] .match-control { flex: 1 1 calc(33.3% - 3px); }
+[data-match-layout="market"] .match-dock [data-match-style="market-order"] .match-control:is(.match-tone-purple, .match-tone-gold),
+[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] .match-control { flex-basis: 45%; }
+[data-match-layout="market"] .match-dock [data-match-style="market-desk"] .match-control { flex: 1 1 0; }
 /* The heading's rules button keeps its look but takes a tap as tall as the other buttons; it lies over the table and
    the dock so that what comes after it in the page does not take the edge of that tap. */
 #game .match-panel[data-match-layout="market"] .match-help-toggle { position: relative; z-index: 4; }
 #game .match-panel[data-match-layout="market"] .match-help-toggle::after { content: ""; position: absolute; inset: -10px -1px; }
-#game .match-panel[data-match-layout="market"] .match-dock .match-control.match-control { min-width: 0; min-height: 44px; padding: 2px 4px; font-size: 13px; line-height: 1.15; word-break: keep-all; }
-#game .match-panel[data-match-layout="market"] .match-dock .match-control > .match-token-detail { font-size: 11px; line-height: 1.15; }
+#game .match-panel[data-match-layout="market"] .match-dock .match-control.match-control { min-width: 0; min-height: 44px; padding: 1px 2px; font-size: var(--type-body); line-height: 1.1; word-break: keep-all; }
+#game .match-panel[data-match-layout="market"] .match-dock .match-control > .match-token-detail { font-size: var(--type-tight); line-height: 1.1; }
+/* A narrow dock is the tightest face: the two long labels take the small body size, and so do all six orders at once,
+   which then stand four and two to a row. */
+@container market-dock (max-width: 479px) {
+  #game .match-panel[data-match-layout="market"]:not([data-arrange="side"]) .match-dock [data-match-style="market-order"] .match-control:is(.match-tone-purple, .match-tone-gold) { font-size: var(--type-note); }
+}
+@container market-dock (min-width: 300px) and (max-width: 479px) {
+  #game .match-panel[data-match-layout="market"]:not([data-arrange="side"]) .match-dock [data-match-style="market-order"] > .match-control-list:has(> :nth-child(6)) > .match-control { font-size: var(--type-note); }
+  #game .match-panel[data-match-layout="market"]:not([data-arrange="side"]) .match-dock [data-match-style="market-order"] > .match-control-list:has(> :nth-child(6)) > .match-control:not(.match-tone-purple, .match-tone-gold) { flex-basis: calc(25% - 3px); }
+}
+@container market-dock (max-width: 299px) {
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] .match-control:is(.match-tone-purple, .match-tone-gold) { font-size: var(--type-note); }
+}
 #game .match-panel[data-match-layout="market"] .match-dock > .match-entry { flex-wrap: nowrap; align-items: center; gap: 6px; }
-#game .match-panel[data-match-layout="market"] .match-dock > .match-entry label { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; font-size: 13px; word-break: keep-all; }
+#game .match-panel[data-match-layout="market"] .match-dock > .match-entry label { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; font-size: var(--type-note); line-height: 1.2; word-break: keep-all; }
 #game .match-panel[data-match-layout="market"] .match-dock > .match-entry input { box-sizing: border-box; width: 84px; min-width: 0; height: 44px; padding-block: 0; }
-#game .match-panel[data-match-layout="market"] .match-dock > .match-entry button { flex: none; min-height: 44px; }
+#game .match-panel[data-match-layout="market"] .match-dock > .match-entry button { flex: none; min-height: 44px; padding-inline: 10px; }
+/* In a narrow dock the entry's name stands over its field; in the narrowest the button goes under both. */
+@container market-dock (max-width: 399px) {
+  #game .match-panel[data-match-layout="market"] .match-dock > .match-entry { align-items: end; }
+  #game .match-panel[data-match-layout="market"] .match-dock > .match-entry label { flex-direction: column; align-items: stretch; gap: 2px; }
+  #game .match-panel[data-match-layout="market"] .match-dock > .match-entry input { width: 100%; }
+}
+@container market-dock (max-width: 259px) {
+  #game .match-panel[data-match-layout="market"] .match-dock > .match-entry { flex-wrap: wrap; }
+  #game .match-panel[data-match-layout="market"] .match-dock > .match-entry :is(label, button) { flex: 1 1 100%; }
+}
 /* A phone on its side: the title goes over my move, so the table has the whole height beside it, and the table, which
    keeps every board, scrolls as one piece when it is taller than its place, the rule of the stock I trade pinned at
    its top so it stays in view with my move while the stocks scroll under it. */
@@ -1714,41 +1847,35 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="market"][data-arrange="side"] { grid-template-areas: "table head" "table dock"; grid-template-rows: auto minmax(0, 1fr); }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table { align-content: start; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-help:not([hidden]) { display: none; }
-  /* Beside the table the plain orders stand four to a row and the long ones two, so the window keeps two rows. */
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] > .match-control-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] .match-control { grid-column: span 3; }
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock [data-match-style="market-order"] :is(.match-tone-purple, .match-tone-gold) { grid-column: span 6; }
-  /* What stays put while the stocks scroll: at the top the rule's name with its legend, the rule on its ledger page and
-     the board's label (the key to the tiles' figures); at the bottom my cash in one slim row. Each has a fixed height
-     (the rule takes two lines at most at this width), so the next one is pinned right under it, and each is opaque, so
-     the tiles pass under them unseen. Two whole rows of stocks stay in view between them. The fact line stands under
-     the rule in the first frame and scrolls away with the stocks. */
+  /* What stays put while the stocks scroll: at the top the rule's name with its legend and the rule on its ledger page,
+     at the bottom my cash. The legend keeps two lines, so the rule is pinned right under it, and each is opaque, so the
+     tiles pass under them unseen. The fact line and the board's label stand under the rule in the first frame and
+     scroll away with the stocks. */
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] { display: contents; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"]:has(.match-tone-gold)::after { content: none; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] > .match-caption {
-    order: -6; grid-column: 1 / -1; position: sticky; top: 0; z-index: 3; height: 16px; margin: 0; padding: 0 2px; overflow: hidden;
-    background: #232920; box-shadow: 0 3px #232920; color: #e7d3a8; font-size: 12px; line-height: 16px; white-space: nowrap;
+    order: -6; grid-column: 1 / -1; position: sticky; top: 0; z-index: 3; height: 30px; margin: 0; padding: 0 2px;
+    background: #232920; box-shadow: 0 3px #232920; color: #e7d3a8; font-size: var(--type-tight); line-height: 15px; white-space: normal;
   }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] .match-cell[data-role="rule"] {
-    order: -5; grid-column: 1 / -1; display: block; position: sticky; top: 19px; z-index: 3; box-sizing: border-box; height: 40px; overflow: visible;
+    order: -5; grid-column: 1 / -1; display: block; position: sticky; top: 33px; z-index: 3; box-sizing: border-box;
   }
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop { padding: 3px 12px 3px 18px; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] .match-cell[data-role="rule"] > .match-token-label { display: block; }
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] .match-cell[data-role="facts"].match-prop { order: -4; grid-column: 1 / -1; margin: 0; padding: 0 0 0 17px; color: #e6d8ba; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] .match-cell[data-role="facts"].match-prop { order: -4; grid-column: 1 / -1; padding: 0 2px; color: #e6d8ba; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-picture { display: none; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market"] > .match-caption {
-    order: -3; position: sticky; top: 62px; z-index: 3; height: 16px; margin: 0; padding: 0 2px; overflow: hidden; line-height: 16px; white-space: nowrap;
-    background: #232920; box-shadow: 0 -3px #232920, 0 3px #232920, 0 9px 6px -4px #000c;
+    order: -3; margin: 0; padding: 0 2px;
   }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-account"] .match-cell {
-    order: 1; grid-column: 1 / -1; position: sticky; bottom: 0; z-index: 3; min-height: 0; padding: 3px 40px 3px 8px;
+    order: 1; grid-column: 1 / -1; position: sticky; bottom: 0; z-index: 3; min-height: 0; padding: 3px 38px 3px 7px;
     box-shadow: 0 -3px #232920, 0 -9px 6px -4px #000c;
   }
   #game .match-panel[data-match-layout="market"][data-arrange="side"][data-match-layout] [data-match-style="market-account"] .match-cell.match-prop { align-content: center; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"][data-match-layout] [data-match-style="market-account"] .match-cell.match-prop > .match-token-detail { flex-basis: auto; }
-  #game .match-panel[data-match-layout="market"][data-arrange="side"][data-match-layout] [data-match-style="market-account"] .match-cell.match-prop > .match-card-caption { flex: 0 1 auto; padding-right: 0; }
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-account"] .match-prop > .match-picture { inset: auto 4px 50% auto; translate: 0 50%; width: 30px; height: 20px; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"][data-match-layout] [data-match-style="market-account"] .match-cell.match-prop > .match-card-caption { flex: 0 1 auto; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] [data-match-style="market-account"] .match-prop > .match-picture { inset: auto 4px 50% auto; translate: 0 50%; }
   /* A tile scrolled into view stops clear of both. */
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table .match-surfaces { row-gap: 3px; padding-bottom: 0; scroll-padding: 81px 0 30px; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-table .match-surfaces { row-gap: 3px; padding-bottom: 0; scroll-padding: 94px 0 54px; }
   #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-help:not([hidden]) + .match-help-toggle { display: inline-flex; }
 }
 /* A short phone held upright: my account stands first too, so it stays in view above the stocks when the table scrolls. */
@@ -1757,8 +1884,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell { order: -1; }
 }
 /* The table keeps every board, the rule of the stock I trade included, and never puts one behind a chip: when it is
-   taller than its place (a phone on its side, or 390×664 with the rule on it), it scrolls as one piece and my move
-   stays whole beside it or under it. */
+   taller than its place (a phone on its side, or a short one held upright), it scrolls as one piece and my move stays
+   whole beside it or under it. */
 #game .match-panel[data-match-layout="market"]:not([data-overflow="scroll"]) .match-table .match-surfaces { max-height: 100cqh; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
 
 /* The kit layer fills the stock tile beneath its text and retains the same corners in all four states. */
@@ -1777,6 +1904,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-prop > .match-picture {
   background-image: none !important; border: 0 solid; border-image: var(--stock-frame);
 }
+/* The seal has the right end of the price line, where the closed price leaves it a place of its own. */
+#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-prop-stock-plaque-sealed > .match-token-detail { padding-right: calc(var(--orn-market-seal-width) + 8px); }
 #game .match-panel[data-match-layout="market"] .match-prop-stock-plaque-sealed > .match-picture::after {
   content: ""; position: absolute; inset: 50% 6px auto auto; translate: 0 -50%;
   width: var(--orn-market-seal-width); height: var(--orn-market-seal-height);
@@ -1786,49 +1915,49 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 /* The stock I am trading keeps its outline and light above the movement state. */
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-market-picked { box-shadow: 0 0 0 2px #ffd482, 0 0 10px 1px #ffd48288; border-radius: 6px; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-market-picked > .match-picture { filter: var(--plaque-filter); }
-/* The price already includes ▲/▼. There is room for the additional flat sign on wide tiles. */
-@media (min-width: 1000px) {
+/* The price already includes ▲/▼. There is room for the additional flat sign, and for the certificate on the badge, on
+   wide tiles only. */
+@container (min-width: 556px) {
   #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell:is(.match-tone-red, .match-tone-blue) > .match-token-detail::after {
     content: ""; display: inline-block; width: 18px; height: 20px; margin-left: 6px; vertical-align: -2px;
     background: var(--price-arrow) center / contain no-repeat;
   }
   [data-match-style="market"] .match-tone-red { --price-arrow: var(--theme-asset-image, url("/assets/matches/market-up.svg")); }
   [data-match-style="market"] .match-tone-blue { --price-arrow: var(--theme-asset-image, url("/assets/matches/market-down.svg")); }
+  #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-badge::before {
+    content: ""; flex: none; width: 14px; height: 10px;
+    background: var(--theme-asset-image, url("/assets/matches/market-certificate.svg")) center / contain no-repeat;
+  }
 }
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell > .match-badge { display: inline-flex; align-items: center; gap: 3px; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-badge::before {
-  content: ""; flex: none; width: 14px; height: 10px;
-  background: var(--theme-asset-image, url("/assets/matches/market-certificate.svg")) center / contain no-repeat;
-}
 
-/* My account: the ivory readout with the cash tray at its lower right, beside the pieces; under the blackout the reason
-   keeps clear of the tray. */
+/* My account: the ivory readout with the cash tray at its lower right, under the cash and beside the pieces; under the
+   blackout the reason's last line is the short one, beside the tray. */
 #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop {
   color: #372c23; border-color: #e4d4af40; background: linear-gradient(140deg, #eee1be, #caaf86); box-shadow: 0 2px #12151166;
 }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop > * { text-shadow: none; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop > .match-token-detail { color: #584633; }
-#game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop > .match-card-caption { padding-right: 40px; }
 /* The cash stands on the top line, clear of the tray at any amount; the pieces take the next line unless the reason for
    the blackout does (then the short "현금 ???" leaves them room beside it). */
-#game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop { align-content: start; padding-top: 3px; }
+#game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop { align-content: start; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop:not(:has(> .match-card-caption)) > .match-token-detail { flex-basis: 100%; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-prop > .match-picture {
-  inset: auto 3px 3px auto; width: 38px; height: 26px; background-size: contain !important; background-position: center; filter: drop-shadow(0 1px 1px #0006);
+  inset: auto 3px 3px auto; width: 30px; height: 20px; background-size: contain !important; background-position: center; filter: drop-shadow(0 1px 1px #0006);
 }
-@media (min-width: 1000px) {
-  #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-prop > .match-picture { right: 5px; bottom: 4px; width: 42px; height: 28px; }
-  #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-cell.match-prop > .match-card-caption { padding-right: 46px; }
+@container (min-width: 556px) {
+  #game .match-panel[data-match-layout="market"] [data-match-style="market-account"] .match-prop > .match-picture { width: 42px; height: 28px; }
 }
 
 /* The ledger follows the rule box, or its containing strip when the cell displays as contents. */
 #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop {
-  color: #3a2a17; border: 0; background: #ebd1a0; box-shadow: none; padding: 3px 12px 3px 18px; overflow: visible;
+  color: #3a2a17; border: 0; background: #ebd1a0; box-shadow: none; overflow: visible;
+  padding: 3px calc(var(--inset-market-ledger-right) + var(--orn-market-ledger-curl-width) + 1px) 3px 14px; /* The printed margin line ends 9px in. */
 }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop > * { text-shadow: none; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="rule"].match-prop.match-tone-gold { box-shadow: 0 0 0 2px #e7c56d, 0 0 9px #e7c56d88; border-radius: 4px; }
 #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture {
-  inset-block: -1px; background-image: none !important; border: 0 solid; border-image: var(--kit-market-ledger);
+  background-image: none !important; border: 0 solid; border-image: var(--kit-market-ledger);
 }
 #game .match-panel[data-match-layout="market"] .match-prop-rule-ledger > .match-picture::after {
   content: ""; position: absolute; inset: auto 1px 1px auto;
@@ -1845,21 +1974,28 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   background: var(--theme-asset-image, url("/assets/matches/market-prize.svg")) center / contain no-repeat;
 }
 
-/* The desk: each button keeps its face and carries its object at its left — a stamp for buying and selling, the wax
-   seal for the secret, a piece for what a piece buys, the bell for finishing the round. */
+/* The desk: each button keeps its face and, where the dock is wide enough for a sign that still reads, carries its object
+   at its left: a stamp for buying and selling, the wax seal for the secret, a piece for what a piece buys, the bell for
+   finishing the round. */
 #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop {
   color: #f4ead8; border-color: #e4d4af40; background: linear-gradient(150deg, #43493c, #272e25 78%); box-shadow: 0 2px #12151166;
-  justify-content: center; padding-left: 24px;
+  justify-content: center;
 }
 #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop.match-tone-mint { background: linear-gradient(160deg, #557a64, #314e40); }
 #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop:is(.match-tone-amber, .match-tone-gold) { background: linear-gradient(160deg, #8d7241, #58482c); }
 #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop.match-tone-purple { background: linear-gradient(160deg, #72638a, #493954); }
 #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop > .match-picture {
-  inset: 50% auto auto 3px; width: 21px; height: 21px; translate: 0 -50%; background-size: contain !important; background-position: center;
+  display: none; inset: 50% auto auto 5px; width: 24px; height: 24px; translate: 0 -50%; background-size: contain !important; background-position: center;
 }
-@media (min-width: 1000px) {
-  #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop { padding-left: 30px; }
-  #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop > .match-picture { left: 5px; width: 24px; height: 24px; }
+@container market-dock (min-width: 480px) {
+  #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop { padding: 2px 5px 2px 33px; }
+  #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop > .match-picture { display: block; }
+  #game .match-panel[data-match-layout="market"] .match-dock .match-control > .match-token-detail { font-size: var(--type-note); }
+}
+@container market-dock (min-width: 300px) {
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock .match-control.match-prop { padding: 2px 5px 2px 33px; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock .match-control.match-prop > .match-picture { display: block; }
+  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock .match-control > .match-token-detail { font-size: var(--type-note); }
 }
 
 /* When a round opens, a stock that moved lights its plaque once. The cue rides
@@ -1873,23 +2009,6 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 }
 #game .match-panel[data-match-layout="market"] [data-match-style="market"] .match-cell.match-market-picked > .match-picture { --plaque-filter: brightness(1.22) saturate(1.1); }
 @keyframes market-lit { 0% { filter: brightness(2) saturate(1.4); animation-timing-function: ease-out; } .06%, 100% { filter: var(--plaque-filter, none); } }
-/* On a phone each button row is 44px: the label and its note stand close, so even a three-line button (a long name
-   over its note) keeps to 44px. */
-@media (max-width: 519px), (max-height: 520px) {
-  #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-control { padding-block: 1px; line-height: 1.05; }
-  #game .match-panel[data-match-layout="market"] .match-dock .match-control > .match-token-detail { line-height: 1.05; }
-}
-/* On a phone the buttons are narrow: a smaller object (18px, still read as a stamp), so no label takes another line. */
-@media (max-width: 519px) {
-  #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop { padding-left: 20px; }
-  #game .match-panel[data-match-layout="market"] .match-dock .match-control.match-prop > .match-picture { left: 2px; width: 18px; height: 18px; }
-}
-/* Beside the table on a phone on its side the buttons are narrow: a smaller object, so no label takes another line. */
-@media (max-height: 520px) {
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock .match-control.match-prop { padding-left: 18px; }
-  #game .match-panel[data-match-layout="market"][data-arrange="side"] .match-dock .match-control.match-prop > .match-picture { left: 2px; width: 15px; height: 15px; }
-}
-
 /* A phone held upright with a short screen (390×664): the panel must hold every phase with nothing scrolling inside it,
    so the help sentence goes behind "규칙" (as the shared view folds it) and the zones stand closer. Prices, my cash, my
    badges, the rule and the facts stay on the table. */
@@ -1904,60 +2023,45 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   /* The order window drops its frame: its buttons are frame enough. */
   #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout] .match-dock > .match-controls[data-match-style="market-order"] { padding: 0; border: 0; background: none; }
   #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout][data-match-layout] .match-dock > [data-match-style="market-order"] > .match-caption {
-    margin: 0 0 2px; font-size: 12px; line-height: 1.2;
+    margin: 0 0 2px;
   }
-  /* With all six orders the four plain ones stand four to a row and the two long ones two, as on a phone held
-     sideways, so the window keeps two rows. */
-  #game .match-panel[data-match-layout="market"] .match-dock [data-match-style="market-order"] > .match-control-list:has(> :nth-child(6)) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  #game .match-panel[data-match-layout="market"] .match-dock [data-match-style="market-order"] > .match-control-list:has(> :nth-child(6)) > .match-control { grid-column: span 3; }
-  #game .match-panel[data-match-layout="market"] .match-dock [data-match-style="market-order"] > .match-control-list:has(> :nth-child(6)) > :is(.match-tone-purple, .match-tone-gold) { grid-column: span 6; }
 }
-/* Where the table is short (a short phone held upright, or any phone on its side): the rule's name and the legend in
-   short words on one line, the rule under it, both on the ledger page, and the fact line under them as one row of
-   short terms; while a number entry is open it takes the desk's row and the piece preview leaves with the desk (the
-   order button, now "… 입력 닫기", closes the entry and brings both back at once). */
-@media (max-height: 720px) and (max-width: 519px), (max-height: 520px) and (max-width: 999px) {
+/* On a phone, upright or on its side: the rule's name and the legend, the rule and the facts in short terms stand on the
+   ledger page, in that order, so what leaves the view first when the table scrolls is the facts; while a number entry is
+   open it takes the desk's row and the piece preview leaves with the desk (the order button, now "… 입력 닫기", closes
+   the entry and brings both back at once). The padlock and the prize token are too small to read there. */
+@media (max-width: 519px), (max-height: 520px) and (max-width: 999px) {
   #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout] .match-dock:has(> .match-entry) > [data-match-style="market-desk"],
   #game .match-panel[data-match-layout="market"][data-match-layout][data-match-layout][data-match-layout] .match-dock:has(> .match-entry) [data-match-style="market-order"] .match-control.match-tone-gold { display: none; }
-  #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] {
-    position: relative; display: block; padding: 4px 8px 4px 18px; border: 0; background: #ebd1a0; box-shadow: none; color: #3a2a17;
-    font-size: 13px; line-height: 1.28;
+  #game .match-panel[data-match-layout="market"]:not([data-arrange="side"]) .match-table [data-match-style="market-rule"] {
+    position: relative; display: block; border: 0; background: #ebd1a0; box-shadow: none; color: #3a2a17;
+    padding: 3px calc(var(--inset-market-ledger-right) + var(--orn-market-ledger-curl-width) + 1px) 3px 14px;
   }
-  #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-rule-ledger > .match-picture { inset-block: 0; }
   /* What a piece showed me alone: a gold frame over the ledger (drawn above the page, which lies over the board). */
   #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"]:has(.match-tone-gold)::after {
     content: ""; position: absolute; z-index: 2; inset: 0; border: 2px solid #e7c56d; border-radius: 4px; box-shadow: inset 0 0 7px #e7c56d88; pointer-events: none;
   }
   #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] > .match-caption {
-    display: block; position: relative; z-index: 1; margin: 0; color: #7a3f22; font-size: 12px; line-height: 1.28; text-shadow: none; white-space: nowrap;
+    display: block; position: relative; z-index: 1; margin: 0; color: #7a3f22; font-size: var(--type-tight); line-height: 1.25; text-shadow: none;
   }
   #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] > .match-grid,
   #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] .match-cell[data-role="rule"] { display: contents; }
-  #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] .match-cell[data-role="rule"] > .match-token-label { display: inline; position: relative; z-index: 1; line-height: 1.28; }
+  #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] .match-cell[data-role="rule"] > .match-token-label { display: block; position: relative; z-index: 1; font-size: var(--type-note); line-height: 1.25; }
   #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] .match-cell[data-role="facts"].match-prop {
-    display: block; z-index: 1; margin: 1px 0 0 -14px; padding: 0 0 0 15px; color: #3a2a17; text-shadow: none; white-space: nowrap;
+    display: block; z-index: 1; min-height: 30px; margin: 1px 0 0; padding: 0; color: #3a2a17; text-shadow: none;
   }
   #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-label { display: none; }
-  #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail { display: inline; max-width: none; color: inherit; font-size: 12px; font-weight: 650; line-height: 1.3; }
-  #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail::after {
-    content: ""; display: inline-block; width: 14px; height: 15px; margin-left: 3px; vertical-align: -3px;
-    background: var(--theme-asset-image, url("/assets/matches/market-prize.svg")) center / contain no-repeat;
-  }
-  #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-prop-disclosure-lock > .match-picture { top: 0; }
+  #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail { display: inline; max-width: none; color: inherit; font-size: var(--type-tight); font-weight: 600; line-height: 1.25; }
+  #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-picture { display: none; }
 }
-/* On a short phone held upright the fact line heads the ledger page, clear of its curled lower corner, with ordinary
-   spacing; the round of the next opening is in the rule's legend instead. The padlock and the prize token do not fit
-   beside it there. */
-@media (max-height: 720px) and (max-width: 519px) {
-  #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] { display: flex; flex-direction: column; align-items: stretch; }
-  #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] .match-cell[data-role="rule"] > .match-token-label { display: block; }
-  #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] .match-cell[data-role="facts"].match-prop { order: -1; margin: 0 0 1px -14px; padding-left: 0; letter-spacing: normal; }
-  #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail { font-weight: 600; }
-  #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-picture,
-  #game .match-panel[data-match-layout="market"] .match-table [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail::after { display: none; }
+/* When the table of an upright phone scrolls, the ledger page stays at its foot with the rule whole; the two lines of
+   facts under the rule (30px, their gap and the page's rim) are what lies below the edge until the table is scrolled. */
+@media (max-width: 519px) {
+  #game .match-panel[data-match-layout="market"]:not([data-arrange="side"], [data-overflow="scroll"]) .match-table [data-match-style="market-rule"] { position: sticky; bottom: -34px; z-index: 3; }
+  #game .match-panel[data-match-layout="market"]:not([data-arrange="side"], [data-overflow="scroll"]) .match-table .match-surfaces { scroll-padding-bottom: 94px; }
 }
 /* Elsewhere the fact line is written out in full. */
-@media (not ((max-height: 720px) and (max-width: 519px))) and (not ((max-height: 520px) and (max-width: 999px))) {
+@media (min-width: 520px) and (not ((max-height: 520px) and (max-width: 999px))) {
   #game .match-panel[data-match-layout="market"] [data-match-style="market-rule"] .match-cell[data-role="facts"] > .match-token-detail { display: none; }
 }
 
@@ -2005,9 +2109,13 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   --hi-lo-text: #f1e7d5;
   --hi-lo-accent: #ffd482;
   --hi-lo-touch-height: 44px;
-  --hi-lo-card-width: 24px;
-  --hi-lo-card-height: 30px;
-  --hi-lo-card-text: 15px;
+  /* A card holds its tier over its value: 12px and 16px or more. */
+  --hi-lo-card-width: 28px;
+  --hi-lo-card-height: 36px;
+  --hi-lo-card-text: 18px;
+  --hi-lo-seat-text: var(--type-body);
+  --hi-lo-name-row: 20px;
+  --hi-lo-foot-row: 18px;
   --hi-lo-gap: 6px;
   /* My move at its tallest: the marker row, the equation row and my cards in one row. */
   --hi-lo-dock: calc(var(--hi-lo-touch-height) * 3 + var(--hi-lo-gap) * 2);
@@ -2052,7 +2160,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border: 1px solid var(--hi-lo-edge);
   border-radius: 7px;
   background: var(--hi-lo-surface);
-  font-size: clamp(12px, 1.6vw, 16px);
+  font-size: var(--type-body);
+  line-height: 20px;
   font-weight: 700;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -2075,20 +2184,24 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 :root:not([data-image-free]) .hi-lo-facts > .hi-lo-chips:first-child::before {
   box-shadow: inset 0 -3px #523622;
 }
+/* The turn or the result has two lines beside the heading, inside the height of the rules button. */
 .hi-lo-step {
   grid-area: 1 / 2;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 0 12px;
   min-width: 0;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--type-note);
   line-height: 18px;
   font-weight: 700;
-  white-space: nowrap;
 }
+.hi-lo-step > span { display: flex; flex-wrap: wrap; gap: 0 5px; min-width: 0; max-width: 100%; word-break: keep-all; }
+.hi-lo-step .hi-lo-name { max-width: 100%; }
+.hi-lo-step .hi-lo-result { flex-wrap: nowrap; }
+.hi-lo-result > span { flex: none; }
 .hi-lo-step[hidden] { display: none; }
-.hi-lo-step > span { flex: none; }
 .hi-lo-seats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2096,12 +2209,19 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 }
 @container (min-width: 480px) {
   .hi-lo-seats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: 500px) {
   .hi-lo-facts { grid-template-columns: repeat(4, auto); justify-content: space-between; }
 }
-/* A seat is three fixed rows: its name and chips, its cards, and one line for its bet or its result. */
+/* Two seats to a row have no room for the coin beside a name; the count names its unit. */
+@container (max-width: 479px) {
+  :root:not([data-image-free]) .hi-lo-seat .hi-lo-chips::before { display: none; }
+}
+/* A seat is three fixed rows: its name and chips, its hidden and number cards, and its bet or result beside its
+   operators. */
 .hi-lo-seat {
   display: grid;
-  grid-template: "name chips" auto "cards cards" var(--hi-lo-card-height) "note note" 15px / minmax(0, 1fr) auto;
+  grid-template: "name chips" var(--hi-lo-name-row) "cards cards" var(--hi-lo-card-height) "foot foot" auto / minmax(0, 1fr) auto;
   align-content: start;
   gap: 2px 6px;
   min-width: 0;
@@ -2121,47 +2241,55 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   box-shadow: inset 0 0 0 2px var(--hi-lo-accent);
   background: color-mix(in srgb, var(--hi-lo-accent) 16%, var(--hi-lo-surface));
 }
+.hi-lo-seat[data-winner] .hi-lo-award { padding-inline: 4px; border-radius: 4px; background: var(--hi-lo-accent); color: #271c12; }
 .hi-lo-seat-summary { display: contents; }
 .hi-lo-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hi-lo-seat-summary .hi-lo-name { grid-area: name; font-size: 13px; line-height: 17px; }
-.hi-lo-seat-summary .hi-lo-chips { grid-area: chips; font-size: 13px; line-height: 17px; font-variant-numeric: tabular-nums; }
-.hi-lo-seat-note, .hi-lo-award {
-  grid-area: note;
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12px;
-  line-height: 15px;
-}
-/* Every card of the seat stays on one row. In a narrow seat the operator cards give way first: every seat holds the
-   same ones, and the numbers are what is read. */
+.hi-lo-seat-summary :is(.hi-lo-name, .hi-lo-chips) { font-size: var(--hi-lo-seat-text); line-height: var(--hi-lo-name-row); }
+.hi-lo-seat-summary .hi-lo-name { grid-area: name; }
+.hi-lo-seat-summary .hi-lo-chips { grid-area: chips; font-variant-numeric: tabular-nums; }
 .hi-lo-seat-cards { grid-area: cards; display: flex; gap: 2px; min-width: 0; }
-.hi-lo-seat-cards .hi-lo-card:not([data-kind="number"], [data-kind="back"]) { flex-shrink: 2; min-width: 11px; }
-.hi-lo-seat[data-revealed] .hi-lo-seat-cards { display: none; }
+/* The foot keeps its height while it is empty. A wide seat shows the operators as cards, a narrow one as signs. */
+.hi-lo-seat-foot {
+  grid-area: foot;
+  container: hi-lo-row / inline-size;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.hi-lo-seat-foot::before { content: ""; height: var(--hi-lo-foot-row); }
+.hi-lo-seat-note, .hi-lo-award {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+  font-size: var(--type-note);
+  line-height: var(--hi-lo-foot-row);
+}
+.hi-lo-seat-ops { display: flex; gap: 1px; margin-inline-start: auto; }
+.hi-lo-seat[data-revealed] :is(.hi-lo-seat-cards, .hi-lo-seat-ops) { display: none; }
 .hi-lo-equations { grid-area: cards; display: grid; align-content: center; min-width: 0; }
+/* A long equation goes on between its cards; its value stays whole. */
 .hi-lo-equation {
   min-width: 0;
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 13px;
+  font-size: var(--type-note);
   line-height: 15px;
   font-variant-numeric: tabular-nums;
 }
+.hi-lo-equation-value { white-space: nowrap; }
+/* The two equations of a 스윙 keep their side and value on the seat; pressing it shows them whole. */
+.hi-lo-equations[data-two] .hi-lo-equation-text { display: none; }
 .hi-lo-award { color: var(--hi-lo-accent); font-weight: 700; }
 .hi-lo-seat[role="button"] { cursor: pointer; }
 .hi-lo-seat[role="button"]:focus-visible { outline: 2px solid var(--hi-lo-accent); outline-offset: 1px; }
 .hi-lo-whole { display: grid; gap: 6px; }
-.hi-lo-whole .hi-lo-equation { overflow: visible; white-space: normal; font-size: 16px; line-height: 1.5; }
+.hi-lo-whole .hi-lo-equation { font-size: var(--type-body); line-height: 1.5; }
 
 .hi-lo-card {
   position: relative;
   display: inline-grid;
   place-items: center;
-  /* The value and the tier are sized from the card, so both stay inside one that had to narrow. */
+  align-content: center;
+  /* The drawing is sized from the card, so it stays inside one that had to narrow. */
   container-type: inline-size;
   width: var(--hi-lo-card-width);
   height: var(--hi-lo-card-height);
@@ -2183,45 +2311,28 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   isolation: isolate;
   overflow: clip;
 }
-.hi-lo-card[data-face="gold"] { --hi-lo-rim: #ae812e; }
-.hi-lo-card[data-face="bronze"] { --hi-lo-rim: #9f6140; }
-.hi-lo-card[data-face="black"] { --hi-lo-rim: #504942; }
-.hi-lo-card[data-face="root"] { --hi-lo-rim: #4b7489; }
-.hi-lo-card[data-face="multiply"] { --hi-lo-rim: #ae6257; }
-.hi-lo-card[data-face="plus"] { --hi-lo-rim: #72503a; }
-.hi-lo-card[data-face="divide"] { --hi-lo-rim: #567665; }
-.hi-lo-face { z-index: 0; font-size: min(var(--hi-lo-card-text), 105cqw); }
-.hi-lo-card[data-value="10"] .hi-lo-face { font-size: min(var(--hi-lo-card-text), 72cqw); }
-.hi-lo-card[data-kind="number"] .hi-lo-face { padding-top: min(var(--hi-lo-card-text) * .5, 34cqw); }
-.hi-lo-tier {
-  position: absolute;
-  inset: 7% 0 auto;
-  text-align: center;
-  font-size: min(var(--hi-lo-card-text) * .62, 42cqw);
-  letter-spacing: 0;
-  opacity: .86;
+/* The tier stands over the value; neither is ever cut to the width of the card. */
+.hi-lo-face { z-index: 0; font-size: var(--hi-lo-card-text); }
+.hi-lo-card[data-kind="number"] .hi-lo-face { line-height: .85; }
+.hi-lo-tier { order: -1; font-size: var(--type-tight); line-height: 1; letter-spacing: 0; }
+/* Where cards of 24px do not fit side by side, a row shows its values and signs alone. */
+.hi-lo-seat-ops, .hi-lo-order-cards { --hi-lo-card-width: 24px; --hi-lo-card-height: 30px; --hi-lo-card-text: 16px; }
+@container hi-lo-row (min-width: 258px) {
+  .hi-lo-seat-foot::before { height: 30px; }
+  .hi-lo-seat-ops { gap: 3px; }
 }
-
-:root:not([data-image-free]) .hi-lo-tier {
-  /* A narrowed portrait may be shorter than the card box. Follow its top edge. */
-  inset-block-start: max(7%, calc((100% - 125cqw) / 2 + 2px));
-}
-@container (width < 20px) {
-  :root:not([data-image-free]) .hi-lo-card > .hi-lo-art { display: none; }
-  :root:not([data-image-free]) .hi-lo-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 3px;
-    box-shadow: inset 0 0 0 1px var(--hi-lo-rim, #9c9385);
-    background: #e6d2ac;
+@container hi-lo-row (max-width: 257.98px) {
+  #game :is(.hi-lo-seat-ops, .hi-lo-order-cards) .hi-lo-card {
+    container-type: normal;
+    flex: none;
+    width: auto;
+    height: auto;
+    border: 0;
+    color: inherit;
   }
-  :root:not([data-image-free]) .hi-lo-card[data-face="back"]::before {
-    background: #332a25;
-    box-shadow: inset 0 0 0 1px #ba8c47;
-  }
-  :root:not([data-image-free]) .hi-lo-tier { inset-block-start: 7%; }
+  #game :is(.hi-lo-seat-ops, .hi-lo-order-cards) :is(.hi-lo-art, .hi-lo-tier) { display: none; }
+  #game :is(.hi-lo-seat-ops, .hi-lo-order-cards) .hi-lo-face { font-size: var(--type-note); line-height: 16px; }
+  #game [data-density="2"] .hi-lo-seat-ops .hi-lo-face { font-size: var(--type-tight); }
 }
 
 /* My move: the marker and 식 제출, the equation so far, then my cards. Every control keeps the press size. */
@@ -2237,10 +2348,14 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   place-items: center;
   min-width: 0;
   min-height: var(--hi-lo-touch-height);
+  /* The three marker kits share one rim. */
+  padding: var(--inset-hi-lo-high-top) var(--inset-hi-lo-high-right) var(--inset-hi-lo-high-bottom) var(--inset-hi-lo-high-left);
   background: var(--hi-lo-surface);
   border: 1px solid var(--hi-lo-edge);
   border-radius: 5px;
   color: #291a0d;
+  font-size: var(--type-body);
+  line-height: 1.2;
   font-weight: 800;
 }
 /* The plate is drawn inside its button: art that hangs over the edge would count as the panel running over. */
@@ -2256,23 +2371,23 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border-width: 0;
   border-image: var(--hi-lo-marker-kit);
 }
-.hi-lo-commands .primary { min-height: var(--hi-lo-touch-height); padding: 2px 8px; font-size: 13px; white-space: nowrap; }
+.hi-lo-commands .primary { min-height: var(--hi-lo-touch-height); padding: 2px 4px; font-size: var(--type-body); white-space: nowrap; }
 .hi-lo-line { display: flex; gap: 4px; min-width: 0; height: var(--hi-lo-touch-height); }
 .hi-lo-side, .hi-lo-order {
   border: 1px solid var(--hi-lo-edge);
   border-radius: 5px;
   background: var(--hi-lo-surface);
   color: inherit;
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--type-note);
+  line-height: 16px;
 }
 .hi-lo-side {
   flex: none;
   display: grid;
   align-content: center;
   justify-items: center;
-  min-width: 52px;
-  padding: 0 6px;
+  min-width: 56px;
+  padding: 0 4px;
   white-space: nowrap;
 }
 .hi-lo-order {
@@ -2281,27 +2396,29 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 0 8px;
+  padding: 0 6px;
   border-style: dashed;
   background: none;
   text-align: start;
 }
 .hi-lo-order[aria-disabled="true"] { cursor: default; }
 .hi-lo-order-cards {
+  container: hi-lo-row / inline-size;
   flex: 1 1 0;
   min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 2px;
-  /* Keep the original space between the cards and the order counter. */
-  padding-inline: 4px;
-  white-space: nowrap;
+  gap: 0 2px;
+  word-break: keep-all;
   opacity: .78;
 }
 .hi-lo-order-cards:has(.hi-lo-card) { opacity: 1; }
-.hi-lo-order-cards .hi-lo-card, .hi-lo-seat-cards .hi-lo-card { flex: 0 1 var(--hi-lo-card-width); width: auto; min-width: 0; }
+.hi-lo-seat-cards .hi-lo-card { flex: 0 1 var(--hi-lo-card-width); width: auto; min-width: 0; }
 .hi-lo-count { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .82; }
-.hi-lo-order:not([aria-disabled="true"]) .hi-lo-count::after { content: " ⌫"; }
+/* The sign keeps its place, so the row does not move with the first card. */
+.hi-lo-order .hi-lo-count::after { content: " ⌫"; }
+.hi-lo-order[aria-disabled="true"] .hi-lo-count::after { visibility: hidden; }
 .hi-lo-hand {
   display: grid;
   grid-template-columns: repeat(var(--hi-lo-hand), minmax(0, 1fr));
@@ -2323,7 +2440,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border-radius: 5px;
   background: var(--hi-lo-surface);
 }
-.hi-lo-card-button .hi-lo-card { --hi-lo-card-width: 30px; --hi-lo-card-height: 36px; --hi-lo-card-text: 18px; }
+/* The card stands left of the middle, so its tier and value are clear of the place mark. */
+.hi-lo-card-button .hi-lo-card { --hi-lo-card-width: 30px; --hi-lo-card-height: 36px; --hi-lo-card-text: 18px; translate: -3px 0; }
 .hi-lo-card-button[aria-pressed="true"] .hi-lo-card { opacity: .34; }
 .hi-lo-place {
   position: absolute;
@@ -2333,7 +2451,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border-radius: 9px;
   background: var(--hi-lo-accent);
   color: #271c12;
-  font-size: 12px;
+  font-size: var(--type-tight);
   font-weight: 800;
   line-height: 17px;
   text-align: center;
@@ -2346,43 +2464,48 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   min-width: var(--hi-lo-touch-height);
   min-height: var(--hi-lo-touch-height);
   padding: 4px 9px;
-  font-size: 13px;
+  font-size: var(--type-body);
 }
 #game [data-match-layout="hi-lo"] [data-match-style="hi-lo-discard"] .match-control { flex-direction: row; gap: 5px; }
 #game [data-match-layout="hi-lo"] [data-match-style="hi-lo-discard"] .hi-lo-card { flex: none; }
 
-/* Tighter faces never touch the press size: only cards, type and spacing give way. */
-#game .match-panel[data-match-layout="hi-lo"][data-density="1"] { --hi-lo-card-height: 28px; }
+/* Tighter faces never touch the press size: only cards, spacing and, at the tightest, one step of type give way. */
+#game .match-panel[data-match-layout="hi-lo"][data-density="1"] { --hi-lo-card-width: 26px; --hi-lo-card-height: 32px; --hi-lo-card-text: 16px; padding: 6px; }
 #game .match-panel[data-match-layout="hi-lo"][data-density="2"] {
-  --hi-lo-card-width: 22px;
-  --hi-lo-card-height: 26px;
-  --hi-lo-card-text: 14px;
+  --hi-lo-card-width: 24px;
+  --hi-lo-card-height: 30px;
+  --hi-lo-card-text: 16px;
+  --hi-lo-seat-text: var(--type-note);
+  --hi-lo-name-row: 17px;
+  --hi-lo-foot-row: 16px;
   --hi-lo-gap: 4px;
   padding: 4px 6px;
   gap: 4px;
 }
 [data-match-layout="hi-lo"][data-density="2"] .hi-lo-seats { gap: 4px; }
-[data-match-layout="hi-lo"][data-density="2"] .hi-lo-seat { grid-template-rows: auto var(--hi-lo-card-height) 13px; padding: 2px 4px; gap: 1px 6px; }
-[data-match-layout="hi-lo"][data-density="2"] .hi-lo-seat-summary :is(.hi-lo-name, .hi-lo-chips) { font-size: 12px; line-height: 16px; }
-[data-match-layout="hi-lo"][data-density="2"] :is(.hi-lo-seat-note, .hi-lo-award) { font-size: 11px; line-height: 13px; }
-[data-match-layout="hi-lo"][data-density="2"] .hi-lo-equation { font-size: 12px; line-height: 13px; }
-[data-match-layout="hi-lo"][data-density="2"] .hi-lo-facts { padding: 2px 6px; }
-[data-match-layout="hi-lo"][data-density="2"] .hi-lo-facts { font-size: 12px; line-height: 17px; }
+[data-match-layout="hi-lo"][data-density="2"] .hi-lo-seat { padding: 2px 4px; row-gap: 1px; }
+[data-match-layout="hi-lo"][data-density="2"] .hi-lo-facts { padding: 2px 6px; font-size: var(--type-note); line-height: 17px; }
 :root:not([data-image-free]) [data-match-layout="hi-lo"][data-density="2"] .hi-lo-chips::before { width: 14px; }
+@container (min-width: 480px) {
+  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-equations:not([data-two]) .hi-lo-equation { font-size: var(--type-body); line-height: 18px; }
+}
 /* A roomy stage gets larger cards: the table scales to the room it gets. */
 @media (min-width: 1000px) and (min-height: 700px) {
   #game .match-panel[data-match-layout="hi-lo"][data-density="0"] {
     --hi-lo-card-width: 44px;
     --hi-lo-card-height: 58px;
-    --hi-lo-card-text: 27px;
+    --hi-lo-card-text: 28px;
   }
   [data-match-layout="hi-lo"][data-density="0"] .hi-lo-seat { padding: 7px 9px; gap: 4px 8px; }
-  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-seat-summary :is(.hi-lo-name, .hi-lo-chips) { font-size: 16px; line-height: 21px; }
-  [data-match-layout="hi-lo"][data-density="0"] :is(.hi-lo-seat-note, .hi-lo-award) { font-size: 14px; line-height: 18px; }
-  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-seat { grid-template-rows: auto var(--hi-lo-card-height) 18px; }
-  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-equation { font-size: 18px; line-height: 24px; }
   [data-match-layout="hi-lo"][data-density="0"] .hi-lo-seat-cards { gap: 3px; }
-  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-step { font-size: 15px; }
+  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-step { font-size: var(--type-body); line-height: 20px; }
+  @container (min-width: 820px) {
+    [data-match-layout="hi-lo"][data-density="0"] .hi-lo-equations[data-two] .hi-lo-equation-text { display: inline; }
+  }
+}
+/* When even the tightest faces run over on an upright phone, the seats scroll and my move stays at the foot. */
+@media (min-height: 521px) {
+  #game .match-panel[data-match-layout="hi-lo"][data-overflow="scroll"] .match-dock { position: sticky; z-index: 2; bottom: 0; background-color: var(--hi-lo-surface); }
 }
 /* A phone held sideways: the heading stays above the table, which keeps three seats to a row, and my move takes
    the whole column beside it with my cards in two rows. */
@@ -2409,6 +2532,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 :root[data-image-free] .hi-lo-card[data-face="back"]::before { content: "◇"; }
 :root[data-image-free] .hi-lo-art { display: none; }
 :root[data-image-free] .hi-lo-marker { color: var(--hi-lo-text); }
+:root[data-image-free] .hi-lo-seat[data-winner] .hi-lo-award { color: var(--hi-lo-surface); }
 :root[data-image-free] .hi-lo-place { background: var(--hi-lo-text); color: var(--hi-lo-surface); }
 
 /* 외로운 숫자. The public scores and used cards stay in fixed seat rows; private cards stay in the dock. */
@@ -2420,8 +2544,9 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   --lone-number-card-height: 32px;
   --lone-number-touch: 44px;
   --lone-number-used-height: 18px;
-  /* Two slots, six used cards, their gaps and the seat's padding: a seat is never narrower than this. */
-  --lone-number-seat: calc(var(--lone-number-card-height) * 1.52 + var(--lone-number-used-height) * 4.56 + 26px);
+  /* The two slots beside the longest seat note, "퇴장 · 3위", with the seat's padding and edges: a seat is never
+     narrower than this. Six used cards are narrower. */
+  --lone-number-seat: calc(var(--lone-number-card-height) * 1.52 + 86px);
   --dock-column: clamp(196px, 29cqw, 290px);
   gap: 6px;
   padding: clamp(6px, 1.2vw, 14px);
@@ -2441,7 +2566,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   min-height: var(--lone-number-touch);
 }
 #game [data-match-layout="lone-number"] .match-table { align-content: start; }
-#game [data-match-layout="lone-number"] .match-dock { justify-content: start; }
+#game [data-match-layout="lone-number"] .match-dock { justify-content: start; container: lone-dock / inline-size; }
 
 .lone-number-board, .lone-number-dock { display: grid; gap: 5px; width: 100%; min-width: 0; }
 .lone-number-summary, .lone-number-seat, .lone-number-dock {
@@ -2455,7 +2580,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   gap: 2px 6px;
   align-items: center;
   padding: 3px 6px;
-  font-size: 12px;
+  font-size: var(--type-note);
+  line-height: 1.2;
 }
 .lone-number-ladder {
   display: flex;
@@ -2475,21 +2601,25 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   color: var(--lone-number-accent);
   font-weight: 700;
 }
+/* One line that keeps its room. Only the winner's name gives way; the number and the void ones stay whole. */
 .lone-number-outcome {
   grid-column: 1 / -1;
+  display: flex;
   min-width: 0;
-  min-height: 15px;
+  min-height: 20px;
   margin: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: pre;
   color: var(--lone-number-accent);
+  font-size: var(--type-body);
   font-weight: 700;
-  line-height: 15px;
+  line-height: 20px;
 }
-@container (min-width: 500px) {
+.lone-number-winner { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lone-number-verdict { flex: none; }
+@container (min-width: 560px) {
   .lone-number-summary { grid-template-columns: auto auto minmax(0, 1fr); }
-  .lone-number-outcome { grid-column: auto; justify-self: end; }
+  .lone-number-outcome { grid-column: auto; justify-content: flex-end; }
 }
 
 .lone-number-seats {
@@ -2497,7 +2627,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--lone-number-seat)), 1fr));
   gap: 5px;
 }
-.lone-number-seat { display: grid; min-width: 0; gap: 2px; padding: 4px 5px; }
+.lone-number-seat { display: grid; min-width: 0; gap: 2px; padding: 4px; }
 .lone-number-seat[data-me] {
   border-inline-start: 4px solid var(--lone-number-accent);
   background: color-mix(in srgb, var(--lone-number-accent) 9%, var(--lone-number-surface));
@@ -2507,15 +2637,28 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   box-shadow: inset 0 0 0 2px var(--lone-number-accent);
   background: color-mix(in srgb, var(--lone-number-accent) 16%, var(--lone-number-surface));
 }
-.lone-number-name, .lone-number-state { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lone-number-name { font-size: 14px; line-height: 18px; }
-.lone-number-stats, .lone-number-markers, .lone-number-seat-cards, .lone-number-slots {
+/* Three rows that keep their place: name and points, my slots beside the markers and the seat note, used cards. */
+.lone-number-head, .lone-number-row, .lone-number-markers, .lone-number-slots {
   display: flex;
   min-width: 0;
   align-items: center;
   gap: 3px;
 }
-.lone-number-stats { font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lone-number-head { align-items: baseline; gap: 4px; font-size: var(--type-body); line-height: 20px; }
+.lone-number-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lone-number-points { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lone-number-row { gap: 4px; }
+.lone-number-slots { flex: none; gap: 2px; }
+.lone-number-notes {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--type-note);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lone-number-state { min-height: 18px; }
 .lone-number-markers .lone-number-art { display: none; }
 :root:not([data-image-free]) .lone-number-markers::before {
   content: "";
@@ -2525,15 +2668,13 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   background: #e7be68;
   clip-path: polygon(50% 0, 64% 32%, 100% 38%, 74% 63%, 81% 100%, 50% 82%, 19% 100%, 26% 63%, 0 38%, 36% 32%);
 }
-.lone-number-state { margin-inline-start: auto; }
-.lone-number-seat-cards { gap: 5px; }
 .lone-number-used {
   min-width: 0;
+  min-height: var(--lone-number-used-height);
   display: flex;
-  flex: 1;
   gap: 1px;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--type-note);
   line-height: 1;
 }
 /* The six places are named for a screen reader by the group; the row itself is all cards. */
@@ -2556,7 +2697,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   block-size: var(--lone-number-card-height);
   border-radius: 4px;
   color: #24180d;
-  font-size: 15px;
+  font-size: var(--type-body);
   line-height: 1;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
@@ -2576,7 +2717,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   overflow-clip-margin: 1px;
 }
 .lone-number-card[data-kept] { outline: 1px solid var(--lone-number-accent); }
-.lone-number-used .lone-number-card { --lone-number-card-height: var(--lone-number-used-height); font-size: 12px; }
+.lone-number-used .lone-number-card { --lone-number-card-height: var(--lone-number-used-height); }
 /* The compact history uses the same seat order and colours as the face atlas. */
 .lone-number-seat:nth-child(1) { --lone-number-rim: #aa4638; }
 .lone-number-seat:nth-child(2) { --lone-number-rim: #3f6496; }
@@ -2596,7 +2737,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   padding: 4px 6px;
-  font-size: 12px;
+  font-size: var(--type-note);
+  line-height: 18px;
 }
 .lone-number-dock > strong { grid-area: 1 / 1; }
 .lone-number-hand {
@@ -2609,7 +2751,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   gap: 2px;
   min-height: calc(var(--lone-number-touch) * 2 + 2px);
 }
-@container (min-width: 500px) {
+@container lone-dock (min-width: 500px) {
   [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-hand {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     min-height: var(--lone-number-touch);
@@ -2626,7 +2768,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .lone-number-keep {
   grid-area: 3 / 2;
   grid-template-columns: repeat(2, minmax(var(--lone-number-touch), 1fr));
-  min-height: calc(var(--lone-number-touch) + 16px);
+  min-height: calc(var(--lone-number-touch) + 20px);
 }
 .lone-number-keep > strong { grid-column: 1 / -1; }
 #game .match-panel[data-match-layout="lone-number"] .lone-number-dock .match-control {
@@ -2641,10 +2783,9 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 }
 #game .lone-number-dock .match-control[aria-pressed="true"] { outline: 2px solid var(--lone-number-accent); outline-offset: -2px; }
 
-[data-match-layout="lone-number"][data-arrange="side"] .lone-number-dock { grid-template-columns: 1fr; }
 [data-match-layout="lone-number"][data-arrange="side"] .lone-number-dock > * { grid-area: auto; }
 #game .match-panel[data-match-layout="lone-number"][data-arrange="side"] .match-dock { justify-content: start; }
-[data-match-layout="lone-number"][data-arrange="side"] .lone-number-dock { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+[data-match-layout="lone-number"][data-arrange="side"] .lone-number-dock { grid-template-columns: minmax(0, 1fr) auto; }
 [data-match-layout="lone-number"][data-arrange="side"] .lone-number-dock > strong,
 [data-match-layout="lone-number"][data-arrange="side"] .lone-number-hand { grid-column: 1 / -1; }
 [data-match-layout="lone-number"][data-arrange="side"] .lone-number-keep {
@@ -2667,18 +2808,37 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-layout="lone-number"][data-density="2"]:not([data-arrange="side"]) .lone-number-dock > strong { display: none; }
 [data-match-layout="lone-number"][data-density="2"]:not([data-arrange="side"]) .lone-number-hand { grid-row: 1 / span 3; }
 [data-match-layout="lone-number"][data-density="2"]:not([data-arrange="side"]) .lone-number-waiting { display: flex; gap: 6px; }
-[data-match-layout="lone-number"][data-density="2"] .lone-number-name { font-size: 13px; line-height: 16px; }
-[data-match-layout="lone-number"][data-density="2"] .lone-number-stats { line-height: 15px; }
+[data-match-layout="lone-number"][data-density="2"] .lone-number-head { font-size: var(--type-note); line-height: 17px; }
+[data-match-layout="lone-number"][data-density="2"] .lone-number-notes { line-height: 17px; }
+[data-match-layout="lone-number"][data-density="2"] .lone-number-state { min-height: 17px; }
+[data-match-layout="lone-number"][data-density="2"] .lone-number-used .lone-number-card { font-size: var(--type-note); }
+[data-match-layout="lone-number"][data-density="2"] .lone-number-outcome { min-height: 17px; font-size: var(--type-note); line-height: 17px; }
+/* Under 292px the hand beside the two cards to keep would be narrower than the press size: my cards take the whole
+   row, with the waiting card and the two to keep under them. */
+@container lone-dock (max-width: 291.98px) {
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-dock { grid-template-columns: auto minmax(0, 1fr); }
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-dock > strong { grid-area: 1 / 1 / 2 / -1; }
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-hand { grid-area: 2 / 1 / 3 / -1; }
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-waiting {
+    grid-area: 3 / 1;
+    display: flex;
+    gap: 6px;
+  }
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-keep {
+    grid-area: 3 / 2;
+    grid-template-columns: auto repeat(2, minmax(var(--lone-number-touch), 1fr));
+    min-height: var(--lone-number-touch);
+  }
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-keep > strong { grid-column: auto; }
+}
 /* A roomy stage gets larger faces: the table scales to the room it gets. */
 @media (min-width: 1000px) and (min-height: 700px) {
   #game .match-panel[data-match-layout="lone-number"][data-density="0"] {
     --lone-number-card-height: 44px;
     --lone-number-used-height: 24px;
   }
-  [data-match-layout="lone-number"][data-density="0"] .lone-number-name { font-size: 16px; line-height: 21px; }
-  [data-match-layout="lone-number"][data-density="0"] .lone-number-stats { font-size: 14px; line-height: 19px; }
-  [data-match-layout="lone-number"][data-density="0"] .lone-number-used .lone-number-card { font-size: 15px; }
-  [data-match-layout="lone-number"][data-density="0"] .lone-number-card { font-size: 20px; }
+  [data-match-layout="lone-number"][data-density="0"] .lone-number-card { font-size: var(--type-value); }
+  [data-match-layout="lone-number"][data-density="0"] .lone-number-used .lone-number-card { font-size: var(--type-body); }
 }
 /* A dragged hand card is drawn outside the panel, where the panel's sizes are not defined. */
 .match-drag-ghost .lone-number-card { --lone-number-card-height: 32px; }

@@ -106,6 +106,24 @@ describe('text rules', () => {
     expect(kinds(':root:has(#game .grad) .banner { font-size: 16px }')).toEqual([]);
   });
 
+  it('keeps the steps of a table whose box divides every one of them by the zoom', () => {
+    const box = (
+      selector: string,
+      names: Iterable<string>,
+      px = (name: string) => steps.get(name),
+    ) =>
+      `${selector} { ${[...names].map((name) => `${name}: calc(${String(px(name))}px / var(--stage-zoom, 1));`).join(' ')} }`;
+    const words = '.auc-name { font-size: var(--type-body) }';
+    const all = [...steps.keys()];
+    expect(kinds(`${box('#board:has(.auc, .gem)', all)} ${words}`)).toEqual([]);
+    // Another table, a step left out, a size of its own and a box that is not zoomed.
+    expect(kinds(`${box('#board:has(.gem)', all)} ${words}`)).toEqual(['zoom']);
+    expect(kinds(`${box('#board:has(.auc)', all.slice(1))} ${words}`)).toEqual(['zoom']);
+    expect(kinds(box('#board:has(.auc)', all, () => 10))).toEqual(all.map(() => 'size'));
+    expect(kinds(box('.word', all))).toEqual(all.map(() => 'size'));
+    expect(kinds(`${box('#board:has(.auc)', all)} .auc-pip { font-size: 16px }`)).toEqual(['zoom']);
+  });
+
   it('holds the padding of a kit box to its insets', () => {
     const box = (padding: string) => `.a { border-image: var(--kit-plate); ${padding} }`;
     expect(kinds(box('padding: 8px 10px 7px'))).toEqual(['padding']);

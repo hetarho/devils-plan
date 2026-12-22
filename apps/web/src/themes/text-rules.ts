@@ -72,6 +72,11 @@ const TIGHT_PANEL = ".match-panel:is([data-density='1'], [data-density='2'])";
 const CARD_SLOTS =
   ':where(:root[data-theme]:not([data-image-free])) :is(.match-janggi-empty, .match-janggi-used, .match-code-empty):not(.match-drop-over)';
 const BOARD_ART = 'match/styles/board-art.css';
+const BANK_TABLE = "[data-match-style='bank-table']";
+const MARKET = "#game .match-panel[data-match-layout='market']";
+const STOCK = `${MARKET} [data-match-style='market'] .match-cell`;
+const LEDGER = `${MARKET} .match-prop-rule-ledger > .match-picture`;
+const HIT_TRAY = "[data-match-style='hit-gauge'] :is(.match-prop-pot-tray, .match-prop-deck-empty)";
 
 /** The boxes of the site. A screen that is repaired adds its boxes here. */
 export const TEXT_RULES: TextRules = {
@@ -299,8 +304,145 @@ export const TEXT_RULES: TextRules = {
         ".match-panel[data-density='2'] [data-match-style='eq-tiles'] .match-control",
       ],
     },
+    // Piggy Bank: the seats, the announced and answered notices and the counted coins.
+    {
+      draws: [
+        `${BANK_TABLE} .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead)`,
+        `${BANK_TABLE} .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead).match-tone-gold`,
+      ],
+      kits: ['bank-seat', 'bank-seat-lit'],
+      padding: [`${BANK_TABLE} .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead)`],
+    },
+    {
+      draws: ["[data-match-style='bank-notice'] .match-cell.match-prop-call-plaque"],
+      kits: ['bank-call'],
+      padding: ["[data-match-style='bank-notice'] .match-cell.match-prop-call-plaque"],
+    },
+    {
+      draws: ["[data-match-style='bank-coins'] .match-prop-coin-tray > .match-picture"],
+      kits: ['bank-coin-tray'],
+      padding: [
+        "#game .match-panel[data-match-layout='bank'] [data-match-style='bank-coins'] .match-prop.match-prop-coin-tray",
+      ],
+    },
+    // HIT, STAY: the nameplates.
+    {
+      draws: [
+        '.match-seat-plate',
+        ".match-seat:is([data-seat-state='folded'], [data-seat-state='out'], [data-seat-state='left']) .match-seat-plate",
+        '.match-seat[data-seat-turn] .match-seat-plate',
+      ],
+      kits: ['hit-plate', 'hit-plate-dim', 'hit-plate-lit'],
+      padding: [
+        '.match-seat-plate',
+        ".match-panel[data-match-layout='hit']:is([data-density='1'], [data-density='2']) .match-seat-plate",
+      ],
+    },
+    // Mystery Exchange: the stock tiles, the seal on the price line and the ledger page.
+    {
+      draws: [
+        `${STOCK}.match-prop`,
+        ...['up', 'down', 'sealed'].map((state) => `${STOCK}.match-prop-stock-plaque-${state}`),
+      ],
+      kits: ['market-stock', 'market-stock-up', 'market-stock-down', 'market-stock-sealed'],
+      padding: ["[data-match-style='market'] .match-cell"],
+    },
+    {
+      draws: [`${MARKET} .match-prop-stock-plaque-sealed > .match-picture::after`],
+      // The tile's own padding clears the rim.
+      kits: [],
+      padding: [`${STOCK}.match-prop-stock-plaque-sealed > .match-token-detail`],
+      ornaments: [{ name: 'market-seal', side: 'right' }],
+    },
+    ...[
+      `${MARKET} [data-match-style='market-rule'] .match-cell[data-role='rule'].match-prop`,
+      // On a phone the page holds the whole strip.
+      `${MARKET}:not([data-arrange='side']) .match-table [data-match-style='market-rule']`,
+    ].map((page): KitBox => ({
+      draws: [
+        `${MARKET} [data-match-style='market-rule'] .match-prop-rule-ledger > .match-picture`,
+        `${LEDGER}::after`,
+      ],
+      kits: ['market-ledger'],
+      padding: [page],
+      ornaments: [{ name: 'market-ledger-curl', side: 'right' }],
+    })),
+    {
+      draws: ['high', 'low', 'swing'].map(
+        (marker) => `.hi-lo-marker[data-match-key='hi-lo-${marker}']`,
+      ),
+      kits: ['hi-lo-high', 'hi-lo-low', 'hi-lo-swing'],
+      padding: ['.hi-lo-marker'],
+    },
+    // Wall Go: the dock under or beside the board. Its rim is drawn 2px outside the box.
+    {
+      draws: ['.wall-tray'],
+      kits: ['board-tray'],
+      padding: ['.wall-tray', '#game .wall-tray'],
+      offset: { top: -2, right: -2, bottom: -2, left: -2 },
+    },
+    // Auction Bingo: the seats, the name tags and the exchange. A narrow stage leaves the ornaments out.
+    {
+      draws: ['.auc-seat', '.auc-seat[data-self]'],
+      kits: ['auc-seat', 'auc-seat-lit'],
+      padding: ['.auc-seat', '#game .auc .auc-seat'],
+    },
+    {
+      draws: ['.auc-ticket', '.auc-ticket::before'],
+      kits: ['auc-ticket'],
+      padding: ['.auc-ticket'],
+      ornaments: [{ name: 'auc-eyelet', side: 'left' }],
+    },
+    {
+      draws: ['.auc-ticket'],
+      kits: ['auc-ticket'],
+      padding: ['.auc-ticket', '.auc-box[data-crowd] .auc-ticket'],
+    },
+    {
+      draws: [
+        '.auc-plaque',
+        ...[1, 2, 3].map((place) => `.auc-exchange-ornaments i:nth-child(${String(place)})`),
+      ],
+      kits: ['auc-exchange'],
+      padding: ['.auc-plaque'],
+      ornaments: ['auc-piece', 'auc-arrow', 'auc-exchange-coin'].map((name) => ({
+        name,
+        side: 'left' as const,
+      })),
+    },
+    {
+      draws: ['.auc-plaque'],
+      kits: ['auc-exchange'],
+      padding: ['.auc-plaque', '#game .auc .auc-actions > .auc-plaque'],
+    },
+    {
+      draws: ['.auc-tray-bed'],
+      kits: ['auc-tray'],
+      padding: ['.auc-tray-bed', '#game .auc .auc-tray-bed'],
+    },
+    {
+      draws: ['.auc-last', '#game .auc .auc-box .auc-last'],
+      kits: ['auc-price-tag', 'auc-ticket'],
+      padding: ['.auc-last', '#game .auc .auc-box .auc-last'],
+    },
+    // 버티는 손: the clock face.
+    {
+      draws: ['.hold-bid-clock::before'],
+      kits: ['hold-bid-clock'],
+      padding: ['.hold-bid-clock'],
+    },
   ],
   wordless: [
+    {
+      file: 'play/styles/tabletop.css',
+      selector: '.wall-edge::before',
+      reason: 'The rail of a wall, between two squares.',
+    },
+    {
+      file: 'match/styles/match.css',
+      selector: `${HIT_TRAY} > .match-picture`,
+      reason: 'The empty pot or deck tray; its words stand beside or under it.',
+    },
     {
       file: BOARD_ART,
       selector: `${ART} [data-match-style='eq-line'] .match-tone-paper`,
@@ -337,7 +479,10 @@ export const TEXT_RULES: TextRules = {
 };
 
 /** The tables that `useStageFit` and the Gradation table zoom down to fit the stage. */
-const ZOOMED_TABLE = /\.(?:auc|gem|grad)(?![\w])/;
+const ZOOMED_TABLE = /\.(auc|gem|grad)(?![\w])/;
+
+/** A step of a zoomed box, divided so that it keeps its size on screen. */
+const UNZOOMED_STEP = /^calc\(([\d.]+)px \/ var\(--stage-zoom, 1\)\)$/;
 
 // Reading CSS
 
@@ -688,9 +833,16 @@ function cascade(rules: Rule[], at: string): Declaration[] {
   return [...all.filter((item) => !item.important), ...all.filter((item) => item.important)];
 }
 
-const inTable = (selector: string) =>
+/** The zoomed table a selector is part of. */
+const tableOf = (selector: string) =>
   // The condition of a :has() names another element.
-  ZOOMED_TABLE.test(selector.replace(/:has\((?:[^()]|\([^()]*\))*\)/g, ''));
+  ZOOMED_TABLE.exec(selector.replace(/:has\((?:[^()]|\([^()]*\))*\)/g, ''))?.[1];
+
+/** The zoomed tables a rule names, as `#variant-board:has(.auc)` does. */
+const tablesIn = (rule: Rule) =>
+  rule.selectors.flatMap((selector) =>
+    [...selector.matchAll(new RegExp(ZOOMED_TABLE, 'g'))].map(([, name = '']) => name),
+  );
 
 /** The shared steps, read from the sheet that defines them. */
 export function textSteps(designSystem: Sheet): Map<string, number> {
@@ -743,6 +895,18 @@ export function checkSheets(
     }
   }
 
+  // The tables whose box divides every step by the zoom: a step keeps its size in them.
+  const divides = (rule: Rule, name: string) =>
+    rule.declarations.some(
+      ({ property, value }) =>
+        property === name && Number(UNZOOMED_STEP.exec(value)?.[1]) === steps.get(name),
+    );
+  const unzoomedTables = new Set(
+    rules
+      .filter((rule) => [...steps.keys()].every((name) => divides(rule, name)))
+      .flatMap(tablesIn),
+  );
+
   // Sizes
   for (const rule of rules) {
     for (const declaration of rule.declarations) {
@@ -750,9 +914,11 @@ export function checkSheets(
       if (!text || KEPT.test(text.size)) continue;
       const { low, step, unzoomed } = values.length(text.size);
       for (const selector of rule.selectors) {
+        const table = tableOf(selector);
+        const kept = unzoomed || (step && unzoomedTables.has(table ?? ''));
         if (!step && low < body) {
           if (!excepted(unread, rule, selector)) report(rule, selector, 'size', text.value);
-        } else if (inTable(selector) && !unzoomed && (step || low * MIN_ZOOM < body)) {
+        } else if (table && !kept && (step || low * MIN_ZOOM < body)) {
           report(rule, selector, 'zoom', text.value);
         }
       }
@@ -890,10 +1056,11 @@ export function checkSheets(
   for (const item of [...wordless, ...unread]) {
     if (!used.has(item)) stale.push(`unused exception ${item.file} ${item.selector}`);
   }
-  // A step has one value, wherever it is read.
+  // A step has one value, wherever it is read. A zoomed table divides it by the zoom.
   for (const rule of rules) {
     for (const { property, value } of rule.declarations) {
       if (!property.startsWith('--type-') || value === `${String(steps.get(property))}px`) continue;
+      if (tablesIn(rule).length && divides(rule, property)) continue;
       for (const selector of rule.selectors)
         report(rule, selector, 'size', `${property}: ${value}`);
     }

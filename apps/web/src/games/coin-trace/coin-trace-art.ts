@@ -38,8 +38,8 @@ export function coinTraceControl(
 }
 
 // Each seat on its nameplate, lit for the turn; the lead's seat is its own prop so match.css sets the brass token
-// beside its 선; an empty place is a cradle; an opened bank is the open pig; the announcement and the answer sit on a
-// plaque. The names, points, counts and verdicts stay text over the pictures.
+// beside its 선, or before the name in a narrow seat; an empty place is a cradle; an opened bank is the open pig; the
+// announcement and the answer sit on a plaque. The names, points, counts and verdicts stay text over the pictures.
 export function coinTraceCell(model: Model, parent: Surface | undefined): Art | undefined {
   if (model.role === 'seat')
     return bankKit(
