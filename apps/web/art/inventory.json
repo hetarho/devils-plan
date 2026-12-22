@@ -17231,5 +17231,2046 @@
         "task": "T450"
       }
     ]
+  },
+  {
+    "file": "assets/matches/props-atlas.webp",
+    "uses": [
+      {
+        "frame": "sealed-envelope",
+        "location": "match-art.ts sealed-envelope -> .match-prop-sealed-envelope > .match-picture: a Hidden Word envelope button with its number on the seal; --prop-size 92px, x.68 at density 2; visible object 439x285 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 92,
+          "height": 92
+        },
+        "smallest": {
+          "width": 62.56,
+          "height": 62.56
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "open-envelope",
+        "location": "word-compass.css .match-prop-word-envelope > .match-picture: the envelope behind my word and the last answer, 32x32 at every width; visible object 439x434; fix: a detailed render at 32px, not a picture made for that size (DESIGN-20)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 32,
+          "height": 32
+        },
+        "smallest": {
+          "width": 32,
+          "height": 32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T447"
+      },
+      {
+        "frame": "open-envelope",
+        "location": "word-compass.css .match-entry[data-role=first-answer] .match-entry-word::before: the envelope beside my first answer, 32x32; fix: a detailed render at 32px, not a picture made for that size (DESIGN-20)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 32,
+          "height": 32
+        },
+        "smallest": {
+          "width": 32,
+          "height": 32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T447"
+      },
+      {
+        "frame": "word-slip",
+        "location": "match.css .match-prop-word-slip > .match-picture: a word button of my envelope, width min(100%, 136px) of its grid cell, about 136px at 1440px and 80px at 320px (estimate); visible object 445x189; fix: a slip that grows with its cell is one whole picture, not drawn from pieces (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 136,
+          "height": 136
+        },
+        "smallest": {
+          "width": 80,
+          "height": 80
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "buzzer",
+        "location": "match.css .match-prop-buzzer > .match-picture: the buzz, doubt and dare button; --prop-size 76px, down to x.58 in the short portrait bank dock; visible object 420x382",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 76,
+          "height": 76
+        },
+        "smallest": {
+          "width": 44.08,
+          "height": 44.08
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "buzzer-lit",
+        "location": "match.css button.match-prop-buzzer:hover/:active > .match-picture: the lit buzzer; visible object 418x369",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 76,
+          "height": 76
+        },
+        "smallest": {
+          "width": 44.08,
+          "height": 44.08
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "buzzer",
+        "location": "symmetric.css .sym-buzzer::before: the buzzer mark beside the label, 30x30 at every width; visible object 420x382, 22.4px tall; fix: under 24px at the normal faces; no T447-T457 task touches symmetric.css (inbox c50cd779)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "buzzer-lit",
+        "location": "symmetric.css .sym-buzzer:active/:focus-visible::before: the lit buzzer mark, 30x30; visible object 418x369, 22.1px tall; fix: under 24px at the normal faces; no T447-T457 task touches symmetric.css (inbox c50cd779)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix"
+      },
+      {
+        "frame": "reset-button",
+        "location": "match.css [data-match-style=bank-reset] .match-prop-reset-button > .match-picture: the reset request, 40x40; visible object 408x381",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 40,
+          "height": 40
+        },
+        "smallest": {
+          "width": 40,
+          "height": 40
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "piggy-bank",
+        "location": "match.css [data-match-style=bank-table] .match-prop-piggy-bank(-passed) > .match-picture: a bank with its number, height --bank-height less 21px: 79px at 1440x900, 25px on a short upright phone; visible object 391x328, 16px tall at the smallest; fix: under 20px at the tightest face",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 79,
+          "height": 79
+        },
+        "smallest": {
+          "width": 25,
+          "height": 25
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "piggy-bank-open",
+        "location": "match.css [data-match-style=bank-notice] .match-prop-piggy-bank-open > .match-picture: the latest opening, 30px wide; visible object 444x315, 18.5px tall; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "piggy-bank-open",
+        "location": "match.css [data-match-style=bank-dare] .match-prop-piggy-bank-open > .match-picture: a faded pig behind an opened bank, height 100% of its cell, about 50px at 1440px and 40px at 320px (estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 50,
+          "height": 50
+        },
+        "smallest": {
+          "width": 40,
+          "height": 40
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "black-coin",
+        "location": "match.css [data-match-style=bank-coins] .match-prop-black-coin > .match-picture: put a black coin, 60px x.8 at every width; visible object 429x430",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 48,
+          "height": 48
+        },
+        "smallest": {
+          "width": 48,
+          "height": 48
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "white-coin",
+        "location": "match.css [data-match-style=bank-coins] .match-prop-white-coin > .match-picture: put a white coin, 60px x.8 at every width; visible object 428x430",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 48,
+          "height": 48
+        },
+        "smallest": {
+          "width": 48,
+          "height": 48
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "card-face",
+        "location": "match.css [data-match-style=card-board] .match-prop-card-face > .match-picture: my open card in HIT, STAY, 76px from 900px wide, 58px below, 44px at density 2; visible object 319x444",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 76,
+          "height": 76
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "card-face",
+        "location": "match-art.ts seatArt card -> .match-mini-card: an open card at a HIT, STAY seat, the CARD_BOX crop; 23x33 from 900px wide, 18x25 at density 2; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 317.95,
+          "height": 443.39
+        },
+        "largest": {
+          "width": 23,
+          "height": 33
+        },
+        "smallest": {
+          "width": 18,
+          "height": 25
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "card-face",
+        "location": "match.css --match-front on .match-poker-face: a Memory Poker card, the printed face stretched to an 8/9 cell, 140x158 (3 columns) at 1440px to about 45x51 at 320px (estimate); fix: a card face stretched out of its proportions (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 313,
+          "height": 439
+        },
+        "largest": {
+          "width": 140,
+          "height": 157.5
+        },
+        "smallest": {
+          "width": 45,
+          "height": 50.6
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "card-face",
+        "location": "match.css --match-front on .match-code-card (density 0): a Secret Code card, the printed face stretched to its column, about 90x64 at 1440px and 37x44 at 320px (estimate); fix: a card face stretched out of its proportions (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 313,
+          "height": 439
+        },
+        "largest": {
+          "width": 90,
+          "height": 64
+        },
+        "smallest": {
+          "width": 37,
+          "height": 44
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "card-face",
+        "location": "match.css --match-paper-fill on .match-janggi-card: a Card Janggi card, paper inside the card border stretched over the button, up to about 280x128 at 1440px and 60x82 at 320px (estimate); fix: paper cut from one card and stretched, too few pixels at the largest (DESIGN-19, DESIGN-20)",
+        "kind": "texture",
+        "source": {
+          "width": 267,
+          "height": 391
+        },
+        "largest": {
+          "width": 280,
+          "height": 128
+        },
+        "smallest": {
+          "width": 60,
+          "height": 82
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "card-face",
+        "location": "match.css --match-paper-fill on .match-code-clue and on .match-code-card at density 1 and 2: the same paper crop stretched, about 200x55 at 1440px and 37x34 at 320px (estimate); fix: paper cut from one card and stretched (DESIGN-19)",
+        "kind": "texture",
+        "source": {
+          "width": 267,
+          "height": 391
+        },
+        "largest": {
+          "width": 200,
+          "height": 55
+        },
+        "smallest": {
+          "width": 37,
+          "height": 34
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "card-back",
+        "location": "match.css .match-prop-card-back > .match-picture: the fold button, 84px on a comfortable face, 34px in the HIT, STAY dock at density 1 and 2; visible object 319x444, 21px wide at the tightest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 84,
+          "height": 84
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "card-back",
+        "location": "draw-limit-cue.ts --card-back-frame on .hit-card-turn > .match-picture: the back of a drawn card while it turns over, 76px to 44px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 76,
+          "height": 76
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "card-back",
+        "location": "match-art.ts seatArt card -> .match-mini-card.match-mini-back: a hidden card at a HIT, STAY seat, the CARD_BOX crop; 23x33 from 900px wide, 18x25 at density 2; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 317.95,
+          "height": 443.39
+        },
+        "largest": {
+          "width": 23,
+          "height": 33
+        },
+        "smallest": {
+          "width": 18,
+          "height": 25
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "card-back",
+        "location": "match.css --match-back on .match-poker-back: a hidden Memory Poker card, stretched to an 8/9 cell, 140x158 at 1440px to about 45x51 at 320px (estimate); fix: a card back stretched out of its proportions (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 313,
+          "height": 439
+        },
+        "largest": {
+          "width": 140,
+          "height": 157.5
+        },
+        "smallest": {
+          "width": 45,
+          "height": 50.6
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "card-back",
+        "location": "match.css --match-back on .match-janggi-back: a hidden Card Janggi card, about 140x128 at 1440px and 60x82 at 320px (estimate); fix: a card back stretched out of its proportions (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 313,
+          "height": 439
+        },
+        "largest": {
+          "width": 140,
+          "height": 128
+        },
+        "smallest": {
+          "width": 60,
+          "height": 82
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "card-slot",
+        "location": "match.css [data-match-style=card-board] .match-prop-card-slot > .match-picture: the place to reveal a card, 76px to 44px, 34px at density 1 and 2; visible object 319x444",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 76,
+          "height": 76
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "card-slot",
+        "location": "match.css --match-slot on .match-janggi-empty and .match-janggi-used: an empty Card Janggi place, about 280x128 at 1440px and 60x82 at 320px (estimate); fix: a framed slot stretched to its place (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 313,
+          "height": 439
+        },
+        "largest": {
+          "width": 280,
+          "height": 128
+        },
+        "smallest": {
+          "width": 60,
+          "height": 82
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "card-slot",
+        "location": "match.css --match-slot on .match-code-empty: an empty Secret Code place, about 160x56 at 1440px and 60x56 at 320px (estimate); fix: a framed slot stretched to its place (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 313,
+          "height": 439
+        },
+        "largest": {
+          "width": 160,
+          "height": 56
+        },
+        "smallest": {
+          "width": 60,
+          "height": 56
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "card-deck",
+        "location": "match.css .match-prop-card-deck > .match-picture: the hit button, 84px on a comfortable face, 34px at density 1 and 2; visible object 384x432",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 84,
+          "height": 84
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "card-deck",
+        "location": "match.css [data-match-style=hit-gauge] [data-role=deck] > .match-picture: the deck on the table, 54px from 900px wide, 42px below, 38px at density 1 and 2",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 54,
+          "height": 54
+        },
+        "smallest": {
+          "width": 38,
+          "height": 38
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "chip",
+        "location": "match.css .match-prop-chip > .match-picture: the call and raise-one buttons, 84px on a comfortable face, 34px at density 1 and 2; visible object 428x429",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 84,
+          "height": 84
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "chip",
+        "location": "match-view.ts .match-seat-bet > .match-seat-icon: a seat bet, 22px from 900px wide, 18px below, 16px at density 1 and 2; visible object 428x429; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "chip-stack",
+        "location": "match.css .match-prop-chip-stack > .match-picture: the largest raise, 84px on a comfortable face, 34px at density 1 and 2; visible object 439x405",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 84,
+          "height": 84
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/roulette-atlas.webp",
+    "unused": ["swap-voucher"],
+    "uses": [
+      {
+        "frame": "tile-back",
+        "location": "style.css .roulette-token: an unopened tile, --tile clamp(30px, 15cqw, 78px): 78px at 1440px, 33px at 320px; visible object 444x444",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 78,
+          "height": 78
+        },
+        "smallest": {
+          "width": 33,
+          "height": 33
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "tile-safe",
+        "location": "style.css .roulette-token.is-safe: a tile known safe, 78px at 1440px, 33px at 320px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 78,
+          "height": 78
+        },
+        "smallest": {
+          "width": 33,
+          "height": 33
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "tile-penalty",
+        "location": "style.css .roulette-token.is-penalty: a tile known to be a penalty, 78px at 1440px, 33px at 320px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 78,
+          "height": 78
+        },
+        "smallest": {
+          "width": 33,
+          "height": 33
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "tile-penalty",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-hub-tile: the penalty count in the hub, 1.05em: 32.6px at 1440px, 22.8px at 320px; visible object 444x445, 19.8px at the smallest; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 32.55,
+          "height": 32.55
+        },
+        "smallest": {
+          "width": 22.79,
+          "height": 22.79
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "dial-hub",
+        "location": "style.css .roulette-hub background: the dial under the hub words, inset 31% of the ring: 198px at 1440px, 84px at 320px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 197.6,
+          "height": 197.6
+        },
+        "smallest": {
+          "width": 83.6,
+          "height": 83.6
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "tool-public-check",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-tool-icon: the tool button, 26px at every width; visible object 393x270, 13.7px on its shorter side; fix: under 24px and a detailed picture at under 32px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-public-check",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of the last action on a plate, 1.15em: 19.6px at 1440px, 13.8px at 320px; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19.55,
+          "height": 19.55
+        },
+        "smallest": {
+          "width": 13.8,
+          "height": 13.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-public-check",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: the fresh action chip, 28px; visible object 393x270, 14.8px on its shorter side; fix: under 24px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28,
+          "height": 28
+        },
+        "smallest": {
+          "width": 28,
+          "height": 28
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-private-check",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-tool-icon: the tool button, 26px at every width; visible object 386x387, 19.6px on its shorter side; fix: under 24px and a detailed picture at under 32px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-private-check",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of the last action on a plate, 1.15em: 19.6px at 1440px, 13.8px at 320px; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19.55,
+          "height": 19.55
+        },
+        "smallest": {
+          "width": 13.8,
+          "height": 13.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-private-check",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: the fresh action chip, 28px; visible object 386x387, 21.1px on its shorter side; fix: under 24px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28,
+          "height": 28
+        },
+        "smallest": {
+          "width": 28,
+          "height": 28
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-rotate-1",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-tool-icon: the tool button, 26px at every width; visible object 382x383, 19.4px on its shorter side; fix: under 24px and a detailed picture at under 32px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-rotate-1",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of the last action on a plate, 1.15em: 19.6px at 1440px, 13.8px at 320px; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19.55,
+          "height": 19.55
+        },
+        "smallest": {
+          "width": 13.8,
+          "height": 13.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-rotate-1",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: the fresh action chip, 28px; visible object 382x383, 20.9px on its shorter side; fix: under 24px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28,
+          "height": 28
+        },
+        "smallest": {
+          "width": 28,
+          "height": 28
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-rotate-2",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-tool-icon: the tool button, 26px at every width; visible object 362x398, 18.4px on its shorter side; fix: under 24px and a detailed picture at under 32px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-rotate-2",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of the last action on a plate, 1.15em: 19.6px at 1440px, 13.8px at 320px; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19.55,
+          "height": 19.55
+        },
+        "smallest": {
+          "width": 13.8,
+          "height": 13.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-rotate-2",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: the fresh action chip, 28px; visible object 362x398, 19.8px on its shorter side; fix: under 24px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28,
+          "height": 28
+        },
+        "smallest": {
+          "width": 28,
+          "height": 28
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-swap",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-tool-icon: the tool button, 26px at every width; visible object 384x394, 19.5px on its shorter side; fix: under 24px and a detailed picture at under 32px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-swap",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of the last action on a plate, 1.15em: 19.6px at 1440px, 13.8px at 320px; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19.55,
+          "height": 19.55
+        },
+        "smallest": {
+          "width": 13.8,
+          "height": 13.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "tool-swap",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: the fresh action chip, 28px; visible object 384x394, 21.0px on its shorter side; fix: under 24px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28,
+          "height": 28
+        },
+        "smallest": {
+          "width": 28,
+          "height": 28
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "credit-coin",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-cost-coin: the price of a tool, 15px; visible object 432x437, 12.7px; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 15,
+          "height": 15
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "credit-coin",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-coin-art: a credit amount button, 100% of the 44px button",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "credit-stack",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of a pass, 19.6px at 1440px, 13.8px at 320px; visible object 362x374; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19.55,
+          "height": 19.55
+        },
+        "smallest": {
+          "width": 13.8,
+          "height": 13.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "credit-stack",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: a fresh pass, 28px; visible object 19.8px wide; fix: under 24px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28,
+          "height": 28
+        },
+        "smallest": {
+          "width": 28,
+          "height": 28
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "credit-stack",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-credits-art: my credits, 34px at every width; visible object 24x25",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 34,
+          "height": 34
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "start-marker",
+        "location": "style.css .roulette-token.is-start::after: the first tile to open, 52% of the tile: 40.6px at 1440px, 17.2px at 320px; visible object 288x390, 22.8px wide at the largest; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 40.56,
+          "height": 40.56
+        },
+        "smallest": {
+          "width": 17.16,
+          "height": 17.16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "seat-marker",
+        "location": "style.css .roulette-token.is-mine::before: my tile, 52% of the tile: 40.6px at 1440px, 17.2px at 320px; visible object 241x379, 19.1px wide at the largest; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 40.56,
+          "height": 40.56
+        },
+        "smallest": {
+          "width": 17.16,
+          "height": 17.16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "seat-plate",
+        "location": "circuit-model.ts plateArt -> .roulette-plate: a seat nameplate, the PLATE_BOX crop stretched to the name; about 177x35 at 1440px, 60x25 for a short name at 320px (estimate); fix: a growing nameplate drawn as one stretched crop (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 446,
+          "height": 164
+        },
+        "largest": {
+          "width": 176.8,
+          "height": 34.85
+        },
+        "smallest": {
+          "width": 60,
+          "height": 24.6
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "sealed-action",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip-art: the badge of an action whose tool is hidden, 19.6px at 1440px, 13.8px at 320px; visible object 215x306; fix: under 24px at the largest and under 20px at the smallest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19.55,
+          "height": 19.55
+        },
+        "smallest": {
+          "width": 13.8,
+          "height": 13.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "sealed-action",
+        "location": "CircuitGame.tsx AtlasSprite .roulette-chip.is-fresh .roulette-chip-art: a fresh hidden action, 28px; visible object 11.8px wide; fix: under 24px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28,
+          "height": 28
+        },
+        "smallest": {
+          "width": 28,
+          "height": 28
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/spot-coast.webp",
+    "unused": [
+      "whole file: an old 960x960 grid of 16 objects with no frame manifest and no runtime reference; T238 deletes it"
+    ],
+    "uses": []
+  },
+  {
+    "file": "assets/matches/spot-garden.webp",
+    "unused": [
+      "whole file: an old 960x960 grid of 16 objects with no frame manifest and no runtime reference; T238 deletes it"
+    ],
+    "uses": []
+  },
+  {
+    "file": "assets/matches/spot-kitchen.webp",
+    "unused": [
+      "whole file: an old 960x960 grid of 16 objects with no frame manifest and no runtime reference; T238 deletes it"
+    ],
+    "uses": []
+  },
+  {
+    "file": "assets/matches/spot-studio.webp",
+    "unused": [
+      "whole file: an old 960x960 grid of 16 objects with no frame manifest and no runtime reference; T238 deletes it"
+    ],
+    "uses": []
+  },
+  {
+    "file": "assets/matches/spot-travel.webp",
+    "unused": [
+      "whole file: an old 960x960 grid of 16 objects with no frame manifest and no runtime reference; T238 deletes it"
+    ],
+    "uses": []
+  },
+  {
+    "file": "assets/matches/wall-green-pawns.webp",
+    "uses": [
+      {
+        "frame": "wall-green-square",
+        "location": "tabletop.css .wall-pawn.wall-color-3: the fourth seat square pawn, 71% of a cell, 1.16x while carried: up to 77px at 1440px, 25px at 320px (estimate); visible object 437x442",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 77.2,
+          "height": 77.2
+        },
+        "smallest": {
+          "width": 25,
+          "height": 25
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-green-square",
+        "location": "tabletop.css .wall-seat i::after: the seat mark, 19x19; visible object 16.2px; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19,
+          "height": 19
+        },
+        "smallest": {
+          "width": 19,
+          "height": 19
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-green-square",
+        "location": "tabletop.css .wall-score i::after: the result row mark, 19x19; visible object 16.2px; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19,
+          "height": 19
+        },
+        "smallest": {
+          "width": 19,
+          "height": 19
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-green-square",
+        "location": "tabletop.css .wall-kind-pawn: the square pawn-kind button, 30x30; visible object 25.6px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-green-round",
+        "location": "tabletop.css .wall-pawn.wall-color-3: the fourth seat circle pawn, 71% of a cell, 1.16x while carried: up to 77px at 1440px, 25px at 320px (estimate); visible object 439x441",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 77.2,
+          "height": 77.2
+        },
+        "smallest": {
+          "width": 25,
+          "height": 25
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-green-round",
+        "location": "tabletop.css .wall-seat i::before: the seat mark, 19x19; visible object 16.3px; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19,
+          "height": 19
+        },
+        "smallest": {
+          "width": 19,
+          "height": 19
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-green-round",
+        "location": "tabletop.css .wall-score i::before: the result row mark, 19x19; visible object 16.3px; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19,
+          "height": 19
+        },
+        "smallest": {
+          "width": 19,
+          "height": 19
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-green-round",
+        "location": "tabletop.css .wall-kind-pawn: the circle pawn-kind button, 30x30; visible object 25.7px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/walls-atlas.webp",
+    "unused": [
+      "spare:5",
+      "spare:6",
+      "spare:7",
+      "spare:8",
+      "spare:9",
+      "spare:10",
+      "spare:11",
+      "spare:12",
+      "spare:13",
+      "spare:14",
+      "spare:15"
+    ],
+    "uses": [
+      {
+        "frame": "wall-segment",
+        "location": "tabletop.css .wall-edge::before: a built wall; board about 670px at 1440x900 and 260px at 320px (estimate), the whole cell drawn over 15.0% x 14.0% of it; visible wall 440x82, about 86x15px down to 34x6px; fix: a long wall drawn as one stretched picture (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 100.4,
+          "height": 93.6
+        },
+        "smallest": {
+          "width": 39,
+          "height": 36.3
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-segment-new",
+        "location": "tabletop.css .wall-edge.wall-built::before: the wall just built; board about 670px at 1440x900 and 260px at 320px (estimate), the whole cell drawn over 15.0% x 14.0% of it; visible wall 444x102; fix: a long wall drawn as one stretched picture (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 100.4,
+          "height": 93.6
+        },
+        "smallest": {
+          "width": 39,
+          "height": 36.3
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-slot",
+        "location": "tabletop.css .wall-target::before: a place a wall may go; board about 670px at 1440x900 and 260px at 320px (estimate), the whole cell drawn over 15.0% x 19.8% of it; visible slot 442x85; fix: one picture stretched a third taller than its width (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 100.4,
+          "height": 132.5
+        },
+        "smallest": {
+          "width": 39,
+          "height": 51.4
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-cracked",
+        "location": "tabletop.css .wall-break::before: a wall that may be broken; board about 670px at 1440x900 and 260px at 320px (estimate), the whole cell drawn over 15.0% x 19.8% of it; visible wall 440x98; fix: one picture stretched a third taller than its width (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 100.4,
+          "height": 132.5
+        },
+        "smallest": {
+          "width": 39,
+          "height": 51.4
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "order-arrow",
+        "location": "tabletop.css .wall-then::after: the way the placing goes, 13x13; visible object 401x246, 10x6px; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 13,
+          "height": 13
+        },
+        "smallest": {
+          "width": 13,
+          "height": 13
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/word-atlas.webp",
+    "unused": [
+      "hint-card",
+      "hint-card-hot",
+      "answer-slip",
+      "answer-slip-correct",
+      "word-seat-plate",
+      "word-seat-plate-lit",
+      "hint-counter",
+      "result-banner",
+      "spare:13",
+      "spare:14",
+      "spare:15"
+    ],
+    "uses": [
+      {
+        "frame": "stage-tab",
+        "location": "word-compass.css .match-prop-stage-tab > .match-picture: the stage over its hints and answers, the object stretched to the cell, about 52x40 at 1440px and 44x19 at 320px (estimate); fix: a tab stretched as one picture (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 438,
+          "height": 219
+        },
+        "largest": {
+          "width": 52,
+          "height": 40
+        },
+        "smallest": {
+          "width": 44,
+          "height": 19
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T447"
+      },
+      {
+        "frame": "setter-quill",
+        "location": "word-compass.css .match-prop-word-seat-setting::after: the seat setting now, 16x16; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 391,
+          "height": 438
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T447"
+      },
+      {
+        "frame": "done-stamp",
+        "location": "word-compass.css .match-prop-word-seat-done::after: a seat that has set, 16x16; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 434,
+          "height": 438
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T447"
+      },
+      {
+        "frame": "threshold-ring",
+        "location": "word-compass.css .match-prop-threshold-ring > .match-picture: before the threshold, 16x16; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 425,
+          "height": 438
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T447"
+      },
+      {
+        "frame": "stake-token",
+        "location": "word-compass.css .match-prop-stake-token > .match-picture: before each stake, 16x16; fix: under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 425,
+          "height": 437
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T447"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/word/answer-slip-correct.webp",
+    "uses": [
+      {
+        "location": "word-compass.css .match-prop-answer-slip-correct > .match-picture: a right answer with its wax seal, border-image slice 34/112 at 5px/17px, about 660x40 at 1440px and 104x30 at 320px (estimate); fix: corners 5px, under 12px, and one cut instead of a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 442,
+          "height": 184
+        },
+        "largest": {
+          "width": 660,
+          "height": 40
+        },
+        "smallest": {
+          "width": 104,
+          "height": 30
+        },
+        "informative": true,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T447"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/word/answer-slip.webp",
+    "uses": [
+      {
+        "location": "word-compass.css .match-prop-answer-slip > .match-picture: an answer, border-image slice 34 at 5px, about 660x40 at 1440px and 104x30 at 320px (estimate); fix: corners 5px, under 12px, and one cut instead of a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 442,
+          "height": 188
+        },
+        "largest": {
+          "width": 660,
+          "height": 40
+        },
+        "smallest": {
+          "width": 104,
+          "height": 30
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T447"
+      },
+      {
+        "location": "word-compass.css .match-prop-word-envelope::before: my word and the last answer, 34 fill at 5px, about 180x28 at 1440px and 70x23 at 320px (estimate); fix: corners 5px and one cut instead of a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 442,
+          "height": 188
+        },
+        "largest": {
+          "width": 180,
+          "height": 28
+        },
+        "smallest": {
+          "width": 70,
+          "height": 23
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T447"
+      },
+      {
+        "location": "word-compass.css .match-entry-word::after: my first answer beside the field, 34 fill at 5px, about 200x30 at 1440px and 70x30 at 320px (estimate); fix: corners 5px and one cut instead of a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 442,
+          "height": 188
+        },
+        "largest": {
+          "width": 200,
+          "height": 30
+        },
+        "smallest": {
+          "width": 70,
+          "height": 30
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T447"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/word/hint-card-hot.webp",
+    "uses": [
+      {
+        "location": "word-compass.css .match-prop-hint-card-hot > .match-picture: a hint at the threshold with its bow, border-image widths 12/21/4/5px, about 720x40 at 1440px and 92x19 at 320px (estimate); fix: corners 4px, under 12px, the bow scales with the side width, and one cut instead of a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 442,
+          "height": 234
+        },
+        "largest": {
+          "width": 720,
+          "height": 40
+        },
+        "smallest": {
+          "width": 92,
+          "height": 19
+        },
+        "informative": true,
+        "growing": true,
+        "corner": {
+          "size": 4,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T447"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/word/hint-card.webp",
+    "uses": [
+      {
+        "location": "word-compass.css .match-prop-hint-card > .match-picture: a hint, border-image slice 30 at 5px, about 720x40 at 1440px and 92x19 at 320px (estimate); fix: corners 5px, under 12px, and one cut instead of a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 440,
+          "height": 214
+        },
+        "largest": {
+          "width": 720,
+          "height": 40
+        },
+        "smallest": {
+          "width": 92,
+          "height": 19
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T447"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/word/hint-counter.webp",
+    "uses": [
+      {
+        "location": "word-compass.css .match-prop-hint-counter > .match-picture: the hint count with its crest, border-image widths 16/8/7px, about 60x40 at 1440px and 48x38 at 320px (estimate); fix: corners 7px, under 12px, and one cut instead of a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 440,
+          "height": 294
+        },
+        "largest": {
+          "width": 60,
+          "height": 40
+        },
+        "smallest": {
+          "width": 48,
+          "height": 38
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 7,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T447"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/word/result-banner.webp",
+    "uses": [
+      {
+        "location": "word-compass.css .match-prop-result-banner > .match-picture: the outcome of a reveal, border-image widths 5/34/13px, about 660x48 at 1440px and 280x40 at 320px (estimate); fix: corners 5px, under 12px, and one cut instead of a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 442,
+          "height": 156
+        },
+        "largest": {
+          "width": 660,
+          "height": 48
+        },
+        "smallest": {
+          "width": 280,
+          "height": 40
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 5,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T447"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/word/seat-plate-lit.webp",
+    "uses": [
+      {
+        "location": "word-compass.css .match-prop-word-seat-setting > .match-picture: the seat setting now, border-image widths 8/17px, about 330x48 at 1440px and 94x44 at 320px (estimate); fix: corners 8px, under 12px, and one cut instead of a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 442,
+          "height": 198
+        },
+        "largest": {
+          "width": 330,
+          "height": 48
+        },
+        "smallest": {
+          "width": 94,
+          "height": 44
+        },
+        "informative": true,
+        "growing": true,
+        "corner": {
+          "size": 8,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T447"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/word/seat-plate.webp",
+    "uses": [
+      {
+        "location": "word-compass.css .match-prop-word-seat and -done > .match-picture: a seat, border-image widths 8/17px, about 330x48 at 1440px and 94x44 at 320px (estimate); fix: corners 8px, under 12px, and one cut instead of a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 440,
+          "height": 198
+        },
+        "largest": {
+          "width": 330,
+          "height": 48
+        },
+        "smallest": {
+          "width": 94,
+          "height": 44
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 8,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T447"
+      }
+    ]
   }
 ]
