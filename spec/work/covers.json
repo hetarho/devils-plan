@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T09:17:31.803Z",
-  "sourceCommit": "79dcc65578fb012ef1b068b021fe289a47f4c0ff",
+  "snapshotAt": "2026-12-22T09:26:52.003Z",
+  "sourceCommit": "6b8d9e6f553f56b4db3a8dd9893c995c2d6826cb",
   "group": {
     "id": "covers",
     "branch": "yammy/dsnart5h/1",
@@ -34,8 +34,35 @@
     "push": null,
     "review": "all",
     "taskScope": [
-      "T503"
+      "T503",
+      "T506"
     ],
+    "runner": {
+      "id": "9b40d758-ac96-4a89-8865-01e809f77291",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T09:20:45.028Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "873603aa-d22b-48ce-a4e3-eccd8fe2809a",
       "adapter": "builtin",
@@ -68,8 +95,8 @@
     }
   },
   "summary": {
-    "total": 1,
-    "completed": 1,
+    "total": 2,
+    "completed": 2,
     "remaining": 0,
     "running": 0,
     "review": 0,
@@ -165,6 +192,75 @@
           "command": "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web",
           "startedAt": "2026-12-22T09:16:07.515Z",
           "finishedAt": "2026-12-22T09:17:17.536Z"
+        }
+      ]
+    },
+    {
+      "id": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "group": "covers",
+      "taskId": "T506",
+      "tasks": [
+        "T506"
+      ],
+      "lane": null,
+      "owner": "9b40d758-ac96-4a89-8865-01e809f77291/worker-1",
+      "contributors": [
+        "9b40d758-ac96-4a89-8865-01e809f77291/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T09:20:45.158Z",
+      "startCommit": "6b8d9e6f553f56b4db3a8dd9893c995c2d6826cb",
+      "verifiedCommit": "affea4392a26b2734518619ce4864978759444ee",
+      "submittedBase": "6b8d9e6f553f56b4db3a8dd9893c995c2d6826cb",
+      "submissionId": "452ca502-ae1f-4265-9fbc-5c6c9944edcb",
+      "submittedAt": "2026-12-22T09:24:25.338Z",
+      "risk": null,
+      "dispatch": {
+        "id": "e0406351-2c20-40a5-9bc9-140f2790ba61",
+        "runner": "9b40d758-ac96-4a89-8865-01e809f77291",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T09:24:42.760Z",
+        "finishedAt": "2026-12-22T09:26:33.743Z",
+        "error": null,
+        "summary": "T506 승인: 커밋 affea4392a26b2734518619ce4864978759444ee의 표지 9장을 기준 표지와 비교했고, 원본 크롭과 파일 크기·형식, 인벤토리 변경 범위를 확인했습니다. 작업자의 타입 검사, 웹 테스트 313개, 인벤토리 Prettier 검사 통과 근거도 확인했습니다. 공용 최종 검증은 코디네이터 호스트에 남아 있습니다."
+      },
+      "review": {
+        "id": "a4963cbe-072d-4b68-a2d4-1d7c1c04f6d5",
+        "owner": "9b40d758-ac96-4a89-8865-01e809f77291/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T506 승인: 커밋 affea4392a26b2734518619ce4864978759444ee의 표지 9장을 기준 표지와 비교했고, 원본 크롭과 파일 크기·형식, 인벤토리 변경 범위를 확인했습니다. 작업자의 타입 검사, 웹 테스트 313개, 인벤토리 Prettier 검사 통과 근거도 확인했습니다. 공용 최종 검증은 코디네이터 호스트에 남아 있습니다.",
+        "findings": [],
+        "commit": "affea4392a26b2734518619ce4864978759444ee",
+        "baseCommit": "6b8d9e6f553f56b4db3a8dd9893c995c2d6826cb",
+        "submissionId": "452ca502-ae1f-4265-9fbc-5c6c9944edcb",
+        "createdAt": "2026-12-22T09:24:25.813Z",
+        "finishedAt": "2026-12-22T09:26:33.729Z"
+      },
+      "steps": [
+        {
+          "taskId": "T506",
+          "commit": "affea4392a26b2734518619ce4864978759444ee",
+          "at": "2026-12-22T09:24:25.325Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T09:24:11.815Z",
+              "finishedAt": "2026-12-22T09:24:24.935Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T09:24:11.815Z",
+          "finishedAt": "2026-12-22T09:24:24.935Z"
         }
       ]
     }
@@ -698,6 +794,373 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 179,
+      "at": "2026-12-22T09:20:36.240Z",
+      "type": "group",
+      "group": "covers",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T503",
+          "T506"
+        ]
+      }
+    },
+    {
+      "sequence": 180,
+      "at": "2026-12-22T09:20:45.035Z",
+      "type": "group",
+      "group": "covers",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "9b40d758-ac96-4a89-8865-01e809f77291",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:20:45.028Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 181,
+      "at": "2026-12-22T09:20:45.158Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+        "group": "covers",
+        "taskId": "T506",
+        "tasks": [
+          "T506"
+        ],
+        "lane": null,
+        "owner": "9b40d758-ac96-4a89-8865-01e809f77291/worker-1",
+        "contributors": [
+          "9b40d758-ac96-4a89-8865-01e809f77291/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T09:20:45.158Z",
+        "startCommit": "6b8d9e6f553f56b4db3a8dd9893c995c2d6826cb"
+      }
+    },
+    {
+      "sequence": 182,
+      "at": "2026-12-22T09:21:01.856Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 183,
+      "at": "2026-12-22T09:21:09.132Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "15abc13e-b8f4-447f-87b1-2e1acf33c685",
+          "runner": "9b40d758-ac96-4a89-8865-01e809f77291",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:21:09.132Z"
+        }
+      }
+    },
+    {
+      "sequence": 184,
+      "at": "2026-12-22T09:21:09.151Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "15abc13e-b8f4-447f-87b1-2e1acf33c685",
+          "runner": "9b40d758-ac96-4a89-8865-01e809f77291",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T09:21:09.132Z"
+        }
+      }
+    },
+    {
+      "sequence": 185,
+      "at": "2026-12-22T09:24:10.720Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 186,
+      "at": "2026-12-22T09:24:11.381Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 187,
+      "at": "2026-12-22T09:24:11.449Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 188,
+      "at": "2026-12-22T09:24:25.338Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "affea4392a26b2734518619ce4864978759444ee",
+        "submittedBase": "6b8d9e6f553f56b4db3a8dd9893c995c2d6826cb",
+        "submissionId": "452ca502-ae1f-4265-9fbc-5c6c9944edcb",
+        "submittedAt": "2026-12-22T09:24:25.338Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T506",
+            "commit": "affea4392a26b2734518619ce4864978759444ee",
+            "at": "2026-12-22T09:24:25.325Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T09:24:11.815Z",
+                "finishedAt": "2026-12-22T09:24:24.935Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T09:24:11.815Z",
+            "finishedAt": "2026-12-22T09:24:24.935Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 189,
+      "at": "2026-12-22T09:24:25.352Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "15abc13e-b8f4-447f-87b1-2e1acf33c685",
+          "runner": "9b40d758-ac96-4a89-8865-01e809f77291",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:21:09.132Z",
+          "finishedAt": "2026-12-22T09:24:25.352Z",
+          "error": null,
+          "summary": "표지 9장을 1254 px 원본(모두 두 번째 생성본)에서 다시 잘라, 물체 묶음이 긴 변의 87.9~88.0%를 차지합니다. 완성 파일에서 다시 재면 87.5~88.5%입니다. 자른 변은 778~1071 px라 확대한 그림이 없고, 9장 모두 768×768 불투명 WebP이며 140 KB 이하입니다. 기준 표지 5장과 나란히 놓은 380 px·96 px 비교판을 직접 보니 크기가 한 벌로 읽히고 잘린 물체가 없습니다.\n\ninventory.json은 ebeb0d3c 대비 54줄, `source`의 width·height 448→768만 바뀌었습니다. typecheck, web 단위 테스트(27개 파일, ARCH-15 검사 포함), inventory.json의 prettier 검사가 통과했습니다. spec lint는 오류 없이 끝났고, 남은 경고 26건과 검토 후보 3건은 T506과 무관합니다.\n\n표지별 수치는 태스크 result에 적었습니다. eslint, apps/web 전체 prettier, 빌드, 전체 `pnpm test`는 돌리지 않고 공용 최종 관문에 넘깁니다. 브라우저·E2E는 실행하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 190,
+      "at": "2026-12-22T09:24:25.813Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "a4963cbe-072d-4b68-a2d4-1d7c1c04f6d5",
+          "owner": "9b40d758-ac96-4a89-8865-01e809f77291/reviewer-1",
+          "status": "reviewing",
+          "commit": "affea4392a26b2734518619ce4864978759444ee",
+          "baseCommit": "6b8d9e6f553f56b4db3a8dd9893c995c2d6826cb",
+          "submissionId": "452ca502-ae1f-4265-9fbc-5c6c9944edcb",
+          "createdAt": "2026-12-22T09:24:25.813Z"
+        }
+      }
+    },
+    {
+      "sequence": 191,
+      "at": "2026-12-22T09:24:42.760Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "e0406351-2c20-40a5-9bc9-140f2790ba61",
+          "runner": "9b40d758-ac96-4a89-8865-01e809f77291",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:24:42.760Z"
+        }
+      }
+    },
+    {
+      "sequence": 192,
+      "at": "2026-12-22T09:24:42.811Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "e0406351-2c20-40a5-9bc9-140f2790ba61",
+          "runner": "9b40d758-ac96-4a89-8865-01e809f77291",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T09:24:42.760Z"
+        }
+      }
+    },
+    {
+      "sequence": 193,
+      "at": "2026-12-22T09:26:33.729Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "a4963cbe-072d-4b68-a2d4-1d7c1c04f6d5",
+          "owner": "9b40d758-ac96-4a89-8865-01e809f77291/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T506 승인: 커밋 affea4392a26b2734518619ce4864978759444ee의 표지 9장을 기준 표지와 비교했고, 원본 크롭과 파일 크기·형식, 인벤토리 변경 범위를 확인했습니다. 작업자의 타입 검사, 웹 테스트 313개, 인벤토리 Prettier 검사 통과 근거도 확인했습니다. 공용 최종 검증은 코디네이터 호스트에 남아 있습니다.",
+          "findings": [],
+          "commit": "affea4392a26b2734518619ce4864978759444ee",
+          "baseCommit": "6b8d9e6f553f56b4db3a8dd9893c995c2d6826cb",
+          "submissionId": "452ca502-ae1f-4265-9fbc-5c6c9944edcb",
+          "createdAt": "2026-12-22T09:24:25.813Z",
+          "finishedAt": "2026-12-22T09:26:33.729Z"
+        }
+      }
+    },
+    {
+      "sequence": 194,
+      "at": "2026-12-22T09:26:33.743Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "e0406351-2c20-40a5-9bc9-140f2790ba61",
+          "runner": "9b40d758-ac96-4a89-8865-01e809f77291",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:24:42.760Z",
+          "finishedAt": "2026-12-22T09:26:33.743Z",
+          "error": null,
+          "summary": "T506 승인: 커밋 affea4392a26b2734518619ce4864978759444ee의 표지 9장을 기준 표지와 비교했고, 원본 크롭과 파일 크기·형식, 인벤토리 변경 범위를 확인했습니다. 작업자의 타입 검사, 웹 테스트 313개, 인벤토리 Prettier 검사 통과 근거도 확인했습니다. 공용 최종 검증은 코디네이터 호스트에 남아 있습니다."
+        }
+      }
+    },
+    {
+      "sequence": 195,
+      "at": "2026-12-22T09:26:33.843Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "671c4ddd-fb2f-4aeb-930b-7288d3321c32",
+      "taskId": "T506",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
