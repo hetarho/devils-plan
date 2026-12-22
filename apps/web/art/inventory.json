@@ -4184,7 +4184,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4195,8 +4195,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4208,7 +4208,7 @@
     "file": "assets/covers/boundary.webp",
     "uses": [
       {
-        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px; also the boundary-classic setup step (engine cover)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4246,7 +4246,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4257,8 +4257,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4348,7 +4348,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4359,8 +4359,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4410,7 +4410,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4421,8 +4421,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4472,7 +4472,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4483,8 +4483,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4534,7 +4534,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4545,8 +4545,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4596,7 +4596,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4607,8 +4607,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4658,7 +4658,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4669,8 +4669,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4720,7 +4720,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4731,8 +4731,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4782,7 +4782,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4793,8 +4793,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4844,7 +4844,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4855,8 +4855,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4906,7 +4906,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 768,
@@ -4917,8 +4917,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -4968,7 +4968,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 768,
@@ -4979,8 +4979,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5158,7 +5158,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -5169,8 +5169,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5284,7 +5284,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -5295,8 +5295,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5346,7 +5346,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -5357,8 +5357,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5408,7 +5408,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -5419,8 +5419,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5464,25 +5464,6 @@
         "smallest": {
           "width": 111,
           "height": 111
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
-        "kind": "whole",
-        "source": {
-          "width": 448,
-          "height": 448
-        },
-        "largest": {
-          "width": 190,
-          "height": 190
-        },
-        "smallest": {
-          "width": 110,
-          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -5532,7 +5513,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -5543,8 +5524,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5594,7 +5575,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -5605,8 +5586,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5656,7 +5637,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -5667,8 +5648,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5718,7 +5699,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -5729,8 +5710,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5780,7 +5761,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 768,
@@ -5791,8 +5772,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5842,7 +5823,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -5853,8 +5834,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -5898,25 +5879,6 @@
         "smallest": {
           "width": 111,
           "height": 111
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
-        "kind": "whole",
-        "source": {
-          "width": 448,
-          "height": 448
-        },
-        "largest": {
-          "width": 190,
-          "height": 190
-        },
-        "smallest": {
-          "width": 110,
-          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -5966,7 +5928,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 190px in two columns (viewport over 760px, at 1440px 190px); min(content, 150px) in one column (at 320px 150px)",
         "kind": "whole",
         "source": {
           "width": 768,
@@ -5977,8 +5939,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 110,
-          "height": 110
+          "width": 150,
+          "height": 150
         },
         "informative": false,
         "growing": false,
@@ -6022,25 +5984,6 @@
         "smallest": {
           "width": 111,
           "height": 111
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
-        "kind": "whole",
-        "source": {
-          "width": 700,
-          "height": 700
-        },
-        "largest": {
-          "width": 190,
-          "height": 190
-        },
-        "smallest": {
-          "width": 110,
-          "height": 110
         },
         "informative": false,
         "growing": false,
