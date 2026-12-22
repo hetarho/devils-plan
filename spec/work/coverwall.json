@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T12:11:22.346Z",
-  "sourceCommit": "9b48cf06d04b96554025c304c43f5e8662747b23",
+  "snapshotAt": "2026-12-22T12:12:48.639Z",
+  "sourceCommit": "1c63e809851e0cbbabb6ced40df87c9c585fd10f",
   "group": {
     "id": "coverwall",
     "branch": "yammy/dsnart5h/4",
@@ -12,12 +12,31 @@
       "reviewers": 1,
       "maxPending": 8
     },
+    "ready": {
+      "commit": "1c63e809851e0cbbabb6ced40df87c9c585fd10f",
+      "at": "2026-12-22T12:12:34.229Z",
+      "verified": false,
+      "owner": {
+        "tag": "dsnart5h",
+        "branch": "yammy/dsnart5h/4"
+      },
+      "checks": [
+        "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
     "push": null,
     "review": "all",
     "taskScope": [
       "T511"
     ],
-    "runner": {
+    "lastRun": {
       "id": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
       "adapter": "builtin",
       "providers": {
@@ -40,46 +59,10 @@
         }
       ],
       "startedAt": "2026-12-22T11:56:19.097Z",
-      "autopilot": true,
-      "decisionWaitMs": 900000
-    },
-    "lastRun": {
-      "id": "79408519-b0f8-4d1c-a71a-829d1adec652",
-      "adapter": "builtin",
-      "providers": {
-        "worker": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        },
-        "reviewer": {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      },
-      "workers": [
-        {
-          "provider": "route",
-          "model": null,
-          "version": null
-        }
-      ],
-      "startedAt": "2026-12-22T11:16:16.034Z",
-      "stoppedAt": "2026-12-22T11:54:58.846Z",
-      "dispatched": 6,
-      "outcome": "needs-attention",
-      "failures": [
-        {
-          "attempt": "67d93d80-0f38-445d-be83-e9c6c78eea92",
-          "role": "reviewer",
-          "error": "T511: 태스크 계약(quote·notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
-        },
-        {
-          "role": "reviewer",
-          "error": "T511: 태스크 계약(quote·notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
-        }
-      ],
+      "stoppedAt": "2026-12-22T12:12:37.099Z",
+      "dispatched": 5,
+      "outcome": "completed",
+      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -118,6 +101,9 @@
       "submittedBase": "9b48cf06d04b96554025c304c43f5e8662747b23",
       "submissionId": "9db1dc74-c869-416e-be32-ef3c8ce2cff9",
       "submittedAt": "2026-12-22T12:06:55.738Z",
+      "integratedCommit": "1c63e809851e0cbbabb6ced40df87c9c585fd10f",
+      "integratedAt": "2026-12-22T12:12:33.393Z",
+      "cleanedAt": "2026-12-22T12:12:37.041Z",
       "risk": null,
       "dispatch": {
         "id": "4878aaf3-f9b3-4552-8589-cfb8507fa2e8",
@@ -308,6 +294,13 @@
           "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
           "startedAt": "2026-12-22T12:06:50.768Z",
           "finishedAt": "2026-12-22T12:06:55.585Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T12:11:24.708Z",
+          "finishedAt": "2026-12-22T12:12:33.029Z"
         }
       ]
     }
@@ -3958,6 +3951,137 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 953,
+      "at": "2026-12-22T12:12:33.206Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:11:24.708Z",
+            "finishedAt": "2026-12-22T12:12:33.029Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 954,
+      "at": "2026-12-22T12:12:33.393Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "1c63e809851e0cbbabb6ced40df87c9c585fd10f",
+        "integratedAt": "2026-12-22T12:12:33.393Z"
+      }
+    },
+    {
+      "sequence": 955,
+      "at": "2026-12-22T12:12:34.252Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "1c63e809851e0cbbabb6ced40df87c9c585fd10f",
+          "at": "2026-12-22T12:12:34.229Z",
+          "verified": false,
+          "owner": {
+            "tag": "dsnart5h",
+            "branch": "yammy/dsnart5h/4"
+          },
+          "checks": [
+            "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 956,
+      "at": "2026-12-22T12:12:34.447Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 957,
+      "at": "2026-12-22T12:12:37.041Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-22T12:12:37.041Z"
+      }
+    },
+    {
+      "sequence": 958,
+      "at": "2026-12-22T12:12:37.099Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:56:19.097Z",
+          "stoppedAt": "2026-12-22T12:12:37.099Z",
+          "dispatched": 5,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
