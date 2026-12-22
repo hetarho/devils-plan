@@ -68,7 +68,7 @@
 .fx-banner.leaving { animation: fx-leave .32s ease-in forwards; }
 /* On a phone the picture stands over the words, so they get the width of the plate. */
 @media (max-width: 599px) {
-  .fx-banner-plate { flex-direction: column; gap: var(--space-2); padding-inline: 28px; }
+  .fx-banner-plate { flex-direction: column; gap: var(--space-2); }
 }
 @keyframes fx-veil { from { opacity: 0; } }
 @keyframes fx-plate { from { opacity: 0; scale: 1.5 .2; } 60% { opacity: 1; } }

@@ -158,5 +158,6 @@
   .tour-result { padding-inline: var(--space-3); }
   .tour-ranking li { grid-template-columns: 2.4em minmax(0, 1fr); }
   .tour-ranking .tour-badge { grid-column: 2; justify-self: start; }
-  .tour-trial { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .tour-trial { grid-template-columns: minmax(0, 1fr); }
+  .tour-trial .sprite { justify-self: center; }
 }
