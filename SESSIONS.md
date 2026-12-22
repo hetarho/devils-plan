@@ -307,6 +307,7 @@
 - 261222 decided DESIGN-7: T494: 글자가 커진 포인트 오목 좁은 화면에서 무엇을 양보할까 → 좌석은 한 줄에 한 명(이름만 말줄임), 540px 미만 판은 안내 문구 두 줄과 그림 없는 한 줄 칩 주머니, 20px 미만 칸의 "×N"은 평면 칩으로 두고 개수는 아래 줄에서 읽는다. 390px 폭의 낮은 화면은 판이 최대 27px 좁아진다 (대안: 좌석 두 명을 한 줄에 두고 "고르는 사람" 숨김 / 판 크기를 지키고 표 전체 스크롤). 화면 확인 필요
 - 261222 decided T501: T501: the phase 5 gate failed on time limits only, on a loaded 12-core gate machine; how to make them hold? → the p95 guards (Loop Fence deal, Equation Tower goal draw, Vault deal, Color Link computer turn) read the test thread's CPU time instead of the wall clock, with their bounds unchanged, and the seed sweeps and the two Hidden Word data hooks take one 600 s limit; seed counts and assertions unchanged, test files only (alt: raise the wall-clock bounds, still load dependent / retry failed tests, hides a real slowdown / fewer seeds, weakens the T205, T214 and T216 acceptance)
 - 261222 suggest T205 GAMES-10: a 10×10 Loop Fence deal costs CPU p50 361 ms and p95 517 ms on the gate machine (Xeon Silver 4214 at 2.2 GHz, 200 seeds, measured in T501), above the 300 ms target that T205 recorded as p95 165 ms on a faster machine; the test guard stays at 1000 ms. Optional next step: time a deal on the production server and decide whether step 5 needs a faster deal there
+- 261222 decided DESIGN-7: T495: 글자가 커진 정원에서 무엇을 양보할까 → 공원 높이를 무대 크기로만 정해 게임 내내 같게 두고 내 행동 칸만 스크롤, 순서 줄은 옆 배치에서도 가로 한 줄(6명 이하이고 높은 화면은 세로), 작은 타일 숫자는 점 표시 옆에 쓰고, 자리 없는 공원 칸은 숫자 없이 원판만 (대안: 공원을 남는 높이에 맞추기 / 판 전체 스크롤). 화면 확인 필요
 
 ## unlanded
 | id | tag | branch | commit | at |
