@@ -1,5 +1,5 @@
 /* The motion of the private warning (PLAY-8); its place and look stay in styles/style.css. The element carries
-   data-repeat from the second refusal on. It alternates, and so do the two equal keyframes: only a changed
+   data-repeat from the second refusal in a row on. It alternates, and so do the two equal keyframes: only a changed
    animation name restarts the cue on an element that stays mounted. */
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-quiet-theme]) .game-warning:not([hidden]) { animation: warning-arrive .22s ease-out; }
@@ -8,11 +8,11 @@
 }
 
 /* Without motion each repeat switches a steady outline instead. */
-:root[data-quiet-theme] .game-warning[data-repeat="even"] { outline: 2px solid currentColor; outline-offset: 2px; }
-:root[data-quiet-theme] .game-warning[data-repeat="odd"] { outline: 2px dashed currentColor; outline-offset: 2px; }
+:root[data-quiet-theme] .game-warning[data-repeat="even"] { outline: 2px solid currentColor; }
+:root[data-quiet-theme] .game-warning[data-repeat="odd"] { outline: 2px dashed currentColor; }
 @media (prefers-reduced-motion: reduce) {
-  .game-warning[data-repeat="even"] { outline: 2px solid currentColor; outline-offset: 2px; }
-  .game-warning[data-repeat="odd"] { outline: 2px dashed currentColor; outline-offset: 2px; }
+  .game-warning[data-repeat="even"] { outline: 2px solid currentColor; }
+  .game-warning[data-repeat="odd"] { outline: 2px dashed currentColor; }
 }
 
 @keyframes warning-arrive {

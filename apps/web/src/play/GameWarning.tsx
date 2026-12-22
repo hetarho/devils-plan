@@ -24,7 +24,7 @@ export function GameWarning({
       className="game-warning"
       hidden={!warning}
       data-connection={warning?.connection ? '' : undefined}
-      data-refusals={state.refusals || undefined}
+      data-refusals={state.message ? state.refusals : undefined}
       data-repeat={repeatCue(state)}
     >
       <p id="game-warning-text" role="alert">

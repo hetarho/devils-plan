@@ -60,23 +60,30 @@ describe('refusal count', () => {
     });
   });
 
-  it('starts over once the warning is cleared or dismissed', () => {
+  it('tells the same refusal after a retry that cleared the warning, and starts over for another', () => {
     const store = createWarningStore();
-    for (const close of [
-      () => {
-        store.getState().clear();
-      },
-      () => {
-        store.getState().dismiss(false);
-      },
-    ]) {
-      store.getState().show('다시');
-      store.getState().show('다시');
-      close();
-      expect(store.getState().refusals).toBe(0);
-      store.getState().show('다시');
-      expect(repeatCue(store.getState())).toBeUndefined();
-    }
+    store.getState().show('다시');
+    store.getState().clear();
+    expect(shownWarning(store.getState(), false)).toBeNull();
+    expect(markup(store)).not.toMatch(/data-re/);
+    store.getState().show('다시');
+    expect(markup(store)).toContain('data-refusals="2" data-repeat="even"');
+    store.getState().clear();
+    expect(repeatCue(store.getState())).toBeUndefined();
+    store.getState().show('다른 까닭');
+    expect(store.getState().refusals).toBe(1);
+    expect(repeatCue(store.getState())).toBeUndefined();
+  });
+
+  it('starts over once the player dismisses the warning', () => {
+    const store = createWarningStore();
+    store.getState().show('다시');
+    store.getState().show('다시');
+    store.getState().dismiss(false);
+    expect(store.getState().refusals).toBe(0);
+    store.getState().show('다시');
+    expect(store.getState().refusals).toBe(1);
+    expect(repeatCue(store.getState())).toBeUndefined();
   });
 
   it('puts the count and the cue on the element, and changes nothing else on a repeat', () => {
@@ -131,7 +138,7 @@ describe('warning sheet', () => {
     const reduced = block('@media (prefers-reduced-motion: reduce)');
     const outlines = { even: 'solid', odd: 'dashed' };
     for (const [cue, style] of Object.entries(outlines)) {
-      const steady = `.game-warning[data-repeat="${cue}"] { outline: 2px ${style} currentColor; outline-offset: 2px; }`;
+      const steady = `.game-warning[data-repeat="${cue}"] { outline: 2px ${style} currentColor; }`;
       expect(reduced).toContain(steady);
       expect(sheet).toContain(`:root[data-quiet-theme] ${steady}`);
     }
@@ -144,7 +151,7 @@ describe('warning sheet', () => {
     // Each declaration ends in a semicolon, so none escapes the match.
     expect(properties).toHaveLength(sheet.split(';').length - 1);
     for (const property of properties) {
-      expect(property).toMatch(/^(opacity|translate|animation|outline|outline-offset|box-shadow)$/);
+      expect(property).toMatch(/^(opacity|translate|animation|outline|box-shadow)$/);
     }
     expect(sheet).not.toContain('url(');
   });
