@@ -17,7 +17,7 @@ export function FinalStandings({ model }: { model: ResultModel }) {
   return (
     <ul className="players" id="standings" aria-label="순위">
       {model.rows.map((row) => (
-        <li key={row.id} data-me={row.me ? '' : undefined}>
+        <li key={row.id} data-rank={row.rank} data-me={row.me ? '' : undefined}>
           <div className="standing-row">
             <span>{row.label}</span>
             <span>{row.score}</span>

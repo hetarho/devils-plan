@@ -97,6 +97,43 @@ describe('ported styles', () => {
     expect(publicFiles).toContain('/assets/fx/fx-atlas.webp');
   });
 
+  it('rings every winner and marks my own row of the final standings without changing a box', async () => {
+    const effects = (sources['effects.css'] ?? '').replace(/\/\*[\s\S]*?\*\//g, '');
+    const rules = new Map(
+      [...effects.matchAll(/^(#standings[^{\n]*) \{([^}]*)\}/gm)].map((match) => [
+        match[1] ?? '',
+        (match[2] ?? '').trim(),
+      ]),
+    );
+    const winner = rules.get('#standings li[data-rank="1"]') ?? '';
+    // No #game, table or image setting in the selector: the sheet is drawn outside #game.
+    const mine = rules.get('#standings#standings > [data-me]') ?? '';
+    const both = rules.get('#standings#standings > [data-me][data-rank="1"]') ?? '';
+    const ring = 'inset 0 0 0 1px #f0ce9d, 0 0 20px #e9b56c55';
+    const bar = 'inset 4px 0 var(--ink-amber)';
+    expect(winner).toBe(`box-shadow: ${ring};`);
+    expect(mine).toContain(`box-shadow: ${bar};`);
+    expect(mine).toContain('background-image: linear-gradient(');
+    expect(both).toBe(`box-shadow: ${bar}, ${ring};`);
+    for (const body of [winner, mine, both]) {
+      const properties = [...body.matchAll(/(?:^|;)\s*([\w-]+):/g)].map((match) => match[1]);
+      expect(['background-image', 'box-shadow']).toEqual(expect.arrayContaining(properties));
+      expect(body).not.toContain('url(');
+    }
+    for (const text of Object.values(sources))
+      expect(text).not.toContain('#standings li:first-child');
+    const results = (await import('../results/Results.tsx?raw')).default;
+    expect(results).toContain('data-rank={row.rank}');
+  });
+
+  it('starts every standings row at once for viewers who asked for less motion', () => {
+    const effects = sources['effects.css'] ?? '';
+    const reduced = effects.slice(effects.indexOf('@media (prefers-reduced-motion: reduce)'));
+    expect(reduced).toContain(
+      '#standings li, .tour-standings li, .tour-ranking li { animation-delay: 0s !important; }',
+    );
+  });
+
   it('removes the sheet rise for viewers who asked for less motion', async () => {
     const source = (await import('./Sheet.tsx?raw')).default;
     expect(source).toContain('useReducedMotion');
