@@ -5807,7 +5807,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 127742
     },
-    "phase": "checking",
+    "phase": "verified",
     "land": "main",
     "base": "8437cf047d17302b0671b3d593db3d2094891e5d",
     "cohort": [
@@ -5949,13 +5949,13 @@
       {
         "command": "pnpm test",
         "schemaVersion": 1,
-        "ok": false,
-        "exitCode": 1,
+        "ok": true,
+        "exitCode": 0,
         "cached": false,
         "timedOut": false,
         "cancelled": false,
         "stale": false,
-        "ms": 96930,
+        "ms": 444166,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "8437cf047d17302b0671b3d593db3d2094891e5d",
@@ -5963,21 +5963,32 @@
           "TASKS": ""
         },
         "stage": "beta",
-        "commit": "e436b344a46d66b5188ac1aeb5df25e783097463",
-        "tree": "aadda39b8a541ea62fad302bbfb5403adfa03bff",
-        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-7b0d24bc-2dbd-4657-ba2b-17f2b48e8398.log",
+        "commit": "eaaf6cde0051f3f1eeff16b71c39845cfe6af411",
+        "tree": "cd1b85f9e7698e5dca686ee52cbd8c2d0bc76558",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-d2ddc5b3-1d54-4754-ad26-47b019b15691.log",
         "tail": [
-          "> prettier --check package.json tsconfig*.json eslint.config.mjs vitest.config.ts packages apps playwright.config.ts tests/e2e",
           "",
-          "Checking formatting...",
-          "[warn] apps/web/art/ui/market-ledger/kit.json",
-          "[warn] apps/web/art/ui/market-stock-sealed/kit.json",
-          "[warn] Code style issues found in 2 files. Run Prettier with --write to fix.",
-          " ELIFECYCLE  Command failed with exit code 1.",
-          " ELIFECYCLE  Test failed. See above for more details."
+          " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-244d00ed-c99a-48bf-9a2b-ca775046a656",
+          "",
+          "",
+          " Test Files  134 passed | 16 skipped (150)",
+          "      Tests  1661 passed | 20 skipped (1681)",
+          "   Start at  14:04:01",
+          "   Duration  136.75s (tests 85%, import 12%, transform 3%)"
         ],
         "failedTests": [],
-        "failure": "unclassified",
+        "flaky": [
+          {
+            "command": "pnpm test",
+            "kind": "timeout",
+            "failedTests": [
+              "× deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues 121771ms",
+              "FAIL  |engine| packages/engine/src/games/loop-fence/fence-puzzle.test.ts > dealFence > deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues"
+            ],
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-296ff1c9-1463-4ccc-ab2f-0d769a67345f.log",
+            "ms": 219883
+          }
+        ],
         "cleanup": {
           "scope": "process-group",
           "signalled": false,
@@ -6030,6 +6041,61 @@
           }
         ],
         "at": "2026-12-22T04:56:46.542Z"
+      },
+      {
+        "candidate": "eaaf6cde0051f3f1eeff16b71c39845cfe6af411",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 444166,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "8437cf047d17302b0671b3d593db3d2094891e5d",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "stage": "beta",
+            "commit": "eaaf6cde0051f3f1eeff16b71c39845cfe6af411",
+            "tree": "cd1b85f9e7698e5dca686ee52cbd8c2d0bc76558",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-d2ddc5b3-1d54-4754-ad26-47b019b15691.log",
+            "tail": [
+              "",
+              " RUN  v5.0.3 /home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-244d00ed-c99a-48bf-9a2b-ca775046a656",
+              "",
+              "",
+              " Test Files  134 passed | 16 skipped (150)",
+              "      Tests  1661 passed | 20 skipped (1681)",
+              "   Start at  14:04:01",
+              "   Duration  136.75s (tests 85%, import 12%, transform 3%)"
+            ],
+            "failedTests": [],
+            "flaky": [
+              {
+                "command": "pnpm test",
+                "kind": "timeout",
+                "failedTests": [
+                  "× deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues 121771ms",
+                  "FAIL  |engine| packages/engine/src/games/loop-fence/fence-puzzle.test.ts > dealFence > deals 10×10 boards with one solution, the dealt loop, down to 30 percent clues"
+                ],
+                "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-296ff1c9-1463-4ccc-ab2f-0d769a67345f.log",
+                "ms": 219883
+              }
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-22T05:06:19.686Z"
       }
     ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-244d00ed-c99a-48bf-9a2b-ca775046a656",
