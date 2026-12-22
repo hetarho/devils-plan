@@ -6181,5 +6181,994 @@
         "verdict": "ok"
       }
     ]
+  },
+  {
+    "file": "assets/tabletop/cut-grain.webp",
+    "uses": [
+      {
+        "location": "SymmetricGame.tsx #sym-tile-grain: pattern in objectBoundingBox units, so the square grain is stretched unevenly over each piece bounding box (piece-local, largest 181.6x109.6 units, smallest side 60x140). Largest is the portrait bench on 1440px (scale 2.62, needs a table taller than 1.15 times its width; the usual landscape scale 2.13 gives 387x234), smallest the portrait bench on 320px (268px, scale 0.69)",
+        "kind": "texture",
+        "source": {
+          "width": 256,
+          "height": 256
+        },
+        "largest": {
+          "width": 476.6,
+          "height": 287.6
+        },
+        "smallest": {
+          "width": 41.2,
+          "height": 96.2
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      }
+    ]
+  },
+  {
+    "file": "assets/tabletop/puzzle-atlas.webp",
+    "unused": [],
+    "uses": [
+      {
+        "frame": "ivory",
+        "location": "board-art.css [data-puzzle=\"number\"].match-tone-ivory: magic placed tiles, square mosaic cells 3 to 7 columns; 1440px 3 columns, 320px 7 columns; a lone board can be shorter in a low window",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 328.4,
+          "height": 328.4
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "ivory",
+        "location": "board-art.css [data-puzzle=\"number\"].match-tone-ivory: magic tile rack buttons (.match-rack grid, minmax(34px,1fr)); widest 37.5x36 at 320px, 34x32 tightest; button stretched out of square",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 37.5,
+          "height": 36
+        },
+        "smallest": {
+          "width": 34,
+          "height": 32
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "ivory",
+        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-ivory: equation-tower number blocks, 5 columns; 40px high at 1440px, 26px at 320px density 2",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 189.44,
+          "height": 40
+        },
+        "smallest": {
+          "width": 44.4,
+          "height": 26
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "ivory",
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-paper:has(.match-token-label): filled assembly slot, 5 to 9 columns; min-height 36px to 22px",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 195.04,
+          "height": 36
+        },
+        "smallest": {
+          "width": 26.44,
+          "height": 22
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "slate",
+        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-stone: equation-tower operator blocks, 5 columns; 40px high at 1440px, 26px at 320px density 2",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 189.44,
+          "height": 40
+        },
+        "smallest": {
+          "width": 44.4,
+          "height": 26
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "denim",
+        "location": "board-art.css [data-puzzle=\"symbol\"]: equation-code sealed and answer equation cells (eq-line and plain boards), 5 to 9 columns",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 195.04,
+          "height": 36
+        },
+        "smallest": {
+          "width": 26.44,
+          "height": 22
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "denim",
+        "location": "board-art.css [data-puzzle=\"symbol\"]: equation-code tile buttons (eq-tiles); widest estimate is the 8-column grid at density 1 on 1440px, smallest 320px density 2",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 120.9,
+          "height": 44
+        },
+        "smallest": {
+          "width": 28.25,
+          "height": 40
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "brass",
+        "location": "board-art.css [data-puzzle=\"number\"].match-tone-amber: magic fixed start cell, 3 to 7 columns",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 328.4,
+          "height": 328.4
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "brass",
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-amber: equation-code yellow signal cells, 5 to 9 columns",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 195.04,
+          "height": 36
+        },
+        "smallest": {
+          "width": 26.44,
+          "height": 22
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "neutral",
+        "location": "board-art.css [data-puzzle=\"block\"]::before (--puzzle-tile, hard-light): piece-fit (5 to 7 columns) and vault key (7 to 10) placed cells and their drag ghosts",
+        "kind": "texture",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 195.04,
+          "height": 195.04
+        },
+        "smallest": {
+          "width": 23.2,
+          "height": 23.2
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "neutral",
+        "location": "board-art.css [data-puzzle=\"route\"]::before (--puzzle-tile, soft-light): color-path route cells, 5 to 7 columns",
+        "kind": "texture",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 195.04,
+          "height": 195.04
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "neutral",
+        "location": "board-art.css .match-control:has(> .match-shape)::before: piece-fit and vault piece tray buttons and drag ghosts; size follows the shape and label (estimate 68x95 to 48x50)",
+        "kind": "texture",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 68,
+          "height": 95
+        },
+        "smallest": {
+          "width": 48,
+          "height": 50
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "neutral",
+        "location": "board-art.css .match-shape i::before: one square of a tray piece, 10px, 8px at stage 559px or less",
+        "kind": "texture",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 10,
+          "height": 10
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "neutral",
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-red::before: equation-code red signal cells, 5 to 9 columns",
+        "kind": "texture",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 195.04,
+          "height": 36
+        },
+        "smallest": {
+          "width": 26.44,
+          "height": 22
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "neutral",
+        "location": "vault-art.ts vaultCell -> match.css .match-inset-stone: emptied chamber cell of the 1x3 vault scene, inset 0 at 100% x 100% of a 55px-high cell; 1440px 321.7x55, 320px 75.3x55",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 321.7,
+          "height": 55
+        },
+        "smallest": {
+          "width": 75.33,
+          "height": 55
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "felt-socket",
+        "location": "board-art.css [data-puzzle=\"socket\"]: empty mosaic-recess cells of magic (3 to 7 columns), piece-fit and vault key (up to 10)",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 328.4,
+          "height": 328.4
+        },
+        "smallest": {
+          "width": 23.2,
+          "height": 23.2
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "leather-slot",
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-paper: empty assembly slot, 5 to 9 columns",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 195.04,
+          "height": 36
+        },
+        "smallest": {
+          "width": 26.44,
+          "height": 22
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "jade",
+        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-mint: equation-tower selected blocks, 5 columns",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 189.44,
+          "height": 40
+        },
+        "smallest": {
+          "width": 44.4,
+          "height": 26
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "jade",
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-mint: equation-code green signal cells, 5 to 9 columns",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 195.04,
+          "height": 36
+        },
+        "smallest": {
+          "width": 26.44,
+          "height": 22
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "paper",
+        "location": "board-art.css [data-match-style=\"paper\"] .match-cell: rect-sum number and blank cells (also inside Either Or), 3 to 7 columns",
+        "kind": "texture",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 325.73,
+          "height": 325.73
+        },
+        "smallest": {
+          "width": 32,
+          "height": 32
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "cutout",
+        "location": "board-art.css [data-match-style=\"paper\"] .match-cell.match-tone-hole: rect-sum holes, step 5 only, 7 columns",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 138.74,
+          "height": 138.74
+        },
+        "smallest": {
+          "width": 32,
+          "height": 32
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "sand-board",
+        "location": "board-art.css [data-match-style=\"fence\"] .match-grid background (luminosity blend): loop-fence board, square, 4x4 to 10x10",
+        "kind": "texture",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 995.2,
+          "height": 995.2
+        },
+        "smallest": {
+          "width": 264,
+          "height": 264
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "stud",
+        "location": "board-art.css [data-match-style=\"fence\"] .match-tone-fence-dot::before and its drag ghost: fence posts, fixed 8px (2 x --fence-rail)",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "rail",
+        "location": "board-art.css .match-tone-fence-h-on::before: drawn horizontal rail, two cells plus 4px long and 4px thick; 9 to 21 grid columns",
+        "kind": "texture",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 223.38,
+          "height": 4
+        },
+        "smallest": {
+          "width": 28.38,
+          "height": 4
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "rail",
+        "location": "board-art.css .match-tone-fence-v-on::before: drawn vertical rail, 4px thick and two cells plus 4px long; 9 to 21 grid rows",
+        "kind": "texture",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 4,
+          "height": 223.38
+        },
+        "smallest": {
+          "width": 4,
+          "height": 28.38
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "plinth",
+        "location": "board-art.css [data-match-style=\"paper\"] .match-grid background: rect-sum board behind the cells",
+        "kind": "texture",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 995.2,
+          "height": 995.2
+        },
+        "smallest": {
+          "width": 250,
+          "height": 250
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "plinth",
+        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-amber: equation-tower stand cells, 5 columns",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 189.44,
+          "height": 40
+        },
+        "smallest": {
+          "width": 44.4,
+          "height": 26
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "disc",
+        "location": "board-art.css [data-puzzle=\"peg\"].match-cell::before: color-path end cells, 5 to 7 columns",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 195.04,
+          "height": 195.04
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "disc",
+        "location": "board-art.css [data-puzzle=\"peg\"]::before: color-path colour buttons (place tray and trace-color), widest estimate 47x40, stretched out of square",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 47,
+          "height": 40
+        },
+        "smallest": {
+          "width": 34,
+          "height": 32
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "slate-slot",
+        "location": "board-art.css [data-puzzle=\"slot\"]: color-path empty cells, 5 to 7 columns",
+        "kind": "whole",
+        "source": {
+          "width": 160,
+          "height": 160
+        },
+        "largest": {
+          "width": 195.04,
+          "height": 195.04
+        },
+        "smallest": {
+          "width": 34,
+          "height": 34
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      }
+    ]
+  },
+  {
+    "file": "assets/tabletop/vault-atlas.webp",
+    "unused": ["torn-wall"],
+    "uses": [
+      {
+        "frame": "bed",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect bed; visible object 279x262 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "vanity",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, plain outlet (inspect vanity); visible object 225x280 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "sofa",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect sofa; visible object 279x210 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gym",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect gym; visible object 239x279 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "dress",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect dress; visible object 212x279 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect wall; visible object 237x278 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, marked wall to tear, with a 15px \"?\" over it (.match-inset-marked-wall); under the 20px floor; visible object 237x278 of the 320px cell; 1440px 44px, 320px 14.2px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 14.2,
+          "height": 14.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "snack",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect snack; visible object 235x278 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "glass",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect glass; visible object 279x191 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "board",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect board; visible object 278x226 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "outlet",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, dead outlet to tear; visible object 264x279 of the 320px cell; 1440px 44px, 320px 25.7px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 25.7,
+          "height": 25.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "socket",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, open socket (insert); visible object 265x279 of the 320px cell; 1440px 44px, 320px 25.7px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 25.7,
+          "height": 25.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "keyed",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, piece fitted; object 19.7px, under the 20px floor; visible object 263x279 of the 320px cell; 1440px 44px, 320px 24px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "seal",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): lone chamber cell (only child, keeps 44px at 320px); visible object 273x278 of the 320px cell; 1440px 44px, 320px 44px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "tower",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): stone tower cells of the 1x3 vault scene; object 17.3px wide at 320px; visible object 215x278 of the 320px cell; 1440px 44px, 320px 25.7px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 25.7,
+          "height": 25.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "fallen",
+        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): fallen tower cells of the vault scene (curse); object 13.8px high at 320px, 23.7px at 1440px; visible object 279x172 of the 320px cell; 1440px 44px, 320px 25.7px (text-metric estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 320,
+          "height": 320
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 25.7,
+          "height": 25.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      }
+    ]
   }
 ]
