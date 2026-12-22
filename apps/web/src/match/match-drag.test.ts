@@ -30,12 +30,9 @@ const ruleFor = (target: string) => {
   return rule;
 };
 const source = () => ruleFor('.match-drag-source');
-const ghost = () =>
-  ruleFor(
-    '.match-drag-ghost:not(.match-poker-marker, :has(> .match-shape), .match-control[data-puzzle="peg"])',
-  );
-/** The tray pieces that are wider than the cell they go to. */
-const wide = '.match-drag-ghost:is(:has(> .match-shape), .match-control[data-puzzle="peg"])';
+const ghost = () => ruleFor('.match-drag-ghost:not(.match-control:not(.match-drop))');
+/** The tray pieces, which can be wider than the cell they go to. */
+const wide = '.match-drag-ghost.match-control:not(.match-drop, .match-poker-marker)';
 const widePiece = () => ruleFor(wide);
 const wideWords = () => ruleFor(`${wide} > :is(.match-token-label, .match-token-detail)`);
 const wideShape = () => ruleFor(`${wide} > .match-shape`);
@@ -187,50 +184,94 @@ describe('drag cues', () => {
         ).toBeGreaterThan(3);
   });
 
-  it('shows the target cell, the words and the shape of a tray piece that covers the cell', () => {
-    // Piece Puzzle and Color Link reach seven columns. On a 320px screen a cell is under 48px even with no padding
-    // around the board, and the tray keeps a shape at 48px or more and a peg at 47px or more.
+  it('shows the target cell, the colour, the words and the shape of a tray piece that covers the cell', () => {
+    // Piece Puzzle, Color Link and Magic reach seven columns. On a 320px screen a cell is under 47px even with no
+    // padding around the board, and a tray piece keeps 47px or more once it hangs on `body`.
     const engine = (name: string) => read(`../../../../packages/engine/src/${name}`);
     expect(engine('games/piece-fit.ts')).toContain('8: { rows: 5, width: 7,');
     expect(engine('levels.ts')).toContain(
       "entry('size', '판 크기', '', [5, 5, 6, 6, 7], 'up', square)",
     );
+    expect(engine('levels.ts')).toContain(
+      "entry('size', '시험판', '', [3, 5, 5, 7, 7], 'up', square)",
+    );
     expect(matchSheet).toContain('gap: clamp(2px, .5vw, 5px); }');
-    expect(read('../play/styles/play.css')).toContain('minmax(48px, 1fr)); gap: 6px; }');
     expect(matchSheet).toContain(
       '.match-control { font-size: 13px; padding: 5px 9px; min-width: 47px; }',
     );
     expect((320 - 6 * 2) / 7).toBeLessThan(47);
+
     // So nothing outside the piece can be counted on: the whole cue is taken as covered.
     const { declarations } = widePiece();
     const opacity = Number(declarations.get('opacity'));
-    // The backing hides every tone, so one colour stands for all the pieces.
-    const [, backing = ''] =
-      /^inset 0 0 0 100vmax (#[0-9a-f]{6})$/.exec(declarations.get('box-shadow') ?? '') ?? [];
-    expect(wideWords().declarations.get('filter')).toBe('brightness(0) invert(1)');
+    const [, alpha = ''] =
+      /^inset 0 0 0 100vmax #000000([0-9a-f]{2})$/.exec(declarations.get('box-shadow') ?? '') ?? [];
+    const shade = parseInt(alpha, 16) / 255;
+    const black = '#000000';
+    const edge = ['1px 0', '-1px 0', '0 1px', '0 -1px']
+      .map((offset) => `drop-shadow(${offset} ${black})`)
+      .join(' ');
+    expect(wideWords().declarations.get('filter')).toBe(`brightness(0) invert(1) ${edge}`);
     expect(wideWords().declarations.get('opacity')).toBe('1');
-    const words = '#ffffff';
-    const gain = Number(
-      /^brightness\(([\d.]+)\)$/.exec(wideShape().declarations.get('filter') ?? '')?.[1],
-    );
+    const squareFilter = wideShape().declarations.get('filter') ?? '';
+    expect(squareFilter.endsWith(` ${edge}`)).toBe(true);
+    const gain = Number(/^brightness\(([\d.]+)\) /.exec(squareFilter)?.[1]);
+
+    const toHex = (colour: Rgb) =>
+      `#${colour.map((value) => Math.min(255, Math.round(value)).toString(16).padStart(2, '0')).join('')}`;
+    const seen = (colour: string, under: string) => blend(colour, under, opacity);
+    const shaded = (colour: string) => toHex(blend(black, colour, shade));
     const squares = [
       '.match-shape i',
       ...['mint', 'blue', 'red', 'purple'].map((tone) => `.match-tone-${tone} .match-shape i`),
     ].map((selector) => {
       const colour = /background: (#[0-9a-f]{6})/.exec(bodyOf(selector))?.[1] ?? '';
-      const lit = rgb(colour).map((value) => Math.min(255, Math.round(value * gain)));
-      return `#${lit.map((value) => value.toString(16).padStart(2, '0')).join('')}`;
+      return toHex(rgb(colour).map((value) => value * gain));
     });
+    const letters = [
+      ...matchSheet.matchAll(/\.match-tone-link-[a-n] \{ background: (#[0-9a-f]{6});/g),
+    ].map(([, colour = '']) => colour);
+    expect(letters).toHaveLength(14);
+    const tones = [
+      '.match-tone-amber, .match-tone-gold',
+      '.match-tone-mint, .match-tone-green',
+      '.match-tone-blue',
+      '.match-tone-red',
+      '.match-tone-purple',
+      '.match-tone-wood',
+      '.match-tone-stone',
+    ].flatMap((selector) => hexes(bodyOf(selector)));
+    expect(tones).toHaveLength(14);
+    const pieces = [...letters, ...tones, ...ivory().backgrounds].map(shaded);
+    // The default theme paints Magic's tile with a picture, which hides the shade: its plain colour counts there.
+    const pictured =
+      /\[data-puzzle="tower"\]\.match-tone-ivory \{\s*background: (#[0-9a-f]{6})/.exec(
+        read('./styles/board-art.css'),
+      )?.[1];
+
     for (const { id, light, ring } of cues()) {
-      const seen = (colour: string, under: string) => blend(colour, under, opacity);
-      expect(contrast(seen(backing, light), seen(backing, ring)), id).toBeGreaterThanOrEqual(3);
+      const covers = id === 'default' ? [...pieces, pictured ?? ''] : pieces;
+      for (const cover of covers)
+        expect(contrast(seen(cover, light), seen(cover, ring)), `${id} ${cover}`).toBeGreaterThan(
+          3,
+        );
       // The words and the squares may lie on the outline, the ring, an empty cell or a pale piece beside it.
       for (const under of [light, ring, emptyPlace(), ...ivory().backgrounds]) {
-        expect(contrast(seen(words, under), seen(backing, under)), id).toBeGreaterThan(4.5);
+        expect(contrast(seen('#ffffff', under), seen(black, under)), id).toBeGreaterThan(4.5);
         for (const square of squares)
-          expect(contrast(seen(square, under), seen(backing, under)), id).toBeGreaterThan(3);
+          expect(contrast(seen(square, under), seen(black, under)), id).toBeGreaterThan(3);
       }
     }
+
+    // Color Link pairs pieces by colour: each keeps over two fifths of its distance to every other one.
+    const apart = (one: Rgb, other: Rgb) =>
+      Math.hypot(...one.map((value, index) => value - (other[index] ?? 0)));
+    for (const one of letters)
+      for (const other of letters.filter((letter) => letter !== one))
+        expect(
+          apart(seen(shaded(one), emptyPlace()), seen(shaded(other), emptyPlace())),
+          `${one} ${other}`,
+        ).toBeGreaterThan(0.4 * apart(rgb(one), rgb(other)));
   });
 
   it('keeps the number on the dragged piece readable over an empty place', () => {
