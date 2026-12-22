@@ -258,7 +258,7 @@ legend { margin-bottom: var(--space-2); }
 #invite-link { margin-bottom: var(--space-4); }
 .players { display: grid; gap: var(--space-1); list-style: none; margin: var(--space-3) 0 var(--space-4); padding: 0; }
 .players li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--surface-quiet); }
-.players li span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.players li span:first-child { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
 .players li span:last-child { color: var(--ink-amber); white-space: nowrap; }
 
 .piece-panel {
@@ -274,7 +274,7 @@ legend { margin-bottom: var(--space-2); }
 }
 .piece-panel p { color: var(--ink-amber); }
 .piece-panel button[aria-pressed="true"] { background-image: var(--surface-action-active); }
-.standing-pieces { display: block; color: var(--ink-muted); font-size: 13px; margin-top: var(--space-1); }
+.standing-pieces { display: block; color: var(--ink-muted); font-size: var(--type-note); margin-top: var(--space-1); }
 
 .game-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 .board-panel { --frame-width: var(--frame-large); padding: 0; }
@@ -292,17 +292,19 @@ legend { margin-bottom: var(--space-2); }
 #answer-controls .pick-status, #answer-status { font-size: var(--type-body); }
 #answer-status { word-break: keep-all; }
 .reveal-box { --frame-width: var(--frame-small); display: grid; gap: var(--space-1); margin: var(--space-4) 0 var(--space-3); padding: var(--space-2) var(--space-3); color: var(--ink-muted); font-size: var(--type-body); background: var(--surface-quiet); }
-.answer-total { font: 700 22px/1.4 var(--font-display); color: var(--ink); }
+.answer-total { font: 700 var(--type-heading)/1.4 var(--font-display); color: var(--ink); }
 .success { color: var(--ink-success); }
 #round-actions { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
 #round-actions:not(:has(> :not([hidden]))) { display: none; }
 /* The level's values take the caption's line over the choice and 한 판 더; the caption stays for screen readers. */
-.replay-choice:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px var(--space-2); }
-.replay-choice > .level-summary { grid-column: 1 / -1; }
-.replay-choice label { min-width: 0; font-size: 13px; }
+/* The button drops under the choice where a level's whole name and 한 판 더 do not share the row. */
+.replay-choice:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: 2px var(--space-2); }
+/* The values are one clipped line: their longest row never widens the choice. */
+.replay-choice > .level-summary { flex: 1 0 100%; contain: inline-size; }
+.replay-choice label { flex: 1 1 120px; min-width: 0; font-size: var(--type-note); }
 .replay-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.replay-choice select { display: block; width: 100%; min-height: 44px; margin-top: 0; font-size: 14px; }
-.replay-choice button { min-height: 44px; padding-inline: var(--space-4); }
+.replay-choice select { display: block; width: 100%; min-height: 44px; margin-top: 0; font-size: var(--type-body); }
+.replay-choice button { flex: 1 0 auto; min-height: 44px; padding-inline: var(--space-3); }
 .finished-layout { grid-template-columns: minmax(0, 540px); }
 
 #round-countdown {
@@ -412,13 +414,15 @@ legend { margin-bottom: var(--space-2); }
 .puzzle-options { display: grid; gap: var(--space-2); }
 .puzzle-options small { display: block; font-weight: 400; }
 .observation-clock { color: var(--ink-amber); font-weight: 680; }
-.winner { margin-top: var(--space-3); color: var(--ink-amber); overflow-wrap: anywhere; }
+.winner { margin-top: var(--space-3); color: var(--ink-amber); word-break: keep-all; overflow-wrap: anywhere; }
 #standings li { display: block; }
 .standing-row { display: flex; justify-content: space-between; gap: var(--space-3); }
 #standings details { color: var(--ink-muted); margin-top: var(--space-2); }
 #standings summary { cursor: pointer; }
-#standings dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); font-size: 13px; }
-#standings dd { margin: 0; }
+#standings dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); font-size: var(--type-body); }
+#standings dd { margin: 0; white-space: nowrap; }
+/* A panel without a table scrolls as a whole: the buttons that move on stay at its foot (DESIGN-7). */
+#game > .game-layout:not(.table-layout) > .answer-panel > #round-actions { position: sticky; bottom: 0; z-index: 2; padding-block: var(--space-2); background: var(--workspace-panel, #201b19); }
 
 @media (max-width: 680px) {
   .shell { width: calc(100% - 28px); }
