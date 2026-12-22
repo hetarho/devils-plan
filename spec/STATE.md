@@ -44,6 +44,7 @@
 | tray-261212 | converted@261212 |
 | slots-261213 | converted@261213 |
 | hwalgo-261213 | converted@261213 |
+| standings-261222 | converted@261222 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -83,6 +84,7 @@
 | T498 | Russian Roulette nameplates, tools and hub | ARCH DESIGN | T480 | todo | - |
 | T499 | Picture and shape puzzles: spot, symmetry, cubes, observation and flags | ARCH DESIGN | T480 | todo | - |
 | T500 | Every screen meets the text rules, and the list of exceptions is gone | ARCH DESIGN | T478 T479 T481 T482 T484 T485 T486 T487 T488 T489 T490 T491 T493 T494 T495 T496 T497 T498 T499 | todo | - |
+| T502 | Final standings mark every winner and my own row | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
