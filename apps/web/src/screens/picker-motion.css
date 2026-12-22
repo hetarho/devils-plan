@@ -1,0 +1,32 @@
+/* The cards of a picker step rise in a short cascade, like the rows of the room list. The card moves, never
+   its picture, so the hover scale of the art and the rings of effects.css stay as they are. The fill is
+   backwards only: once a card has landed, nothing of the animation is left on it. */
+.game-catalogue > .game-choice {
+  animation: fx-rise 0.35s ease-out backwards;
+}
+.game-catalogue > .game-choice:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.game-catalogue > .game-choice:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.game-catalogue > .game-choice:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.game-catalogue > .game-choice:nth-child(5) {
+  animation-delay: 0.2s;
+}
+.game-catalogue > .game-choice:nth-child(n + 6) {
+  animation-delay: 0.25s;
+}
+
+:root[data-quiet-theme] .game-catalogue > .game-choice {
+  animation: none;
+}
+
+/* effects.css shortens every duration here but no delay, and a delayed card would wait unseen. */
+@media (prefers-reduced-motion: reduce) {
+  .game-catalogue > .game-choice {
+    animation-delay: 0s !important;
+  }
+}

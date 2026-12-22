@@ -32,6 +32,7 @@ import {
 } from './screen-logic.ts';
 import type { LevelMemory, PickerChoice, PickerStep } from './screen-logic.ts';
 import { useScreenEntry } from './useScreenEntry.ts';
+import './picker-motion.css';
 
 const NOT_CONNECTED = '연결이 끊겼어요. 연결이 돌아오면 다시 시도해 주세요.';
 const LEGEND_COVER = BUNDLES.find(({ id }) => id === 'legend')?.cover;
@@ -101,7 +102,7 @@ export function Picker({
 
   if (shown === 'bundles') {
     return (
-      <section className="screen catalogue-screen" aria-labelledby="picker-heading">
+      <section key="bundles" className="screen catalogue-screen" aria-labelledby="picker-heading">
         <button type="button" className="muted-button" id="close-picker" onClick={onBack}>
           {model.back}
         </button>
@@ -150,7 +151,7 @@ export function Picker({
   if (!game) {
     const listed = bundle ? gamesOf(bundle.id) : [];
     return (
-      <section className="screen catalogue-screen" aria-labelledby="games-heading">
+      <section key="games" className="screen catalogue-screen" aria-labelledby="games-heading">
         <button
           type="button"
           className="muted-button"
@@ -199,7 +200,7 @@ export function Picker({
   }
 
   return (
-    <section className="screen catalogue-screen" aria-labelledby="setup-heading">
+    <section key="setup" className="screen catalogue-screen" aria-labelledby="setup-heading">
       <button
         type="button"
         className="muted-button"
