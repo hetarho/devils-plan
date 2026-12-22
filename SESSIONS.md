@@ -272,11 +272,6 @@
 | T409 | work | gusta-session-self-improve-slots13-27740df7 | c4da3f6e7efe | 2026-12-13T19:43Z |
 | T422 | work | gusta-session-self-improve-slots13-27740df7 | f7d076e06a4e | 2026-12-13T21:46Z |
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
-| T445 | uiart | gusta-session-start-uiart-993c33b8 | 87103d689dab | 2026-12-22T01:01Z |
-| T458 | uiart | gusta-session-start-uiart-993c33b8 | 2eead00c41f3 | 2026-12-22T01:05Z |
-| T463 | uiart | gusta-session-start-uiart-993c33b8 | ddf82c3916cd | 2026-12-22T01:06Z |
-| T469 | uiart | gusta-session-start-uiart-993c33b8 | b44f6d8daf98 | 2026-12-22T01:12Z |
-| T464 | uiart | gusta-session-start-uiart-993c33b8 | 84264e1a2e86 | 2026-12-22T01:13Z |
 
 ## log
 - 261222 Split T467 into frame T467, inductee covers T470 and bundle covers T471; T468 waits for T471.
