@@ -194,6 +194,16 @@ export const TEXT_RULES: TextRules = {
       padding: ['.match-control', '.match-control:has(> .match-shape)'],
     },
     {
+      // The stone of an empty Vault chamber lies under the words of its cell, on wide tables only.
+      draws: [`${ART} .match-cell > .match-inset.match-inset-stone`],
+      kits: ['puzzle-neutral'],
+      padding: [
+        '.match-cell',
+        "[data-match-style='vault-wall'] .match-cell",
+        `${ART} [data-match-style='vault-wall'] .match-cell:has(> .match-inset-stone)`,
+      ],
+    },
+    {
       draws: [`${ART} [data-match-style='paper'] .match-cell`],
       kits: ['puzzle-paper'],
       padding: ['.match-cell', "[data-match-style='paper'] .match-cell"],

@@ -6747,7 +6747,7 @@
         "task": "T456"
       },
       {
-        "location": "match.css .match-inset-stone: dim stone in the empty 1×3 vault chamber; fixed 8px slices on 75.33×55 to 321.7×55 CSS px boxes",
+        "location": "match.css .match-inset-stone: dim stone in the empty 1×3 vault chamber on tables at least 460px wide; fixed 8px slices on 75.33×55 to 321.7×55 CSS px boxes",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -7154,7 +7154,7 @@
     "uses": [
       {
         "frame": "bed",
-        "location": "match.css vault .match-inset-bed: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-bed: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 282,
@@ -7175,7 +7175,7 @@
       },
       {
         "frame": "vanity",
-        "location": "match.css vault .match-inset-vanity: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-vanity: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 236,
@@ -7196,7 +7196,7 @@
       },
       {
         "frame": "sofa",
-        "location": "match.css vault .match-inset-sofa: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-sofa: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 295,
@@ -7217,7 +7217,7 @@
       },
       {
         "frame": "gym",
-        "location": "match.css vault .match-inset-gym: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-gym: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 262,
@@ -7238,7 +7238,7 @@
       },
       {
         "frame": "dress",
-        "location": "match.css vault .match-inset-dress: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-dress: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 227,
@@ -7259,7 +7259,7 @@
       },
       {
         "frame": "wall",
-        "location": "match.css vault .match-inset-wall: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-wall: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 246,
@@ -7280,7 +7280,7 @@
       },
       {
         "frame": "wall",
-        "location": "match.css vault .match-inset-marked-wall: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-marked-wall: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 246,
@@ -7301,7 +7301,7 @@
       },
       {
         "frame": "snack",
-        "location": "match.css vault .match-inset-snack: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-snack: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 241,
@@ -7322,7 +7322,7 @@
       },
       {
         "frame": "glass",
-        "location": "match.css vault .match-inset-glass: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-glass: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 284,
@@ -7343,7 +7343,7 @@
       },
       {
         "frame": "board",
-        "location": "match.css vault .match-inset-board: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-board: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 282,
@@ -7364,7 +7364,7 @@
       },
       {
         "frame": "outlet",
-        "location": "match.css vault .match-inset-outlet: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-outlet: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 262,
@@ -7385,7 +7385,7 @@
       },
       {
         "frame": "socket",
-        "location": "match.css vault .match-inset-socket: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-socket: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 261,
@@ -7406,7 +7406,7 @@
       },
       {
         "frame": "keyed",
-        "location": "match.css vault .match-inset-keyed: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-keyed: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 262,
@@ -7427,7 +7427,7 @@
       },
       {
         "frame": "seal",
-        "location": "match.css vault .match-inset-seal: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-seal: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 288,
@@ -7448,7 +7448,7 @@
       },
       {
         "frame": "tower",
-        "location": "match.css vault .match-inset-tower: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-tower: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 236,
@@ -7469,7 +7469,7 @@
       },
       {
         "frame": "fallen",
-        "location": "match.css vault .match-inset-fallen: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "location": "match.css vault .match-inset-fallen: 44px square canvas; room artwork if the table is at least 460px wide, or the seal is alone",
         "kind": "whole",
         "source": {
           "width": 289,
@@ -7495,19 +7495,19 @@
     "uses": [
       {
         "frame": "bed",
-        "location": "match.css vault .match-inset-bed: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-bed: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 35.6,
+          "height": 35.6
         },
         "smallest": {
-          "width": 31,
-          "height": 31
+          "width": 35.6,
+          "height": 35.6
         },
         "informative": false,
         "growing": false,
@@ -7516,19 +7516,19 @@
       },
       {
         "frame": "vanity",
-        "location": "match.css vault .match-inset-vanity: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-vanity: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 20.2,
+          "height": 20.2
         },
         "smallest": {
-          "width": 20,
-          "height": 20
+          "width": 20.2,
+          "height": 20.2
         },
         "informative": false,
         "growing": false,
@@ -7537,19 +7537,19 @@
       },
       {
         "frame": "sofa",
-        "location": "match.css vault .match-inset-sofa: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-sofa: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 35.6,
+          "height": 35.6
         },
         "smallest": {
-          "width": 31,
-          "height": 31
+          "width": 35.6,
+          "height": 35.6
         },
         "informative": false,
         "growing": false,
@@ -7558,19 +7558,19 @@
       },
       {
         "frame": "gym",
-        "location": "match.css vault .match-inset-gym: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-gym: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 35.6,
+          "height": 35.6
         },
         "smallest": {
-          "width": 31,
-          "height": 31
+          "width": 35.6,
+          "height": 35.6
         },
         "informative": false,
         "growing": false,
@@ -7579,19 +7579,19 @@
       },
       {
         "frame": "dress",
-        "location": "match.css vault .match-inset-dress: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-dress: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 35.6,
+          "height": 35.6
         },
         "smallest": {
-          "width": 31,
-          "height": 31
+          "width": 35.6,
+          "height": 35.6
         },
         "informative": false,
         "growing": false,
@@ -7600,40 +7600,19 @@
       },
       {
         "frame": "wall",
-        "location": "match.css vault .match-inset-wall: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-wall: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 20.2,
+          "height": 20.2
         },
         "smallest": {
-          "width": 20,
-          "height": 20
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "ok",
-        "task": "T456"
-      },
-      {
-        "frame": "wall",
-        "location": "match.css vault .match-inset-marked-wall: flat sign over its words in a cell of at least 55px at container widths up to 429px",
-        "kind": "whole",
-        "source": {
-          "width": 32,
-          "height": 32
-        },
-        "largest": {
-          "width": 44,
-          "height": 44
-        },
-        "smallest": {
-          "width": 20,
-          "height": 20
+          "width": 20.2,
+          "height": 20.2
         },
         "informative": false,
         "growing": false,
@@ -7642,19 +7621,19 @@
       },
       {
         "frame": "snack",
-        "location": "match.css vault .match-inset-snack: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-snack: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 35.6,
+          "height": 35.6
         },
         "smallest": {
-          "width": 31,
-          "height": 31
+          "width": 35.6,
+          "height": 35.6
         },
         "informative": false,
         "growing": false,
@@ -7663,19 +7642,19 @@
       },
       {
         "frame": "glass",
-        "location": "match.css vault .match-inset-glass: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-glass: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 35.6,
+          "height": 35.6
         },
         "smallest": {
-          "width": 31,
-          "height": 31
+          "width": 35.6,
+          "height": 35.6
         },
         "informative": false,
         "growing": false,
@@ -7684,19 +7663,19 @@
       },
       {
         "frame": "board",
-        "location": "match.css vault .match-inset-board: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-board: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 35.6,
+          "height": 35.6
         },
         "smallest": {
-          "width": 31,
-          "height": 31
+          "width": 35.6,
+          "height": 35.6
         },
         "informative": false,
         "growing": false,
@@ -7705,40 +7684,19 @@
       },
       {
         "frame": "outlet",
-        "location": "match.css vault .match-inset-outlet: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-outlet: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 22.4,
+          "height": 22.4
         },
         "smallest": {
-          "width": 20,
-          "height": 20
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "ok",
-        "task": "T456"
-      },
-      {
-        "frame": "socket",
-        "location": "match.css vault .match-inset-socket: flat sign over its words in a cell of at least 55px at container widths up to 429px",
-        "kind": "whole",
-        "source": {
-          "width": 32,
-          "height": 32
-        },
-        "largest": {
-          "width": 44,
-          "height": 44
-        },
-        "smallest": {
-          "width": 20,
-          "height": 20
+          "width": 22.4,
+          "height": 22.4
         },
         "informative": false,
         "growing": false,
@@ -7747,19 +7705,19 @@
       },
       {
         "frame": "keyed",
-        "location": "match.css vault .match-inset-keyed: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-keyed: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 20.2,
+          "height": 20.2
         },
         "smallest": {
-          "width": 20,
-          "height": 20
+          "width": 20.2,
+          "height": 20.2
         },
         "informative": false,
         "growing": false,
@@ -7768,19 +7726,19 @@
       },
       {
         "frame": "tower",
-        "location": "match.css vault .match-inset-tower: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-tower: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 22.4,
+          "height": 22.4
         },
         "smallest": {
-          "width": 20,
-          "height": 20
+          "width": 22.4,
+          "height": 22.4
         },
         "informative": false,
         "growing": false,
@@ -7789,19 +7747,19 @@
       },
       {
         "frame": "fallen",
-        "location": "match.css vault .match-inset-fallen: flat sign over its words in a cell of at least 55px at container widths up to 429px",
+        "location": "match.css vault .match-inset-fallen: flat sign over its words in a cell of at least 55px at container widths up to 459px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 22.4,
+          "height": 22.4
         },
         "smallest": {
-          "width": 20,
-          "height": 20
+          "width": 22.4,
+          "height": 22.4
         },
         "informative": false,
         "growing": false,
@@ -7809,7 +7767,7 @@
         "task": "T456"
       }
     ],
-    "unused": ["spare:12", "spare:13"]
+    "unused": ["spare:12", "spare:13", "socket"]
   },
   {
     "file": "assets/ui/panel.webp",

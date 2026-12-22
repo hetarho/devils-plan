@@ -378,19 +378,6 @@
   },
   {
     "file": "match/styles/match.css",
-    "selector": ":root[data-theme]:not([data-image-free]) .match-inset-marked-wall::before",
-    "kind": "size",
-    "value": "800 15px/1 var(--font-display)"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-match-style='vault-wall'] .match-inset-marked-wall::before",
-    "kind": "size",
-    "value": "12px",
-    "at": "@container (max-width: 429px)"
-  },
-  {
-    "file": "match/styles/match.css",
     "selector": "[data-match-style='hit-gauge'] .match-cell",
     "kind": "size",
     "value": "13px"
@@ -727,36 +714,6 @@
     "kind": "size",
     "value": "12px",
     "at": "@media (max-height: 720px) and (max-width: 519px), (max-height: 520px) and (max-width: 999px)"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ":is([data-match-style='score-board'], [data-match-style='standings']) .match-token-label",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ":is([data-match-style='score-board'], [data-match-style='standings']) .match-token-detail",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-panel[data-density='2'] :is([data-match-style='score-board'], [data-match-style='standings']) .match-token-label",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-panel[data-density='2'] :is([data-match-style='score-board'], [data-match-style='standings']) .match-token-detail",
-    "kind": "size",
-    "value": "11px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-panel:is([data-density='1'], [data-density='2']) [data-match-style='tower-moves'] .match-control",
-    "kind": "size",
-    "value": "12px"
   },
   {
     "file": "match/styles/match.css",
@@ -2516,12 +2473,6 @@
     "selector": "[data-match-style='bank-coins'] .match-prop-coin-tray > .match-picture",
     "kind": "padding",
     "value": "bank-coin-tray: not described"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ":root[data-theme]:not([data-image-free]) .match-cell > .match-inset.match-inset-stone",
-    "kind": "padding",
-    "value": "puzzle-neutral: not described"
   },
   {
     "file": "match/styles/match.css",

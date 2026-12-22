@@ -1120,7 +1120,14 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-tone-mosaic-void { opacity: .28; background: #171913; border-color: transparent; box-shadow: none; }
 [data-match-style="score-board"] .match-cell { min-height: 28px; }
 [data-match-style="vault-wall"] .match-grid { background: #2c302b; padding: 10px; box-shadow: inset 0 0 14px #121512; }
-[data-match-style="vault-wall"] .match-cell { min-height: 55px; }
+/* Every place of the Vault keeps one height in every state of the room, so the wall never moves. */
+[data-match-style="vault-wall"] .match-cell { height: 55px; padding: 0 2px; line-height: 1.1; }
+[data-match-style="vault-wall"] .match-cell > .match-token-detail { line-height: 1.1; }
+/* On a narrow table the places take the tight face: the longest second line is 75px wide at the tight step. */
+@container (max-width: 459px) {
+  [data-match-style="vault-wall"] .match-cell:not(:only-child) { padding: 0; font-size: var(--type-note); }
+  [data-match-style="vault-wall"] .match-cell:not(:only-child) > .match-token-detail { font-size: var(--type-tight); }
+}
 
 /* Keep the seal or ballot inside the existing button and let the original tone carry its state. */
 .match-inset { display: none; pointer-events: none; }
@@ -1139,7 +1146,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   /* A lone seal has the whole row. In a narrower room each object sits above its words. */
   [data-match-style="vault-wall"] .match-cell:has(> .match-inset) {
     display: grid; grid-template: auto auto / 44px auto; place-content: center; justify-items: center;
-    padding: 2px; gap: 0 7px; line-height: 1.15;
+    padding: 0 2px; gap: 0 7px;
   }
   [data-match-style="vault-wall"] .match-inset { grid-row: 1 / 3; width: 44px; }
   .match-inset:not(.match-inset-stone) + .match-token-label:has(+ small) { align-self: end; }
@@ -1147,12 +1154,12 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   .match-inset + .match-token-label:last-child { grid-row: 1 / 3; align-self: center; }
   .match-inset-marked-wall::before {
     content: "?"; display: grid; place-items: center; height: 100%;
-    font: 800 15px/1 var(--font-display); color: #57350d; text-shadow: 0 0 4px #ffec92;
+    font: 800 var(--type-body)/1 var(--font-display); color: #57350d; text-shadow: 0 0 4px #ffec92;
   }
 
-  @container (max-width: 429px) {
+  @container (max-width: 459px) {
     [data-match-style="vault-wall"] .match-cell:not(:only-child):has(> .match-inset) {
-      grid-template: minmax(20px, 1fr) auto auto / minmax(0, 1fr); min-height: 55px; row-gap: 1px; font-size: var(--type-note);
+      grid-template: minmax(20px, 1fr) auto auto / minmax(0, 1fr); padding: 0; row-gap: 1px;
     }
     [data-match-style="vault-wall"] .match-cell:not(:only-child) > .match-inset:not(.match-inset-stone) {
       grid-row: auto; width: auto; height: 100%; min-height: 0;
@@ -1163,13 +1170,11 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
     [data-match-style="vault-wall"] .match-inset-prize-token {
       --vault-signs: var(--theme-asset-image, url("/assets/matches/match-marks.svg"));
     }
-    [data-match-style="vault-wall"] .match-inset-marked-wall::before { font-size: 12px; }
     .match-cell:not(:only-child) > .match-inset + .match-token-label { grid-row: auto; }
-    [data-match-style="vault-wall"] .match-inset ~ .match-token-detail { font-size: var(--type-tight); line-height: 1.15; }
   }
 
   /* Once the chamber is empty the same stone texture fits either outcome. */
-  [data-match-style="vault-wall"] .match-cell:has(> .match-inset-stone) { display: flex; }
+  [data-match-style="vault-wall"] .match-cell:has(> .match-inset-stone) { display: flex; padding: 5px; }
   .match-cell > .match-inset.match-inset-stone {
     position: absolute; inset: 0; width: 100%; height: 100%;
     aspect-ratio: auto; border-radius: inherit; filter: brightness(.62);
@@ -1178,6 +1183,18 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
     border-image: var(--kit-puzzle-neutral);
   }
   .match-inset-stone ~ :is(.match-token-label, .match-token-detail) { position: relative; }
+
+  /* A narrow place has no room for a picture over two lines and a second line, or for words inside the stone's rim:
+     the words and the tone alone say it. */
+  @container (max-width: 459px) {
+    [data-match-style="vault-wall"] .match-cell:not(:only-child):has(> :is(.match-inset-stone, .match-inset-socket, .match-inset-marked-wall)) {
+      display: flex; padding: 0;
+    }
+    [data-match-style="vault-wall"] .match-cell:not(:only-child) > :is(.match-inset-stone, .match-inset-socket, .match-inset-marked-wall) { display: none; }
+    [data-match-style="vault-wall"] .match-cell:not(:only-child):has(> :is(.match-inset-socket, .match-inset-marked-wall)) > :is(.match-token-label, .match-token-detail) {
+      align-self: center;
+    }
+  }
 }
 
 [data-match-style="tower-board"] .match-grid { gap: 3px clamp(6px, 2vw, 12px); }
@@ -1946,19 +1963,30 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 
 /* Equation Tower's points and announced limits and Either Or's standings stay on the table while a bid, a build or a vote
    rests on them (DESIGN-7). Names keep one line; the points and the announced limit under them wrap rather than being cut off. */
-:is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 1.25; }
-:is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-detail { font-size: 12px; line-height: 1.25; word-break: keep-all; overflow-wrap: normal; }
+:is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--type-body); line-height: 1.25; }
+/* The second line carries the score, so it never takes the tight step. */
+:is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-detail { font-size: var(--type-note); line-height: 1.25; word-break: keep-all; overflow-wrap: normal; }
+/* Either Or's standings put a rank before each name: four across only while each place is 100px wide. */
+[data-match-style="standings"] .match-grid { column-gap: 3px; grid-template-columns: repeat(auto-fill, minmax(max(100px, (100% - 9px) / 4), 1fr)); }
 .match-panel[data-density="1"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-cell { min-height: 30px; padding: 1px 3px; }
 .match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) { padding: 4px 6px; }
 .match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) > .match-caption { display: none; }
 .match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-grid { gap: 2px 3px; }
 .match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-cell { min-height: 26px; padding: 0 2px; }
-.match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-label { font-size: 12px; line-height: 1.15; }
-.match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-detail { font-size: 11px; line-height: 1.15; }
-/* The builder's move buttons share rows once the table is tight, so the points above them stay in view. */
-.match-panel:is([data-density="1"], [data-density="2"]) [data-match-style="tower-moves"] .match-control-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-.match-panel:is([data-density="1"], [data-density="2"]) [data-match-style="tower-moves"] .match-control { min-height: 38px; padding: 1px 3px; font-size: 12px; line-height: 1.2; word-break: keep-all; }
-.match-panel[data-density="2"] [data-match-style="tower-moves"] .match-control { min-height: 34px; }
+.match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-label { font-size: var(--type-note); line-height: 1.15; }
+.match-panel[data-density="2"] :is([data-match-style="score-board"], [data-match-style="standings"]) .match-token-detail { line-height: 1.15; }
+/* On the narrowest phones a score and the moves of a build stay on one line. */
+@container (max-width: 279px) {
+  .match-panel .match-table [data-match-style="score-board"] .match-cell { padding-inline: 1px; }
+}
+
+/* Equation Tower's moves: at most four across, and fewer before a word would break. */
+.match-panel:is([data-density="1"], [data-density="2"]) [data-match-style="tower-moves"] .match-control-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(max(72px, (100% - 9px) / 4), 1fr)); gap: 3px;
+}
+.match-panel[data-density="2"] [data-match-style="tower-moves"] .match-control-list { grid-template-columns: repeat(auto-fill, minmax(max(58px, (100% - 9px) / 4), 1fr)); }
+.match-panel:is([data-density="1"], [data-density="2"]) [data-match-style="tower-moves"] .match-control { min-height: 38px; padding: 1px; line-height: 1.15; }
+.match-panel[data-density="2"] [data-match-style="tower-moves"] .match-control { min-height: 34px; font-size: var(--type-note); }
 .match-panel[data-density="2"] [data-match-style="tower-moves"] > .match-caption { display: none; }
 /* The shared tower tightens with the table too, so the points beside it and the move under it both stay. */
 .match-panel[data-density="1"] [data-match-style="tower-board"] .match-cell { min-height: clamp(24px, 3.4vw, 30px); }

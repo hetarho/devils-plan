@@ -210,6 +210,16 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .match-panel[data-density="2"] .match-head { grid-template-columns: minmax(0, 1fr) auto auto; }
 #game .match-panel[data-density="2"] .match-control { min-height: 32px; }
 #game .match-panel[data-density="2"] :is(.match-surface, .match-controls):not([data-match-style="janggi-board"], [data-match-style="janggi-seats"]) { padding: 5px 6px; }
+/* Words that keep their step take room from the frames around them: the Vault wall, the narrowest score board and
+   Equation Tower's moves. These follow the density rules they outweigh. */
+@container (max-width: 599px) {
+  #game .match-panel .match-table .match-surfaces > .match-surface[data-match-style="vault-wall"],
+  #game .match-panel .match-table .match-surfaces > .match-surface[data-match-style="vault-wall"] .match-grid { padding: 2px; }
+}
+@container (max-width: 279px) {
+  #game .match-panel .match-table .match-surfaces > .match-surface[data-match-style="score-board"] { padding-inline: 2px; }
+}
+#game .match-panel:is([data-density="1"], [data-density="2"]) .match-dock > .match-controls[data-match-style="tower-moves"] { padding-inline: 2px; }
 /* Only when even my own move cannot fit does the panel scroll, as one piece. */
 #game .match-panel[data-overflow="scroll"] { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; grid-template: "head" auto "table" auto "dock" auto / minmax(0, 1fr) !important; }
 /* In scroll mode the table keeps its whole height, so the board never paints over the dock and the panel overflows. */
