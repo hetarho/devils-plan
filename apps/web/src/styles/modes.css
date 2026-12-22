@@ -32,7 +32,7 @@
 .mode-card[data-mode="practice"] { --mode-glow: #4fb99466; }
 .mode-card:hover:not(:disabled) { translate: 0 -6px; box-shadow: 0 20px 38px #000a, 0 0 30px var(--mode-glow); filter: brightness(1.1); }
 .mode-card:hover:not(:disabled)::before { opacity: 1; }
-.mode-card:active:not(:disabled) { translate: 0 -1px; scale: .98; }
+.mode-card:active:not(:disabled) { translate: 0 -1px; }
 .mode-card .sprite { --sprite-size: clamp(84px, 13vw, 132px); filter: drop-shadow(0 10px 14px #000b); animation: mode-float 3.6s ease-in-out infinite; }
 .mode-card:nth-child(2) .sprite { animation-delay: -1.2s; }
 .mode-card:nth-child(3) .sprite { animation-delay: -2.4s; }

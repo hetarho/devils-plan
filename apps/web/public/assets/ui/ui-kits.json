@@ -16,6 +16,56 @@
       }
     ]
   },
+  "button-primary": {
+    "file": "assets/ui/button-primary.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "button-primary",
+    "ornaments": []
+  },
+  "button-secondary": {
+    "file": "assets/ui/button-secondary.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "button-secondary",
+    "ornaments": []
+  },
+  "field": {
+    "file": "assets/ui/field.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "field",
+    "ornaments": []
+  },
+  "inductee-card": {
+    "file": "assets/ui/inductee-card.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "inductee-card",
+    "ornaments": []
+  },
+  "panel": {
+    "file": "assets/ui/panel.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "panel",
+    "ornaments": []
+  },
   "paper-card": {
     "file": "assets/ui/paper-card.webp",
     "scale": 3,

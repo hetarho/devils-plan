@@ -20,8 +20,6 @@
   --target-size: 44px;
 
   --charcoal-texture: var(--theme-asset-image, url("/assets/design/charcoal-cloth.webp"));
-  --frame-texture: var(--theme-asset-image, url("/assets/design/brass-frame.webp"));
-  --frame-slice: 27;
   --frame-small: 5px;
   --frame-medium: 8px;
   --frame-large: 12px;
@@ -59,8 +57,13 @@ h1:focus { outline: none; }
 
 .frame, input:not([type="checkbox"], [type="radio"]), select {
   border: var(--frame-width, var(--frame-medium)) solid transparent;
-  border-image: var(--frame-texture) var(--frame-slice) round;
   background-clip: padding-box;
+}
+.frame {
+  /* Keep the layout border. The art extends into its existing inset with a fixed corner. */
+  --frame-slice: max(12px, var(--frame-width, var(--frame-medium)));
+  border-image: var(--kit-panel);
+  border-image-width: var(--frame-slice);
 }
 .panel {
   --frame-width: var(--frame-medium);
@@ -93,6 +96,25 @@ h1:focus { outline: none; }
   color: var(--ink-amber);
 }
 @media (hover: hover) { .secondary:hover:not(:disabled) { background-image: var(--surface-action); } }
+:where(:root:not([data-image-free])) .primary {
+  border-image: var(--kit-button-primary);
+}
+:where(:root:not([data-image-free])) .secondary {
+  border-image: var(--kit-button-secondary);
+}
+/* Shared image states preserve the same corner geometry and content box. */
+@media (hover: hover) {
+  :root:not([data-image-free]) :is(.primary, .secondary, button.frame, input:not([type="checkbox"], [type="radio"]), select):hover:enabled {
+    filter: brightness(1.15);
+  }
+}
+:root:not([data-image-free]) :is(.primary, .secondary, button.frame, input:not([type="checkbox"], [type="radio"]), select):active:enabled {
+  filter: brightness(.88);
+}
+:root:not([data-image-free]) :is(.primary, .secondary, input:not([type="checkbox"], [type="radio"]), select):disabled {
+  opacity: 1;
+  filter: saturate(.3) brightness(.72);
+}
 .muted-button {
   border: 0;
   padding-inline: 0;
@@ -110,6 +132,7 @@ input:not([type="checkbox"], [type="radio"]), select {
   min-height: var(--target-size);
   width: 100%;
   --frame-width: 4px;
+  border-image: var(--kit-field);
   background-color: #171412;
   background-image: var(--surface-field);
   background-size: auto, 350px;

@@ -603,7 +603,7 @@
   --frame-width: var(--frame-small);
   position: relative; display: grid; grid-template: "bet name name" 1fr "bet pen note" 1fr / 42px minmax(0, 1fr) auto; align-items: center; gap: 0 6px;
   height: 56px; min-width: 0; padding: 2px 6px 2px 3px; color: #eadcc4;
-  border: var(--frame-width) solid transparent; border-image: var(--frame-texture) var(--frame-slice) round;
+  border: var(--frame-width) solid transparent; border-image: var(--kit-panel);
   background: radial-gradient(ellipse 60% 90% at 14% 50%, #00000066, #0000 70%), linear-gradient(#2c2a24, #1d1d1a) padding-box;
   transition: box-shadow .2s, background-color .2s;
 }

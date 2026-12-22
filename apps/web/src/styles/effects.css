@@ -91,20 +91,9 @@
 .screen:not([hidden]) { animation: fx-screen .42s cubic-bezier(.2, .9, .3, 1); }
 @keyframes fx-screen { from { opacity: 0; translate: 0 14px; } }
 
-.primary, .secondary { position: relative; overflow: hidden; transition: scale .12s, filter .15s, box-shadow .2s; }
-.primary::after, .secondary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, #0000 35%, #fff2cf40 50%, #0000 65%);
-  translate: -120% 0;
-  pointer-events: none;
-}
-@media (hover: hover) { .primary:hover:not(:disabled)::after, .secondary:hover:not(:disabled)::after { translate: 120% 0; transition: translate .6s ease-out; } }
+.primary, .secondary { position: relative; overflow: hidden; transition: filter .15s, box-shadow .2s; }
 @media (hover: hover) { .primary:hover:not(:disabled) { box-shadow: 0 0 18px #e2b06a55; } }
-.primary:active:not(:disabled), .secondary:active:not(:disabled) { scale: .96; filter: brightness(1.25); }
-.primary:not(:disabled):not([hidden]) { animation: fx-ready 2.6s ease-in-out infinite; }
-@keyframes fx-ready { 50% { filter: brightness(1.16); } }
+:root[data-image-free] :is(.primary, .secondary):active:enabled { filter: brightness(1.25); }
 
 .game-choice { transition: box-shadow .2s; }
 @media (hover: hover) { .game-choice:hover:not(.unavailable) { box-shadow: 0 10px 22px #0008, 0 0 16px #e2b06a40; } }

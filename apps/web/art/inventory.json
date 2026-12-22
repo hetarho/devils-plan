@@ -6092,31 +6092,31 @@
     ]
   },
   {
-    "file": "assets/legend/frame.webp",
+    "file": "assets/ui/inductee-card.webp",
     "uses": [
       {
-        "location": "Picker.tsx GameChoice .inductee-choice border-image (only use; no named atlas frames): 320x320 source cut 26px on each side; four 26x26 corners draw at 8x8 CSS px at both 320px and 1440px viewport widths. The 268x26 and 26x268 edges stretch to the content-dependent card border lengths with 8px thickness; center is not drawn (no fill). No sliced kit; 8px panel corners fall below 12px minimum; T448.",
+        "location": "style.css .inductee-choice in Picker.tsx (one column at 320px, two at the 925px catalogue cap); 12px corners and repeating 12px strips over an 8px layout border. Transparent middle leaves the cover and caption shade visible.",
         "kind": "sliced",
         "source": {
-          "width": 26,
-          "height": 26
+          "width": 36,
+          "height": 36
         },
         "largest": {
-          "width": 8,
-          "height": 8
+          "width": 12,
+          "height": 12
         },
         "smallest": {
-          "width": 8,
-          "height": 8
+          "width": 12,
+          "height": 12
         },
         "informative": false,
         "growing": true,
+        "kit": "inductee-card",
         "corner": {
-          "size": 8,
+          "size": 12,
           "surface": "panel"
         },
-        "verdict": "fix",
-        "task": "T448"
+        "verdict": "ok"
       }
     ]
   },
@@ -7272,14 +7272,14 @@
     ]
   },
   {
-    "file": "assets/design/brass-frame.webp",
+    "file": "assets/ui/panel.webp",
     "uses": [
       {
-        "location": "style.css .compact .form-panel.frame (--frame-large): entry and other compact forms",
+        "location": "style.css compact .form-panel.frame and modes.css .tour-stage.frame, 12px layout border; each 12px corner stays fixed; 12px strips repeat along the edges, transparent middle.",
         "kind": "sliced",
         "source": {
-          "width": 27,
-          "height": 27
+          "width": 36,
+          "height": 36
         },
         "largest": {
           "width": 12,
@@ -7291,43 +7291,43 @@
         },
         "informative": false,
         "growing": true,
+        "kit": "panel",
         "corner": {
           "size": 12,
           "surface": "panel"
         },
-        "verdict": "fix",
-        "task": "T448"
+        "verdict": "ok"
       },
       {
-        "location": "style.css .board-panel.frame: 12px above 680px and 8px at 680px and below; match.css draws a fence board panel at 6px",
+        "location": "style.css .board-panel.frame, 12px layout border above 680px and 8px at 680px and below; match.css may set 6px. The 12px corners paint over the existing border and inset without resizing the board.",
         "kind": "sliced",
         "source": {
-          "width": 27,
-          "height": 27
+          "width": 36,
+          "height": 36
         },
         "largest": {
           "width": 12,
           "height": 12
         },
         "smallest": {
-          "width": 6,
-          "height": 6
+          "width": 12,
+          "height": 12
         },
         "informative": false,
         "growing": true,
+        "kit": "panel",
         "corner": {
           "size": 12,
           "surface": "panel"
         },
-        "verdict": "fix",
-        "task": "T448"
+        "verdict": "ok"
       },
       {
-        "location": "modes.css .tour-stage.frame (--frame-large)",
+        "location": "design-system.css .panel.frame and modes.css .mode-card.frame, 8px layout border on forms, rooms, lobby, settings, picker, tournament and game answer panels; fixed 12px corners.",
         "kind": "sliced",
         "source": {
-          "width": 27,
-          "height": 27
+          "width": 36,
+          "height": 36
         },
         "largest": {
           "width": 12,
@@ -7339,19 +7339,96 @@
         },
         "informative": false,
         "growing": true,
+        "kit": "panel",
         "corner": {
           "size": 12,
           "surface": "panel"
         },
-        "verdict": "fix",
-        "task": "T448"
+        "verdict": "ok"
       },
       {
-        "location": "design-system.css .frame.panel at the default --frame-medium: answer, form, invite, room-table, tournament result and picker-setup panels",
+        "location": "style.css .game-choice.frame (including bundle choices), .game-order, .room-code, .piece-panel and .reveal-box; modes.css small tournament panels and tabletop.css garden answer panel. The 5px layout border keeps the 12px corners at all widths.",
         "kind": "sliced",
         "source": {
-          "width": 27,
-          "height": 27
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "panel",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      },
+      {
+        "location": "Entry.tsx admin-mode buttons with .frame use the panel kit at inherited panel layout widths.",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "panel",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      },
+      {
+        "location": "tabletop.css .heavy-slot (56/36/33px heights): the 5/3/2px layout borders share the 12px art corners and repeating rails.",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "panel",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/button-primary.webp",
+    "uses": [
+      {
+        "location": "design-system.css .primary across entry, picker, rooms, settings, tournament, results and games. Fixed 8px corners, 36px (12 CSS px) repeating edges and middle; base, hover, pressed and disabled use the same art.",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
         },
         "largest": {
           "width": 8,
@@ -7363,19 +7440,24 @@
         },
         "informative": false,
         "growing": true,
+        "kit": "button-primary",
         "corner": {
           "size": 8,
-          "surface": "panel"
+          "surface": "control"
         },
-        "verdict": "fix",
-        "task": "T448"
-      },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/button-secondary.webp",
+    "uses": [
       {
-        "location": "modes.css .mode-card.frame (--frame-medium)",
+        "location": "design-system.css .secondary across toolbar, entry, picker, rooms, settings, lobby, tournament, results and games. Fixed 8px corners, 36px (12 CSS px) repeating edges and middle; base, hover, pressed and disabled use the same art.",
         "kind": "sliced",
         "source": {
-          "width": 27,
-          "height": 27
+          "width": 24,
+          "height": 24
         },
         "largest": {
           "width": 8,
@@ -7387,248 +7469,65 @@
         },
         "informative": false,
         "growing": true,
-        "corner": {
-          "size": 8,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T448"
-      },
-      {
-        "location": "Entry.tsx buttons with .frame alone (--frame-medium)",
-        "kind": "sliced",
-        "source": {
-          "width": 27,
-          "height": 27
-        },
-        "largest": {
-          "width": 8,
-          "height": 8
-        },
-        "smallest": {
-          "width": 8,
-          "height": 8
-        },
-        "informative": false,
-        "growing": true,
+        "kit": "button-secondary",
         "corner": {
           "size": 8,
           "surface": "control"
         },
-        "verdict": "fix",
-        "task": "T448"
-      },
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/field.webp",
+    "uses": [
       {
-        "location": "design-system.css .frame.primary and .frame.secondary buttons (--frame-small) across screens and games",
+        "location": "design-system.css text inputs and selects, 4px layout border where not otherwise set, fixed 8px corners, repeating 12px strips and a transparent middle so backgrounds and state colors remain visible.",
         "kind": "sliced",
         "source": {
-          "width": 27,
-          "height": 27
+          "width": 24,
+          "height": 24
         },
         "largest": {
-          "width": 5,
-          "height": 5
+          "width": 8,
+          "height": 8
         },
         "smallest": {
-          "width": 5,
-          "height": 5
+          "width": 8,
+          "height": 8
         },
         "informative": false,
         "growing": true,
+        "kit": "field",
         "corner": {
-          "size": 5,
+          "size": 8,
           "surface": "control"
         },
-        "verdict": "fix",
-        "task": "T448"
+        "verdict": "ok"
       },
       {
-        "location": "style.css .game-choice.frame and .bundle-choice (--frame-small); inductee cards use legend/frame.webp instead",
+        "location": "style.css .puzzle-tile except empty and loop cells, which reset the border. Fixed 8px corners over the 2px layout border; transparent middle retains individual tile tones.",
         "kind": "sliced",
         "source": {
-          "width": 27,
-          "height": 27
+          "width": 24,
+          "height": 24
         },
         "largest": {
-          "width": 5,
-          "height": 5
+          "width": 8,
+          "height": 8
         },
         "smallest": {
-          "width": 5,
-          "height": 5
+          "width": 8,
+          "height": 8
         },
         "informative": false,
         "growing": true,
+        "kit": "field",
         "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T448"
-      },
-      {
-        "location": "style.css .piece-panel, .room-code and .reveal-box .frame (--frame-small)",
-        "kind": "sliced",
-        "source": {
-          "width": 27,
-          "height": 27
-        },
-        "largest": {
-          "width": 5,
-          "height": 5
-        },
-        "smallest": {
-          "width": 5,
-          "height": 5
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T448"
-      },
-      {
-        "location": "modes.css .tour-me, .tour-trial, .tour-zone and .tour-log .frame (--frame-small)",
-        "kind": "sliced",
-        "source": {
-          "width": 27,
-          "height": 27
-        },
-        "largest": {
-          "width": 5,
-          "height": 5
-        },
-        "smallest": {
-          "width": 5,
-          "height": 5
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T448"
-      },
-      {
-        "location": "tabletop.css .garden-layout .answer-panel.frame (--frame-small)",
-        "kind": "sliced",
-        "source": {
-          "width": 27,
-          "height": 27
-        },
-        "largest": {
-          "width": 5,
-          "height": 5
-        },
-        "smallest": {
-          "width": 5,
-          "height": 5
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T448"
-      },
-      {
-        "location": "tabletop.css .heavy-slot: 5px, 3px at tabletop.css:677 and 2px at :715",
-        "kind": "sliced",
-        "source": {
-          "width": 27,
-          "height": 27
-        },
-        "largest": {
-          "width": 5,
-          "height": 5
-        },
-        "smallest": {
-          "width": 2,
-          "height": 2
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T448"
-      },
-      {
-        "location": "design-system.css input and select (--frame-width 4px)",
-        "kind": "sliced",
-        "source": {
-          "width": 27,
-          "height": 27
-        },
-        "largest": {
-          "width": 4,
-          "height": 4
-        },
-        "smallest": {
-          "width": 4,
-          "height": 4
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 4,
+          "size": 8,
           "surface": "control"
         },
-        "verdict": "fix",
-        "task": "T448"
-      },
-      {
-        "location": "style.css .puzzle-tile 2px border (empty tiles draw none)",
-        "kind": "sliced",
-        "source": {
-          "width": 27,
-          "height": 27
-        },
-        "largest": {
-          "width": 2,
-          "height": 2
-        },
-        "smallest": {
-          "width": 2,
-          "height": 2
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 2,
-          "surface": "control"
-        },
-        "verdict": "fix",
-        "task": "T448"
-      },
-      {
-        "location": "style.css .topbar 3px bottom border: only the bottom edge is drawn, its 330x27 source repeating every 36.7 CSS px; dropped by the narrow game-screen rule in play.css",
-        "kind": "sliced",
-        "source": {
-          "width": 330,
-          "height": 27
-        },
-        "largest": {
-          "width": 36.7,
-          "height": 3
-        },
-        "smallest": {
-          "width": 36.7,
-          "height": 3
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T448"
+        "verdict": "ok"
       }
     ]
   },
