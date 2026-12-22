@@ -250,6 +250,7 @@
 - 261222 decided T445: 반복 중단된 전수조사를 어떻게 나눌까 → T445는 순수 검증 핵심으로 줄이고 공유 그림, 게임 그림 세 구간, 전체 연결을 T458–T462로 순서대로 분리하며 T446은 전체 목록 뒤에 둔다 (alt: 한 태스크 유지 | 키트 작업을 미완성 목록과 병렬 진행). 기존 기준과 순서를 보존한다.
 - 261222 suggest T458: External PWA icons and share card have fixed intrinsic sizes (192×192, 512×512, 1200×630), insufficient for DESIGN-20 at those sizes; T447–T457 do not name external icons or share cards. Assign a follow-up and clarify external-rendering pixel targets.
 - 261222 decided T458: Split the shared art audit by external icons, flags, covers, tabletop and remaining shared assets into sequential units; alternatives: retain one audit or split by image count. Asset groups keep shared use measurements together and fit the unit limit.
+- 261222 suggest T458: favicon.ico (32 px declared, 16/32/48 px embedded) and apple-touch-icon.png (180 px) also need an external icon resolution target and follow-up; T447–T457 do not cover them.
 
 ## unlanded
 | id | tag | branch | commit | at |
