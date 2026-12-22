@@ -25,6 +25,10 @@
   --kit-button-primary: var(--theme-asset-image, url("/assets/ui/button-primary.webp")) 24 fill / 8px round;
   --kit-button-secondary: var(--theme-asset-image, url("/assets/ui/button-secondary.webp")) 24 fill / 8px round;
   --kit-field: var(--theme-asset-image, url("/assets/ui/field.webp")) 24 fill / 8px round;
+  --kit-gem-catalogue: var(--theme-asset-image, url("/assets/ui/gem-catalogue.webp")) 36 fill / 12px round;
+  --kit-gem-memo: var(--theme-asset-image, url("/assets/ui/gem-memo.webp")) 24 fill / 8px round;
+  --kit-gem-memo-stale: var(--theme-asset-image, url("/assets/ui/gem-memo-stale.webp")) 24 fill / 8px round;
+  --kit-gem-tray: var(--theme-asset-image, url("/assets/ui/gem-tray.webp")) 36 fill / 12px round;
   --kit-hit-plate: var(--theme-asset-image, url("/assets/ui/hit-plate.webp")) 36 fill / 12px round;
   --kit-hit-plate-dim: var(--theme-asset-image, url("/assets/ui/hit-plate-dim.webp")) 36 fill / 12px round;
   --kit-hit-plate-lit: var(--theme-asset-image, url("/assets/ui/hit-plate-lit.webp")) 36 fill / 12px round;

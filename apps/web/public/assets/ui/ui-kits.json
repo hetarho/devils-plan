@@ -132,6 +132,46 @@
     "family": "field",
     "ornaments": []
   },
+  "gem-catalogue": {
+    "file": "assets/ui/gem-catalogue.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "gem-catalogue",
+    "ornaments": []
+  },
+  "gem-memo": {
+    "file": "assets/ui/gem-memo.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "gem-memo",
+    "ornaments": []
+  },
+  "gem-memo-stale": {
+    "file": "assets/ui/gem-memo-stale.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "gem-memo-stale",
+    "ornaments": []
+  },
+  "gem-tray": {
+    "file": "assets/ui/gem-tray.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "gem-tray",
+    "ornaments": []
+  },
   "hit-plate": {
     "file": "assets/ui/hit-plate.webp",
     "scale": 3,

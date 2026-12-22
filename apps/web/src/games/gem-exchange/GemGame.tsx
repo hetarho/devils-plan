@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { AtlasSprite } from '../../results/AtlasSprite.tsx';
+import { assetImage } from '../../themes/assets.ts';
 import { Sheet } from '../../ui/Sheet.tsx';
 import { animateClass, atlasSprite, burst, sound } from '../../ui/effects.ts';
 import type { SoundName } from '../../ui/effects.ts';
@@ -29,6 +30,7 @@ import {
   soldPlaces,
   trackOf,
 } from './gem-model.ts';
+import { GemSign } from './GemSign.tsx';
 import { useStageFit } from './stage-fit.ts';
 import type {
   GemAction,
@@ -57,27 +59,11 @@ export interface GemParts {
 export type OnGemPlay = (turn: string, action: GemAction) => unknown;
 
 const ATLAS = '/assets/matches/gems-atlas.webp';
-// The second sheet of table props: the catalogue plaque, memo tags, the order arrow, seals and the notebook page.
-const TABLE_ATLAS = '/assets/matches/gems-table-atlas.webp';
+const BLAST = '/assets/matches/gem-bomb-blast.webp';
 const BACK = 5;
-const TRAY = 6;
 const BIN = 7;
-const PIECE = 8;
-const MASK = 9;
-const LEAD = 10;
-const PAWN = 11;
-const PEEK = 12;
-const SWAP = 13;
 const SCORE = 14;
 const POUCH = 15;
-const MEMO = 1;
-const MEMO_STALE = 2;
-const ARROW = 3;
-const DONE = 4;
-const SOLD = 5;
-const BLAST = 6;
-const NOTEBOOK = 7;
-const BOMB = 4;
 
 /** How long the settlement waits before its first seat, and the most it gives one seat (all inside the review time). */
 const SETTLE_START_MS = 500;
@@ -88,29 +74,30 @@ const REVEAL_MS = 1000;
 const sprite = (frame: number, className?: string) => (
   <AtlasSprite url={ATLAS} frame={frame} {...(className ? { className } : {})} />
 );
-const prop = (frame: number, className?: string) => (
-  <AtlasSprite url={TABLE_ATLAS} frame={frame} {...(className ? { className } : {})} />
-);
 
-/** A card picture with its number in the corner medallion. A missing card is shown face down. */
+/** A card and its value. The compact face keeps the stone distinct at the size of a pin or crowded seat. */
 function CardFace({
   card,
   className = '',
   plain = false,
+  compact = false,
 }: {
   card: GemCard | null;
   className?: string;
   /** A decoration of something that already carries the card's name. */
   plain?: boolean;
+  compact?: boolean;
 }) {
   const label = card ? `${KINDS[card.kind] ?? ''} ${String(card.value)}` : '뒷면 카드';
   return (
     <span
-      className={`gem-card ${className}`.trim()}
+      className={`gem-card ${compact ? 'gem-card-compact ' : ''}${className}`.trim()}
       {...(card ? { 'data-kind': card.kind, 'data-gem-label': KINDS[card.kind] } : {})}
       {...(plain ? {} : { role: 'img', 'aria-label': label })}
     >
-      {sprite(card ? card.kind : BACK)}
+      {compact
+        ? card && <GemSign mark="stone" kind={card.kind} />
+        : sprite(card ? card.kind : BACK)}
       {card && <b className="gem-card-value">{String(card.value)}</b>}
     </span>
   );
@@ -126,11 +113,11 @@ function PinTag({ pin, place }: { pin: Pin; place: string }) {
       role="img"
       aria-label={`${place} · ${pinWhen(pin)} 본 카드: ${KINDS[pin.kind] ?? ''} ${String(pin.value)}${pin.stale ? ' · 그 뒤 교환됨' : ''}`}
     >
-      <CardFace card={pin} className="gem-pin-card" plain />
-      <span className="gem-pin-tag" data-frame={pin.stale ? MEMO_STALE : MEMO}>
+      <CardFace card={pin} className="gem-pin-card" plain compact />
+      <span className="gem-pin-tag">
         <b>{pin.step ? `${String(pin.step)}번째` : '처음'}</b>
         <span>{pin.step ? '교환 때' : '받을 때'}</span>
-        {pin.stale && <small>그 뒤 교환</small>}
+        {pin.stale && <small>교환됨</small>}
       </span>
     </span>
   );
@@ -139,7 +126,9 @@ function PinTag({ pin, place }: { pin: Pin; place: string }) {
 /** The word on a slot I can exchange with. Under a pin the word would sit on the tag, so it becomes the icon. */
 function SwapTag({ pinned }: { pinned: boolean }) {
   return pinned ? (
-    <span className="gem-swap-tag gem-swap-mini">{sprite(SWAP)}</span>
+    <span className="gem-swap-tag gem-swap-mini">
+      <GemSign mark="swap" />
+    </span>
   ) : (
     <span className="gem-swap-tag">교환</span>
   );
@@ -149,12 +138,6 @@ function SwapTag({ pinned }: { pinned: boolean }) {
 function Catalogue({ deck }: { deck: number[][] }) {
   return (
     <div className="gem-catalogue">
-      {/* The brass plaque is cut in three so its ends keep their shape on a strip of any length. */}
-      <span className="gem-catalogue-plaque" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </span>
       <ul
         className="gem-catalogue-kinds"
         aria-label={`이번 판 카드 ${String(deck.flat().length)}장`}
@@ -167,11 +150,11 @@ function Catalogue({ deck }: { deck: number[][] }) {
               data-kind={kind}
               aria-label={`${KINDS[kind] ?? ''} ${values.join(', ')}${kind === 0 ? ', 득점하면 피스 +1' : ''}`}
             >
-              {sprite(kind, 'gem-catalogue-card')}
+              <GemSign mark="stone" kind={kind} className="gem-catalogue-card" />
               <b>{values.join('·').replaceAll('-', '−')}</b>
               {kind === 0 && (
                 <small className="gem-catalogue-piece">
-                  {sprite(PIECE)}
+                  <GemSign mark="piece" />
                   +1
                 </small>
               )}
@@ -186,13 +169,14 @@ function Catalogue({ deck }: { deck: number[][] }) {
         aria-label="득점은 내 카드 숫자 × 같은 종류 카드가 놓인 구매자 칸 수예요. 휴지통은 세지 않아요."
       >
         <span className="gem-catalogue-mine">
-          {sprite(BACK)}
           <b>n</b>
         </span>
         <span>숫자 ×</span>
-        {sprite(TRAY, 'gem-catalogue-tray')}
+        <GemSign mark="tray" />
         <span>같은 종류 수</span>
-        <span className="gem-catalogue-bin">{sprite(BIN)}</span>
+        <span className="gem-catalogue-bin">
+          <GemSign mark="bin" />
+        </span>
         <span>제외</span>
       </p>
     </div>
@@ -206,7 +190,7 @@ function History({ history }: { history: readonly HistoryEntry[] }) {
       <ol>
         {history.map((entry, index) => (
           <li key={index}>
-            {sprite(SWAP)}
+            <GemSign mark="swap" />
             <span>{entry.text}</span>
             <small>{entry.pass ? '2차 · 역순' : '1차 · 정순'}</small>
           </li>
@@ -305,6 +289,7 @@ export function GemGame({
     face.className = 'gem-card gem-reveal';
     face.setAttribute('aria-hidden', 'true');
     face.dataset.kind = String(row.kind);
+    face.dataset.gemLabel = KINDS[row.kind] ?? '';
     face.append(atlasSprite(ATLAS, row.kind));
     const value = document.createElement('b');
     value.className = 'gem-card-value';
@@ -374,7 +359,9 @@ export function GemGame({
             }
             item.classList.add('gem-settled');
             if (line?.dataset.trap !== undefined) {
-              const blast = atlasSprite(TABLE_ATLAS, BLAST, 'gem-blast');
+              const blast = document.createElement('i');
+              blast.className = 'gem-blast';
+              blast.style.backgroundImage = assetImage(BLAST);
               card.parentElement?.append(blast);
               blast.addEventListener('animationend', () => {
                 blast.remove();
@@ -525,7 +512,7 @@ export function GemGame({
                       <span className="gem-pile">
                         {Array.from({ length: Math.min(amount, 5) }, (_, count) => (
                           <span key={count} style={{ display: 'contents' }}>
-                            {sprite(PIECE)}
+                            <GemSign mark="piece" />
                           </span>
                         ))}
                       </span>
@@ -573,8 +560,14 @@ export function GemGame({
             className={buyer ? 'gem-place' : 'gem-place gem-place-bin'}
             {...(buyer && roundEnd && sold.has(position) ? { 'data-sold': '' } : {})}
           >
-            {sprite(buyer ? TRAY : BIN, 'gem-place-art')}
-            {buyer && roundEnd && sold.has(position) && prop(SOLD, 'gem-sold')}
+            {buyer ? (
+              <span className="gem-tray" aria-hidden="true" />
+            ) : (
+              sprite(BIN, 'gem-place-art')
+            )}
+            {buyer && roundEnd && sold.has(position) && (
+              <GemSign mark="check" className="gem-sold" />
+            )}
             {swapMarket ? (
               <button
                 type="button"
@@ -604,7 +597,7 @@ export function GemGame({
                   send({ type: 'inspect', position }, 'flip');
                 }}
               >
-                {sprite(PEEK)}
+                <GemSign mark="peek" />
                 {/* The short word stays when a narrow table has no room for the whole label. */}
                 <span className="gem-peek-cost">피스 1개로 </span>
                 보기
@@ -644,7 +637,7 @@ export function GemGame({
     </p>
   ) : table.round < table.limit ? (
     <p className="gem-track-next" data-lead="">
-      {sprite(LEAD, 'gem-track-crown')}
+      <GemSign mark="lead" className="gem-track-crown" />
       <small>다음 라운드 선</small>
       <b>{lead?.id === selfId ? '나' : (lead?.name ?? '')}</b>
     </p>
@@ -674,7 +667,7 @@ export function GemGame({
             ...(index
               ? [
                   <li key={`arrow-${seat.id}`} className="gem-track-arrow" aria-hidden="true">
-                    {prop(ARROW)}
+                    <GemSign mark="arrow" />
                   </li>,
                 ]
               : []),
@@ -686,9 +679,9 @@ export function GemGame({
               {...(seat.id === selfId ? { 'data-self': '' } : {})}
               aria-label={`${String(index + 1)}번 ${seat.name}${seat.lead ? ' · 선' : ''}${now ? ' · 교환 중' : at < track.inPass ? ' · 이번 차례 끝' : ''}`}
             >
-              {sprite(seat.lead ? LEAD : PAWN, 'gem-track-piece')}
+              <GemSign mark={seat.lead ? 'lead' : 'pawn'} className="gem-track-piece" />
               <b>{String(index + 1)}</b>
-              {state === 'done' && prop(DONE, 'gem-track-seal')}
+              {state === 'done' && <GemSign mark="check" className="gem-track-seal" />}
             </li>,
           ];
         })}
@@ -715,16 +708,16 @@ export function GemGame({
           className="gem-seat-head"
           {...(roundEnd && seat.id === crown && !seat.lead ? { 'data-crowned': '' } : {})}
         >
-          {sprite(dealt && seat.id === crown ? LEAD : PAWN, 'gem-pawn')}
+          <GemSign mark={dealt && seat.id === crown ? 'lead' : 'pawn'} className="gem-pawn" />
           <span className="gem-seat-text">
             <b>{`${String(dealt ? index + 1 : seat.order)}. ${seat.name}`}</b>
             <small>
               <span className="gem-stat">
-                {sprite(SCORE)}
+                <GemSign mark="score" />
                 {`${String(seat.points)}점`}
               </span>{' '}
               <span className="gem-stat">
-                {sprite(PIECE)}
+                <GemSign mark="piece" />
                 {String(seat.pieces)}
               </span>
             </small>
@@ -735,7 +728,7 @@ export function GemGame({
         ) : (
           <>
             <span className="gem-slot" data-seat={seat.id}>
-              <CardFace card={shown} />
+              <CardFace card={shown} compact />
               {seen && <PinTag pin={seen} place={own ? '내 자리' : seat.name} />}
               {swap && <SwapTag pinned={Boolean(seen)} />}
               {/* Whose final score my points multiply never changes: a mask chip on my seat, the sentence stays in
@@ -774,7 +767,7 @@ export function GemGame({
                   {/* The piece and the bomb bonus are tokens of their own, so a narrow seat drops them under the points. */}
                   {seat.piece && (
                     <span className="gem-bonus gem-bonus-piece" role="img" aria-label="피스 +1">
-                      {sprite(PIECE)}
+                      <GemSign mark="piece" />
                       +1
                     </span>
                   )}
@@ -785,7 +778,7 @@ export function GemGame({
                       aria-label={`폭탄을 남이 가져가 +${String(seat.bonus)}`}
                       title={`폭탄을 남이 가져가 +${String(seat.bonus)}`}
                     >
-                      {sprite(BOMB)}
+                      <GemSign mark="stone" kind={4} />
                       {`+${String(seat.bonus)}`}
                     </span>
                   )}
@@ -842,7 +835,7 @@ export function GemGame({
         {/* During the bid there is no seat card to carry the mask chip, so the sentence stays here. */}
         {me.buddy && !dealt && (
           <div className="gem-manito">
-            {sprite(MASK)}
+            <GemSign mark="mask" />
             <p>{manitoNote(me.buddy)}</p>
           </div>
         )}
@@ -852,7 +845,7 @@ export function GemGame({
             <h3 className="gem-caption">
               {/* "내 수첩" never shortens; the rest of the caption gives way first on a narrow column. */}
               <span className="gem-notes-title">
-                {prop(NOTEBOOK, 'gem-notes-icon')}
+                <span className="gem-notes-icon" aria-hidden="true" />
                 <b>내 수첩</b>
                 <span> · 내가 직접 본 카드</span>
               </span>
@@ -942,7 +935,7 @@ function ManitoChip({ buddy, under = false }: { buddy: string; under?: boolean }
       title={note}
       {...(under ? { 'data-under': '' } : {})}
     >
-      {sprite(MASK)}
+      <GemSign mark="mask" />
       <b>{`× ${buddy}`}</b>
     </span>
   );
@@ -966,9 +959,9 @@ function Finals({ table, selfId }: { table: GemTable; selfId: string }) {
                 '자리 비움'
               ) : (
                 <>
-                  {sprite(SCORE)}
+                  <GemSign mark="score" />
                   {`${String(row.points)}점 × `}
-                  {sprite(MASK)}
+                  <GemSign mark="mask" />
                   {`${nameOf(table, row.source)} ${String(row.sourcePoints)}점`}
                 </>
               )}
