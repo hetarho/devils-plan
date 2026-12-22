@@ -12450,7 +12450,7 @@
       },
       {
         "frame": "rock-1",
-        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: rock in the stand pile, square source mapped uniformly to a box capped at 150px. Flat value sign below 82px of pile width. Box clips to the existing slab silhouette.",
+        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: rock in the stand pile, square source mapped uniformly to a box capped at 150px. Flat value sign below 83px of pile width. Box clips to the existing slab silhouette.",
         "kind": "whole",
         "source": {
           "width": 272,
@@ -12461,8 +12461,8 @@
           "height": 36.25
         },
         "smallest": {
-          "width": 43.56,
-          "height": 19.82
+          "width": 44.09,
+          "height": 20.06
         },
         "informative": true,
         "growing": false,
@@ -12576,7 +12576,7 @@
       },
       {
         "frame": "rock-4",
-        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: rock in the stand pile, square source mapped uniformly to a box capped at 150px. Flat value sign below 60px of pile width. Box clips to the existing slab silhouette.",
+        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: rock in the stand pile, square source mapped uniformly to a box capped at 150px. Flat value sign below 61px of pile width. Box clips to the existing slab silhouette.",
         "kind": "whole",
         "source": {
           "width": 378,
@@ -12587,8 +12587,8 @@
           "height": 49.61
         },
         "smallest": {
-          "width": 44.3,
-          "height": 19.84
+          "width": 45.04,
+          "height": 20.17
         },
         "informative": true,
         "growing": false,

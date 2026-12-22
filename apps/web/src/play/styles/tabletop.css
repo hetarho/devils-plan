@@ -607,7 +607,7 @@
   .heavy-block-stack .heavy-rock[data-weight="0"]::before { display: block; }
   .heavy-block-stack .heavy-rock[data-weight="0"] > .sprite { display: none; }
 }
-@container heavy-pile (width < 82px) {
+@container heavy-pile (width < 83px) {
   .heavy-block-stack .heavy-rock[data-weight="1"]::before { display: block; }
   .heavy-block-stack .heavy-rock[data-weight="1"] > .sprite { display: none; }
 }
@@ -619,7 +619,7 @@
   .heavy-block-stack .heavy-rock[data-weight="3"]::before { display: block; }
   .heavy-block-stack .heavy-rock[data-weight="3"] > .sprite { display: none; }
 }
-@container heavy-pile (width < 60px) {
+@container heavy-pile (width < 61px) {
   .heavy-block-stack .heavy-rock[data-weight="4"]::before { display: block; }
   .heavy-block-stack .heavy-rock[data-weight="4"] > .sprite { display: none; }
 }
