@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T12:27:36.879Z",
-  "sourceCommit": "a6fdc790e1de028c2034a6b72c73d44865206708",
+  "snapshotAt": "2026-12-22T12:42:50.620Z",
+  "sourceCommit": "bfa9dc1f80bba08ae6e858c046ade421a35aad98",
   "group": {
     "id": "emblem",
     "branch": "yammy/dsnart5h/6",
@@ -17,6 +17,32 @@
     "taskScope": [
       "T526"
     ],
+    "runner": {
+      "id": "32002f41-83de-4904-b39e-f63401433d4b",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T12:28:38.624Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "a9f1f3fc-cf4d-4d0e-9d72-1e2772d57b14",
       "adapter": "builtin",
@@ -50,22 +76,129 @@
   },
   "summary": {
     "total": 1,
-    "completed": 0,
-    "remaining": 1,
+    "completed": 1,
+    "remaining": 0,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
-  "tasks": [
+  "tasks": [],
+  "attempts": [
     {
-      "id": "T526",
-      "title": "The lobby carries the emblem of the room's mode",
-      "dep": [],
-      "status": "todo"
+      "id": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "group": "emblem",
+      "taskId": "T526",
+      "tasks": [
+        "T526"
+      ],
+      "lane": null,
+      "owner": "32002f41-83de-4904-b39e-f63401433d4b/worker-1",
+      "contributors": [
+        "32002f41-83de-4904-b39e-f63401433d4b/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T12:28:39.350Z",
+      "startCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+      "verifiedCommit": "5bf90b9b3209e6180fb1898190a3151d30138cc0",
+      "submittedBase": "bfa9dc1f80bba08ae6e858c046ade421a35aad98",
+      "submissionId": "1fb1fe9e-db39-4653-b59a-c370b134b8e3",
+      "submittedAt": "2026-12-22T12:40:51.555Z",
+      "risk": null,
+      "dispatch": {
+        "id": "461211ba-a8a6-4cbe-99fd-2f1c1b79a773",
+        "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T12:41:03.649Z",
+        "finishedAt": "2026-12-22T12:42:39.451Z",
+        "error": null,
+        "summary": "T526 커밋 5bf90b9는 캐주얼·토너먼트 대기실에 모드별 엠블럼을 표시합니다. 연습 모드는 합의된 범위에 따라 제외됐으며, 코드와 SSOT에서 수정이 필요한 결함을 찾지 못했습니다. 작업자의 타입 검사와 웹 테스트 317개가 통과했습니다. 화면은 관찰하지 않았으며, 화면 비교와 최종 게이트는 코디네이터에게 인계합니다."
+      },
+      "review": {
+        "id": "eda14ad1-1817-4980-aaa4-55a064f9e090",
+        "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T526 커밋 5bf90b9는 캐주얼·토너먼트 대기실에 모드별 엠블럼을 표시합니다. 연습 모드는 합의된 범위에 따라 제외됐으며, 코드와 SSOT에서 수정이 필요한 결함을 찾지 못했습니다. 작업자의 타입 검사와 웹 테스트 317개가 통과했습니다. 화면은 관찰하지 않았으며, 화면 비교와 최종 게이트는 코디네이터에게 인계합니다.",
+        "findings": [],
+        "commit": "5bf90b9b3209e6180fb1898190a3151d30138cc0",
+        "baseCommit": "bfa9dc1f80bba08ae6e858c046ade421a35aad98",
+        "submissionId": "1fb1fe9e-db39-4653-b59a-c370b134b8e3",
+        "createdAt": "2026-12-22T12:40:52.103Z",
+        "finishedAt": "2026-12-22T12:42:39.386Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "45b57ee1-8cac-449a-9065-32c106230794",
+          "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T526의 커밋 54d04e2는 모드별 엠블럼을 표시하지만, 긴 방 제목의 폭을 줄여 수용 조건을 충족하지 않습니다. 작업자의 타입 검사와 웹 테스트는 통과했으며, 최종 게이트는 코디네이터에 맡깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/screens/lobby-emblem.css:2",
+              "message": "T526: 기존 헤더는 줄바꿈 없는 flex 행이므로 고정된 56px 엠블럼과 간격이 제목 공간을 차지합니다. CSS상 뷰포트가 480px일 때 제목의 가용 폭은 452px에서 384px로 줄어, ‘가’ 15자처럼 약 398px인 제목이 이전에는 한 줄에 들어갔지만 변경 후에는 두 줄로 나뉩니다. 제목을 조이지 않아야 한다는 수용 조건에 맞게, 공간이 부족할 때 제목의 기존 폭을 유지하도록 엠블럼 배치를 조정해 주세요."
+            }
+          ],
+          "commit": "54d04e287aaa334c5a14f831d0704b0064ec3029",
+          "baseCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+          "submissionId": "4cd23709-04ba-45a7-8294-c0cf85cf6b13",
+          "createdAt": "2026-12-22T12:32:46.129Z",
+          "finishedAt": "2026-12-22T12:34:42.995Z",
+          "invalidatedAt": "2026-12-22T12:34:43.180Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "5f7b080f-c5c7-4e24-ac7b-10c452e87109",
+          "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T526의 커밋 3e35f9f는 캐주얼·토너먼트 대기실에 엠블럼을 추가하고 긴 제목에서 엠블럼이 줄바꿈되도록 했지만, 연습 모드의 표시 범위는 결정이 필요합니다. 작업자의 타입 검사와 웹 테스트 318개는 통과했습니다. 화면은 관찰하지 않았으며 최종 게이트는 코디네이터에게 맡깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/screens/Lobby.tsx:70",
+              "message": "T526: 그림 테마에서 게임 연습을 선택하면 RoomScreen.tsx:36-40이 항상 게임 선택 화면을 반환하므로 새 Lobby 엠블럼에 도달하지 않습니다. 따라서 원래 리뷰에서 요청한 연습 로비 비교는 불가능하고, 연습 모드의 열쇠도 실제 화면에 표시되지 않습니다. 새 테스트는 Lobby에 가상의 practice 뷰를 직접 전달해 이 경로를 확인하지 못합니다. 연습→게임 선택이라는 기존 흐름을 유지하면서 실제 연습 화면에 엠블럼을 표시할지, 연습을 비교 범위에서 제외할지 코디네이터에게 기획 결정을 넘기고 그 결정에 맞게 명세와 검증을 정리해 주세요."
+            }
+          ],
+          "commit": "3e35f9f9b2975e1cdfff609767f3b3ce262eec40",
+          "baseCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+          "submissionId": "4699dee4-2a93-4c82-9cbf-b233a5a23909",
+          "createdAt": "2026-12-22T12:36:21.217Z",
+          "finishedAt": "2026-12-22T12:38:48.815Z",
+          "invalidatedAt": "2026-12-22T12:38:49.123Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T526",
+          "commit": "5bf90b9b3209e6180fb1898190a3151d30138cc0",
+          "at": "2026-12-22T12:40:51.518Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T12:40:41.444Z",
+              "finishedAt": "2026-12-22T12:40:51.376Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T12:40:41.444Z",
+          "finishedAt": "2026-12-22T12:40:51.376Z"
+        }
+      ]
     }
   ],
-  "attempts": [],
   "history": [
     {
       "sequence": 1065,
@@ -254,6 +387,1177 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 1085,
+      "at": "2026-12-22T12:28:38.685Z",
+      "type": "group",
+      "group": "emblem",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "32002f41-83de-4904-b39e-f63401433d4b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:28:38.624Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 1086,
+      "at": "2026-12-22T12:28:39.351Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+        "group": "emblem",
+        "taskId": "T526",
+        "tasks": [
+          "T526"
+        ],
+        "lane": null,
+        "owner": "32002f41-83de-4904-b39e-f63401433d4b/worker-1",
+        "contributors": [
+          "32002f41-83de-4904-b39e-f63401433d4b/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T12:28:39.350Z",
+        "startCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa"
+      }
+    },
+    {
+      "sequence": 1087,
+      "at": "2026-12-22T12:29:02.658Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1088,
+      "at": "2026-12-22T12:29:09.898Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "9b89a64f-f04c-4b29-bae9-44e8ebfd585f",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:29:09.898Z"
+        }
+      }
+    },
+    {
+      "sequence": 1089,
+      "at": "2026-12-22T12:29:09.971Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "9b89a64f-f04c-4b29-bae9-44e8ebfd585f",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T12:29:09.898Z"
+        }
+      }
+    },
+    {
+      "sequence": 1101,
+      "at": "2026-12-22T12:32:20.596Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1102,
+      "at": "2026-12-22T12:32:21.477Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1103,
+      "at": "2026-12-22T12:32:21.673Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1104,
+      "at": "2026-12-22T12:32:44.808Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "54d04e287aaa334c5a14f831d0704b0064ec3029",
+        "submittedBase": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+        "submissionId": "4cd23709-04ba-45a7-8294-c0cf85cf6b13",
+        "submittedAt": "2026-12-22T12:32:44.807Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T526",
+            "commit": "54d04e287aaa334c5a14f831d0704b0064ec3029",
+            "at": "2026-12-22T12:32:44.687Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:32:22.055Z",
+                "finishedAt": "2026-12-22T12:32:44.351Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:32:22.055Z",
+            "finishedAt": "2026-12-22T12:32:44.351Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1105,
+      "at": "2026-12-22T12:32:44.938Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "9b89a64f-f04c-4b29-bae9-44e8ebfd585f",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:29:09.898Z",
+          "finishedAt": "2026-12-22T12:32:44.938Z",
+          "error": null,
+          "summary": "로비 제목 옆에 방 모드의 엠블럼이 나옵니다. 모드 카드와 같은 `MODES` 표에서 그림을 가져오고, 카드가 없는 모드의 방에는 아무것도 그리지 않습니다.\n\n- 표시: 새 시트 `lobby-emblem.css`가 56px로 보여 주며, 폭 480px 미만과 이미지 없는 테마에서는 숨깁니다. 기존 CSS는 고치지 않았습니다.\n- 그림 목록: `inventory.json`의 트로피·오두막·열쇠 프레임에 새 사용처를 줄 추가로만 넣었습니다.\n- 검사: `vibe check --tier task`로 타입 검사와 web 테스트를 돌려 318개가 모두 통과했습니다. 새 `lobby-emblem.test.ts`도 포함됩니다.\n- 남은 확인: 화면은 직접 보지 않았습니다. 긴 제목은 엠블럼 폭만큼 일찍 줄이 바뀌므로, 그 모습과 테마별 느낌은 화면에서 확인해야 합니다. `pnpm test`와 빌드는 최종 관문에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 1106,
+      "at": "2026-12-22T12:32:46.129Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "45b57ee1-8cac-449a-9065-32c106230794",
+          "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+          "status": "reviewing",
+          "commit": "54d04e287aaa334c5a14f831d0704b0064ec3029",
+          "baseCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+          "submissionId": "4cd23709-04ba-45a7-8294-c0cf85cf6b13",
+          "createdAt": "2026-12-22T12:32:46.129Z"
+        }
+      }
+    },
+    {
+      "sequence": 1107,
+      "at": "2026-12-22T12:33:05.288Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "df15907b-4bbd-4697-b6d7-85b64a11e253",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:33:05.288Z"
+        }
+      }
+    },
+    {
+      "sequence": 1108,
+      "at": "2026-12-22T12:33:05.540Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "df15907b-4bbd-4697-b6d7-85b64a11e253",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:33:05.288Z"
+        }
+      }
+    },
+    {
+      "sequence": 1122,
+      "at": "2026-12-22T12:34:42.995Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T526의 커밋 54d04e2는 모드별 엠블럼을 표시하지만, 긴 방 제목의 폭을 줄여 수용 조건을 충족하지 않습니다. 작업자의 타입 검사와 웹 테스트는 통과했으며, 최종 게이트는 코디네이터에 맡깁니다.",
+        "review": {
+          "id": "45b57ee1-8cac-449a-9065-32c106230794",
+          "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T526의 커밋 54d04e2는 모드별 엠블럼을 표시하지만, 긴 방 제목의 폭을 줄여 수용 조건을 충족하지 않습니다. 작업자의 타입 검사와 웹 테스트는 통과했으며, 최종 게이트는 코디네이터에 맡깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/screens/lobby-emblem.css:2",
+              "message": "T526: 기존 헤더는 줄바꿈 없는 flex 행이므로 고정된 56px 엠블럼과 간격이 제목 공간을 차지합니다. CSS상 뷰포트가 480px일 때 제목의 가용 폭은 452px에서 384px로 줄어, ‘가’ 15자처럼 약 398px인 제목이 이전에는 한 줄에 들어갔지만 변경 후에는 두 줄로 나뉩니다. 제목을 조이지 않아야 한다는 수용 조건에 맞게, 공간이 부족할 때 제목의 기존 폭을 유지하도록 엠블럼 배치를 조정해 주세요."
+            }
+          ],
+          "commit": "54d04e287aaa334c5a14f831d0704b0064ec3029",
+          "baseCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+          "submissionId": "4cd23709-04ba-45a7-8294-c0cf85cf6b13",
+          "createdAt": "2026-12-22T12:32:46.129Z",
+          "finishedAt": "2026-12-22T12:34:42.995Z"
+        }
+      }
+    },
+    {
+      "sequence": 1123,
+      "at": "2026-12-22T12:34:43.049Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "df15907b-4bbd-4697-b6d7-85b64a11e253",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:33:05.288Z",
+          "finishedAt": "2026-12-22T12:34:43.049Z",
+          "error": null,
+          "summary": "T526의 커밋 54d04e2는 모드별 엠블럼을 표시하지만, 긴 방 제목의 폭을 줄여 수용 조건을 충족하지 않습니다. 작업자의 타입 검사와 웹 테스트는 통과했으며, 최종 게이트는 코디네이터에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 1124,
+      "at": "2026-12-22T12:34:43.180Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "45b57ee1-8cac-449a-9065-32c106230794",
+            "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T526의 커밋 54d04e2는 모드별 엠블럼을 표시하지만, 긴 방 제목의 폭을 줄여 수용 조건을 충족하지 않습니다. 작업자의 타입 검사와 웹 테스트는 통과했으며, 최종 게이트는 코디네이터에 맡깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/screens/lobby-emblem.css:2",
+                "message": "T526: 기존 헤더는 줄바꿈 없는 flex 행이므로 고정된 56px 엠블럼과 간격이 제목 공간을 차지합니다. CSS상 뷰포트가 480px일 때 제목의 가용 폭은 452px에서 384px로 줄어, ‘가’ 15자처럼 약 398px인 제목이 이전에는 한 줄에 들어갔지만 변경 후에는 두 줄로 나뉩니다. 제목을 조이지 않아야 한다는 수용 조건에 맞게, 공간이 부족할 때 제목의 기존 폭을 유지하도록 엠블럼 배치를 조정해 주세요."
+              }
+            ],
+            "commit": "54d04e287aaa334c5a14f831d0704b0064ec3029",
+            "baseCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+            "submissionId": "4cd23709-04ba-45a7-8294-c0cf85cf6b13",
+            "createdAt": "2026-12-22T12:32:46.129Z",
+            "finishedAt": "2026-12-22T12:34:42.995Z",
+            "invalidatedAt": "2026-12-22T12:34:43.180Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1125,
+      "at": "2026-12-22T12:34:43.505Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "9f9d5b8d-bcd1-4bf7-a295-328a480ec2a9",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:34:43.505Z"
+        }
+      }
+    },
+    {
+      "sequence": 1126,
+      "at": "2026-12-22T12:34:43.653Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "9f9d5b8d-bcd1-4bf7-a295-328a480ec2a9",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T12:34:43.505Z"
+        }
+      }
+    },
+    {
+      "sequence": 1127,
+      "at": "2026-12-22T12:36:03.668Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1128,
+      "at": "2026-12-22T12:36:04.663Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1129,
+      "at": "2026-12-22T12:36:04.940Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1130,
+      "at": "2026-12-22T12:36:19.954Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "4699dee4-2a93-4c82-9cbf-b233a5a23909",
+        "submittedAt": "2026-12-22T12:36:19.954Z",
+        "steps": [
+          {
+            "taskId": "T526",
+            "commit": "3e35f9f9b2975e1cdfff609767f3b3ce262eec40",
+            "at": "2026-12-22T12:36:19.913Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:36:05.449Z",
+                "finishedAt": "2026-12-22T12:36:19.488Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:36:05.449Z",
+            "finishedAt": "2026-12-22T12:36:19.488Z"
+          }
+        ],
+        "verifiedCommit": "3e35f9f9b2975e1cdfff609767f3b3ce262eec40"
+      }
+    },
+    {
+      "sequence": 1131,
+      "at": "2026-12-22T12:36:20.013Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "9f9d5b8d-bcd1-4bf7-a295-328a480ec2a9",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:34:43.505Z",
+          "finishedAt": "2026-12-22T12:36:20.013Z",
+          "error": null,
+          "summary": "리뷰 지적(P2)을 고쳤습니다. 긴 방 제목은 이제 엠블럼이 없을 때와 같은 폭을 씁니다.\n\n- 수정: `lobby-emblem.css`에서 로비 제목 줄이 줄바꿈되도록 했습니다. 제목 옆에 자리가 있으면 엠블럼이 그대로 옆에 있고, 제목이 길어 자리가 모자라면 제목 아래 줄로 내려갑니다. 지적에 나온 480px 폭의 '가' 15자 제목도 CSS 계산상 다시 한 줄에 들어갑니다.\n- 영향 범위: 이 규칙은 엠블럼이 있는 제목 줄에만 걸리고, 기존 CSS는 고치지 않았습니다.\n- 검사: `lobby-emblem.test.ts`가 새 규칙도 확인하게 했습니다. `vibe check --tier task`로 타입 검사와 web 테스트 318개가 모두 통과했습니다.\n- 남은 확인: 화면은 직접 보지 않았습니다. 엠블럼이 아래 줄로 내려가면 제목 영역이 56px과 간격만큼 높아지므로, 그 모습은 화면에서 확인해야 합니다. `pnpm test`와 빌드는 최종 관문에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 1132,
+      "at": "2026-12-22T12:36:21.217Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5f7b080f-c5c7-4e24-ac7b-10c452e87109",
+          "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+          "status": "reviewing",
+          "commit": "3e35f9f9b2975e1cdfff609767f3b3ce262eec40",
+          "baseCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+          "submissionId": "4699dee4-2a93-4c82-9cbf-b233a5a23909",
+          "createdAt": "2026-12-22T12:36:21.217Z"
+        }
+      }
+    },
+    {
+      "sequence": 1133,
+      "at": "2026-12-22T12:36:39.349Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "12bd50e4-3891-45ac-a813-f80b51707f0f",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:36:39.349Z"
+        }
+      }
+    },
+    {
+      "sequence": 1134,
+      "at": "2026-12-22T12:36:39.502Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "12bd50e4-3891-45ac-a813-f80b51707f0f",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:36:39.349Z"
+        }
+      }
+    },
+    {
+      "sequence": 1143,
+      "at": "2026-12-22T12:38:48.815Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T526의 커밋 3e35f9f는 캐주얼·토너먼트 대기실에 엠블럼을 추가하고 긴 제목에서 엠블럼이 줄바꿈되도록 했지만, 연습 모드의 표시 범위는 결정이 필요합니다. 작업자의 타입 검사와 웹 테스트 318개는 통과했습니다. 화면은 관찰하지 않았으며 최종 게이트는 코디네이터에게 맡깁니다.",
+        "review": {
+          "id": "5f7b080f-c5c7-4e24-ac7b-10c452e87109",
+          "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T526의 커밋 3e35f9f는 캐주얼·토너먼트 대기실에 엠블럼을 추가하고 긴 제목에서 엠블럼이 줄바꿈되도록 했지만, 연습 모드의 표시 범위는 결정이 필요합니다. 작업자의 타입 검사와 웹 테스트 318개는 통과했습니다. 화면은 관찰하지 않았으며 최종 게이트는 코디네이터에게 맡깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/screens/Lobby.tsx:70",
+              "message": "T526: 그림 테마에서 게임 연습을 선택하면 RoomScreen.tsx:36-40이 항상 게임 선택 화면을 반환하므로 새 Lobby 엠블럼에 도달하지 않습니다. 따라서 원래 리뷰에서 요청한 연습 로비 비교는 불가능하고, 연습 모드의 열쇠도 실제 화면에 표시되지 않습니다. 새 테스트는 Lobby에 가상의 practice 뷰를 직접 전달해 이 경로를 확인하지 못합니다. 연습→게임 선택이라는 기존 흐름을 유지하면서 실제 연습 화면에 엠블럼을 표시할지, 연습을 비교 범위에서 제외할지 코디네이터에게 기획 결정을 넘기고 그 결정에 맞게 명세와 검증을 정리해 주세요."
+            }
+          ],
+          "commit": "3e35f9f9b2975e1cdfff609767f3b3ce262eec40",
+          "baseCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+          "submissionId": "4699dee4-2a93-4c82-9cbf-b233a5a23909",
+          "createdAt": "2026-12-22T12:36:21.217Z",
+          "finishedAt": "2026-12-22T12:38:48.815Z"
+        }
+      }
+    },
+    {
+      "sequence": 1144,
+      "at": "2026-12-22T12:38:48.917Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "12bd50e4-3891-45ac-a813-f80b51707f0f",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:36:39.349Z",
+          "finishedAt": "2026-12-22T12:38:48.917Z",
+          "error": null,
+          "summary": "T526의 커밋 3e35f9f는 캐주얼·토너먼트 대기실에 엠블럼을 추가하고 긴 제목에서 엠블럼이 줄바꿈되도록 했지만, 연습 모드의 표시 범위는 결정이 필요합니다. 작업자의 타입 검사와 웹 테스트 318개는 통과했습니다. 화면은 관찰하지 않았으며 최종 게이트는 코디네이터에게 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 1145,
+      "at": "2026-12-22T12:38:49.123Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "45b57ee1-8cac-449a-9065-32c106230794",
+            "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T526의 커밋 54d04e2는 모드별 엠블럼을 표시하지만, 긴 방 제목의 폭을 줄여 수용 조건을 충족하지 않습니다. 작업자의 타입 검사와 웹 테스트는 통과했으며, 최종 게이트는 코디네이터에 맡깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/screens/lobby-emblem.css:2",
+                "message": "T526: 기존 헤더는 줄바꿈 없는 flex 행이므로 고정된 56px 엠블럼과 간격이 제목 공간을 차지합니다. CSS상 뷰포트가 480px일 때 제목의 가용 폭은 452px에서 384px로 줄어, ‘가’ 15자처럼 약 398px인 제목이 이전에는 한 줄에 들어갔지만 변경 후에는 두 줄로 나뉩니다. 제목을 조이지 않아야 한다는 수용 조건에 맞게, 공간이 부족할 때 제목의 기존 폭을 유지하도록 엠블럼 배치를 조정해 주세요."
+              }
+            ],
+            "commit": "54d04e287aaa334c5a14f831d0704b0064ec3029",
+            "baseCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+            "submissionId": "4cd23709-04ba-45a7-8294-c0cf85cf6b13",
+            "createdAt": "2026-12-22T12:32:46.129Z",
+            "finishedAt": "2026-12-22T12:34:42.995Z",
+            "invalidatedAt": "2026-12-22T12:34:43.180Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "5f7b080f-c5c7-4e24-ac7b-10c452e87109",
+            "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T526의 커밋 3e35f9f는 캐주얼·토너먼트 대기실에 엠블럼을 추가하고 긴 제목에서 엠블럼이 줄바꿈되도록 했지만, 연습 모드의 표시 범위는 결정이 필요합니다. 작업자의 타입 검사와 웹 테스트 318개는 통과했습니다. 화면은 관찰하지 않았으며 최종 게이트는 코디네이터에게 맡깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/screens/Lobby.tsx:70",
+                "message": "T526: 그림 테마에서 게임 연습을 선택하면 RoomScreen.tsx:36-40이 항상 게임 선택 화면을 반환하므로 새 Lobby 엠블럼에 도달하지 않습니다. 따라서 원래 리뷰에서 요청한 연습 로비 비교는 불가능하고, 연습 모드의 열쇠도 실제 화면에 표시되지 않습니다. 새 테스트는 Lobby에 가상의 practice 뷰를 직접 전달해 이 경로를 확인하지 못합니다. 연습→게임 선택이라는 기존 흐름을 유지하면서 실제 연습 화면에 엠블럼을 표시할지, 연습을 비교 범위에서 제외할지 코디네이터에게 기획 결정을 넘기고 그 결정에 맞게 명세와 검증을 정리해 주세요."
+              }
+            ],
+            "commit": "3e35f9f9b2975e1cdfff609767f3b3ce262eec40",
+            "baseCommit": "c0148be3697673dc90a5bd3db91001d9b0e433fa",
+            "submissionId": "4699dee4-2a93-4c82-9cbf-b233a5a23909",
+            "createdAt": "2026-12-22T12:36:21.217Z",
+            "finishedAt": "2026-12-22T12:38:48.815Z",
+            "invalidatedAt": "2026-12-22T12:38:49.123Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1146,
+      "at": "2026-12-22T12:38:49.461Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "3a8c2f35-2568-4078-86c1-d8fe36942a68",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:38:49.461Z"
+        }
+      }
+    },
+    {
+      "sequence": 1147,
+      "at": "2026-12-22T12:38:49.723Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "3a8c2f35-2568-4078-86c1-d8fe36942a68",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T12:38:49.461Z"
+        }
+      }
+    },
+    {
+      "sequence": 1148,
+      "at": "2026-12-22T12:39:09.790Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "decision: 연습 방은 로비 없이 바로 게임 선택 화면으로 갑니다. T526에서 연습 모드의 엠블럼을 어떻게 할까요?"
+      }
+    },
+    {
+      "sequence": 1149,
+      "at": "2026-12-22T12:39:09.864Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "3a8c2f35-2568-4078-86c1-d8fe36942a68",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:38:49.461Z",
+          "finishedAt": "2026-12-22T12:39:09.864Z",
+          "error": null,
+          "summary": "리뷰 지적이 맞습니다. 연습 방에서는 열쇠 엠블럼이 실제로 보이지 않으며, 이를 어떻게 할지 기획 결정이 필요해 멈췄습니다.\n\n- 원인: `RoomScreen.tsx:36-52`는 연습 방이면 항상 게임 선택 화면을 띄우고, `Lobby`는 이 파일에서만 쓰입니다. PLAY의 흐름도 \"연습 → 게임 고르기\"입니다.\n- 명세와 어긋나는 점: 완료 기준은 세 프레임을 모두 그림 목록에 올리라고 하고, 리뷰 문서는 연습 로비를 비교하라고 합니다. 하지만 연습 로비는 없습니다. 지금 `inventory.json`의 열쇠 항목은 플레이어가 볼 수 없는 자리를 가리킵니다.\n- 제가 정하지 않은 이유: 게임 선택 화면에 엠블럼을 넣으려면 `Picker.tsx`를 고쳐야 하는데, 이 태스크의 수정 범위 밖입니다. 연습을 빼려면 완료 기준과 비교 범위를 바꿔야 합니다.\n- 현재 상태: 코드는 커밋 3e35f9f 그대로이고, 캐주얼·토너먼트 로비의 엠블럼은 이 결정과 무관합니다. 이번에는 태스크 result의 limits에 이 문제만 적었습니다. 코드가 바뀌지 않아 검사는 다시 돌리지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 1150,
+      "at": "2026-12-22T12:39:10.708Z",
+      "type": "group",
+      "group": "emblem",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "32002f41-83de-4904-b39e-f63401433d4b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:28:38.624Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-22T12:39:10.673Z",
+            "deadlineAt": "2026-12-22T12:54:09.507Z",
+            "attempts": [
+              {
+                "attempt": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+                "taskId": "T526",
+                "question": "연습 방은 로비 없이 바로 게임 선택 화면으로 갑니다. T526에서 연습 모드의 엠블럼을 어떻게 할까요?",
+                "requestedAt": "2026-12-22T12:39:09.790Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 1151,
+      "at": "2026-12-22T12:39:45.365Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1152,
+      "at": "2026-12-22T12:39:46.155Z",
+      "type": "group",
+      "group": "emblem",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "32002f41-83de-4904-b39e-f63401433d4b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:28:38.624Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 1153,
+      "at": "2026-12-22T12:39:46.538Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5b3f44ba-22f5-4204-b39c-03cd42409c58",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:39:46.538Z"
+        }
+      }
+    },
+    {
+      "sequence": 1154,
+      "at": "2026-12-22T12:39:46.648Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5b3f44ba-22f5-4204-b39c-03cd42409c58",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T12:39:46.538Z"
+        }
+      }
+    },
+    {
+      "sequence": 1155,
+      "at": "2026-12-22T12:40:40.884Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1156,
+      "at": "2026-12-22T12:40:41.193Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1157,
+      "at": "2026-12-22T12:40:41.292Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1158,
+      "at": "2026-12-22T12:40:51.555Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "bfa9dc1f80bba08ae6e858c046ade421a35aad98",
+        "submissionId": "1fb1fe9e-db39-4653-b59a-c370b134b8e3",
+        "submittedAt": "2026-12-22T12:40:51.555Z",
+        "steps": [
+          {
+            "taskId": "T526",
+            "commit": "5bf90b9b3209e6180fb1898190a3151d30138cc0",
+            "at": "2026-12-22T12:40:51.518Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:40:41.444Z",
+                "finishedAt": "2026-12-22T12:40:51.376Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:40:41.444Z",
+            "finishedAt": "2026-12-22T12:40:51.376Z"
+          }
+        ],
+        "verifiedCommit": "5bf90b9b3209e6180fb1898190a3151d30138cc0"
+      }
+    },
+    {
+      "sequence": 1159,
+      "at": "2026-12-22T12:40:51.614Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "5b3f44ba-22f5-4204-b39c-03cd42409c58",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:39:46.538Z",
+          "finishedAt": "2026-12-22T12:40:51.614Z",
+          "error": null,
+          "summary": "결정(1안)대로 연습 모드를 T526에서 뺐습니다. 엠블럼은 실제로 로비가 있는 토너먼트 방(트로피)과 캐주얼 방(오두막)만 다룹니다.\n\n- 그림 목록: `inventory.json`에서 열쇠의 로비 항목을 지웠습니다. 시작 커밋과 비교하면 트로피·오두막 항목 40줄만 추가됐고 지워진 줄은 없습니다.\n- 테스트: `lobby-emblem.test.ts`가 로비에 오는 두 모드와, 카드가 없는 모드에는 아무것도 그리지 않는 경우를 확인합니다. `Lobby.tsx`와 CSS는 이번에 바꾸지 않았습니다.\n- 검사: `vibe check --tier task`로 타입 검사와 web 테스트 317개가 모두 통과했습니다. 그 뒤 테스트 파일의 줄바꿈 형식만 고쳤고, 해당 테스트와 eslint, prettier를 다시 돌려 통과했습니다.\n- 태스크 문서: 완료 기준 다섯 개를 모두 체크하고 result를 새로 썼습니다. 커밋과 제출은 세션 규칙에 따라 호스트에 맡깁니다.\n- 남은 확인: 화면은 직접 보지 않았습니다. 제목 옆에 있을 때와 긴 제목 아래로 내려갔을 때의 모습, 테마별 느낌은 화면에서 확인해야 합니다. `pnpm test`와 빌드는 최종 관문에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 1160,
+      "at": "2026-12-22T12:40:52.104Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "eda14ad1-1817-4980-aaa4-55a064f9e090",
+          "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+          "status": "reviewing",
+          "commit": "5bf90b9b3209e6180fb1898190a3151d30138cc0",
+          "baseCommit": "bfa9dc1f80bba08ae6e858c046ade421a35aad98",
+          "submissionId": "1fb1fe9e-db39-4653-b59a-c370b134b8e3",
+          "createdAt": "2026-12-22T12:40:52.103Z"
+        }
+      }
+    },
+    {
+      "sequence": 1161,
+      "at": "2026-12-22T12:41:03.649Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "461211ba-a8a6-4cbe-99fd-2f1c1b79a773",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:41:03.649Z"
+        }
+      }
+    },
+    {
+      "sequence": 1162,
+      "at": "2026-12-22T12:41:03.713Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "461211ba-a8a6-4cbe-99fd-2f1c1b79a773",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:41:03.649Z"
+        }
+      }
+    },
+    {
+      "sequence": 1168,
+      "at": "2026-12-22T12:42:39.386Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "eda14ad1-1817-4980-aaa4-55a064f9e090",
+          "owner": "32002f41-83de-4904-b39e-f63401433d4b/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T526 커밋 5bf90b9는 캐주얼·토너먼트 대기실에 모드별 엠블럼을 표시합니다. 연습 모드는 합의된 범위에 따라 제외됐으며, 코드와 SSOT에서 수정이 필요한 결함을 찾지 못했습니다. 작업자의 타입 검사와 웹 테스트 317개가 통과했습니다. 화면은 관찰하지 않았으며, 화면 비교와 최종 게이트는 코디네이터에게 인계합니다.",
+          "findings": [],
+          "commit": "5bf90b9b3209e6180fb1898190a3151d30138cc0",
+          "baseCommit": "bfa9dc1f80bba08ae6e858c046ade421a35aad98",
+          "submissionId": "1fb1fe9e-db39-4653-b59a-c370b134b8e3",
+          "createdAt": "2026-12-22T12:40:52.103Z",
+          "finishedAt": "2026-12-22T12:42:39.386Z"
+        }
+      }
+    },
+    {
+      "sequence": 1169,
+      "at": "2026-12-22T12:42:39.452Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "461211ba-a8a6-4cbe-99fd-2f1c1b79a773",
+          "runner": "32002f41-83de-4904-b39e-f63401433d4b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:41:03.649Z",
+          "finishedAt": "2026-12-22T12:42:39.451Z",
+          "error": null,
+          "summary": "T526 커밋 5bf90b9는 캐주얼·토너먼트 대기실에 모드별 엠블럼을 표시합니다. 연습 모드는 합의된 범위에 따라 제외됐으며, 코드와 SSOT에서 수정이 필요한 결함을 찾지 못했습니다. 작업자의 타입 검사와 웹 테스트 317개가 통과했습니다. 화면은 관찰하지 않았으며, 화면 비교와 최종 게이트는 코디네이터에게 인계합니다."
+        }
+      }
+    },
+    {
+      "sequence": 1170,
+      "at": "2026-12-22T12:42:39.593Z",
+      "type": "attempt",
+      "group": "emblem",
+      "attemptId": "3d0e5b61-e9f4-472f-b5c2-8293b9bdcb38",
+      "taskId": "T526",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
