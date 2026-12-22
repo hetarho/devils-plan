@@ -2,6 +2,7 @@ import { useLayoutEffect, useState } from 'react';
 import { findTheme, themes } from '../themes/catalog.ts';
 import { applyTheme, readTheme, saveTheme } from '../themes/preference.ts';
 import { setSound, soundOn } from '../ui/effects.ts';
+import './topbar-sound.css';
 
 /** Site navigation and local presentation controls. */
 export function TopBar({
@@ -68,7 +69,7 @@ export function TopBar({
           >
             <span className="sound-toggle-label">{on ? '소리 켜짐' : '소리 꺼짐'}</span>
             <span className="sound-toggle-icon" aria-hidden="true">
-              {on ? '♪' : '♪̸'}
+              ♪
             </span>
           </button>
           {onPlayerMenu && name && (

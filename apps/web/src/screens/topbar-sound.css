@@ -1,0 +1,16 @@
+/* Sound off is the same note with a slash the site draws; a combining mark renders unevenly. */
+.sound-toggle[aria-pressed='false'] .sound-toggle-icon {
+  position: relative;
+}
+
+/* A border, not a background: it stays visible in forced colours. */
+.sound-toggle[aria-pressed='false'] .sound-toggle-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  border-top: 2px solid currentColor;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  pointer-events: none;
+}

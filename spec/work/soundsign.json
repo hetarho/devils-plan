@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T11:17:27.516Z",
+  "sourceCommit": "61c1972ebb2651f9192c86e1102992e3ec7c681a",
+  "group": {
+    "id": "soundsign",
+    "branch": "yammy/dsnux5h1/7",
+    "status": "active",
+    "createdAt": "2026-12-22T11:12:40.017Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T517"
+    ],
+    "runner": {
+      "id": "1e46dabd-e204-435d-9a96-27a69bc61775",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T11:12:46.606Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "group": "soundsign",
+      "taskId": "T517",
+      "tasks": [
+        "T517"
+      ],
+      "lane": null,
+      "owner": "1e46dabd-e204-435d-9a96-27a69bc61775/worker-1",
+      "contributors": [
+        "1e46dabd-e204-435d-9a96-27a69bc61775/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T11:12:47.080Z",
+      "startCommit": "61c1972ebb2651f9192c86e1102992e3ec7c681a",
+      "verifiedCommit": "ead0dbbb6a168935614cb3991b8f4252997d64c0",
+      "submittedBase": "61c1972ebb2651f9192c86e1102992e3ec7c681a",
+      "submissionId": "8aa8565e-3137-4c28-9117-272d0e495109",
+      "submittedAt": "2026-12-22T11:16:32.003Z",
+      "risk": null,
+      "dispatch": {
+        "id": "cd96fc59-f4a8-42b3-a5ba-e7083e050036",
+        "runner": "1e46dabd-e204-435d-9a96-27a69bc61775",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T11:16:48.859Z",
+        "finishedAt": "2026-12-22T11:17:08.577Z",
+        "error": null,
+        "summary": "T517 commit ead0dbb meets the acceptance criteria: the compact sound control uses the same note in both states and draws a slash when sound is off. Worker evidence reports typecheck and 318 web tests passed. The slash’s appearance on the rendered glyph and dimmed quiet-theme button remains unobserved, as recorded by the worker; the coordinator host owns the final gate."
+      },
+      "review": {
+        "id": "f4898438-eec0-4c41-bda6-8d411dc3728e",
+        "owner": "1e46dabd-e204-435d-9a96-27a69bc61775/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T517 commit ead0dbb meets the acceptance criteria: the compact sound control uses the same note in both states and draws a slash when sound is off. Worker evidence reports typecheck and 318 web tests passed. The slash’s appearance on the rendered glyph and dimmed quiet-theme button remains unobserved, as recorded by the worker; the coordinator host owns the final gate.",
+        "findings": [],
+        "commit": "ead0dbbb6a168935614cb3991b8f4252997d64c0",
+        "baseCommit": "61c1972ebb2651f9192c86e1102992e3ec7c681a",
+        "submissionId": "8aa8565e-3137-4c28-9117-272d0e495109",
+        "createdAt": "2026-12-22T11:16:32.784Z",
+        "finishedAt": "2026-12-22T11:17:08.521Z"
+      },
+      "steps": [
+        {
+          "taskId": "T517",
+          "commit": "ead0dbbb6a168935614cb3991b8f4252997d64c0",
+          "at": "2026-12-22T11:16:31.978Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T11:16:16.887Z",
+              "finishedAt": "2026-12-22T11:16:31.640Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T11:16:16.887Z",
+          "finishedAt": "2026-12-22T11:16:31.640Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 593,
+      "at": "2026-12-22T11:12:40.654Z",
+      "type": "group",
+      "group": "soundsign",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "soundsign",
+        "branch": "yammy/dsnux5h1/7",
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:12:40.017Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T517"
+        ]
+      }
+    },
+    {
+      "sequence": 594,
+      "at": "2026-12-22T11:12:41.057Z",
+      "type": "group",
+      "group": "soundsign",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 595,
+      "at": "2026-12-22T11:12:46.634Z",
+      "type": "group",
+      "group": "soundsign",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "1e46dabd-e204-435d-9a96-27a69bc61775",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:12:46.606Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 596,
+      "at": "2026-12-22T11:12:47.080Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+        "group": "soundsign",
+        "taskId": "T517",
+        "tasks": [
+          "T517"
+        ],
+        "lane": null,
+        "owner": "1e46dabd-e204-435d-9a96-27a69bc61775/worker-1",
+        "contributors": [
+          "1e46dabd-e204-435d-9a96-27a69bc61775/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:12:47.080Z",
+        "startCommit": "61c1972ebb2651f9192c86e1102992e3ec7c681a"
+      }
+    },
+    {
+      "sequence": 602,
+      "at": "2026-12-22T11:13:07.972Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 603,
+      "at": "2026-12-22T11:13:14.537Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d93efdc3-df35-45f4-b1c4-71fa44fbacdd",
+          "runner": "1e46dabd-e204-435d-9a96-27a69bc61775",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:13:14.537Z"
+        }
+      }
+    },
+    {
+      "sequence": 604,
+      "at": "2026-12-22T11:13:14.592Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d93efdc3-df35-45f4-b1c4-71fa44fbacdd",
+          "runner": "1e46dabd-e204-435d-9a96-27a69bc61775",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T11:13:14.537Z"
+        }
+      }
+    },
+    {
+      "sequence": 617,
+      "at": "2026-12-22T11:16:14.940Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 618,
+      "at": "2026-12-22T11:16:15.965Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 621,
+      "at": "2026-12-22T11:16:16.271Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 624,
+      "at": "2026-12-22T11:16:32.003Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "ead0dbbb6a168935614cb3991b8f4252997d64c0",
+        "submittedBase": "61c1972ebb2651f9192c86e1102992e3ec7c681a",
+        "submissionId": "8aa8565e-3137-4c28-9117-272d0e495109",
+        "submittedAt": "2026-12-22T11:16:32.003Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T517",
+            "commit": "ead0dbbb6a168935614cb3991b8f4252997d64c0",
+            "at": "2026-12-22T11:16:31.978Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T11:16:16.887Z",
+                "finishedAt": "2026-12-22T11:16:31.640Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T11:16:16.887Z",
+            "finishedAt": "2026-12-22T11:16:31.640Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 625,
+      "at": "2026-12-22T11:16:32.083Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "d93efdc3-df35-45f4-b1c4-71fa44fbacdd",
+          "runner": "1e46dabd-e204-435d-9a96-27a69bc61775",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:13:14.537Z",
+          "finishedAt": "2026-12-22T11:16:32.083Z",
+          "error": null,
+          "summary": "T517 구현을 마쳤고, 커밋과 제출은 host runner 몫으로 남겼습니다.\n\n- **변경:** `TopBar.tsx`는 두 상태 모두 같은 `♪`를 그립니다. 새 `topbar-sound.css`가 소리 꺼짐(`aria-pressed='false'`)일 때만 아이콘 위에 20px 길이, 2px 두께의 `currentColor` 사선을 긋습니다. 기존 CSS는 고치지 않았습니다.\n- **테스트:** 파일을 읽어 확인하는 `topbar-sound.test.ts`를 추가했습니다.\n- **검증:** task 검사로 typecheck와 web Vitest를 돌려 통과했습니다(28개 파일, 318개 테스트). 바꾼 파일의 prettier와 TSX·테스트의 eslint도 통과했습니다.\n- **확인하지 못한 것:** 브라우저로 보지 않았습니다. 실제 글자 위에서 사선의 길이·각도·위치와, 흐리게 표시되는 비활성 버튼에서 잘 보이는지는 화면에서 확인해야 합니다.\n- **남은 것:** 통합·빌드와 `pnpm test`는 최종 관문에서 실행합니다."
+        }
+      }
+    },
+    {
+      "sequence": 626,
+      "at": "2026-12-22T11:16:32.784Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "f4898438-eec0-4c41-bda6-8d411dc3728e",
+          "owner": "1e46dabd-e204-435d-9a96-27a69bc61775/reviewer-1",
+          "status": "reviewing",
+          "commit": "ead0dbbb6a168935614cb3991b8f4252997d64c0",
+          "baseCommit": "61c1972ebb2651f9192c86e1102992e3ec7c681a",
+          "submissionId": "8aa8565e-3137-4c28-9117-272d0e495109",
+          "createdAt": "2026-12-22T11:16:32.784Z"
+        }
+      }
+    },
+    {
+      "sequence": 627,
+      "at": "2026-12-22T11:16:48.859Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "cd96fc59-f4a8-42b3-a5ba-e7083e050036",
+          "runner": "1e46dabd-e204-435d-9a96-27a69bc61775",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:16:48.859Z"
+        }
+      }
+    },
+    {
+      "sequence": 628,
+      "at": "2026-12-22T11:16:48.916Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "cd96fc59-f4a8-42b3-a5ba-e7083e050036",
+          "runner": "1e46dabd-e204-435d-9a96-27a69bc61775",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T11:16:48.859Z"
+        }
+      }
+    },
+    {
+      "sequence": 629,
+      "at": "2026-12-22T11:17:08.521Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "f4898438-eec0-4c41-bda6-8d411dc3728e",
+          "owner": "1e46dabd-e204-435d-9a96-27a69bc61775/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T517 commit ead0dbb meets the acceptance criteria: the compact sound control uses the same note in both states and draws a slash when sound is off. Worker evidence reports typecheck and 318 web tests passed. The slash’s appearance on the rendered glyph and dimmed quiet-theme button remains unobserved, as recorded by the worker; the coordinator host owns the final gate.",
+          "findings": [],
+          "commit": "ead0dbbb6a168935614cb3991b8f4252997d64c0",
+          "baseCommit": "61c1972ebb2651f9192c86e1102992e3ec7c681a",
+          "submissionId": "8aa8565e-3137-4c28-9117-272d0e495109",
+          "createdAt": "2026-12-22T11:16:32.784Z",
+          "finishedAt": "2026-12-22T11:17:08.521Z"
+        }
+      }
+    },
+    {
+      "sequence": 630,
+      "at": "2026-12-22T11:17:08.577Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "cd96fc59-f4a8-42b3-a5ba-e7083e050036",
+          "runner": "1e46dabd-e204-435d-9a96-27a69bc61775",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:16:48.859Z",
+          "finishedAt": "2026-12-22T11:17:08.577Z",
+          "error": null,
+          "summary": "T517 commit ead0dbb meets the acceptance criteria: the compact sound control uses the same note in both states and draws a slash when sound is off. Worker evidence reports typecheck and 318 web tests passed. The slash’s appearance on the rendered glyph and dimmed quiet-theme button remains unobserved, as recorded by the worker; the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 631,
+      "at": "2026-12-22T11:17:08.792Z",
+      "type": "attempt",
+      "group": "soundsign",
+      "attemptId": "7a10a374-4efe-40a0-8c89-b55cec6a1b84",
+      "taskId": "T517",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
