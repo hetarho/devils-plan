@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T12:19:15.501Z",
+  "sourceCommit": "7373f5ab439eca838f1907486a3eb6e3907e58ce",
+  "group": {
+    "id": "spotmotion",
+    "branch": "yammy/dsnhb5h4/3",
+    "status": "active",
+    "createdAt": "2026-12-22T12:12:53.994Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T523"
+    ],
+    "runner": {
+      "id": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T12:12:56.528Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "group": "spotmotion",
+      "taskId": "T523",
+      "tasks": [
+        "T523"
+      ],
+      "lane": null,
+      "owner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4/worker-1",
+      "contributors": [
+        "371fe06b-6523-4e5c-ad44-dd8b4ec02da4/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T12:12:56.746Z",
+      "startCommit": "7373f5ab439eca838f1907486a3eb6e3907e58ce",
+      "verifiedCommit": "55acd407e55ea663f4c08132cfa57edc6b194e07",
+      "submittedBase": "7373f5ab439eca838f1907486a3eb6e3907e58ce",
+      "submissionId": "2b94bbd5-1d79-4caa-b228-83d3ceb49cfd",
+      "submittedAt": "2026-12-22T12:16:51.690Z",
+      "risk": null,
+      "dispatch": {
+        "id": "249840ba-486a-49dc-bb14-ecd7143e4379",
+        "runner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T12:17:17.263Z",
+        "finishedAt": "2026-12-22T12:18:58.530Z",
+        "error": null,
+        "summary": "T523의 커밋 55acd407을 승인합니다. 표식과 리뷰 효과, 조용한 테마와 동작 줄이기 조건을 코드에서 확인했습니다. 작업자의 타입 검사와 웹 테스트 368개가 통과했습니다. 화면상 움직임은 확인하지 않았으며, 최종 게이트는 코디네이터 호스트에 남깁니다."
+      },
+      "review": {
+        "id": "9f839ffa-1cdc-408d-a631-93e4d9b68c74",
+        "owner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T523의 커밋 55acd407을 승인합니다. 표식과 리뷰 효과, 조용한 테마와 동작 줄이기 조건을 코드에서 확인했습니다. 작업자의 타입 검사와 웹 테스트 368개가 통과했습니다. 화면상 움직임은 확인하지 않았으며, 최종 게이트는 코디네이터 호스트에 남깁니다.",
+        "findings": [],
+        "commit": "55acd407e55ea663f4c08132cfa57edc6b194e07",
+        "baseCommit": "7373f5ab439eca838f1907486a3eb6e3907e58ce",
+        "submissionId": "2b94bbd5-1d79-4caa-b228-83d3ceb49cfd",
+        "createdAt": "2026-12-22T12:16:53.007Z",
+        "finishedAt": "2026-12-22T12:18:58.455Z"
+      },
+      "steps": [
+        {
+          "taskId": "T523",
+          "commit": "55acd407e55ea663f4c08132cfa57edc6b194e07",
+          "at": "2026-12-22T12:16:51.639Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T12:16:33.925Z",
+              "finishedAt": "2026-12-22T12:16:51.128Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T12:16:33.925Z",
+          "finishedAt": "2026-12-22T12:16:51.128Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 959,
+      "at": "2026-12-22T12:12:54.048Z",
+      "type": "group",
+      "group": "spotmotion",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "spotmotion",
+        "branch": "yammy/dsnhb5h4/3",
+        "status": "preparing",
+        "createdAt": "2026-12-22T12:12:53.994Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T523"
+        ]
+      }
+    },
+    {
+      "sequence": 960,
+      "at": "2026-12-22T12:12:54.133Z",
+      "type": "group",
+      "group": "spotmotion",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 961,
+      "at": "2026-12-22T12:12:56.557Z",
+      "type": "group",
+      "group": "spotmotion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:12:56.528Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 962,
+      "at": "2026-12-22T12:12:56.746Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+        "group": "spotmotion",
+        "taskId": "T523",
+        "tasks": [
+          "T523"
+        ],
+        "lane": null,
+        "owner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4/worker-1",
+        "contributors": [
+          "371fe06b-6523-4e5c-ad44-dd8b4ec02da4/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T12:12:56.746Z",
+        "startCommit": "7373f5ab439eca838f1907486a3eb6e3907e58ce"
+      }
+    },
+    {
+      "sequence": 965,
+      "at": "2026-12-22T12:13:12.048Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 966,
+      "at": "2026-12-22T12:13:17.376Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "4612e935-5fc6-496a-a26e-0e750dd528fb",
+          "runner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:13:17.376Z"
+        }
+      }
+    },
+    {
+      "sequence": 967,
+      "at": "2026-12-22T12:13:17.501Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "4612e935-5fc6-496a-a26e-0e750dd528fb",
+          "runner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T12:13:17.376Z"
+        }
+      }
+    },
+    {
+      "sequence": 986,
+      "at": "2026-12-22T12:16:31.906Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 987,
+      "at": "2026-12-22T12:16:33.160Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 988,
+      "at": "2026-12-22T12:16:33.428Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 994,
+      "at": "2026-12-22T12:16:51.690Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "55acd407e55ea663f4c08132cfa57edc6b194e07",
+        "submittedBase": "7373f5ab439eca838f1907486a3eb6e3907e58ce",
+        "submissionId": "2b94bbd5-1d79-4caa-b228-83d3ceb49cfd",
+        "submittedAt": "2026-12-22T12:16:51.690Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T523",
+            "commit": "55acd407e55ea663f4c08132cfa57edc6b194e07",
+            "at": "2026-12-22T12:16:51.639Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:16:33.925Z",
+                "finishedAt": "2026-12-22T12:16:51.128Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:16:33.925Z",
+            "finishedAt": "2026-12-22T12:16:51.128Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 995,
+      "at": "2026-12-22T12:16:51.826Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "4612e935-5fc6-496a-a26e-0e750dd528fb",
+          "runner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:13:17.376Z",
+          "finishedAt": "2026-12-22T12:16:51.826Z",
+          "error": null,
+          "summary": "틀린 그림 찾기의 표식이 도장처럼 찍히고, 검토 화면의 고리가 하나씩 차례로 나타나도록 `spot-motion.css`를 추가했습니다. `SpotGame.tsx`는 import 한 줄만 바뀌었습니다.\n\n- 동작: 새 표식은 0.18초 동안 찍힙니다. 맞은 표식은 한 번 튀고 빗나간 표식은 한 번 흔들립니다(각 0.32초). 고리는 0.12초 간격으로 나타나며, 다섯 번째가 0.48초, 최대 지연은 0.6초입니다.\n- 버튼: 활성 상태에서만 hover 때 밝아지고, 누르면 어두워지며 1px 내려갑니다. 크기는 그대로입니다.\n- impl notes와 다른 점: `scale`은 표식의 `translate(-50%, -50%)` 바깥에서 적용되므로 중심 기준이면 표식이 미끄러집니다. 그래서 `transform-origin: 0 0`을 썼습니다.\n- 검증: `vibe check --tier task`로 돌린 typecheck와 web 테스트(30개 파일, 368개)가 통과했습니다. 게임 폴더의 eslint와 prettier도 통과했습니다.\n- 한계: 앞 표식을 빼면 뒤 표식의 key가 바뀌어 찍히는 동작이 다시 재생됩니다. 조용한 테마와 동작 줄이기 설정에서는 버튼의 hover·누름 표시도 나오지 않습니다. 실제 화면의 느낌과 타이밍은 보지 않았습니다. `pnpm test`는 최종 관문에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 996,
+      "at": "2026-12-22T12:16:53.007Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9f839ffa-1cdc-408d-a631-93e4d9b68c74",
+          "owner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4/reviewer-1",
+          "status": "reviewing",
+          "commit": "55acd407e55ea663f4c08132cfa57edc6b194e07",
+          "baseCommit": "7373f5ab439eca838f1907486a3eb6e3907e58ce",
+          "submissionId": "2b94bbd5-1d79-4caa-b228-83d3ceb49cfd",
+          "createdAt": "2026-12-22T12:16:53.007Z"
+        }
+      }
+    },
+    {
+      "sequence": 1001,
+      "at": "2026-12-22T12:17:17.263Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "249840ba-486a-49dc-bb14-ecd7143e4379",
+          "runner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:17:17.263Z"
+        }
+      }
+    },
+    {
+      "sequence": 1002,
+      "at": "2026-12-22T12:17:17.402Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "249840ba-486a-49dc-bb14-ecd7143e4379",
+          "runner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:17:17.263Z"
+        }
+      }
+    },
+    {
+      "sequence": 1017,
+      "at": "2026-12-22T12:18:58.455Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9f839ffa-1cdc-408d-a631-93e4d9b68c74",
+          "owner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T523의 커밋 55acd407을 승인합니다. 표식과 리뷰 효과, 조용한 테마와 동작 줄이기 조건을 코드에서 확인했습니다. 작업자의 타입 검사와 웹 테스트 368개가 통과했습니다. 화면상 움직임은 확인하지 않았으며, 최종 게이트는 코디네이터 호스트에 남깁니다.",
+          "findings": [],
+          "commit": "55acd407e55ea663f4c08132cfa57edc6b194e07",
+          "baseCommit": "7373f5ab439eca838f1907486a3eb6e3907e58ce",
+          "submissionId": "2b94bbd5-1d79-4caa-b228-83d3ceb49cfd",
+          "createdAt": "2026-12-22T12:16:53.007Z",
+          "finishedAt": "2026-12-22T12:18:58.455Z"
+        }
+      }
+    },
+    {
+      "sequence": 1018,
+      "at": "2026-12-22T12:18:58.530Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "249840ba-486a-49dc-bb14-ecd7143e4379",
+          "runner": "371fe06b-6523-4e5c-ad44-dd8b4ec02da4",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:17:17.263Z",
+          "finishedAt": "2026-12-22T12:18:58.530Z",
+          "error": null,
+          "summary": "T523의 커밋 55acd407을 승인합니다. 표식과 리뷰 효과, 조용한 테마와 동작 줄이기 조건을 코드에서 확인했습니다. 작업자의 타입 검사와 웹 테스트 368개가 통과했습니다. 화면상 움직임은 확인하지 않았으며, 최종 게이트는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 1019,
+      "at": "2026-12-22T12:18:58.777Z",
+      "type": "attempt",
+      "group": "spotmotion",
+      "attemptId": "fd8661b0-30ee-477f-bcae-d13fd085cf66",
+      "taskId": "T523",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

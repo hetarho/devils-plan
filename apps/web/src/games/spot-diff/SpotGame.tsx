@@ -14,6 +14,7 @@ import {
 } from './spot-model.ts';
 import type { Fraction, Size, SpotAction, SpotView } from './spot-model.ts';
 import './spot.css';
+import './spot-motion.css';
 
 // Spot the Difference in the play shell (T237, T316, GAMES-10, DESIGN-7, DESIGN-11): the dealt layered scene composited
 // from its atlas into one canvas, the background and then its things front to back, the seat's X marks over it, and at the review the changed places circled with each X as a
