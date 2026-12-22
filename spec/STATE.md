@@ -60,7 +60,7 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T450 | Piggy Bank and Mystery Exchange on sliced kits | DESIGN ARCH | T446 T448 | todo | - |
-| T455 | Cards and boards of the legend games at full resolution | DESIGN ARCH GAMES | T446 T448 | todo | - |
+| T455 | Cards and boards of the legend games at full resolution | DESIGN ARCH GAMES | T446 T448 | doing@261222.uiart | - |
 | T456 | Puzzle tiles, vault and shared props at full resolution | DESIGN ARCH | T446 T448 | todo | - |
 | T457 | Legend covers and the last check that no picture is left to fix | DESIGN ARCH GAMES | T447 T448 T449 T450 T451 T452 T453 T454 T455 T456 | todo | - |
 

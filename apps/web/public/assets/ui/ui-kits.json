@@ -275,6 +275,36 @@
     "family": "heavy-plinth",
     "ornaments": []
   },
+  "hi-lo-high": {
+    "file": "assets/ui/hi-lo-high.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "hi-lo-high",
+    "ornaments": []
+  },
+  "hi-lo-low": {
+    "file": "assets/ui/hi-lo-low.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "hi-lo-low",
+    "ornaments": []
+  },
+  "hi-lo-swing": {
+    "file": "assets/ui/hi-lo-swing.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "hi-lo-swing",
+    "ornaments": []
+  },
   "hit-plate": {
     "file": "assets/ui/hit-plate.webp",
     "scale": 3,
@@ -313,6 +343,16 @@
     "edge": "round",
     "surface": "panel",
     "family": "hit-tray",
+    "ornaments": []
+  },
+  "hold-bid-clock": {
+    "file": "assets/ui/hold-bid-clock.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "hold-bid-clock",
     "ornaments": []
   },
   "inductee-card": {

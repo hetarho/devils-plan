@@ -15,20 +15,6 @@ export interface HoldBidView
 }
 
 export const HOLD_BID_ATLAS = '/assets/matches/hold-bid-atlas.webp';
-export const HOLD_BID_FRAMES = [
-  'blue',
-  'gold',
-  'red',
-  'green',
-  'purple',
-  'teal',
-  'board',
-  'marker',
-] as const;
-
-type Frame = (typeof HOLD_BID_FRAMES)[number];
-export const holdBidFrame = (name: Frame) => HOLD_BID_FRAMES.indexOf(name);
-
 export function mayHold(game: HoldBidView): boolean {
   return (
     game.table.stage === 'gather' &&

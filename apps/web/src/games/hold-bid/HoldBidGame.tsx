@@ -6,7 +6,6 @@ import type { Session } from '../../net/session.ts';
 import {
   HOLD_BID_ATLAS,
   holdBidClock,
-  holdBidFrame,
   holdBidResult,
   holdBidTenth,
   mayHold,
@@ -40,7 +39,6 @@ function ElapsedBoard({ table, serverTime }: { table: HoldBidView['table']; serv
   const { count, tenths } = holdBidClock(table, Math.max(serverTime, sample));
   return (
     <div className="hold-bid-clock">
-      <AtlasSprite url={HOLD_BID_ATLAS} frame={holdBidFrame('board')} />
       <span data-hold-bid-phase={stage}>
         {count === null ? stages[stage] : `카운트 ${String(count)}초`}
       </span>
@@ -189,7 +187,7 @@ export function HoldBidGame({
                   className="hold-bid-markers"
                   aria-label={`승리 표식 ${String(seat.markers)}개`}
                 >
-                  <AtlasSprite url={HOLD_BID_ATLAS} frame={holdBidFrame('marker')} />
+                  <i className="hold-bid-marker" aria-hidden="true" />
                   <span>{seat.markers}</span>
                 </span>
               </li>

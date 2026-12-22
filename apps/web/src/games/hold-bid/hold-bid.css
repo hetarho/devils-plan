@@ -36,13 +36,27 @@
   line-height: 1.1;
 }
 
-.hold-bid-clock > .sprite,
-.hold-bid-button > .sprite {
+.hold-bid-clock::before {
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  width: 100%;
-  height: 100%;
+  border-width: 0;
+  border-image: var(--kit-hold-bid-clock);
+}
+
+/* Draw the 416 px disk at the size of the button, excluding the transparent atlas padding. */
+:root:not([data-image-free]) .hold-bid-button {
+  overflow: clip;
+}
+
+.hold-bid-button > .sprite {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  z-index: -1;
+  width: calc(100% * 512 / 416);
+  pointer-events: none;
 }
 
 .hold-bid-clock strong {
@@ -142,8 +156,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-.hold-bid-markers .sprite {
-  --sprite-size: 17px;
+.hold-bid-marker {
+  flex: none;
+  box-sizing: border-box;
+  width: 17px;
+  aspect-ratio: 1;
+  border: 2px solid #dfb874;
+  border-radius: 50%;
+  background: #805628;
 }
 
 @container stage (min-width: 560px) {
@@ -173,9 +193,9 @@
   color: var(--workspace-canvas);
 }
 
-:root[data-image-free] .hold-bid-markers .sprite {
-  border: 2px solid var(--ink-amber);
-  border-radius: 50%;
+:root[data-image-free] .hold-bid-marker {
+  border-color: var(--ink-amber);
+  background: transparent;
 }
 
 #game .table-layout:has(.hold-bid-table) > .answer-panel > #question:empty {

@@ -12807,512 +12807,417 @@
     "file": "assets/matches/hi-lo-atlas.webp",
     "uses": [
       {
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
         "frame": "gold",
-        "location": "match.css .hi-lo-card .hi-lo-art: a number card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), 320px number cards narrowed to about 20x26 (estimate); object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 20px at 320px: object about 18.8px wide, under 20px (estimate)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 59.84,
-          "height": 64.96
+          "width": 44,
+          "height": 55
         },
         "smallest": {
-          "width": 27.2,
-          "height": 29.12
+          "width": 20,
+          "height": 25
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "gold",
-        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "smallest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
         "frame": "silver",
-        "location": "match.css .hi-lo-card .hi-lo-art: a number card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), 320px number cards narrowed to about 20x26 (estimate); object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 20px at 320px: object about 18.8px wide, under 20px (estimate)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 59.84,
-          "height": 64.96
+          "width": 44,
+          "height": 55
         },
         "smallest": {
-          "width": 27.2,
-          "height": 29.12
+          "width": 20,
+          "height": 25
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "silver",
-        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "smallest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
         "frame": "bronze",
-        "location": "match.css .hi-lo-card .hi-lo-art: a number card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), 320px number cards narrowed to about 20x26 (estimate); object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 20px at 320px: object about 18.8px wide, under 20px (estimate)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 59.84,
-          "height": 64.96
+          "width": 44,
+          "height": 55
         },
         "smallest": {
-          "width": 27.2,
-          "height": 29.12
+          "width": 20,
+          "height": 25
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "bronze",
-        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "smallest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
         "frame": "black",
-        "location": "match.css .hi-lo-card .hi-lo-art: a number card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), 320px number cards narrowed to about 20x26 (estimate); object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 20px at 320px: object about 18.8px wide, under 20px (estimate)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 59.84,
-          "height": 64.96
+          "width": 44,
+          "height": 55
         },
         "smallest": {
-          "width": 27.2,
-          "height": 29.12
+          "width": 20,
+          "height": 25
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "black",
-        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "smallest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
         "frame": "root",
-        "location": "match.css .hi-lo-card .hi-lo-art: an operator card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), narrowed down to the 11px min-width in a crowded seat; object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 11px: object about 10px wide, under 20px and out of its proportions",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 59.84,
-          "height": 64.96
+          "width": 44,
+          "height": 55
         },
         "smallest": {
-          "width": 14.96,
-          "height": 29.12
+          "width": 20,
+          "height": 25
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "root",
-        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "smallest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
         "frame": "multiply",
-        "location": "match.css .hi-lo-card .hi-lo-art: an operator card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), narrowed down to the 11px min-width in a crowded seat; object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 11px: object about 10px wide, under 20px and out of its proportions",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 59.84,
-          "height": 64.96
+          "width": 44,
+          "height": 55
         },
         "smallest": {
-          "width": 14.96,
-          "height": 29.12
+          "width": 20,
+          "height": 25
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "multiply",
-        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "smallest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
         "frame": "plus",
-        "location": "match.css .hi-lo-card .hi-lo-art: an operator card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), narrowed down to the 11px min-width in a crowded seat; object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 11px: object about 10px wide, under 20px and out of its proportions",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 59.84,
-          "height": 64.96
+          "width": 44,
+          "height": 55
         },
         "smallest": {
-          "width": 14.96,
-          "height": 29.12
+          "width": 20,
+          "height": 25
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "plus",
-        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "smallest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
         "frame": "minus",
-        "location": "match.css .hi-lo-card .hi-lo-art: an operator card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), narrowed down to the 11px min-width in a crowded seat; object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 11px: object about 10px wide, under 20px and out of its proportions",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 59.84,
-          "height": 64.96
+          "width": 44,
+          "height": 55
         },
         "smallest": {
-          "width": 14.96,
-          "height": 29.12
+          "width": 20,
+          "height": 25
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "minus",
-        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "smallest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
         "frame": "divide",
-        "location": "match.css .hi-lo-card .hi-lo-art: an operator card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), narrowed down to the 11px min-width in a crowded seat; object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 11px: object about 10px wide, under 20px and out of its proportions",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 59.84,
-          "height": 64.96
+          "width": 44,
+          "height": 55
         },
         "smallest": {
-          "width": 14.96,
-          "height": 29.12
+          "width": 20,
+          "height": 25
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "divide",
-        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "smallest": {
-          "width": 40.8,
-          "height": 40.32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
         "frame": "back",
-        "location": "match.css .hi-lo-card .hi-lo-art: a hidden card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), 320px about 20x26 (estimate); object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 20px at 320px: object about 18.8px wide, under 20px (estimate)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 59.84,
-          "height": 64.96
+          "width": 44,
+          "height": 55
         },
         "smallest": {
-          "width": 27.2,
-          "height": 29.12
+          "width": 20,
+          "height": 25
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "chip",
-        "location": ".hi-lo-chips .hi-lo-art: chip counts on seats and facts; 17px, 14px at density 2; visible object 157x158 of the 192px cell; fix: object 13.9px at the largest, under 24px, object 11.45px at the smallest, under 20px",
+        "location": ".hi-lo-card-button .hi-lo-art: whole hand card centered in the 30×36px face.",
+        "frame": "gold",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 17,
-          "height": 17
+          "width": 28.8,
+          "height": 36
         },
         "smallest": {
-          "width": 14,
-          "height": 14
+          "width": 28.8,
+          "height": 36
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "pot",
-        "location": ".hi-lo-chips .hi-lo-art: the pot in the facts strip; 17px, 14px at density 2; visible object 138x158 of the 192px cell; fix: object 12.22px at the largest, under 24px, object 10.06px at the smallest, under 20px",
+        "location": ".hi-lo-card-button .hi-lo-art: whole hand card centered in the 30×36px face.",
+        "frame": "silver",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 17,
-          "height": 17
+          "width": 28.8,
+          "height": 36
         },
         "smallest": {
-          "width": 14,
-          "height": 14
+          "width": 28.8,
+          "height": 36
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "high",
-        "location": ".hi-lo-marker .hi-lo-art: the whole cell stretched over my marker button (inset 0); 1440px up to about 104x44, smallest about 57x44 beside the table (estimate); visible object 172x122 of the 192px cell; fix: whole cell stretched out of its own proportions over a button that grows with the dock, under 2 source px per CSS px in width",
+        "location": ".hi-lo-card-button .hi-lo-art: whole hand card centered in the 30×36px face.",
+        "frame": "bronze",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 104,
-          "height": 44
+          "width": 28.8,
+          "height": 36
         },
         "smallest": {
-          "width": 57,
-          "height": 44
+          "width": 28.8,
+          "height": 36
         },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
+        "informative": true,
+        "growing": false,
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "low",
-        "location": ".hi-lo-marker .hi-lo-art: the whole cell stretched over my marker button (inset 0); 1440px up to about 104x44, smallest about 57x44 beside the table (estimate); visible object 172x121 of the 192px cell; fix: whole cell stretched out of its own proportions over a button that grows with the dock, under 2 source px per CSS px in width",
+        "location": ".hi-lo-card-button .hi-lo-art: whole hand card centered in the 30×36px face.",
+        "frame": "black",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 104,
-          "height": 44
+          "width": 28.8,
+          "height": 36
         },
         "smallest": {
-          "width": 57,
-          "height": 44
+          "width": 28.8,
+          "height": 36
         },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
+        "informative": true,
+        "growing": false,
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "swing",
-        "location": ".hi-lo-marker .hi-lo-art: the whole cell stretched over my marker button (inset 0); 1440px up to about 104x44, smallest about 57x44 beside the table (estimate); visible object 172x122 of the 192px cell; fix: whole cell stretched out of its own proportions over a button that grows with the dock, under 2 source px per CSS px in width",
+        "location": ".hi-lo-card-button .hi-lo-art: whole hand card centered in the 30×36px face.",
+        "frame": "root",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 208,
+          "height": 260
         },
         "largest": {
-          "width": 104,
-          "height": 44
+          "width": 28.8,
+          "height": 36
         },
         "smallest": {
-          "width": 57,
-          "height": 44
+          "width": 28.8,
+          "height": 36
         },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
+        "informative": true,
+        "growing": false,
+        "verdict": "ok",
+        "task": "T455"
+      },
+      {
+        "location": ".hi-lo-card-button .hi-lo-art: whole hand card centered in the 30×36px face.",
+        "frame": "multiply",
+        "kind": "whole",
+        "source": {
+          "width": 208,
+          "height": 260
+        },
+        "largest": {
+          "width": 28.8,
+          "height": 36
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 36
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok",
+        "task": "T455"
+      },
+      {
+        "location": ".hi-lo-card-button .hi-lo-art: whole hand card centered in the 30×36px face.",
+        "frame": "plus",
+        "kind": "whole",
+        "source": {
+          "width": 208,
+          "height": 260
+        },
+        "largest": {
+          "width": 28.8,
+          "height": 36
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 36
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok",
+        "task": "T455"
+      },
+      {
+        "location": ".hi-lo-card-button .hi-lo-art: whole hand card centered in the 30×36px face.",
+        "frame": "minus",
+        "kind": "whole",
+        "source": {
+          "width": 208,
+          "height": 260
+        },
+        "largest": {
+          "width": 28.8,
+          "height": 36
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 36
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok",
+        "task": "T455"
+      },
+      {
+        "location": ".hi-lo-card-button .hi-lo-art: whole hand card centered in the 30×36px face.",
+        "frame": "divide",
+        "kind": "whole",
+        "source": {
+          "width": 208,
+          "height": 260
+        },
+        "largest": {
+          "width": 28.8,
+          "height": 36
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 36
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok",
         "task": "T455"
       }
-    ]
+    ],
+    "unused": ["chip", "pot", "high", "low", "swing"]
   },
   {
     "file": "assets/matches/hold-bid-atlas.webp",
     "uses": [
       {
+        "location": ".hold-bid-button > .sprite: whole press disk in the seat colour, 96–186px.",
         "frame": "blue",
-        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour (also a spectator); width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 416,
+          "height": 416
         },
         "largest": {
           "width": 186,
@@ -13324,16 +13229,16 @@
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
+        "location": ".hold-bid-button > .sprite: whole press disk in the seat colour, 96–186px.",
         "frame": "gold",
-        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour; width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 416,
+          "height": 416
         },
         "largest": {
           "width": 186,
@@ -13345,16 +13250,16 @@
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
+        "location": ".hold-bid-button > .sprite: whole press disk in the seat colour, 96–186px.",
         "frame": "red",
-        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour; width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 416,
+          "height": 416
         },
         "largest": {
           "width": 186,
@@ -13366,16 +13271,16 @@
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
+        "location": ".hold-bid-button > .sprite: whole press disk in the seat colour, 96–186px.",
         "frame": "green",
-        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour; width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 416,
+          "height": 416
         },
         "largest": {
           "width": 186,
@@ -13387,16 +13292,16 @@
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
+        "location": ".hold-bid-button > .sprite: whole press disk in the seat colour, 96–186px.",
         "frame": "purple",
-        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour; width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 416,
+          "height": 416
         },
         "largest": {
           "width": 186,
@@ -13408,16 +13313,16 @@
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
+        "location": ".hold-bid-button > .sprite: whole press disk in the seat colour, 96–186px.",
         "frame": "teal",
-        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour; width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 416,
+          "height": 416
         },
         "largest": {
           "width": 186,
@@ -13429,52 +13334,11 @@
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T455"
-      },
-      {
-        "frame": "board",
-        "location": ".hold-bid-clock > .sprite: the clock board, the whole cell stretched to 100% x 100%; 1440px 352x112 (22rem, clamp(64px,19cqh,112px)), 320px about 280x64; fix: stretched out of its own proportions over a surface that grows with the window, under 2 source px per CSS px",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 191
-        },
-        "largest": {
-          "width": 352,
-          "height": 112
-        },
-        "smallest": {
-          "width": 280,
-          "height": 64
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T455"
-      },
-      {
-        "frame": "marker",
-        "location": ".hold-bid-markers .sprite: win markers on a seat, 17px at every width; visible object 191x191 of the 192px cell; fix: object 16.91px at the largest, under 24px, object 16.91px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 17,
-          "height": 17
-        },
-        "smallest": {
-          "width": 17,
-          "height": 17
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       }
-    ]
+    ],
+    "unused": ["board", "marker"]
   },
   {
     "file": "assets/matches/hit-atlas.webp",
@@ -13880,363 +13744,216 @@
   },
   {
     "file": "assets/matches/lone-number-atlas.webp",
-    "unused": ["neutral"],
+    "unused": ["marker"],
     "uses": [
       {
+        "location": ".lone-number-card .lone-number-art: whole playing face, slot or concealed card. The 16–24px history uses seat-coloured CSS faces.",
         "frame": "red",
-        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 204,
+          "height": 260
         },
         "largest": {
-          "width": 44,
+          "width": 34.52,
           "height": 44
         },
         "smallest": {
-          "width": 26,
+          "width": 20.4,
           "height": 26
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "red",
-        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T455"
-      },
-      {
+        "location": ".lone-number-card .lone-number-art: whole playing face, slot or concealed card. The 16–24px history uses seat-coloured CSS faces.",
         "frame": "blue",
-        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 204,
+          "height": 260
         },
         "largest": {
-          "width": 44,
+          "width": 34.52,
           "height": 44
         },
         "smallest": {
-          "width": 26,
+          "width": 20.4,
           "height": 26
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "blue",
-        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T455"
-      },
-      {
+        "location": ".lone-number-card .lone-number-art: whole playing face, slot or concealed card. The 16–24px history uses seat-coloured CSS faces.",
         "frame": "amber",
-        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 204,
+          "height": 260
         },
         "largest": {
-          "width": 44,
+          "width": 34.52,
           "height": 44
         },
         "smallest": {
-          "width": 26,
+          "width": 20.4,
           "height": 26
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "amber",
-        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T455"
-      },
-      {
+        "location": ".lone-number-card .lone-number-art: whole playing face, slot or concealed card. The 16–24px history uses seat-coloured CSS faces.",
         "frame": "green",
-        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 204,
+          "height": 260
         },
         "largest": {
-          "width": 44,
+          "width": 34.52,
           "height": 44
         },
         "smallest": {
-          "width": 26,
+          "width": 20.4,
           "height": 26
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "green",
-        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T455"
-      },
-      {
+        "location": ".lone-number-card .lone-number-art: whole playing face, slot or concealed card. The 16–24px history uses seat-coloured CSS faces.",
         "frame": "purple",
-        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 204,
+          "height": 260
         },
         "largest": {
-          "width": 44,
+          "width": 34.52,
           "height": 44
         },
         "smallest": {
-          "width": 26,
+          "width": 20.4,
           "height": 26
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "purple",
-        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T455"
-      },
-      {
+        "location": ".lone-number-card .lone-number-art: whole playing face, slot or concealed card. The 16–24px history uses seat-coloured CSS faces.",
         "frame": "teal",
-        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 204,
+          "height": 260
         },
         "largest": {
-          "width": 44,
+          "width": 34.52,
           "height": 44
         },
         "smallest": {
-          "width": 26,
+          "width": 20.4,
           "height": 26
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "teal",
-        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 24,
-          "height": 24
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T455"
-      },
-      {
+        "location": ".lone-number-card .lone-number-art: whole playing face, slot or concealed card. The 16–24px history uses seat-coloured CSS faces.",
         "frame": "rose",
-        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 204,
+          "height": 260
         },
         "largest": {
-          "width": 44,
+          "width": 34.52,
           "height": 44
         },
         "smallest": {
-          "width": 26,
+          "width": 20.4,
           "height": 26
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
-        "frame": "rose",
-        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
+        "location": ".lone-number-card .lone-number-art: whole playing face, slot or concealed card. The 16–24px history uses seat-coloured CSS faces.",
+        "frame": "neutral",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 204,
+          "height": 260
         },
         "largest": {
-          "width": 24,
-          "height": 24
+          "width": 34.52,
+          "height": 44
         },
         "smallest": {
-          "width": 16,
-          "height": 16
+          "width": 20.4,
+          "height": 26
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
+        "location": ".lone-number-card .lone-number-art: whole playing face, slot or concealed card. The 16–24px history uses seat-coloured CSS faces.",
         "frame": "back",
-        "location": ".lone-number-slots .lone-number-art: a concealed card; 44px to 26px; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 204,
+          "height": 260
         },
         "largest": {
-          "width": 44,
+          "width": 34.52,
           "height": 44
         },
         "smallest": {
-          "width": 26,
+          "width": 20.4,
           "height": 26
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       },
       {
+        "location": ".lone-number-card .lone-number-art: whole playing face, slot or concealed card. The 16–24px history uses seat-coloured CSS faces.",
         "frame": "slot",
-        "location": ".lone-number-slots and .lone-number-waiting: an empty place; 44px to 26px; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
         "kind": "whole",
         "source": {
-          "width": 192,
-          "height": 192
+          "width": 204,
+          "height": 260
         },
         "largest": {
-          "width": 44,
+          "width": 34.52,
           "height": 44
         },
         "smallest": {
-          "width": 26,
+          "width": 20.4,
           "height": 26
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T455"
-      },
-      {
-        "frame": "marker",
-        "location": ".lone-number-markers .lone-number-art: win markers on a seat, 15px at every width; visible object 176x176 of the 192px cell; fix: object 13.75px at the largest, under 24px, object 13.75px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 192,
-          "height": 192
-        },
-        "largest": {
-          "width": 15,
-          "height": 15
-        },
-        "smallest": {
-          "width": 15,
-          "height": 15
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
+        "verdict": "ok",
         "task": "T455"
       }
     ]
@@ -16457,6 +16174,126 @@
         },
         "verdict": "ok",
         "task": "T454"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/hi-lo-high.webp",
+    "uses": [
+      {
+        "location": ".hi-lo-marker[data-match-key=\"hi-lo-high\"]::before: fixed 8px corners and repeating pieces on the 44px-tall marker button.",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "hi-lo-high",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        },
+        "verdict": "ok",
+        "task": "T455"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/hi-lo-low.webp",
+    "uses": [
+      {
+        "location": ".hi-lo-marker[data-match-key=\"hi-lo-low\"]::before: fixed 8px corners and repeating pieces on the 44px-tall marker button.",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "hi-lo-low",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        },
+        "verdict": "ok",
+        "task": "T455"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/hi-lo-swing.webp",
+    "uses": [
+      {
+        "location": ".hi-lo-marker[data-match-key=\"hi-lo-swing\"]::before: fixed 8px corners and repeating pieces on the 44px-tall marker button.",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "hi-lo-swing",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        },
+        "verdict": "ok",
+        "task": "T455"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/hold-bid-clock.webp",
+    "uses": [
+      {
+        "location": ".hold-bid-clock::before: fixed 12px corners and repeating pieces on the clock face, up to 352×112px, 64px tall at the minimum.",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "hold-bid-clock",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok",
+        "task": "T455"
       }
     ]
   }
