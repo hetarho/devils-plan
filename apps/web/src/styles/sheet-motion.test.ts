@@ -1,9 +1,22 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cubicBezier, easeOut } from 'motion/react';
-import { describe, expect, it } from 'vitest';
-import { SHEET_RISE } from '../ui/Sheet.tsx';
+import { animate, animationControls, motionValue } from 'motion/react';
+import { cloneElement, createElement, Fragment } from 'react';
+import type { ReactElement, ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+import { Sheet, SHEET_RISE, sheetContent, startRise, stopRise } from '../ui/Sheet.tsx';
+
+// Portals do not render to a string, so the dialog is reduced to the elements it wraps.
+vi.mock('@base-ui/react/dialog', () => {
+  const Pass = ({ children }: { children?: ReactNode }) => createElement(Fragment, null, children);
+  const Popup = ({ render, children }: { render: ReactElement; children: ReactNode }) =>
+    cloneElement(render, {}, children);
+  return {
+    Dialog: { Root: Pass, Portal: Pass, Backdrop: Pass, Popup, Title: Pass, Close: Pass },
+  };
+});
 
 // The contract of the sheet's leave and the backdrop's fade (T505).
 
@@ -96,34 +109,6 @@ describe('sheet motion', () => {
     expect(css).not.toContain('transform');
   });
 
-  it('never moves up when it is closed while it still rises', async () => {
-    const source = (await import('../ui/Sheet.tsx?raw')).default;
-    expect(source).toContain("ease: 'easeOut'");
-    const leave = declared('.sheet[data-ending-style]').animation ?? '';
-    const curves: Record<string, (progress: number) => number> = {
-      'ease-in': cubicBezier(0.42, 0, 1, 1),
-      'ease-out': cubicBezier(0, 0, 0.58, 1),
-      linear: (progress) => progress,
-    };
-    const curve = curves[leave.split(' ').find((word) => word in curves) ?? ''];
-    if (!curve) throw new Error(`no known ease in "${leave}"`);
-    const end = rules.find((rule) => rule.within.startsWith('@keyframes'))?.declarations.translate;
-    const sink = parseFloat(end?.split(' ')[1] ?? '');
-
-    const rest = (progress: number) => Math.min(1, progress);
-    const step = 0.005;
-    for (let closedAt = 0; closedAt <= SHEET_RISE.seconds; closedAt += step) {
-      let last = -Infinity;
-      for (let time = 0; time <= SHEET_RISE.seconds; time += step) {
-        const rise =
-          SHEET_RISE.distance * (1 - easeOut(rest((closedAt + time) / SHEET_RISE.seconds)));
-        const place = rise + sink * curve(rest(time / seconds(leave)));
-        expect(place).toBeGreaterThanOrEqual(last - 0.001);
-        last = place;
-      }
-    }
-  });
-
   it('neither animates nor fades for viewers who asked for less motion', () => {
     const selectors = rules
       .filter((rule) => !rule.within.startsWith('@keyframes'))
@@ -142,5 +127,59 @@ describe('sheet motion', () => {
       expect(property).toMatch(/^(opacity|translate|transition|animation|pointer-events)(-|$)/);
     }
     expect(css).not.toContain('url(');
+  });
+});
+
+describe('the leaving sheet', () => {
+  it('keeps the title and the content it had when the caller cleared them', () => {
+    const rules = { title: '규칙', children: '본문' };
+    const cleared = { title: '', children: null };
+    expect(sheetContent(true, rules, cleared)).toBe(rules);
+    expect(sheetContent(false, cleared, rules)).toBe(rules);
+    // Unchanged content keeps its identity, or the sheet would render forever.
+    expect(sheetContent(true, { ...rules }, rules)).toBe(rules);
+    const next = { title: '기록', children: '본문' };
+    expect(sheetContent(true, next, rules)).toBe(next);
+  });
+
+  it('takes no press on its content', () => {
+    const markup = (open: boolean) =>
+      renderToStaticMarkup(
+        createElement(Sheet, {
+          open,
+          onOpenChange: () => undefined,
+          title: '규칙',
+          children: '본문',
+        }),
+      );
+    expect(markup(false)).toMatch(/<div class="sheet-frame" inert="">.*규칙.*본문/);
+    expect(markup(true)).toContain('<div class="sheet-frame">');
+  });
+
+  it('stops the rise where it is', () => {
+    const values = new Map([
+      ['y', motionValue(17)],
+      ['opacity', motionValue(0.4)],
+    ]);
+    const controls = animationControls();
+    controls.subscribe({ values });
+    for (const [name, value] of values) animate(value, name === 'y' ? 0 : 1, { duration: 0.2 });
+    expect([...values.values()].every((value) => value.isAnimating())).toBe(true);
+
+    stopRise(controls);
+    expect([...values.values()].some((value) => value.isAnimating())).toBe(false);
+    expect(values.get('y')?.get()).toBeCloseTo(17, 0);
+    expect(values.get('opacity')?.get()).toBeCloseTo(0.4, 1);
+  });
+
+  it('rises to its place, at once for viewers who asked for less motion', () => {
+    const controls = { start: vi.fn(() => Promise.resolve()), stop: vi.fn() };
+    startRise(controls, false);
+    startRise(controls, true);
+    const rest = { y: 0, opacity: 1 };
+    expect(controls.start.mock.calls).toEqual([
+      [rest, { duration: SHEET_RISE.seconds, ease: 'easeOut' }],
+      [rest, { duration: 0 }],
+    ]);
   });
 });
