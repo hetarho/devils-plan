@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T09:16:04.680Z",
+  "sourceCommit": "1474cb185d56ffe188cca28a6b7838d428a94c9f",
+  "group": {
+    "id": "covers",
+    "branch": "yammy/dsnart5h/1",
+    "status": "active",
+    "createdAt": "2026-12-22T08:52:28.856Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T503"
+    ],
+    "runner": {
+      "id": "873603aa-d22b-48ce-a4e3-eccd8fe2809a",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T08:52:32.327Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "group": "covers",
+      "taskId": "T503",
+      "tasks": [
+        "T503"
+      ],
+      "lane": null,
+      "owner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a/worker-1",
+      "contributors": [
+        "873603aa-d22b-48ce-a4e3-eccd8fe2809a/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T08:52:32.459Z",
+      "startCommit": "1474cb185d56ffe188cca28a6b7838d428a94c9f",
+      "verifiedCommit": "6617f9a801d88e5b90ee3cb45a72355ff4d79afb",
+      "submittedBase": "1474cb185d56ffe188cca28a6b7838d428a94c9f",
+      "submissionId": "03e93cbd-45b7-4fa6-83c7-0ac9894794d3",
+      "submittedAt": "2026-12-22T09:11:01.663Z",
+      "risk": null,
+      "dispatch": {
+        "id": "3ce63c08-a131-4f1b-86d1-e5b10c6b254a",
+        "runner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "sonnet",
+        "status": "finished",
+        "startedAt": "2026-12-22T09:11:13.105Z",
+        "finishedAt": "2026-12-22T09:15:52.571Z",
+        "error": null,
+        "summary": "T503 승인 (커밋 6617f9a8, 기준 1474cb18). 게임 표지 9장이 기준 표지들과 같은 차콜 테이블 모습으로 바뀌었고, P1/P2 문제는 없습니다.\n\n직접 확인한 것:\n- 9장 모두 768×768 불투명 WebP이며 121,608~138,382바이트입니다.\n- 이전 표지의 주제와 게임에 필요한 색이 유지되고, 그림 안에 글자·숫자·워터마크·테두리가 없습니다.\n- 기준작 6장과 96px 비교 시트를 보고 같은 세트로 읽히는 것을 확인했습니다.\n- 작업 로그에서 Codex 이미지 생성 호출을 확인했습니다.\n- inventory.json은 27개 사용처의 원본 크기만 값이 바뀌었고(448→768) 모두 `ok`이며, Prettier 검사를 통과합니다.\n\n테스트는 다시 돌리지 않았고, 이 커밋의 기록(타입 검사, web 테스트 313개 통과)을 확인했습니다. eslint와 전체 prettier를 포함한 통합 검사는 호스트 관문에 남아 있습니다. 아래 P3 2건은 선택 사항입니다."
+      },
+      "review": {
+        "id": "131f294c-4617-4836-a59a-525e4866cf99",
+        "owner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T503 승인 (커밋 6617f9a8, 기준 1474cb18). 게임 표지 9장이 기준 표지들과 같은 차콜 테이블 모습으로 바뀌었고, P1/P2 문제는 없습니다.\n\n직접 확인한 것:\n- 9장 모두 768×768 불투명 WebP이며 121,608~138,382바이트입니다.\n- 이전 표지의 주제와 게임에 필요한 색이 유지되고, 그림 안에 글자·숫자·워터마크·테두리가 없습니다.\n- 기준작 6장과 96px 비교 시트를 보고 같은 세트로 읽히는 것을 확인했습니다.\n- 작업 로그에서 Codex 이미지 생성 호출을 확인했습니다.\n- inventory.json은 27개 사용처의 원본 크기만 값이 바뀌었고(448→768) 모두 `ok`이며, Prettier 검사를 통과합니다.\n\n테스트는 다시 돌리지 않았고, 이 커밋의 기록(타입 검사, web 테스트 313개 통과)을 확인했습니다. eslint와 전체 prettier를 포함한 통합 검사는 호스트 관문에 남아 있습니다. 아래 P3 2건은 선택 사항입니다.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "apps/web/public/assets/covers/equation-code.webp, apps/web/public/assets/covers/equation-tower.webp",
+            "message": "T503: 두 표지에서 연산 기호가 사라졌습니다. equation-code의 '2 + 3' 타일은 점 2·3·4개 타일이 되었고, equation-tower의 '8 × 2' 같은 블록은 점만 남았습니다. 그래서 주사위나 점 찍힌 블록처럼 보이고 '수식' 게임이라는 단서가 약합니다. acceptance의 주제 설명(신호등 아래 타일 3개, 블록 하나가 빠져나온 탑)은 충족하므로 차단하지 않습니다. 원하면 +, −, ×를 칠한 도형으로 넣어 두 장만 다시 그리면 됩니다. 연산 기호를 '글자'로 볼지는 기획 판단(DESIGN-11, ARCH-15)이라 리뷰에서 정하지 않았습니다."
+          },
+          {
+            "priority": "P3",
+            "where": "apps/web/art/inventory.json",
+            "message": "T503: 바뀐 354줄 중 실제 변경은 54줄(27개 사용처의 width·height)입니다. 나머지 300줄은 작업 스크립트의 JSON.stringify가 160.0 같은 숫자를 160으로 다시 쓴 것입니다. 값은 같습니다. 작업자의 마지막 보고는 Prettier가 정리했다고 했지만, Prettier는 160.0을 그대로 둡니다. 현재 uiux 브랜치 2개(gusta-session-start-uiux-5347360f, origin/wip/uiux)와의 시험 병합에는 충돌이 없었습니다. 다만 글자 크기 태스크 16개도 이 파일을 touches에 두고 있으니, 원하면 원래 숫자 표기를 유지하고 source 값만 고쳐 diff를 줄이세요."
+          }
+        ],
+        "commit": "6617f9a801d88e5b90ee3cb45a72355ff4d79afb",
+        "baseCommit": "1474cb185d56ffe188cca28a6b7838d428a94c9f",
+        "submissionId": "03e93cbd-45b7-4fa6-83c7-0ac9894794d3",
+        "createdAt": "2026-12-22T09:11:01.838Z",
+        "finishedAt": "2026-12-22T09:15:52.562Z"
+      },
+      "steps": [
+        {
+          "taskId": "T503",
+          "commit": "6617f9a801d88e5b90ee3cb45a72355ff4d79afb",
+          "at": "2026-12-22T09:11:01.654Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T09:10:56.497Z",
+              "finishedAt": "2026-12-22T09:11:01.532Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T09:10:56.497Z",
+          "finishedAt": "2026-12-22T09:11:01.532Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 78,
+      "at": "2026-12-22T08:52:28.908Z",
+      "type": "group",
+      "group": "covers",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "covers",
+        "branch": "yammy/dsnart5h/1",
+        "status": "preparing",
+        "createdAt": "2026-12-22T08:52:28.856Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T503"
+        ]
+      }
+    },
+    {
+      "sequence": 79,
+      "at": "2026-12-22T08:52:28.959Z",
+      "type": "group",
+      "group": "covers",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 80,
+      "at": "2026-12-22T08:52:32.333Z",
+      "type": "group",
+      "group": "covers",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "873603aa-d22b-48ce-a4e3-eccd8fe2809a",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T08:52:32.327Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 81,
+      "at": "2026-12-22T08:52:32.459Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+        "group": "covers",
+        "taskId": "T503",
+        "tasks": [
+          "T503"
+        ],
+        "lane": null,
+        "owner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a/worker-1",
+        "contributors": [
+          "873603aa-d22b-48ce-a4e3-eccd8fe2809a/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T08:52:32.459Z",
+        "startCommit": "1474cb185d56ffe188cca28a6b7838d428a94c9f"
+      }
+    },
+    {
+      "sequence": 88,
+      "at": "2026-12-22T08:52:51.232Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 89,
+      "at": "2026-12-22T08:52:56.271Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d2d411ca-74cc-4057-9700-189279951267",
+          "runner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T08:52:56.271Z"
+        }
+      }
+    },
+    {
+      "sequence": 90,
+      "at": "2026-12-22T08:52:56.298Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d2d411ca-74cc-4057-9700-189279951267",
+          "runner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T08:52:56.271Z"
+        }
+      }
+    },
+    {
+      "sequence": 146,
+      "at": "2026-12-22T09:10:56.119Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 147,
+      "at": "2026-12-22T09:10:56.361Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 148,
+      "at": "2026-12-22T09:10:56.392Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 149,
+      "at": "2026-12-22T09:11:01.663Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "6617f9a801d88e5b90ee3cb45a72355ff4d79afb",
+        "submittedBase": "1474cb185d56ffe188cca28a6b7838d428a94c9f",
+        "submissionId": "03e93cbd-45b7-4fa6-83c7-0ac9894794d3",
+        "submittedAt": "2026-12-22T09:11:01.663Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T503",
+            "commit": "6617f9a801d88e5b90ee3cb45a72355ff4d79afb",
+            "at": "2026-12-22T09:11:01.654Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T09:10:56.497Z",
+                "finishedAt": "2026-12-22T09:11:01.532Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T09:10:56.497Z",
+            "finishedAt": "2026-12-22T09:11:01.532Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 150,
+      "at": "2026-12-22T09:11:01.671Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "d2d411ca-74cc-4057-9700-189279951267",
+          "runner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T08:52:56.271Z",
+          "finishedAt": "2026-12-22T09:11:01.671Z",
+          "error": null,
+          "summary": "T503 표지 9장을 Codex 이미지 생성으로 다시 그려 기존 경로에 교체했습니다. 모두 768×768 불투명 WebP이며 최대 138,382바이트입니다. 기준작 6장과 380px·96px로 비교해 차콜 직물, 따뜻한 조명, 재질과 게임별 주제 및 색상을 확인했습니다. 인벤토리 27개 사용처를 갱신했고, Prettier가 기존 숫자 표기도 정리했습니다. 작업 검사에서 타입 검사와 ARCH-15를 포함한 웹 테스트 313개가 통과했습니다. 빌드, 통합 검사, 전체 스위트는 호스트에 인계했습니다. E2E는 실행하지 않았습니다. [T503 결과](/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/covers-T503-35695ccf/spec/tasks/T503.cover-table.md:24)"
+        }
+      }
+    },
+    {
+      "sequence": 151,
+      "at": "2026-12-22T09:11:01.838Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "131f294c-4617-4836-a59a-525e4866cf99",
+          "owner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a/reviewer-1",
+          "status": "reviewing",
+          "commit": "6617f9a801d88e5b90ee3cb45a72355ff4d79afb",
+          "baseCommit": "1474cb185d56ffe188cca28a6b7838d428a94c9f",
+          "submissionId": "03e93cbd-45b7-4fa6-83c7-0ac9894794d3",
+          "createdAt": "2026-12-22T09:11:01.838Z"
+        }
+      }
+    },
+    {
+      "sequence": 152,
+      "at": "2026-12-22T09:11:13.105Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "3ce63c08-a131-4f1b-86d1-e5b10c6b254a",
+          "runner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:11:13.105Z"
+        }
+      }
+    },
+    {
+      "sequence": 153,
+      "at": "2026-12-22T09:11:13.115Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "3ce63c08-a131-4f1b-86d1-e5b10c6b254a",
+          "runner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T09:11:13.105Z"
+        }
+      }
+    },
+    {
+      "sequence": 162,
+      "at": "2026-12-22T09:15:52.562Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "131f294c-4617-4836-a59a-525e4866cf99",
+          "owner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T503 승인 (커밋 6617f9a8, 기준 1474cb18). 게임 표지 9장이 기준 표지들과 같은 차콜 테이블 모습으로 바뀌었고, P1/P2 문제는 없습니다.\n\n직접 확인한 것:\n- 9장 모두 768×768 불투명 WebP이며 121,608~138,382바이트입니다.\n- 이전 표지의 주제와 게임에 필요한 색이 유지되고, 그림 안에 글자·숫자·워터마크·테두리가 없습니다.\n- 기준작 6장과 96px 비교 시트를 보고 같은 세트로 읽히는 것을 확인했습니다.\n- 작업 로그에서 Codex 이미지 생성 호출을 확인했습니다.\n- inventory.json은 27개 사용처의 원본 크기만 값이 바뀌었고(448→768) 모두 `ok`이며, Prettier 검사를 통과합니다.\n\n테스트는 다시 돌리지 않았고, 이 커밋의 기록(타입 검사, web 테스트 313개 통과)을 확인했습니다. eslint와 전체 prettier를 포함한 통합 검사는 호스트 관문에 남아 있습니다. 아래 P3 2건은 선택 사항입니다.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "apps/web/public/assets/covers/equation-code.webp, apps/web/public/assets/covers/equation-tower.webp",
+              "message": "T503: 두 표지에서 연산 기호가 사라졌습니다. equation-code의 '2 + 3' 타일은 점 2·3·4개 타일이 되었고, equation-tower의 '8 × 2' 같은 블록은 점만 남았습니다. 그래서 주사위나 점 찍힌 블록처럼 보이고 '수식' 게임이라는 단서가 약합니다. acceptance의 주제 설명(신호등 아래 타일 3개, 블록 하나가 빠져나온 탑)은 충족하므로 차단하지 않습니다. 원하면 +, −, ×를 칠한 도형으로 넣어 두 장만 다시 그리면 됩니다. 연산 기호를 '글자'로 볼지는 기획 판단(DESIGN-11, ARCH-15)이라 리뷰에서 정하지 않았습니다."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/art/inventory.json",
+              "message": "T503: 바뀐 354줄 중 실제 변경은 54줄(27개 사용처의 width·height)입니다. 나머지 300줄은 작업 스크립트의 JSON.stringify가 160.0 같은 숫자를 160으로 다시 쓴 것입니다. 값은 같습니다. 작업자의 마지막 보고는 Prettier가 정리했다고 했지만, Prettier는 160.0을 그대로 둡니다. 현재 uiux 브랜치 2개(gusta-session-start-uiux-5347360f, origin/wip/uiux)와의 시험 병합에는 충돌이 없었습니다. 다만 글자 크기 태스크 16개도 이 파일을 touches에 두고 있으니, 원하면 원래 숫자 표기를 유지하고 source 값만 고쳐 diff를 줄이세요."
+            }
+          ],
+          "commit": "6617f9a801d88e5b90ee3cb45a72355ff4d79afb",
+          "baseCommit": "1474cb185d56ffe188cca28a6b7838d428a94c9f",
+          "submissionId": "03e93cbd-45b7-4fa6-83c7-0ac9894794d3",
+          "createdAt": "2026-12-22T09:11:01.838Z",
+          "finishedAt": "2026-12-22T09:15:52.562Z"
+        }
+      }
+    },
+    {
+      "sequence": 163,
+      "at": "2026-12-22T09:15:52.571Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "3ce63c08-a131-4f1b-86d1-e5b10c6b254a",
+          "runner": "873603aa-d22b-48ce-a4e3-eccd8fe2809a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:11:13.105Z",
+          "finishedAt": "2026-12-22T09:15:52.571Z",
+          "error": null,
+          "summary": "T503 승인 (커밋 6617f9a8, 기준 1474cb18). 게임 표지 9장이 기준 표지들과 같은 차콜 테이블 모습으로 바뀌었고, P1/P2 문제는 없습니다.\n\n직접 확인한 것:\n- 9장 모두 768×768 불투명 WebP이며 121,608~138,382바이트입니다.\n- 이전 표지의 주제와 게임에 필요한 색이 유지되고, 그림 안에 글자·숫자·워터마크·테두리가 없습니다.\n- 기준작 6장과 96px 비교 시트를 보고 같은 세트로 읽히는 것을 확인했습니다.\n- 작업 로그에서 Codex 이미지 생성 호출을 확인했습니다.\n- inventory.json은 27개 사용처의 원본 크기만 값이 바뀌었고(448→768) 모두 `ok`이며, Prettier 검사를 통과합니다.\n\n테스트는 다시 돌리지 않았고, 이 커밋의 기록(타입 검사, web 테스트 313개 통과)을 확인했습니다. eslint와 전체 prettier를 포함한 통합 검사는 호스트 관문에 남아 있습니다. 아래 P3 2건은 선택 사항입니다."
+        }
+      }
+    },
+    {
+      "sequence": 164,
+      "at": "2026-12-22T09:15:52.606Z",
+      "type": "attempt",
+      "group": "covers",
+      "attemptId": "35695ccf-9f37-42df-b3c3-e3538cea36b5",
+      "taskId": "T503",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
