@@ -250,7 +250,6 @@
 - 261222 decided T464: 두 차례 시간 초과된 표지 감사는 어떻게 나눌까? 시즌 3 기존 측정 검증(T464), 레전드·번들 측정(T467), 남은 사용·미사용 전수 대조(T468)를 직렬로 선택한다. 대안: 한 태스크 유지 또는 파일만 분할. 이유: 사용처별 측정과 마지막 전수 대조를 한 단위씩 끝내고 누락을 막는다.
 - 261222 suggest T467 DESIGN-20: Legend inductee covers hi-lo, lone-number, hold-bid and boundary reach 437.5 CSS px width but have only 720, 768, 768 and 448 source px. Add larger originals or constrain card art width; T447–T457 do not cover picker covers.
 - 261222 decided T467: Split the audit into legend frame, inductee covers, then bundle covers; T468 waits for all three. Alternative: split by individual cover; these groups keep each unit bounded while retaining renderer context.
-- 261222 parked T467: Planning commit 8d1542bd could not be plan-pushed: origin/main conflicts in STATE, T467 and T468; plan-sync returned action none. Resolve planning branch conflict before implementing; preserved at origin/gusta-plan-817ac81dac16.
 
 ## unlanded
 | id | tag | branch | commit | at |
@@ -269,6 +268,7 @@
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
 
 ## log
+- 261222 T467 보류 해제: 막혔던 기획 분할 커밋 8d1542bd가 이미 main(8437cf04)에 들어가 충돌 원인이 없어짐 — 주인 지시로 기존 태스크 순서대로 진행
 - 261222 Split T467 into frame T467, inductee covers T470 and bundle covers T471; T468 waits for T471.
 - 261222 T464 done
 - 261222 T469 done
@@ -288,4 +288,3 @@
 - 261216 T439 done
 - 261216 T437 done
 - 261216 T436 done
-- 261216 gusta-create-task GAMES r57 → T437 T438 T439 T440 T441 T442 T443 T444 (T436 base bumped); order T436/T437/T438 → T439/T440 → T441 → T442 → T443 → T444
