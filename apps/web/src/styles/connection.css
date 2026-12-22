@@ -1,0 +1,36 @@
+/* Outside a game a lost connection is a thin line along the top edge; a game shows its own warning (PLAY-15).
+   The state is the shell's data-connection. The delay keeps a page load or a quick reconnect from showing it;
+   reduced motion shortens durations but not delays, so the fade's end state still holds there. */
+body:not(:has(#game:not([hidden])))
+  main.shell[data-connection]:not([data-connection='open'])::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 3px;
+  background: var(--ink-amber);
+  pointer-events: none;
+  opacity: 0;
+  animation: connection-line-in 0.3s ease-out 1.5s forwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-quiet-theme])
+    body:not(:has(#game:not([hidden])))
+    main.shell[data-connection]:not([data-connection='open'])::before {
+    animation:
+      connection-line-in 0.3s ease-out 1.5s forwards,
+      connection-line-breathe 1.6s ease-in-out 1.8s infinite alternate;
+  }
+}
+
+@keyframes connection-line-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes connection-line-breathe {
+  to {
+    opacity: 0.4;
+  }
+}

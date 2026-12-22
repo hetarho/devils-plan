@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T11:34:15.633Z",
+  "sourceCommit": "9166e8fc81326b7ff3d9fe523fd3944c788f6c01",
+  "group": {
+    "id": "connline",
+    "branch": "yammy/dsnui5h3/5",
+    "status": "active",
+    "createdAt": "2026-12-22T11:30:48.878Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T519"
+    ],
+    "runner": {
+      "id": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T11:30:52.256Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "group": "connline",
+      "taskId": "T519",
+      "tasks": [
+        "T519"
+      ],
+      "lane": null,
+      "owner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a/worker-1",
+      "contributors": [
+        "aeda3d9c-f617-4a04-a12c-4de7f575cf4a/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T11:30:52.449Z",
+      "startCommit": "9166e8fc81326b7ff3d9fe523fd3944c788f6c01",
+      "verifiedCommit": "9b71e380cd16d66007f18e63d635a9574ea3e3e4",
+      "submittedBase": "9166e8fc81326b7ff3d9fe523fd3944c788f6c01",
+      "submissionId": "20d223ba-e809-4ae3-9d76-e0891925c288",
+      "submittedAt": "2026-12-22T11:33:38.569Z",
+      "risk": null,
+      "dispatch": {
+        "id": "dfaac4f3-e142-4f39-8c04-f0b17838f333",
+        "runner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T11:33:50.110Z",
+        "finishedAt": "2026-12-22T11:34:03.649Z",
+        "error": null,
+        "summary": "T519 at commit 9b71e380 meets the reviewed acceptance criteria: a delayed connection line appears outside games, with quiet-theme and reduced-motion behavior accounted for. The worker reported passing typecheck and 318 web tests. Browser rendering remains unverified as documented; the final gate is deferred to the coordinator host."
+      },
+      "review": {
+        "id": "ec67317f-35c2-41b6-93c1-b46c1617f013",
+        "owner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T519 at commit 9b71e380 meets the reviewed acceptance criteria: a delayed connection line appears outside games, with quiet-theme and reduced-motion behavior accounted for. The worker reported passing typecheck and 318 web tests. Browser rendering remains unverified as documented; the final gate is deferred to the coordinator host.",
+        "findings": [],
+        "commit": "9b71e380cd16d66007f18e63d635a9574ea3e3e4",
+        "baseCommit": "9166e8fc81326b7ff3d9fe523fd3944c788f6c01",
+        "submissionId": "20d223ba-e809-4ae3-9d76-e0891925c288",
+        "createdAt": "2026-12-22T11:33:38.963Z",
+        "finishedAt": "2026-12-22T11:34:03.614Z"
+      },
+      "steps": [
+        {
+          "taskId": "T519",
+          "commit": "9b71e380cd16d66007f18e63d635a9574ea3e3e4",
+          "at": "2026-12-22T11:33:38.545Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T11:33:34.101Z",
+              "finishedAt": "2026-12-22T11:33:38.421Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T11:33:34.101Z",
+          "finishedAt": "2026-12-22T11:33:38.421Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 693,
+      "at": "2026-12-22T11:30:48.925Z",
+      "type": "group",
+      "group": "connline",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "connline",
+        "branch": "yammy/dsnui5h3/5",
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:30:48.878Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T519"
+        ]
+      }
+    },
+    {
+      "sequence": 694,
+      "at": "2026-12-22T11:30:48.985Z",
+      "type": "group",
+      "group": "connline",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 695,
+      "at": "2026-12-22T11:30:52.276Z",
+      "type": "group",
+      "group": "connline",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:30:52.256Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 696,
+      "at": "2026-12-22T11:30:52.449Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+        "group": "connline",
+        "taskId": "T519",
+        "tasks": [
+          "T519"
+        ],
+        "lane": null,
+        "owner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a/worker-1",
+        "contributors": [
+          "aeda3d9c-f617-4a04-a12c-4de7f575cf4a/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:30:52.449Z",
+        "startCommit": "9166e8fc81326b7ff3d9fe523fd3944c788f6c01"
+      }
+    },
+    {
+      "sequence": 704,
+      "at": "2026-12-22T11:31:04.865Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 705,
+      "at": "2026-12-22T11:31:10.582Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5ee58703-6750-4393-9e6b-c6b6a50a1cfa",
+          "runner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:31:10.582Z"
+        }
+      }
+    },
+    {
+      "sequence": 706,
+      "at": "2026-12-22T11:31:10.631Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5ee58703-6750-4393-9e6b-c6b6a50a1cfa",
+          "runner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T11:31:10.582Z"
+        }
+      }
+    },
+    {
+      "sequence": 717,
+      "at": "2026-12-22T11:33:33.741Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 718,
+      "at": "2026-12-22T11:33:33.949Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 719,
+      "at": "2026-12-22T11:33:34.007Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 720,
+      "at": "2026-12-22T11:33:38.569Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "9b71e380cd16d66007f18e63d635a9574ea3e3e4",
+        "submittedBase": "9166e8fc81326b7ff3d9fe523fd3944c788f6c01",
+        "submissionId": "20d223ba-e809-4ae3-9d76-e0891925c288",
+        "submittedAt": "2026-12-22T11:33:38.569Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T519",
+            "commit": "9b71e380cd16d66007f18e63d635a9574ea3e3e4",
+            "at": "2026-12-22T11:33:38.545Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T11:33:34.101Z",
+                "finishedAt": "2026-12-22T11:33:38.421Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T11:33:34.101Z",
+            "finishedAt": "2026-12-22T11:33:38.421Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 721,
+      "at": "2026-12-22T11:33:38.606Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "5ee58703-6750-4393-9e6b-c6b6a50a1cfa",
+          "runner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:31:10.582Z",
+          "finishedAt": "2026-12-22T11:33:38.606Z",
+          "error": null,
+          "summary": "게임 화면이 아닐 때 연결이 끊기면 화면 맨 위에 3px 호박색 선이 나타나도록 했습니다.\n\n- **동작:** 연결이 열려 있지 않은 상태가 약 1.5초 이어지면 선이 서서히 나타납니다. 조용한 테마가 아니고 동작 줄이기 설정도 없으면 천천히 숨 쉬듯 깜박이고, 그 외에는 가만히 있습니다. 게임 화면에서는 나오지 않습니다.\n- **변경:** 새 파일 `apps/web/src/styles/connection.css`와 `connection.test.ts`를 추가했고, `App.tsx`에는 스타일 import 한 줄만 넣었습니다.\n- **확인:** `gusta vibe check --tier task`가 통과했습니다. 타입 검사, web 테스트 28개 파일 318건, 바꾼 파일의 eslint·prettier를 돌렸습니다.\n- **남은 확인:** 브라우저를 띄우지 않아 테마별로 선이 잘 보이는지, 실제 지연과 깜박임, 동작 줄이기 설정, 휴대폰 상단 위치는 화면에서 봐야 합니다. `pnpm test`는 최종 관문에 남겼습니다.\n- **참고:** 목록과 로비뿐 아니라 게임이 없는 화면은 모두 해당하므로 첫 진입 화면에도 선이 뜹니다.\n\n태스크 파일의 완료기준과 result를 채웠고, 커밋과 제출은 하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 722,
+      "at": "2026-12-22T11:33:38.963Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "ec67317f-35c2-41b6-93c1-b46c1617f013",
+          "owner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a/reviewer-1",
+          "status": "reviewing",
+          "commit": "9b71e380cd16d66007f18e63d635a9574ea3e3e4",
+          "baseCommit": "9166e8fc81326b7ff3d9fe523fd3944c788f6c01",
+          "submissionId": "20d223ba-e809-4ae3-9d76-e0891925c288",
+          "createdAt": "2026-12-22T11:33:38.963Z"
+        }
+      }
+    },
+    {
+      "sequence": 723,
+      "at": "2026-12-22T11:33:50.110Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "dfaac4f3-e142-4f39-8c04-f0b17838f333",
+          "runner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:33:50.110Z"
+        }
+      }
+    },
+    {
+      "sequence": 724,
+      "at": "2026-12-22T11:33:50.145Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "dfaac4f3-e142-4f39-8c04-f0b17838f333",
+          "runner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T11:33:50.110Z"
+        }
+      }
+    },
+    {
+      "sequence": 725,
+      "at": "2026-12-22T11:34:03.614Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "ec67317f-35c2-41b6-93c1-b46c1617f013",
+          "owner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T519 at commit 9b71e380 meets the reviewed acceptance criteria: a delayed connection line appears outside games, with quiet-theme and reduced-motion behavior accounted for. The worker reported passing typecheck and 318 web tests. Browser rendering remains unverified as documented; the final gate is deferred to the coordinator host.",
+          "findings": [],
+          "commit": "9b71e380cd16d66007f18e63d635a9574ea3e3e4",
+          "baseCommit": "9166e8fc81326b7ff3d9fe523fd3944c788f6c01",
+          "submissionId": "20d223ba-e809-4ae3-9d76-e0891925c288",
+          "createdAt": "2026-12-22T11:33:38.963Z",
+          "finishedAt": "2026-12-22T11:34:03.614Z"
+        }
+      }
+    },
+    {
+      "sequence": 726,
+      "at": "2026-12-22T11:34:03.649Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "dfaac4f3-e142-4f39-8c04-f0b17838f333",
+          "runner": "aeda3d9c-f617-4a04-a12c-4de7f575cf4a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:33:50.110Z",
+          "finishedAt": "2026-12-22T11:34:03.649Z",
+          "error": null,
+          "summary": "T519 at commit 9b71e380 meets the reviewed acceptance criteria: a delayed connection line appears outside games, with quiet-theme and reduced-motion behavior accounted for. The worker reported passing typecheck and 318 web tests. Browser rendering remains unverified as documented; the final gate is deferred to the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 727,
+      "at": "2026-12-22T11:34:03.720Z",
+      "type": "attempt",
+      "group": "connline",
+      "attemptId": "2f9ac5a3-23eb-4765-ba60-904fdb418a77",
+      "taskId": "T519",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
