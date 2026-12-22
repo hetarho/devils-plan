@@ -248,6 +248,7 @@
 - 261222 decided T445: 작업 순서 → 전수조사 T445, 키트 도구와 히든워드 그림 T446, 히든워드 적용 T447, 공통 버튼·패널 T448, 게임별 T449–T456, 전설 표지와 마지막 확인 T457 (alt: 공통 UI 먼저)
 - 261222 suggest T405: T406 왕 그림은 커밋 3661ccec로 main에 이미 들어갔으나 태스크는 todo로 남아 있음. T405·T406·T407·T408·T409·T410·T412·T419의 완료본이 미반영 브랜치 gusta-session-self-improve-slots13-27740df7에 있다고 기록돼 있고 match.css가 이번 T449–T456과 겹침. 어느 쪽을 먼저 반영할지 정하면 충돌이 줄어듦
 - 261222 decided T445: 반복 중단된 전수조사를 어떻게 나눌까 → T445는 순수 검증 핵심으로 줄이고 공유 그림, 게임 그림 세 구간, 전체 연결을 T458–T462로 순서대로 분리하며 T446은 전체 목록 뒤에 둔다 (alt: 한 태스크 유지 | 키트 작업을 미완성 목록과 병렬 진행). 기존 기준과 순서를 보존한다.
+- 261222 suggest T458: External PWA icons and share card have fixed intrinsic sizes (192×192, 512×512, 1200×630), insufficient for DESIGN-20 at those sizes; T447–T457 do not name external icons or share cards. Assign a follow-up and clarify external-rendering pixel targets.
 
 ## unlanded
 | id | tag | branch | commit | at |
