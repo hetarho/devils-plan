@@ -220,10 +220,23 @@ describe('the cascade of the sheets', () => {
     expect(weightOf(":where(.a) input:not([type='checkbox'])")).toEqual([0, 1, 1]);
   });
 
+  it.each(Object.entries(CONTROLS))('keeps the %s of the terminal on black', (_name, control) => {
+    const html = shown('terminal', []);
+    expect(paintOf(html, '--state-tint')).toBe('var(--workspace-canvas)');
+    const black = ['var(--state-tint)', 'var(--workspace-canvas)'];
+    const background = (...states: string[]) =>
+      paintOf(shown('terminal', control, ...states), 'background-color');
+    const hovered = background('enabled', 'hover');
+    // A hover that sets no background leaves the resting one.
+    if (hovered !== background('enabled')) expect(black).toContain(hovered);
+  });
+
   describe.each(Object.keys(THEMES))('in the %s theme', (theme) => {
     it.each(Object.entries(CONTROLS))('%s answers only while enabled', (_name, control) => {
-      // Text colour and brightness do not count as a hover: the terminal's text is nearly white already.
-      const surface = ['border-color', 'background-color', 'box-shadow'];
+      // Text colour and brightness do not count as a hover: the terminal's text is nearly white already. Its
+      // background does not either: it stays black (DESIGN-15).
+      const surface = ['border-color', 'box-shadow'];
+      if (theme !== 'terminal') surface.push('background-color');
       const hovered = shown(theme, control, 'enabled', 'hover');
       expect(paint(hovered, surface)).not.toEqual(paint(shown(theme, control, 'enabled'), surface));
       expect(paintOf([...shown(theme, control, 'enabled', 'hover', 'active')], 'filter')).toBe(
@@ -234,6 +247,17 @@ describe('the cascade of the sheets', () => {
         expect(
           paint(shown(theme, control, 'disabled', 'hover', 'active'), PAINT, canHover),
         ).toEqual(disabled);
+    });
+
+    it('answers a hover on a mode card with the card itself, only while enabled', () => {
+      const card: Box = { tag: 'button', classes: ['frame', 'mode-card'] };
+      const answer =
+        { terminal: 'border-color', editor: 'background-image' }[theme] ?? 'box-shadow';
+      const resting = paintOf(shown(theme, [card], 'enabled'), answer);
+      expect(paintOf(shown(theme, [card], 'enabled', 'hover'), answer)).not.toBe(resting);
+      expect(paint(shown(theme, [card], 'disabled', 'hover'))).toEqual(
+        paint(shown(theme, [card], 'disabled')),
+      );
     });
 
     it('keeps the pace of a mode card sprite with and without a hover pointer', () => {

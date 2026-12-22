@@ -3,8 +3,11 @@
    sheets, so a workspace theme still sets its own colours on top. */
 :root {
   --state-ease: 0.15s;
-  /* Mixed from the control's own text colour, so it shows on every theme. */
   --state-tint: color-mix(in srgb, currentColor 12%, transparent);
+}
+/* The terminal draws its controls on black (DESIGN-15): a hover there is a line, never a tint. */
+:root[data-workspace-monochrome] {
+  --state-tint: var(--workspace-canvas);
 }
 
 /* :where() weighs nothing: any control that already has a transition keeps it. */
@@ -41,8 +44,7 @@
     background-color: var(--state-tint);
     filter: brightness(1.15);
   }
-  /* The shadow widens the tint past the text: this button has no inline padding. The tint is what shows in the
-     terminal, where --ink and --ink-amber are the same colour. */
+  /* The shadow widens the tint past the text: this button has no inline padding. */
   .muted-button:hover:enabled {
     background-color: var(--state-tint);
     box-shadow: 0 0 0 4px var(--state-tint);
@@ -53,10 +55,19 @@
     color: var(--ink-amber);
   }
   /* In the workspace themes the #game rules repaint this pill and outweigh the hover above, so it is named with
-     enough weight to answer there, with the border the terminal gives its other controls. */
+     enough weight to answer there. */
   :root[data-workspace-theme] #game .muted-button.info-toggle:hover:enabled {
     border-color: var(--ink-muted);
     background-color: var(--state-tint);
+  }
+  /* The terminal's line. The dismiss button has a border as bright as its text and .muted-button has none, so both
+     get it as a ring. workspace.css takes the lift, the glow and the brightness from a mode card, and its hover
+     surface is black here too, so the card gets the border monochrome.css gives a hovered .game-choice. */
+  :root[data-workspace-monochrome] :is(.game-warning button, .muted-button):hover:enabled {
+    box-shadow: 0 0 0 1px var(--ink-muted);
+  }
+  :root[data-workspace-monochrome] .mode-card:hover:enabled {
+    border-color: var(--ink-muted);
   }
 }
 
