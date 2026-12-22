@@ -10,6 +10,15 @@ export const CONNECTION_LOST_TEXT = '방과의 연결이 끊겨 다시 연결하
 export interface WarningState {
   /** The refusal to show, or ''. */
   message: string;
+  /**
+   * The refusals in a row, the same text included. A retry clears the warning but not the row: the same
+   * refusal coming back counts on. Dismissing it, or another refusal after a retry, starts over.
+   */
+  refusals: number;
+  /** The last refusal of the row, kept through a retry. */
+  refused: string;
+  /** The last refusal found no other on show, so the warning comes back into view with it. */
+  returned: boolean;
   /** The lost-connection notice was dismissed and stays away until the connection returns. */
   connectionDismissed: boolean;
 }
@@ -30,9 +39,17 @@ export type WarningStore = StoreApi<WarningState & WarningActions>;
 export function createWarningStore(): WarningStore {
   return createStore<WarningState & WarningActions>()((set) => ({
     message: '',
+    refusals: 0,
+    refused: '',
+    returned: false,
     connectionDismissed: false,
     show: (message) => {
-      set({ message });
+      set((state) => ({
+        message,
+        refused: message,
+        returned: !state.message,
+        refusals: state.message || state.refused === message ? state.refusals + 1 : 1,
+      }));
     },
     clear: () => {
       set({ message: '', connectionDismissed: false });
@@ -40,6 +57,8 @@ export function createWarningStore(): WarningStore {
     dismiss: (connectionLost) => {
       set((state) => ({
         message: '',
+        refusals: 0,
+        refused: '',
         connectionDismissed: connectionLost || state.connectionDismissed,
       }));
     },
@@ -62,4 +81,13 @@ export function shownWarning(state: WarningState, connectionLost: boolean): Show
     return { text: CONNECTION_LOST_TEXT, connection: true };
   }
   return null;
+}
+
+/**
+ * The cue of a shown refusal that follows another in the row, else undefined. It alternates with the count, so
+ * each repeat changes the element and restarts the animation (styles/warning.css).
+ */
+export function repeatCue({ message, refusals }: WarningState): 'even' | 'odd' | undefined {
+  if (!message || refusals < 2) return undefined;
+  return refusals % 2 === 0 ? 'even' : 'odd';
 }
