@@ -44,6 +44,7 @@
 | tray-261212 | converted@261212 |
 | slots-261213 | converted@261213 |
 | hwalgo-261213 | converted@261213 |
+| token-clock-261222 | converted@261222 |
 
 ## tasks
 | id | title | ssot | dep | st | lane |
@@ -59,6 +60,7 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
+| T522 | The alliance-token countdown of the tournament warns in its last five seconds | DESIGN | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
