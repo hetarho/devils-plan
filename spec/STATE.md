@@ -67,6 +67,7 @@
 | T455 | Cards and boards of the legend games at full resolution | DESIGN ARCH GAMES | T446 T448 | todo | - |
 | T456 | Puzzle tiles, vault and shared props at full resolution | DESIGN ARCH | T446 T448 | todo | - |
 | T457 | Legend covers and the last check that no picture is left to fix | DESIGN ARCH GAMES | T447 T448 T449 T450 T451 T452 T453 T454 T455 T456 | todo | - |
+| T474 | Fix phase 1 gate failure | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -80,6 +81,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
+- gusta-implement-task T474
 - gusta-implement-task T451
 - gusta-implement-task T450
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
