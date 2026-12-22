@@ -265,6 +265,7 @@
 - 261222 suggest T453: T453 acceptance asks kits for the Gradation cup rail, queue tag and win ribbon, but GradationGame.tsx draws none of gradation-table-atlas cup-rail, queue-tag, point-pip, point-pip-lit or win-ribbon (inventory lists them unused); decide whether T453 drops them or first puts them on the table (DESIGN-20).
 - 261222 suggest T461: DESIGN-20: the symmetric-puzzle buzzer mark (.sym-buzzer::before, props-atlas buzzer and buzzer-lit at 30px, visible object 22px tall) is in games/symmetric/symmetric.css, which no T447-T457 task touches. Add the file to T456 or draw the mark at 33px or more.
 - 261222 suggest T461: T453: its acceptance names the roulette swap voucher as a kit, but no code draws the roulette-atlas swap-voucher frame (swap uses tool-swap). Drop it from T453 or say where it should show.
+- 261222 suggest T238: T462의 그림 검사가 모든 공개 그림과 레이어 장면 프레임을 inventory와 대조한다. T238 touches에 apps/web/art가 없어 새 장면·표지를 넣거나 옛 그림을 지우면 pnpm test가 실패하고 고칠 수 없다. T238 touches에 apps/web/art를 더하고 inventory 갱신을 완료기준에 넣기
 
 ## unlanded
 | id | tag | branch | commit | at |
