@@ -274,6 +274,7 @@
 | T467 | uiart | gusta-session-start-uiart-993c33b8 | 5b5d238743f0 | 2026-12-22T01:54Z |
 
 ## log
+- 261222 gusta-create-task T470 T472 T473: split inductee cover audit and preserve bundle dependency
 - 261222 T467 done
 - 261222 T467 보류 해제: 막혔던 기획 분할 커밋 8d1542bd가 이미 main(8437cf04)에 들어가 충돌 원인이 없어짐 — 주인 지시로 기존 태스크 순서대로 진행
 - 261222 Split T467 into frame T467, inductee covers T470 and bundle covers T471; T468 waits for T471.
@@ -293,4 +294,3 @@
 - 261216 T440 done
 - 261216 T438 done
 - 261216 T439 done
-- 261216 T437 done
