@@ -63,18 +63,26 @@ function TileModel({
     '--cols': Math.max(...cells.map((cell) => cell.x)) + 1,
     '--rows': Math.max(...cells.map((cell) => cell.y)) + 1,
   } as CSSProperties;
+  // The numbered square is too small for its digits, so it shows a flat sign and the number stands beside the tile.
   return (
-    <span className="garden-mini-tile" aria-hidden="true" style={style}>
-      {cells.map(({ x, y, mark }) => (
-        <span
-          key={`${String(x)},${String(y)}`}
-          className={mark === 'o' ? 'garden-mini-hole' : 'garden-mini-grass'}
-          style={{ gridColumn: x + 1, gridRow: y + 1 }}
-        >
-          {mark === '@' ? String(value) : ''}
-        </span>
-      ))}
-    </span>
+    <>
+      <span className="garden-mini-tile" aria-hidden="true" style={style}>
+        {cells.map(({ x, y, mark }) => (
+          <span
+            key={`${String(x)},${String(y)}`}
+            className={
+              mark === 'o'
+                ? 'garden-mini-hole'
+                : mark === '@'
+                  ? 'garden-mini-grass garden-mini-mark'
+                  : 'garden-mini-grass'
+            }
+            style={{ gridColumn: x + 1, gridRow: y + 1 }}
+          />
+        ))}
+      </span>
+      <b className="garden-tile-value">{value}</b>
+    </>
   );
 }
 
@@ -370,7 +378,10 @@ export function GardenGame({
             disabled={busy}
             onClick={() => void send({ action: 'propose', target: seat.id })}
           >
-            {seat.asksMe ? `${seat.name}의 제안 받기` : `${seat.name}에게 제안`}
+            <span className="garden-choice-label">
+              <span className="garden-name">{seat.name}</span>
+              <span>{seat.asksMe ? '의 제안 받기' : '에게 제안'}</span>
+            </span>
             <small>
               {`${String(seat.tile)}번 타일${me.proposal === seat.id ? ' · 내가 제안함' : seat.asksMe ? ' · 나에게 제안함' : ''}`}
             </small>
@@ -584,12 +595,27 @@ export function GardenGame({
     return seat ? [{ seat, ...orderRow(park, seat, index, selfId) }] : [];
   });
 
+  // Only the name in the turn line may be cut short.
+  const turn = turnLine(park, me);
+  const active = park.seats.find((seat) => seat.id === park.activeId);
+  const named =
+    !myTurn && !group && park.phase !== 'finished' && active && turn.startsWith(active.name)
+      ? active.name
+      : '';
+
   const tableNode = (
     <section className="match-panel garden-panel" ref={table}>
       <div className="garden-table">
         <div className="garden-bar">
           <p className="garden-turn" aria-live="polite">
-            {turnLine(park, me)}
+            {named ? (
+              <>
+                <span className="garden-name">{named}</span>
+                <span className="garden-turn-tail">{turn.slice(named.length)}</span>
+              </>
+            ) : (
+              turn
+            )}
           </p>
           <button
             type="button"
@@ -603,7 +629,12 @@ export function GardenGame({
             {straight ? '입체로 보기' : '위에서 보기'}
           </button>
         </div>
-        <ol className="garden-order" aria-label="차례 순서" ref={order}>
+        <ol
+          className="garden-order"
+          aria-label="차례 순서"
+          ref={order}
+          {...(rows.length <= 6 ? { 'data-few': '' } : {})}
+        >
           {rows.map(({ seat, now, position, name, state }) => (
             <li
               key={seat.id}
@@ -615,7 +646,10 @@ export function GardenGame({
                 className="garden-seat-dot"
                 style={{ backgroundColor: GARDEN_COLORS[seat.color] ?? '#9acc61' }}
               />
-              <strong>{name}</strong>
+              <strong className="garden-name">{seat.name}</strong>
+              {name !== seat.name && (
+                <span className="garden-mark">{name.slice(seat.name.length).trim()}</span>
+              )}
               <span className="garden-order-result">{state}</span>
             </li>
           ))}
@@ -632,7 +666,7 @@ export function GardenGame({
             {...pointer}
           />
         </div>
-        <div className="garden-tray match-dock">
+        <div className="garden-tray match-dock" {...(myTurn && placing ? { 'data-hint': '' } : {})}>
           <div className="garden-tray-heading">
             <h3>{text.title}</h3>
             <p>{text.info}</p>

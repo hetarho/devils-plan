@@ -3,6 +3,7 @@ import engine, { coloursOf, dealFixed, type LinkState } from '../../src/games/co
 import { GAME_LEVEL_IDS, levelValues, type GameLevel } from '../../src/levels.ts';
 import { createRng } from '../../src/rng.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
+import { cpuNow } from '../timing.ts';
 
 // GAMES-10: Color Link plays a 5×5, 6×6 or 7×7 board with routes of 4, 5 or 6 cells or more by step (T222).
 const NOW = 1796601600000;
@@ -175,9 +176,9 @@ describe('color-path steps', () => {
         ) {
           now = Math.max(now, deadline);
           const before = JSON.stringify([state.pairs, state.paths, state.phase]);
-          const started = performance.now();
+          const started = cpuNow();
           const next = engine.advance(state, now);
-          const took = performance.now() - started;
+          const took = cpuNow() - started;
           if (JSON.stringify([next.state.pairs, next.state.paths, next.state.phase]) !== before) {
             times.push(took);
           }

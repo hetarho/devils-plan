@@ -3,6 +3,7 @@ import { createCodeReference } from '../../calibration/reference-cards-memory.ts
 import engine, { type CodeCard, type CodeRule } from '../../src/games/secret-code.ts';
 import { GAME_LEVEL_IDS } from '../../src/levels.ts';
 import { isRejection } from '../../src/types.ts';
+import { SLOW_TIMEOUT } from '../timing.ts';
 
 // Secret Code steps (T214, GAMES-10): letter numbering, the deck per step, each step's clue mix and exactly one
 // fitting set. The brute force below shares no code with the engine: it reads each rule's kind and parameters.
@@ -103,11 +104,16 @@ describe('secret-code steps (GAMES-10)', () => {
     });
   });
 
-  it.each(GAME_LEVEL_IDS)('leaves exactly one fitting set at step %s over 300 seeds', (step) => {
-    for (const { deck, rules, solution } of layouts[step] ?? []) {
-      expect(fittingSets(deck, rules)).toEqual([solution]);
-    }
-  });
+  // 300 decks of 26 cards are 4.5 million sets to try, about 4 s a step: past the 5 s default in a full suite.
+  it.each(GAME_LEVEL_IDS)(
+    'leaves exactly one fitting set at step %s over 300 seeds',
+    (step) => {
+      for (const { deck, rules, solution } of layouts[step] ?? []) {
+        expect(fittingSets(deck, rules)).toEqual([solution]);
+      }
+    },
+    SLOW_TIMEOUT,
+  );
 
   it('gives one clue per measure, never an equality and a bound on the same value', () => {
     for (const step of GAME_LEVEL_IDS) {

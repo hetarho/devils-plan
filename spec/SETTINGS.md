@@ -8,3 +8,4 @@
 - agent-block: true  # true = gusta keeps its managed block (between the gusta:begin/gusta:end comments) in this project's CLAUDE.md/AGENTS.md — run gusta agent-block after setting it; false = it never writes those files (gusta agent-block --remove deletes an existing block)
 - agents: claude,codex  # AI tools gusta runs and recommends for tasks (gusta agents lists their models), comma-separated in fallback order; a tool at its usage limit falls back only within this list
 - observe: true  # true = sessions note what looks slow, costly or confusing (vibe observe add) and the CLI records time and tokens of each loop unit and work session it runs, locally; gusta-self-improve and gusta-improve start from vibe observe show; false = nothing is noted
+- yammy-level: ux  # cumulative Yammy scope: performance only, code quality, visual design, user flows, or product planning. Every candidate still needs a user selection

@@ -179,13 +179,14 @@ export function roundPips(
 }
 
 /** The result of the round just revealed, kept on the table until the next cup is played. */
-export function lastRound(table: GradationTable): string | null {
+export function lastRound(table: GradationTable): { round: number; winner: string | null } | null {
   const last = table.samples.at(-1);
   if (!last || table.phase === 'set-cups' || (table.stand.length > 0 && table.phase === 'play-cup'))
     return null;
-  return last.winner
-    ? `${String(table.samples.length)}라운드 ${nameOf(table, last.winner)} 승`
-    : `${String(table.samples.length)}라운드 비김`;
+  return {
+    round: table.samples.length,
+    winner: last.winner ? nameOf(table, last.winner) : null,
+  };
 }
 
 /** Which duel seat sits nearest me: my own seat, or the first one for a viewer outside the duel. */
@@ -380,19 +381,42 @@ export const FIT = Object.freeze({
   maxBig: 110,
   /** The narrowest lifted cup occupies 254 of 512 pixels, shown at 1.125×. A 36px box leaves 20px of art. */
   minLiftedArtBox: 36,
-  /** Fixed px across: the root's side padding, a screen's side padding with its six cup gaps, the dock's cube gaps. */
+  /** The other cups fill 335 of 512 pixels: a 31px box leaves 20px of art. */
+  minCupArtBox: 31,
+  /** Fixed px across: the root's side padding, a screen's side padding with the rim of its rail and its six cup gaps,
+   * the dock's cube gaps. */
   rootPad: 16,
-  screenRow: 8 + 6 * 3,
+  screenRow: 4 + 8 + 6 * 3,
   cubeGap: 4,
   /** The stand holds two cups, each column 1.25 stand cups wide, beside the round track in portrait. */
   standColumn: 1.25,
+  /** The two captions of the stand side by side at the tightest step, "짙은 회색" in each: 2 × 4.6 × 12px and a gap. */
+  standWords: 118,
   track: 96,
-  duelGap: 12,
+  duelGap: 10,
   /** A stacked table is about ten cups tall (two screens, the stand, my dock and the fixed rows), so a cup never
    * takes more than a tenth of the stage's height; the stand cups and cubes at most a quarter more than a cup. */
   stackCups: 10,
   bigOverCup: 1.25,
+  /** A stage narrower than this, or a sideways one, takes the shorter words and the smaller steps. */
+  tightWidth: 560,
+  /** One seat plate with its gap: "0승", the streak and "대기 1번" on one line at 14px. */
+  plate: 154,
 });
+
+/**
+ * What a stage has room for (DESIGN-21). `compact`: the plates of all seats do not fit in one row, so the wins and the
+ * streak of the two duel seats stand in the heads of their screens and only the other seats keep a plate. `tight`: the
+ * words are shorter and captions take their smaller step.
+ */
+export function gradationFaces(
+  width: number,
+  layout: GradationLayout,
+  seats: number,
+): { compact: boolean; tight: boolean } {
+  const tight = layout === 'landscape' || width < FIT.tightWidth;
+  return { tight, compact: tight || width < FIT.rootPad + seats * FIT.plate };
+}
 
 /** The layout for a stage of `width` × `height` px. */
 export function gradationLayout(width: number, height: number): GradationLayout {
@@ -412,7 +436,8 @@ export function widthCaps(
   const room = width - FIT.rootPad;
   const stand = 2 * FIT.standColumn;
   if (layout === 'landscape') {
-    const cup = (room - 2 * FIT.screenRow - 2 * FIT.duelGap - 8) / (14 + stand);
+    const row = room - 2 * FIT.screenRow - 2 * FIT.duelGap;
+    const cup = Math.min((row - 8) / (14 + stand), (row - FIT.standWords) / 14);
     const cubes = (room - 9 * FIT.cubeGap) / 10;
     const size = Math.floor(Math.min(cup, cubes, FIT.maxCup));
     return { cup: size, big: size };

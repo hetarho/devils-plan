@@ -7898,7 +7898,7 @@
         "task": "T448"
       },
       {
-        "location": "tabletop.css .heavy-slot (56/36/33px heights): the 5/3/2px layout borders share the 12px art corners and repeating rails.",
+        "location": "tabletop.css .heavy-slot (56/58/46/40px heights): the 5/2/1px layout borders share the 12px art corners and repeating rails.",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -9663,7 +9663,7 @@
     "file": "assets/garden/turf.png",
     "uses": [
       {
-        "location": "garden.css and tabletop.css .garden-mini-grass: one 512px tile over 110 CSS px, clipped by 7–12px cells. Visible source 32.6–55.9px; the 512px tile matches its opposing borders.",
+        "location": "garden.css .garden-mini-grass: one 512px tile over 110 CSS px, clipped by 7–12px cells. Visible source 32.6–55.9px; the 512px tile matches its opposing borders.",
         "kind": "texture",
         "source": {
           "width": 55.85,
@@ -11412,7 +11412,7 @@
       },
       {
         "frame": "chip-stack",
-        "location": "GomokuGame .gomoku-stack: chips left; 38px; visible object 371x432 of the 512px cell",
+        "location": "GomokuGame .gomoku-stack: chips left; 38px, not drawn on a stage under 560px; visible object 371x432 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11758,7 +11758,7 @@
     "uses": [
       {
         "frame": "diamond-card",
-        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x406 of the 512px cell",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: open market card on stages from 560px (phones draw the flat GemSign face), and the 1.4x reveal of a peek on phones; 1440px clamp cap 108px; smallest is the 60px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x406 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11769,8 +11769,8 @@
           "height": 108
         },
         "smallest": {
-          "width": 38.9,
-          "height": 38.9
+          "width": 43.2,
+          "height": 43.2
         },
         "informative": true,
         "growing": false,
@@ -11778,7 +11778,7 @@
       },
       {
         "frame": "gold-card",
-        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: open market card on stages from 560px (phones draw the flat GemSign face), and the 1.4x reveal of a peek on phones; 1440px clamp cap 108px; smallest is the 60px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11789,8 +11789,8 @@
           "height": 108
         },
         "smallest": {
-          "width": 38.9,
-          "height": 38.9
+          "width": 43.2,
+          "height": 43.2
         },
         "informative": true,
         "growing": false,
@@ -11798,7 +11798,7 @@
       },
       {
         "frame": "silver-card",
-        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x405 of the 512px cell",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: open market card on stages from 560px (phones draw the flat GemSign face), and the 1.4x reveal of a peek on phones; 1440px clamp cap 108px; smallest is the 60px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x405 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11809,8 +11809,8 @@
           "height": 108
         },
         "smallest": {
-          "width": 38.9,
-          "height": 38.9
+          "width": 43.2,
+          "height": 43.2
         },
         "informative": true,
         "growing": false,
@@ -11818,7 +11818,7 @@
       },
       {
         "frame": "bronze-card",
-        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: open market card on stages from 560px (phones draw the flat GemSign face), and the 1.4x reveal of a peek on phones; 1440px clamp cap 108px; smallest is the 60px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11829,8 +11829,8 @@
           "height": 108
         },
         "smallest": {
-          "width": 38.9,
-          "height": 38.9
+          "width": 43.2,
+          "height": 43.2
         },
         "informative": true,
         "growing": false,
@@ -11838,7 +11838,7 @@
       },
       {
         "frame": "bomb-card",
-        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x404 of the 512px cell",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: open market card on stages from 560px (phones draw the flat GemSign face), and the 1.4x reveal of a peek on phones; 1440px clamp cap 108px; smallest is the 60px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x404 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11849,8 +11849,8 @@
           "height": 108
         },
         "smallest": {
-          "width": 38.9,
-          "height": 38.9
+          "width": 43.2,
+          "height": 43.2
         },
         "informative": true,
         "growing": false,
@@ -11878,7 +11878,7 @@
       },
       {
         "frame": "diamond-card",
-        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x406 of the 512px cell",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (84px on a sideways phone); smallest is the 78px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x406 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11889,8 +11889,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 49,
-          "height": 49
+          "width": 56.2,
+          "height": 56.2
         },
         "informative": true,
         "growing": false,
@@ -11898,7 +11898,7 @@
       },
       {
         "frame": "gold-card",
-        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (84px on a sideways phone); smallest is the 78px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11909,8 +11909,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 49,
-          "height": 49
+          "width": 56.2,
+          "height": 56.2
         },
         "informative": true,
         "growing": false,
@@ -11918,7 +11918,7 @@
       },
       {
         "frame": "silver-card",
-        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x405 of the 512px cell",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (84px on a sideways phone); smallest is the 78px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x405 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11929,8 +11929,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 49,
-          "height": 49
+          "width": 56.2,
+          "height": 56.2
         },
         "informative": true,
         "growing": false,
@@ -11938,7 +11938,7 @@
       },
       {
         "frame": "bronze-card",
-        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (84px on a sideways phone); smallest is the 78px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11949,8 +11949,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 49,
-          "height": 49
+          "width": 56.2,
+          "height": 56.2
         },
         "informative": true,
         "growing": false,
@@ -11958,7 +11958,7 @@
       },
       {
         "frame": "bomb-card",
-        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x404 of the 512px cell",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (84px on a sideways phone); smallest is the 78px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x404 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11969,8 +11969,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 49,
-          "height": 49
+          "width": 56.2,
+          "height": 56.2
         },
         "informative": true,
         "growing": false,
@@ -11978,7 +11978,7 @@
       },
       {
         "frame": "card-back",
-        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (84px on a sideways phone); smallest is the 78px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -11989,8 +11989,8 @@
           "height": 190
         },
         "smallest": {
-          "width": 49,
-          "height": 49
+          "width": 56.2,
+          "height": 56.2
         },
         "informative": true,
         "growing": false,
@@ -12098,19 +12098,19 @@
       },
       {
         "frame": "waste-bin",
-        "location": "GemGame .gem-place-bin .gem-place-art, min(104%, 150px); 1440px 150px, 320px about 68px; smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 280x362 of the 512px cell",
+        "location": "GemGame .gem-place-bin .gem-place-art: 124% of the card in front of it; 1440px 134px, 320px 72px (67px on a sideways phone); smallest is 67px x 0.72 stage-zoom floor (stage-fit.ts); visible object 280x362 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
           "height": 512
         },
         "largest": {
-          "width": 150,
-          "height": 150
+          "width": 134,
+          "height": 134
         },
         "smallest": {
-          "width": 49,
-          "height": 49
+          "width": 48.2,
+          "height": 48.2
         },
         "informative": true,
         "growing": false,
@@ -12184,7 +12184,7 @@
     "uses": [
       {
         "frame": "cup-ink-down",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 335x376 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12195,8 +12195,8 @@
           "height": 88
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12204,7 +12204,7 @@
       },
       {
         "frame": "cup-ink-down",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 335x376 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12215,8 +12215,8 @@
           "height": 110
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12224,7 +12224,7 @@
       },
       {
         "frame": "cup-ink-up",
-        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px the words stay visible",
+        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px a flat field in its shade carries the number",
         "kind": "whole",
         "source": {
           "width": 254,
@@ -12245,7 +12245,7 @@
       },
       {
         "frame": "cup-ink-up",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px the words stay visible",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px a flat field in its shade carries the number",
         "kind": "whole",
         "source": {
           "width": 254,
@@ -12266,7 +12266,7 @@
       },
       {
         "frame": "cup-ink-used",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 392x342 of the 512px cell",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 392x342 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12277,8 +12277,8 @@
           "height": 88
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12286,7 +12286,7 @@
       },
       {
         "frame": "cup-dark-down",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 335x376 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12297,8 +12297,8 @@
           "height": 88
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12306,7 +12306,7 @@
       },
       {
         "frame": "cup-dark-down",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 335x376 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12317,8 +12317,8 @@
           "height": 110
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12326,7 +12326,7 @@
       },
       {
         "frame": "cup-dark-up",
-        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px the words stay visible",
+        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px a flat field in its shade carries the number",
         "kind": "whole",
         "source": {
           "width": 255,
@@ -12347,7 +12347,7 @@
       },
       {
         "frame": "cup-dark-up",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px the words stay visible",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px a flat field in its shade carries the number",
         "kind": "whole",
         "source": {
           "width": 255,
@@ -12368,7 +12368,7 @@
       },
       {
         "frame": "cup-dark-used",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 392x342 of the 512px cell",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 392x342 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12379,8 +12379,8 @@
           "height": 88
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12388,7 +12388,7 @@
       },
       {
         "frame": "cup-light-down",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 335x376 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12399,8 +12399,8 @@
           "height": 88
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12408,7 +12408,7 @@
       },
       {
         "frame": "cup-light-down",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 335x376 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12419,8 +12419,8 @@
           "height": 110
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12428,7 +12428,7 @@
       },
       {
         "frame": "cup-light-up",
-        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px the words stay visible",
+        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px a flat field in its shade carries the number",
         "kind": "whole",
         "source": {
           "width": 258,
@@ -12449,7 +12449,7 @@
       },
       {
         "frame": "cup-light-up",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px the words stay visible",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px a flat field in its shade carries the number",
         "kind": "whole",
         "source": {
           "width": 258,
@@ -12470,7 +12470,7 @@
       },
       {
         "frame": "cup-light-used",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 392x342 of the 512px cell",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 392x342 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12481,8 +12481,8 @@
           "height": 88
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12490,7 +12490,7 @@
       },
       {
         "frame": "cup-white-down",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 335x376 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12501,8 +12501,8 @@
           "height": 88
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12510,7 +12510,7 @@
       },
       {
         "frame": "cup-white-down",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 335x376 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12521,8 +12521,8 @@
           "height": 110
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12530,7 +12530,7 @@
       },
       {
         "frame": "cup-white-up",
-        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px the words stay visible",
+        "location": "GradationGame.tsx .grad-cup and drag ghost .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–88px square; below 36 effective CSS px a flat field in its shade carries the number",
         "kind": "whole",
         "source": {
           "width": 258,
@@ -12551,7 +12551,7 @@
       },
       {
         "frame": "cup-white-up",
-        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px the words stay visible",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: lifted cup; 1.125× centered art inside the existing 36–110px square; below 36 effective CSS px a flat field in its shade carries the number",
         "kind": "whole",
         "source": {
           "width": 258,
@@ -12572,7 +12572,7 @@
       },
       {
         "frame": "cup-white-used",
-        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 392x342 of the 512px cell",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 392x342 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12583,8 +12583,8 @@
           "height": 88
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12592,7 +12592,7 @@
       },
       {
         "frame": "cup-place",
-        "location": ".grad-cup: empty cup place while arranging; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 390x369 of the 512px cell",
+        "location": ".grad-cup: empty cup place while arranging; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 390x369 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12603,8 +12603,8 @@
           "height": 88
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12612,7 +12612,7 @@
       },
       {
         "frame": "cup-place",
-        "location": ".grad-stand-drop .grad-cup-art: where my cup lands; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 390x369 of the 512px cell",
+        "location": ".grad-stand-drop .grad-cup-art: where my cup lands; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field in its shade takes over under 31 effective px; visible object 390x369 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12623,8 +12623,8 @@
           "height": 110
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 31,
+          "height": 31
         },
         "informative": true,
         "growing": false,
@@ -12632,7 +12632,7 @@
       },
       {
         "frame": "cube",
-        "location": ".grad-cube .grad-cube-art: a cube I can place; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 299x354 of the 512px cell",
+        "location": ".grad-cube .grad-cube-art: a cube I can place; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field takes over under 36 effective px; visible object 299x354 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12643,8 +12643,8 @@
           "height": 110
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 36,
+          "height": 36
         },
         "informative": true,
         "growing": false,
@@ -12652,7 +12652,7 @@
       },
       {
         "frame": "cube",
-        "location": ".grad-ghost: a dragged cube, at the cup size; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 299x354 of the 512px cell",
+        "location": ".grad-ghost: a dragged cube, at the cup size; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); never under 36px; visible object 299x354 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12663,8 +12663,8 @@
           "height": 88
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 36,
+          "height": 36
         },
         "informative": true,
         "growing": false,
@@ -12672,7 +12672,7 @@
       },
       {
         "frame": "cube-spent",
-        "location": ".grad-cube:disabled .grad-cube-art: no copy left; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 317x354 of the 512px cell",
+        "location": ".grad-cube:disabled .grad-cube-art: no copy left; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px 36px and a 651px sideways stage 31px for both (widthCaps); a flat field takes over under 36 effective px; visible object 317x354 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -12683,8 +12683,8 @@
           "height": 110
         },
         "smallest": {
-          "width": 37,
-          "height": 37
+          "width": 36,
+          "height": 36
         },
         "informative": true,
         "growing": false,
@@ -12692,7 +12692,7 @@
       },
       {
         "frame": "stand",
-        "location": "gradation.css .grad-stand-art: unchanged square atlas cell, centered whole on the stand; cell width 39.6–121 CSS px",
+        "location": "gradation.css .grad-stand-art: unchanged square atlas cell, centered whole on the stand; cell width 34.1–121 CSS px",
         "kind": "whole",
         "source": {
           "width": 461,
@@ -12703,8 +12703,8 @@
           "height": 51.99
         },
         "smallest": {
-          "width": 35.66,
-          "height": 17.02
+          "width": 30.7,
+          "height": 14.65
         },
         "informative": false,
         "growing": false,
@@ -13117,7 +13117,7 @@
       },
       {
         "frame": "rock-card-back",
-        "location": ".heavy-bet > .heavy-card: a face-down rock card; 46px, 32px on a stage up to 600px high; visible object 415x416 of the 512px cell",
+        "location": ".heavy-bet > .heavy-card: a face-down rock card; 46px, 30px on a stage under 400px wide, 26px on a stage up to 600px high; visible object 415x416 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -16302,7 +16302,7 @@
     "file": "assets/ui/gradation-plate.webp",
     "uses": [
       {
-        "location": "gradation.css .grad-plate plain: estimated seat boxes 64×43 to 184×43; fixed 12px corners",
+        "location": "gradation.css .grad-plate plain: seat boxes 92×45 to 150×56; the words start 10 or 12px in, past the rivets; fixed 12px corners",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16392,7 +16392,7 @@
     "file": "assets/ui/gradation-plaque.webp",
     "uses": [
       {
-        "location": "gradation.css .grad-plaque-score: estimated 88×34 minimum, 460×36 maximum (300px cap in landscape); fixed 12px corners",
+        "location": "gradation.css .grad-plaque-score: about 95×30 minimum, 460×30 maximum, not drawn in landscape; the words start 14px in; fixed 12px corners",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16422,7 +16422,7 @@
     "file": "assets/ui/gradation-rail.webp",
     "uses": [
       {
-        "location": "gradation.css .grad-cups: 7 × 36–88px cups with six 3px gaps, 270×36 to 634×88; fixed 12px corners",
+        "location": "gradation.css .grad-cups: 7 × 36–88px cups with six 3px gaps, with the 4px rim 243×39 to 642×96; fixed 12px corners",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16477,7 +16477,7 @@
     "file": "assets/ui/gradation-queue.webp",
     "uses": [
       {
-        "location": "gradation.css .grad-plate[data-state=waiting] small::before: 16px high tag, width follows the queue label; fixed 8px corners",
+        "location": "gradation.css .grad-plate[data-state=waiting] small::before: a tag 25.5px high around its line, 70px wide; not drawn on tight faces; fixed 8px corners",
         "kind": "sliced",
         "source": {
           "width": 24,

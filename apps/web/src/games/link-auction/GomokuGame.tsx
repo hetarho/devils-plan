@@ -13,7 +13,7 @@ import {
   lastParts,
   location,
   markingNote,
-  messageLine,
+  messageParts,
   placeStakes,
   placedSince,
   pointLabel,
@@ -224,6 +224,7 @@ export function GomokuGame({
   const tray = trayText(game, selfId);
   const tags = seatTags(game, selfId);
   const recap = lastParts(game, selfId);
+  const message = messageParts(game, selfId);
   const hasBrief = note.length > 0;
 
   // One row per marked point, numbered as on the board: the point's number, then my chips on it.
@@ -286,7 +287,11 @@ export function GomokuGame({
           className={`gomoku-message${game.phase === 'finished' ? ' is-result' : ''}`}
           role="status"
         >
-          {messageLine(game, selfId)}
+          {message.lead !== undefined && <span className="gomoku-phrase">{message.lead}</span>}
+          <span className="gomoku-phrase">
+            {message.name !== undefined && <span className="gomoku-name">{message.name}</span>}
+            <span>{message.rest}</span>
+          </span>
         </p>
         <p ref={last} className="gomoku-last">
           {recap.length > 0 && '지난 라운드'}
@@ -310,19 +315,22 @@ export function GomokuGame({
           >
             <span aria-hidden="true" className={`gomoku-seat-stone${seat.color ? ' ivory' : ''}`} />
             <span className="gomoku-seat-name">{seat.name}</span>
-            {seat.selector && (
-              <span className="gomoku-seat-role">
-                <span className="gomoku-gap"> · </span>
-                <span className="gomoku-seat-marker" aria-hidden="true" />
-                고르는 사람
-              </span>
-            )}
-            {seat.done && (
-              <span className="gomoku-seat-done">
-                <span className="gomoku-gap"> · </span>
-                <span className="gomoku-badge">완료</span>
-              </span>
-            )}
+            {seat.mark && <span className="gomoku-seat-mark">{seat.mark}</span>}
+            <span className="gomoku-seat-state">
+              {seat.selector && (
+                <span className="gomoku-seat-role">
+                  <span className="gomoku-gap"> · </span>
+                  <span className="gomoku-seat-marker" aria-hidden="true" />
+                  고르는 사람
+                </span>
+              )}
+              {seat.done && (
+                <span className="gomoku-seat-done">
+                  <span className="gomoku-gap"> · </span>
+                  <span className="gomoku-badge">완료</span>
+                </span>
+              )}
+            </span>
           </span>
         ))}
       </div>

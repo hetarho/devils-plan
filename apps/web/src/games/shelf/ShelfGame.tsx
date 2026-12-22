@@ -23,7 +23,7 @@ import {
   slots,
   trayKind,
   turnKey,
-  turnLine,
+  turnParts,
 } from './shelf-model.ts';
 import type {
   BetPieces,
@@ -210,7 +210,10 @@ function Rack({
           </span>
         )}
       </span>
-      <span className="heavy-weight">{rack.caption}</span>
+      <span className="heavy-weight">
+        <span>{rack.shade}</span> <span className="heavy-noun">바위 </span>
+        <span>{`${String(rack.count)}개`}</span>
+      </span>
       {stamp !== undefined && (
         <span ref={onStamp} className="heavy-stamp display-text" aria-hidden="true">
           {stamp}
@@ -323,10 +326,10 @@ export function ShelfGame({
     const root = racks.current;
     const snapshot = () => {
       piles.current = [...(root?.children ?? [])].map((plate) =>
-        [...plate.querySelectorAll('.heavy-block-stack .heavy-rock')].map((node) => ({
-          node: node.cloneNode(true),
-          box: node.getBoundingClientRect(),
-        })),
+        [...plate.querySelectorAll('.heavy-block-stack .heavy-rock')]
+          .map((node) => ({ node: node.cloneNode(true), box: node.getBoundingClientRect() }))
+          // A stand too short for its pile draws none, and nothing then flies from it.
+          .filter(({ box }) => box.width > 0),
       );
     };
     if (!previous) {
@@ -509,6 +512,7 @@ export function ShelfGame({
   const rackModels = heavy.stacks.map((stack, index) => rackOf(stack, index));
   const slotModels = slots(heavy, selfId);
   const lines = logLines(heavy);
+  const line = turnParts(heavy, selfId);
 
   const lift = (
     <button
@@ -655,7 +659,14 @@ export function ShelfGame({
   const tableNode = (
     <div className="heavy-table">
       <p className="gomoku-message" role="status">
-        {turnLine(heavy, selfId)}
+        {line.round !== undefined && (
+          <>
+            <span className="heavy-round">{line.round}</span>
+            <span className="heavy-state"> · </span>
+          </>
+        )}
+        {line.name !== undefined && <span className="heavy-actor">{line.name}</span>}
+        <span className="heavy-state">{line.state}</span>
       </p>
       <div ref={racks} className="heavy-racks">
         {rackModels.map((rack) => (

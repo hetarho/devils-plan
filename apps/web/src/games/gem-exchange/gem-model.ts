@@ -184,7 +184,7 @@ export function handHint(me: GemMe): string {
   if (!me.card) return '내 카드는 내 차례에만 확인할 수 있어요.';
   if (!me.isTurn) return '모든 카드를 공개했어요.';
   return me.canMarket
-    ? '다른 참가자, 구매자 칸, 휴지통 중 한 장과 꼭 교환해야 해요.'
+    ? '참가자·구매자·휴지통 중 한 장과 꼭 교환해요.'
     : '폭탄은 다른 참가자의 카드와만 교환할 수 있어요.';
 }
 

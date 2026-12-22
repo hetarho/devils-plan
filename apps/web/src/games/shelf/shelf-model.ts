@@ -104,7 +104,9 @@ export interface RackModel {
   more: number;
   near: boolean;
   label: string;
-  caption: string;
+  shade: string;
+  /** Every rock on the stand, drawn or not. */
+  count: number;
 }
 
 /** A stand: its newest rocks, its total against the limit and its words. */
@@ -118,7 +120,8 @@ export function rackOf(stack: readonly number[], index: number): RackModel {
     more: Math.max(0, stack.length - top.length),
     near: sum >= LIMIT - NEAR,
     label: `${SHADES[index] ?? ''} 받침대 · 무게 합 ${String(sum)}`,
-    caption: `${SHADES[index] ?? ''} · 바위 ${String(stack.length)}개`,
+    shade: SHADES[index] ?? '',
+    count: stack.length,
   };
 }
 
@@ -242,18 +245,24 @@ export function logLines(heavy: HeavyView): string[] {
   ];
 }
 
-/** The line above the stands: the round and whose turn it is. */
-export function turnLine(heavy: HeavyView, selfId: string): string {
-  if (heavy.phase === 'finished') return '벌점 정산';
+export interface TurnLine {
+  round?: string;
+  /** The seat whose turn it is, when it is not mine: the one part of the line that may be cut. */
+  name?: string;
+  state: string;
+}
+
+/** The line above the stands: the round and whose turn it is, as `<round> · <name><state>`. */
+export function turnParts(heavy: HeavyView, selfId: string): TurnLine {
+  if (heavy.phase === 'finished') return { state: '벌점 정산' };
+  const round = `${String(heavy.round)} / ${String(heavy.limit)}라운드`;
   const active = heavy.activeId ? seatById(heavy, heavy.activeId) : undefined;
-  const state = active
-    ? active.id === selfId
-      ? '내 차례'
-      : `${active.name} 차례`
-    : heavy.phase === 'reveal'
-      ? '색 칩 공개'
-      : '비공개 선택';
-  return `${String(heavy.round)} / ${String(heavy.limit)}라운드 · ${state}`;
+  if (active) {
+    return active.id === selfId
+      ? { round, state: '내 차례' }
+      : { round, name: active.name, state: ' 차례' };
+  }
+  return { round, state: heavy.phase === 'reveal' ? '색 칩 공개' : '비공개 선택' };
 }
 
 export type TrayKind =

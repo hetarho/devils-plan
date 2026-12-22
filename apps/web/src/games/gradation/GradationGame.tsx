@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactNode, RefObject } from 'react';
 import { AtlasSprite } from '../../results/AtlasSprite.tsx';
 import { FX, animateClass, banner, burst, flash, sound } from '../../ui/effects.ts';
-import { MIN_ZOOM } from '../gem-exchange/stage-fit.ts';
+import { settleZoom } from '../gem-exchange/stage-fit.ts';
 import {
   FIT,
   FRAME,
@@ -12,6 +12,7 @@ import {
   dockOf,
   facing,
   gradationEvents,
+  gradationFaces,
   gradationLayout,
   hiddenCups,
   lastRound,
@@ -33,6 +34,7 @@ import type {
   GradationEvent,
   GradationTable,
   GradationView,
+  PlateModel,
 } from './gradation-model.ts';
 import './gradation.css';
 
@@ -53,6 +55,31 @@ const ATLAS = '/assets/matches/gradation-atlas.webp';
 
 const sprite = (frame: number, className?: string) => (
   <AtlasSprite url={ATLAS} frame={frame} {...(className ? { className } : {})} />
+);
+/** Words that a tight face leaves to assistive technology; the short form beside them says the same on screen. */
+const More = ({ children }: { children: string }) => <span className="grad-more">{children}</span>;
+/** The note of a plate, whose first word a tight face leaves out: "대기 1번" is "1번" and "자리 비움" is "비움". */
+const noteNode = (note: string) => {
+  const at = note.indexOf(' ') + 1;
+  return at ? (
+    <>
+      <More>{note.slice(0, at)}</More>
+      {note.slice(at)}
+    </>
+  ) : (
+    note
+  );
+};
+/** The wins and the streak against its goal: on a seat's plate, or in the head of its screen (gradationFaces). */
+const recordNode = (plate: PlateModel) => (
+  <>
+    <span className="grad-wins">{`${String(plate.wins)}승`}</span>
+    <span className="grad-streak" role="img" aria-label={`${String(plate.streak)}연승`}>
+      {Array.from({ length: plate.goal }, (_, index) => (
+        <span key={index} data-lit={index < plate.streak ? '' : undefined} />
+      ))}
+    </span>
+  </>
 );
 /** What is held: a cube to drop in a cup, or one of my cups to set on the stand. */
 type Held = { kind: 'cube'; value: number } | { kind: 'cup'; index: number };
@@ -190,6 +217,7 @@ export function GradationGame({
   const pips = roundPips(table);
   const result = lastRound(table);
   const open = standOpen(table, selfId);
+  const seatPlates = plates(table, selfId);
 
   const cupNode = (model: CupModel) => {
     const picture = (
@@ -267,6 +295,7 @@ export function GradationGame({
     const own = side === 'near' && mineNear;
     const cups = own ? myCups(table, selfId) : hiddenCups(table, seat.id);
     const lead = table.leading === seat.id && table.phase !== 'set-cups';
+    const record = seatPlates.find((plate) => plate.id === seat.id);
     return (
       <section
         className={`grad-screen grad-screen-${side}`}
@@ -276,7 +305,11 @@ export function GradationGame({
       >
         <header className="grad-screen-head">
           {own ? (
-            <b className="grad-screen-title">{`내 가림막 · 합 ${String(table.mine?.total ?? 0)}/${String(table.limit)}`}</b>
+            <b className="grad-screen-title">
+              {'내 '}
+              <More>가림막 · </More>
+              {`합 ${String(table.mine?.total ?? 0)}/${String(table.limit)}`}
+            </b>
           ) : (
             <b className="grad-screen-title grad-name">{seat.name}</b>
           )}
@@ -285,12 +318,14 @@ export function GradationGame({
               <i>선</i>
             </span>
           )}
-          <span className="grad-score" data-match-score="">
-            {`승점 ${String(seat.captures)}`}
-          </span>
-          {table.phase === 'set-cups' && (
+          {table.phase === 'set-cups' ? (
             <span className="grad-state">{seat.locked ? '배열 완료' : '배열 중'}</span>
+          ) : (
+            <span className="grad-score" data-match-score="">
+              {`승점 ${String(seat.captures)}`}
+            </span>
           )}
+          {record && <span className="grad-record">{recordNode(record)}</span>}
         </header>
         <div className="grad-cups">{cups.map(cupNode)}</div>
         {table.phase !== 'set-cups' && (
@@ -298,7 +333,9 @@ export function GradationGame({
             {shadesLeft(seat.left).map((entry, index) => (
               <li key={entry.shade} data-shade={SHADE_KEYS[index]}>
                 <i aria-hidden="true" />
-                {`${entry.shade} ${String(entry.count)}`}
+                {entry.shade.replace(' 회색', '')}
+                {entry.shade.endsWith(' 회색') && <More> 회색</More>}
+                {` ${String(entry.count)}`}
               </li>
             ))}
           </ul>
@@ -360,34 +397,37 @@ export function GradationGame({
           )}
         </div>
       </section>
-      {result && (
-        <p className="grad-result display-text" role="status">
-          {result}
-        </p>
-      )}
+      <p className="grad-result display-text" role="status">
+        {result && (
+          <>
+            <span>{`${String(result.round)}라운드`}</span>{' '}
+            {result.winner === null ? (
+              <span>비김</span>
+            ) : (
+              <>
+                <span className="grad-name">{result.winner}</span> <span>승</span>
+              </>
+            )}
+          </>
+        )}
+      </p>
     </div>
   );
 
   const plateList = (
     <ul className="grad-plates" aria-label="참가자">
-      {plates(table, selfId).map((plate) => (
+      {seatPlates.map((plate) => (
         <li
           key={plate.id}
           className="grad-plate"
           data-state={plate.state}
           {...(plate.self ? { 'data-self': '' } : {})}
+          {...(table.pair.some((seat) => seat.id === plate.id) ? { 'data-duel-seat': '' } : {})}
         >
           <b className="grad-name">{plate.name}</b>
           <span className="grad-plate-line">
-            {`${String(plate.wins)}승`}
-            <span className="grad-streak" aria-label={`${String(plate.streak)}연승`}>
-              {Array.from({ length: plate.goal }, (_, index) => (
-                <span key={index} data-lit={index < plate.streak ? '' : undefined} />
-              ))}
-            </span>
-            <small>
-              <span>{plate.note}</span>
-            </small>
+            {recordNode(plate)}
+            <small>{noteNode(plate.note)}</small>
           </span>
         </li>
       ))}
@@ -487,7 +527,8 @@ export function GradationGame({
  * Sizes the table from the stage it is given (T328, DESIGN-7): the layout from the stage's shape, the cup as large as
  * the width allows and the stage holds without scrolling, then the stand cups and cubes take the spare height. Each
  * trial draws the table as it is shown and asks the stage whether it overflows. Only when the smallest cup still
- * overflows is the table zoomed down as a whole, the way `useStageFit` does, as the last guard.
+ * overflows is the table zoomed down as a whole, the way `useStageFit` does, as the last guard. The words keep their
+ * size on screen (DESIGN-21), so the zoom is settled by drawing, not by one division.
  */
 function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
   box.style.zoom = '';
@@ -497,6 +538,10 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
   if (!width || !room) return;
   const layout = gradationLayout(width, room);
   node.dataset.layout = layout;
+  const seats = node.querySelectorAll('.grad-plate').length;
+  const { compact, tight } = gradationFaces(width, layout, seats);
+  node.toggleAttribute('data-compact', compact);
+  node.toggleAttribute('data-tight', tight);
   const caps = widthCaps(width, layout, room);
   const floor = Math.min(FIT.minCup[layout], caps.cup);
   const draw = (cup: number, big: number) => {
@@ -518,12 +563,8 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
         bottom = Math.max(bottom, row.getBoundingClientRect().bottom);
     return bottom - top;
   };
-  const over = () =>
-    Math.max(
-      stage.scrollHeight / room,
-      rowsBottom() / room,
-      ...rows.map((row) => row.scrollWidth / Math.max(1, row.clientWidth)),
-    );
+  const wide = () => Math.max(...rows.map((row) => row.scrollWidth / Math.max(1, row.clientWidth)));
+  const over = () => Math.max(stage.scrollHeight / room, rowsBottom() / room, wide());
   const fits = (cup: number, big: number) => {
     draw(cup, big);
     return over() <= 1.005;
@@ -531,15 +572,17 @@ function fitTable(node: HTMLElement, stage: HTMLElement, box: HTMLElement) {
   const cup = largestFit(floor, caps.cup, (size) => fits(size, size));
   const big = largestFit(cup, Math.max(cup, caps.big), (size) => fits(cup, size));
   draw(cup, big);
-  const left = over();
-  const zoom = left > 1.005 ? Math.max(MIN_ZOOM, Math.floor(100 / left) / 100) : 1;
-  if (zoom < 1) {
-    box.style.zoom = String(zoom);
-    stage.style.setProperty('--stage-zoom', String(zoom));
-  }
-  // Leave the value and shade visible when even the enlarged cup body would be under 20px.
+  const zoom = settleZoom(room, (next) => {
+    if (next === 1) return over() <= 1.005 ? room : over() * room;
+    box.style.zoom = String(next);
+    stage.style.setProperty('--stage-zoom', String(next));
+    return Math.max(stage.scrollHeight, wide() * room);
+  });
+  // A cup or cube whose picture would be under 20px is drawn as a flat field instead (DESIGN-20).
   node.toggleAttribute('data-small-cup-art', cup * zoom < FIT.minLiftedArtBox);
   node.toggleAttribute('data-small-stand-art', big * zoom < FIT.minLiftedArtBox);
+  node.toggleAttribute('data-flat-cup-art', cup * zoom < FIT.minCupArtBox);
+  node.toggleAttribute('data-flat-stand-art', big * zoom < FIT.minCupArtBox);
 }
 
 /** Fits the table after every drawing and whenever its stage changes size. */
