@@ -60,7 +60,7 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T482 | Results, tournament and announcements | ARCH DESIGN | T480 | todo | - |
-| T484 | Card Janggi, Memory Poker, Secret Code and Equation Code | ARCH DESIGN | T483 | todo | - |
+| T484 | Card Janggi, Memory Poker, Secret Code and Equation Code | ARCH DESIGN | T483 | doing@261222.uiux | - |
 | T485 | Equation Tower, Either Or, Vault, The Divine Test and the small puzzle boards | ARCH DESIGN | T483 | todo | - |
 | T486 | Piggy Bank seats, banks and notices | ARCH DESIGN | T483 | todo | - |
 | T487 | HIT, STAY table and dock | ARCH DESIGN | T483 | todo | - |

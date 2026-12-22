@@ -6477,7 +6477,7 @@
         "task": "T456"
       },
       {
-        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-paper:has(.match-token-label): fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-paper:has(.match-token-label): fixed 8px slices; 26.44×24 to 195.04×36 CSS px boxes",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -6537,7 +6537,7 @@
     "file": "assets/ui/puzzle-denim.webp",
     "uses": [
       {
-        "location": "board-art.css [data-puzzle=\"symbol\"]: fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "location": "board-art.css [data-puzzle=\"symbol\"]: fixed 8px slices; 26.44×24 to 195.04×36 CSS px boxes",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -6617,7 +6617,7 @@
         "task": "T456"
       },
       {
-        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-amber: fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-amber: fixed 8px slices; 26.44×24 to 195.04×36 CSS px boxes",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -6722,7 +6722,7 @@
         "task": "T456"
       },
       {
-        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-red::before: fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-red::before: fixed 8px slices; 26.44×24 to 195.04×36 CSS px boxes",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -6832,7 +6832,7 @@
     "file": "assets/ui/puzzle-leather-slot.webp",
     "uses": [
       {
-        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-paper: fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-paper: fixed 8px slices; 26.44×24 to 195.04×36 CSS px boxes",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -6887,7 +6887,7 @@
         "task": "T456"
       },
       {
-        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-mint: fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-mint: fixed 8px slices; 26.44×24 to 195.04×36 CSS px boxes",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -15312,7 +15312,7 @@
         "task": "T456"
       },
       {
-        "location": "match.css .match-janggi-card: fixed 8px slices; 60×82 to 280×128 CSS px boxes",
+        "location": "match.css .match-janggi-card: fixed 8px slices; 45×56 to 280×128 CSS px boxes",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -15337,7 +15337,7 @@
         "task": "T456"
       },
       {
-        "location": "match.css .match-code-clue and on .match-code-card at density 1 and 2: fixed 8px slices; 37×34 to 200×55 CSS px boxes",
+        "location": "match.css .match-code-clue and on .match-code-card at density 1 and 2: fixed 8px slices; 32×34 to 200×55 CSS px boxes",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -15412,7 +15412,7 @@
     "file": "assets/ui/match-card-slot.webp",
     "uses": [
       {
-        "location": "match.css .match-janggi-empty and .match-janggi-used: fixed 8px slices; 60×82 to 280×128 CSS px boxes",
+        "location": "match.css .match-janggi-empty and .match-janggi-used: fixed 8px slices; 45×56 to 280×128 CSS px boxes",
         "kind": "sliced",
         "source": {
           "width": 24,

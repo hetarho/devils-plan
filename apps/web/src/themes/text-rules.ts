@@ -65,6 +65,12 @@ const WORD = "[data-match-layout='word']";
 const WORD_CELL = `#game ${WORD} .match-cell.match-prop`;
 const GAUGE = "[data-match-style='word-gauge']";
 const ART = ':root[data-theme]:not([data-image-free])';
+const JANGGI_HAND = "[data-match-style='janggi-hand']";
+const JANGGI_LIVE = "[data-match-style='janggi-revealed']";
+const TIGHT_JANGGI = "#game .match-panel[data-match-layout='janggi'][data-density='2']";
+const TIGHT_PANEL = ".match-panel:is([data-density='1'], [data-density='2'])";
+const CARD_SLOTS =
+  ':where(:root[data-theme]:not([data-image-free])) :is(.match-janggi-empty, .match-janggi-used, .match-code-empty):not(.match-drop-over)';
 const BOARD_ART = 'match/styles/board-art.css';
 
 /** The boxes of the site. A screen that is repaired adds its boxes here. */
@@ -197,8 +203,99 @@ export const TEXT_RULES: TextRules = {
       kits: ['puzzle-sand-board'],
       padding: ["[data-match-style='fence'] .match-grid"],
     },
+    // The four card games.
+    {
+      draws: [':where(:root[data-theme]:not([data-image-free])) .match-janggi-card'],
+      kits: ['match-card-stock'],
+      padding: ['.match-janggi-card'],
+    },
+    {
+      draws: [':where(:root[data-theme]:not([data-image-free])) .match-janggi-card'],
+      kits: ['match-card-stock'],
+      padding: ['.match-janggi-card', '.match-janggi-card:has(> .match-badge)'],
+    },
+    {
+      draws: [':where(:root[data-theme]:not([data-image-free])) .match-janggi-card'],
+      kits: ['match-card-stock'],
+      padding: [
+        '.match-janggi-card',
+        `${JANGGI_HAND} .match-janggi-card`,
+        `${TIGHT_JANGGI} ${JANGGI_HAND} .match-control`,
+      ],
+    },
+    {
+      draws: [':where(:root[data-theme]:not([data-image-free])) .match-janggi-card'],
+      kits: ['match-card-stock'],
+      padding: [
+        '.match-janggi-card',
+        `${JANGGI_LIVE} .match-janggi-card`,
+        `${TIGHT_JANGGI} ${JANGGI_LIVE} .match-control`,
+      ],
+    },
+    {
+      draws: [CARD_SLOTS],
+      kits: ['match-card-slot'],
+      padding: [
+        '.match-janggi-empty',
+        `${TIGHT_JANGGI} [data-match-style='janggi-queue'] .match-janggi-empty`,
+      ],
+    },
+    {
+      draws: ['.match-poker-face'],
+      kits: ['match-card-stock'],
+      padding: [
+        '.match-poker-face',
+        "[data-match-style^='poker-'] .match-cell",
+        "#game .match-panel[data-density='2'] .match-table [data-match-style='poker-board'] .match-cell",
+      ],
+    },
+    {
+      draws: ['.match-poker-face'],
+      kits: ['match-card-stock'],
+      padding: [
+        '.match-poker-face',
+        "[data-match-style^='poker-'] .match-cell",
+        "#game .match-panel[data-density='2'] .match-table [data-match-style='poker-shared'] .match-cell",
+      ],
+    },
+    {
+      draws: ['.match-code-card'],
+      kits: ['match-card-stock'],
+      padding: ['.match-code-card', `${TIGHT_PANEL} .match-code-card`],
+    },
+    {
+      draws: ['.match-code-clue'],
+      kits: ['match-card-stock'],
+      padding: ['.match-code-clue', `${TIGHT_PANEL} .match-code-clue`],
+    },
+    {
+      draws: ['amber', 'mint', 'paper:has(.match-token-label)', 'red::before'].map(
+        (tone) => `${ART} [data-match-style='eq-line'] .match-tone-${tone}`,
+      ),
+      kits: ['puzzle-brass', 'puzzle-jade', 'puzzle-ivory', 'puzzle-neutral'],
+      padding: [
+        '.match-cell',
+        ".match-panel[data-density='1'] [data-match-style='eq-line'] .match-cell",
+        ".match-panel[data-density='2'] [data-match-style='eq-line'] .match-cell",
+      ],
+    },
+    {
+      draws: [`${ART} [data-puzzle='symbol']`],
+      kits: ['puzzle-denim'],
+      // The symbol of a sealed line is a cell, the tile in the tray a control.
+      padding: [
+        '.match-cell',
+        ".match-panel[data-density='1'] [data-match-style='eq-tiles'] .match-control",
+        ".match-panel[data-density='2'] [data-match-style='eq-tiles'] .match-control",
+      ],
+    },
   ],
   wordless: [
+    {
+      file: BOARD_ART,
+      selector: `${ART} [data-match-style='eq-line'] .match-tone-paper`,
+      reason: 'An empty assembly slot; a symbol turns it into an ivory tile.',
+    },
     {
       file: BOARD_ART,
       selector: `${ART} [data-match-style='paper'] .match-cell.match-tone-hole`,
