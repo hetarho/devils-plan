@@ -12,10 +12,11 @@
   .sheet-backdrop[data-ending-style] {
     opacity: 0;
   }
-  /* Motion leaves opacity and transform in the style attribute, which only an animation outranks. With no
-     first frame it starts from wherever the rise had come to. */
+  /* Motion leaves opacity and transform in the style attribute, which only an animation outranks. The
+     sheet may be closed while it still rises: the same distance, time and ease as the rise keep the sum of
+     the two from ever moving up. */
   .sheet[data-ending-style] {
-    animation: sheet-leave 0.2s ease-in forwards;
+    animation: sheet-leave 0.2s ease-out forwards;
   }
 }
 @keyframes sheet-leave {

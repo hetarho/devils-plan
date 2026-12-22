@@ -1,6 +1,7 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { cubicBezier, easeOut } from 'motion/react';
 import { describe, expect, it } from 'vitest';
 import { SHEET_RISE } from '../ui/Sheet.tsx';
 
@@ -93,6 +94,34 @@ describe('sheet motion', () => {
     expect(end?.opacity).toBe('0');
     expect(end?.translate).toMatch(/^0 [1-9]\d*px$/);
     expect(css).not.toContain('transform');
+  });
+
+  it('never moves up when it is closed while it still rises', async () => {
+    const source = (await import('../ui/Sheet.tsx?raw')).default;
+    expect(source).toContain("ease: 'easeOut'");
+    const leave = declared('.sheet[data-ending-style]').animation ?? '';
+    const curves: Record<string, (progress: number) => number> = {
+      'ease-in': cubicBezier(0.42, 0, 1, 1),
+      'ease-out': cubicBezier(0, 0, 0.58, 1),
+      linear: (progress) => progress,
+    };
+    const curve = curves[leave.split(' ').find((word) => word in curves) ?? ''];
+    if (!curve) throw new Error(`no known ease in "${leave}"`);
+    const end = rules.find((rule) => rule.within.startsWith('@keyframes'))?.declarations.translate;
+    const sink = parseFloat(end?.split(' ')[1] ?? '');
+
+    const rest = (progress: number) => Math.min(1, progress);
+    const step = 0.005;
+    for (let closedAt = 0; closedAt <= SHEET_RISE.seconds; closedAt += step) {
+      let last = -Infinity;
+      for (let time = 0; time <= SHEET_RISE.seconds; time += step) {
+        const rise =
+          SHEET_RISE.distance * (1 - easeOut(rest((closedAt + time) / SHEET_RISE.seconds)));
+        const place = rise + sink * curve(rest(time / seconds(leave)));
+        expect(place).toBeGreaterThanOrEqual(last - 0.001);
+        last = place;
+      }
+    }
   });
 
   it('neither animates nor fades for viewers who asked for less motion', () => {
