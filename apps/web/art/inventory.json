@@ -11412,7 +11412,7 @@
       },
       {
         "frame": "chip-stack",
-        "location": "GomokuGame .gomoku-stack: chips left; 38px; visible object 371x432 of the 512px cell",
+        "location": "GomokuGame .gomoku-stack: chips left; 38px, not drawn on a stage under 560px; visible object 371x432 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,

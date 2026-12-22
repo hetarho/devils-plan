@@ -245,13 +245,6 @@
     "value": "clamp(10px, 3.6cqw, 17px)"
   },
   {
-    "file": "play/styles/play.css",
-    "selector": "#game .gomoku-note",
-    "kind": "size",
-    "value": "14px",
-    "at": "@container stage (min-width: 560px) and (min-aspect-ratio: 5 / 4)"
-  },
-  {
     "file": "play/styles/tabletop.css",
     "selector": ".garden-order li",
     "kind": "size",
@@ -317,90 +310,6 @@
     "kind": "size",
     "value": "5.5px",
     "at": "@media (max-width: 460px)"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-last",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-seats",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-seat-role",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-badge",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-cell.marked[data-order]::before",
-    "kind": "size",
-    "value": "max(10px, calc(var(--gomoku-cell) * .62))"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-cell.marked[data-stake]:not(.black):not(.ivory)::after",
-    "kind": "size",
-    "value": "max(10px, calc(var(--gomoku-cell) * .56))"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-instructions",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-where",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-order",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-coin",
-    "kind": "size",
-    "value": "15px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-purse-label",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-note",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-brief",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-rules",
-    "kind": "size",
-    "value": "12px"
   },
   {
     "file": "play/styles/tabletop.css",
@@ -824,12 +733,6 @@
     "selector": ":root:not([data-image-free]):has(#game .grad) .fx-banner[data-tone='gold'] .fx-banner-plate::before",
     "kind": "ornament",
     "value": "gradation-ribbon-right: not described"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".gomoku-tray",
-    "kind": "padding",
-    "value": "board-tray: not described"
   },
   {
     "file": "play/styles/tabletop.css",

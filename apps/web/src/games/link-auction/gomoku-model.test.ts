@@ -7,7 +7,7 @@ import {
   gomokuSpan,
   hints,
   lastParts,
-  messageLine,
+  messageParts,
   placeStakes,
   placedSince,
   press,
@@ -46,6 +46,11 @@ function game(extra: Partial<GomokuView> = {}): GomokuView {
     ...extra,
   };
 }
+
+const messageLine = (view: GomokuView, self: string) => {
+  const { lead = '', name = '', rest } = messageParts(view, self);
+  return `${lead}${name}${rest}`;
+};
 
 describe('the board rules', () => {
   it('takes two points two steps apart on empty ground, in index order', () => {
@@ -172,6 +177,11 @@ describe('the lines of the table', () => {
   it('names whose turn it is, and how the game ended', () => {
     expect(messageLine(game(), 'a')).toBe('2라운드 · 내가 고를 차례');
     expect(messageLine(game(), 'b')).toBe('2라운드 · 가 님이 고를 차례');
+    expect(messageParts(game(), 'b')).toEqual({
+      lead: '2라운드 · ',
+      name: '가',
+      rest: ' 님이 고를 차례',
+    });
     expect(messageLine(game({ phase: 'bid' }), 'a')).toBe('2라운드 · 비공개로 칩 걸기');
     const result = { winners: ['b'], lines: [], reason: 'five' as const, ranking: [], pieces: {} };
     expect(messageLine(game({ phase: 'finished', result }), 'a')).toBe('나 승리 · 오목 완성');
@@ -200,8 +210,8 @@ describe('the lines of the table', () => {
       ],
     });
     expect(seatTags(sent, 'a')).toEqual([
-      { id: 'a', color: 0, name: '가 (나)', selector: true, done: true },
-      { id: 'b', color: 1, name: '나 (봇)', selector: false, done: false },
+      { id: 'a', color: 0, name: '가', mark: '(나)', selector: true, done: true },
+      { id: 'b', color: 1, name: '나', mark: '(봇)', selector: false, done: false },
     ]);
   });
 

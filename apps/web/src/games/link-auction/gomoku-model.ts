@@ -296,18 +296,31 @@ const OUTCOMES: Record<string, string> = {
 const nameOf = (game: GomokuView, id: string | null | undefined) =>
   game.seats.find((seat) => seat.id === id)?.name ?? '';
 
-/** The one line over the board: the round and whose turn it is, or how the game ended. */
-export function messageLine(game: GomokuView, self: string): string {
+/**
+ * The message over the board in the pieces it may break between: the round, a player's name (the only piece that may be
+ * cut short) and the words that stay whole.
+ */
+export interface MessageParts {
+  lead?: string;
+  name?: string;
+  rest: string;
+}
+
+/** The round and whose turn it is, or how the game ended. */
+export function messageParts(game: GomokuView, self: string): MessageParts {
   if (game.phase === 'finished' && game.result) {
     const { winners, reason } = game.result;
     const end = OUTCOMES[reason] ?? '대국 종료';
     return winners.length !== 1 || reason === 'tie' || reason === 'blocked'
-      ? `무승부 · ${end}`
-      : `${nameOf(game, winners[0])} 승리 · ${end}`;
+      ? { rest: `무승부 · ${end}` }
+      : { name: nameOf(game, winners[0]), rest: ` 승리 · ${end}` };
   }
-  if (game.phase === 'bid') return `${String(game.round)}라운드 · 비공개로 칩 걸기`;
+  const lead = `${String(game.round)}라운드 · `;
+  if (game.phase === 'bid') return { lead, rest: '비공개로 칩 걸기' };
   const selector = game.seats.find((seat) => seat.id === game.activeId);
-  return `${String(game.round)}라운드 · ${selector?.id === self ? '내가 고를 차례' : `${selector?.name ?? ''} 님이 고를 차례`}`;
+  return selector?.id === self
+    ? { lead, rest: '내가 고를 차례' }
+    : { lead, name: selector?.name ?? '', rest: ' 님이 고를 차례' };
 }
 
 /** The tray's title and prompt while no chips are set (choosing the points, waiting, or the end). */
@@ -336,6 +349,8 @@ export interface SeatTag {
   id: string;
   color: number;
   name: string;
+  /** Whose seat it is, kept apart from the name so that it stays whole when the name is cut short. */
+  mark?: '(나)' | '(봇)';
   selector: boolean;
   done: boolean;
 }
@@ -345,7 +360,8 @@ export function seatTags(game: GomokuView, self: string): SeatTag[] {
   return game.seats.map((seat) => ({
     id: seat.id,
     color: seat.color,
-    name: `${seat.name}${seat.id === self ? ' (나)' : seat.bot ? ' (봇)' : ''}`,
+    name: seat.name,
+    ...(seat.id === self ? { mark: '(나)' as const } : seat.bot ? { mark: '(봇)' as const } : {}),
     selector: seat.id === game.selectorId,
     done: seat.locked && game.phase === 'bid',
   }));
