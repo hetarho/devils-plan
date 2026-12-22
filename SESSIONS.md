@@ -246,6 +246,7 @@
 - 261222 decided DESIGN-20: 해상도와 최소 크기 기준 → 최대 표시 크기의 2배, 64px 이하와 조각은 3배, 뜻이 있는 그림은 24px(가장 좁을 때 20px) 이상이고 안 되면 작은 크기용 평면 기호 (alt: 전부 2배 | 전부 3배). 단순 확대는 해상도로 치지 않음
 - 261222 decided ARCH-15: 전수조사 결과와 검사 방식 → apps/web/art/inventory.json 목록과 웹 단위 테스트, 오프라인 Python(Pillow) 키트 빌드, WebP 산출물 커밋 (alt: 브라우저 스크린샷 검사 | npm 이미지 라이브러리 추가). 앱 의존성 추가 없음
 - 261222 decided T445: 작업 순서 → 전수조사 T445, 키트 도구와 히든워드 그림 T446, 히든워드 적용 T447, 공통 버튼·패널 T448, 게임별 T449–T456, 전설 표지와 마지막 확인 T457 (alt: 공통 UI 먼저)
+- 261222 suggest T405: T406 왕 그림은 커밋 3661ccec로 main에 이미 들어갔으나 태스크는 todo로 남아 있음. T405·T406·T407·T408·T409·T410·T412·T419의 완료본이 미반영 브랜치 gusta-session-self-improve-slots13-27740df7에 있다고 기록돼 있고 match.css가 이번 T449–T456과 겹침. 어느 쪽을 먼저 반영할지 정하면 충돌이 줄어듦
 
 ## unlanded
 | id | tag | branch | commit | at |
