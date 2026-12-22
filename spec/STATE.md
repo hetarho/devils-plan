@@ -59,7 +59,7 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T464 | Audit catalogue covers | DESIGN ARCH | T463 | todo | - |
+| T464 | Audit catalogue covers | DESIGN ARCH | T463 | doing@261222.uiart | - |
 | T465 | Audit tabletop pictures and frames | DESIGN ARCH | T464 | todo | - |
 | T466 | Audit remaining shared pictures and frames | DESIGN ARCH | T465 | todo | - |
 | T459 | Audit game pictures from auction through gems | DESIGN ARCH | T466 | todo | - |

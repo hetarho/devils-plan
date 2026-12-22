@@ -4141,5 +4141,725 @@
         "verdict": "ok"
       }
     ]
+  },
+  {
+    "file": "assets/covers/auction-mosaic.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/boundary.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/branch-choice.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/card-program.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/circuit.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/coin-trace.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/color-path.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/draw-limit.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/equation-code.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/equation-tower.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/flag-memory.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/gem-exchange.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/gradation.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/hi-lo.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 480,
+          "height": 480
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/hold-bid.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/link-auction.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/lone-number.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/loop-fence.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/magic.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/market.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/memory-hands.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/piece-fit.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/rect-sum.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/secret-code.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/shelf.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/spot-diff.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/symmetric.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/vault.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/covers/word-compass.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/cube-cover.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameCover .picker-game .game-art; object-fit: cover square crop; clamp(88px,20vw,150px), 320px viewport 88px and 1440px 150px; short landscape forces 88px",
+        "kind": "whole",
+        "source": {
+          "width": 700,
+          "height": 700
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 88,
+          "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
   }
 ]
