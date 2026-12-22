@@ -1,0 +1,21 @@
+/* The dock buttons answer the finger and the pointer (T525, DESIGN-8). A filter keeps each button's own colours, so
+   the chosen colour tab and the buzzer's pictures stay. A disabled button answers neither. */
+@media (hover: hover) {
+  .sym-button:enabled:hover {
+    filter: brightness(1.2);
+  }
+}
+/* After the hover, so a press under the pointer still dims. */
+.sym-button:enabled:active {
+  filter: brightness(0.8);
+}
+/* The pressed buzzer lights a picture, so it dims less. */
+.sym-buzzer:enabled:active {
+  filter: brightness(0.9);
+}
+/* The dip is movement: quiet themes and reduced motion keep the filter alone. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-quiet-theme]) .sym-button:enabled:active {
+    translate: 0 1px;
+  }
+}
