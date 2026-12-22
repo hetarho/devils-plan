@@ -296,33 +296,6 @@
 | T409 | work | gusta-session-self-improve-slots13-27740df7 | c4da3f6e7efe | 2026-12-13T19:43Z |
 | T422 | work | gusta-session-self-improve-slots13-27740df7 | f7d076e06a4e | 2026-12-13T21:46Z |
 | T421 | work | gusta-session-self-improve-slots13-27740df7 | fc370803a0c4 | 2026-12-14T00:03Z |
-| T467 | uiart | gusta-session-start-uiart-993c33b8 | 5b5d238743f0 | 2026-12-22T01:54Z |
-| T470 | uiart | gusta-session-start-uiart-993c33b8 | 581df04753b4 | 2026-12-22T02:10Z |
-| T472 | uiart | gusta-session-start-uiart-993c33b8 | bffdebc97848 | 2026-12-22T02:12Z |
-| T473 | uiart | gusta-session-start-uiart-993c33b8 | 9d32067c2520 | 2026-12-22T02:14Z |
-| T471 | uiart | gusta-session-start-uiart-993c33b8 | a21ea931f939 | 2026-12-22T02:17Z |
-| T468 | uiart | gusta-session-start-uiart-993c33b8 | daf026f82dde | 2026-12-22T02:19Z |
-| T465 | uiart | gusta-session-start-uiart-993c33b8 | 44bfc29933dd | 2026-12-22T02:26Z |
-| T466 | uiart | gusta-session-start-uiart-993c33b8 | e32c7e7a96d9 | 2026-12-22T02:33Z |
-| T459 | uiart | gusta-session-start-uiart-993c33b8 | 952bc3735bc8 | 2026-12-22T02:41Z |
-| T460 | uiart | gusta-session-start-uiart-993c33b8 | 1e0050fb1c81 | 2026-12-22T02:48Z |
-| T461 | uiart | gusta-session-start-uiart-993c33b8 | 2aa1152f68b6 | 2026-12-22T02:56Z |
-| T462 | uiart | gusta-session-start-uiart-993c33b8 | a7cfb6026ab6 | 2026-12-22T03:00Z |
-| T446 | uiart | gusta-session-start-uiart-993c33b8 | 9ba2f3d64a4a | 2026-12-22T03:08Z |
-| T447 | uiart | gusta-session-start-uiart-993c33b8 | 4f49857833cf | 2026-12-22T03:20Z |
-| T448 | uiart | gusta-session-start-uiart-993c33b8 | 4abb81791493 | 2026-12-22T03:27Z |
-| T449 | uiart | gusta-session-start-uiart-993c33b8 | 007b9ddf8e85 | 2026-12-22T03:35Z |
-| T474 | uiart | gusta-session-start-uiart-993c33b8 | 958da97d1229 | 2026-12-22T03:37Z |
-| T451 | uiart | gusta-session-start-uiart-993c33b8 | dafb25c4ead4 | 2026-12-22T03:46Z |
-| T452 | uiart | gusta-session-start-uiart-993c33b8 | 6e83c3ec6c1c | 2026-12-22T03:52Z |
-| T453 | uiart | gusta-session-start-uiart-993c33b8 | da085a462992 | 2026-12-22T04:03Z |
-| T454 | uiart | gusta-session-start-uiart-993c33b8 | d5e186e6f314 | 2026-12-22T04:14Z |
-| T455 | uiart | gusta-session-start-uiart-993c33b8 | 46e7fdbb4f74 | 2026-12-22T04:22Z |
-| T475 | uiart | gusta-session-start-uiart-993c33b8 | d2ceb61dae2b | 2026-12-22T04:23Z |
-| T456 | uiart | gusta-session-start-uiart-993c33b8 | 07395983d221 | 2026-12-22T04:38Z |
-| T450 | uiart | gusta-session-start-uiart-993c33b8 | 75961e40df74 | 2026-12-22T04:47Z |
-| T457 | uiart | gusta-session-start-uiart-993c33b8 | b910f1ecd0be | 2026-12-22T04:54Z |
-| T476 | uiart | gusta-session-start-uiart-993c33b8 | 245f8008c4cd | 2026-12-22T04:58Z |
 
 ## log
 - 261222 T476 done
