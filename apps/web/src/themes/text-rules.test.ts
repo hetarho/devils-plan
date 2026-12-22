@@ -1,16 +1,14 @@
 /// <reference types="node" />
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   checkScript,
   checkSheets,
-  compareDebt,
   readRules,
   TEXT_RULES,
   textSteps,
   type KitInset,
   type TextRules,
-  type Violation,
 } from './text-rules';
 
 const STEP_SHEET = {
@@ -149,7 +147,7 @@ describe('text rules', () => {
     // Nothing says where its words start.
     expect(kinds(box(''))).toEqual(['padding']);
     const wordless = [{ file: 'x.css', selector: '.a', reason: 'a tray' }];
-    expect(run(box(''), { wordless })).toEqual({ violations: [], stale: [] });
+    expect(run(box(''), { wordless })).toEqual({ violations: [], stale: [], undescribed: [] });
   });
 
   it('keeps an ornament clear of the words', () => {
@@ -165,7 +163,7 @@ describe('text rules', () => {
     ];
     expect(kinds(css('28px'), { boxes })).toEqual(['ornament']);
     const room = 'calc(var(--inset-plate-right) + var(--orn-seal-width))';
-    expect(run(css(room), { boxes })).toEqual({ violations: [], stale: [] });
+    expect(run(css(room), { boxes })).toEqual({ violations: [], stale: [], undescribed: [] });
     expect(kinds('.a::after { background: var(--orn-seal) }')).toEqual(['ornament']);
     // An ornament drawn smaller than its file needs the room of the size it is drawn at.
     const small = boxes.map((box) => ({
@@ -196,7 +194,12 @@ describe('text rules', () => {
     const boxes = [{ draws: ['.gone'], kits: ['lost'], padding: ['.away'] }];
     const unread = [{ file: 'x.css', selector: '.a', reason: 'for a screen reader' }];
     expect(run('', { boxes, unread }).stale).toHaveLength(4);
-    expect(run('.a { font-size: 1px }', { unread })).toEqual({ violations: [], stale: [] });
+    // Nothing here draws the only kit of the manifest.
+    expect(run('.a { font-size: 1px }', { unread })).toEqual({
+      violations: [],
+      stale: [],
+      undescribed: ['plate'],
+    });
   });
 
   it('checks the sizes a script sets', () => {
@@ -209,19 +212,6 @@ describe('text rules', () => {
     expect(check("<b style={{ fontSize: 'var(--type-note)' }} />")).toBe(0);
     expect(check('<b className="flex text-xs" />')).toBe(1);
     expect(check('<b className="text-ink" />')).toBe(0);
-  });
-
-  it('fails a new violation and a listed one that is repaired', () => {
-    const at = (value: string): Violation => ({
-      file: 'x.css',
-      selector: '.a',
-      kind: 'size',
-      value,
-    });
-    expect(compareDebt([at('1px')], [at('1px')])).toEqual({ added: [], gone: [] });
-    expect(compareDebt([at('1px'), at('2px')], [at('1px')]).added).toEqual([at('2px')]);
-    expect(compareDebt([], [at('1px')]).gone).toEqual([at('1px')]);
-    expect(compareDebt([at('1px')], [at('1px'), at('1px')]).gone).toEqual([at('1px')]);
   });
 });
 
@@ -247,8 +237,8 @@ describe('the committed text', () => {
     }
   });
 
-  it('breaks no text rule beyond the violations listed in text-debt.json', () => {
-    const { violations, stale } = checkSheets(
+  it('describes every kit and breaks no text rule', () => {
+    const { violations, stale, undescribed } = checkSheets(
       {
         sheets: paths.filter((path) => path.endsWith('.css')).map(sheet),
         kitSheet,
@@ -260,9 +250,8 @@ describe('the committed text', () => {
     const scripts = paths
       .filter((path) => /\.tsx?$/.test(path) && !/\.test\.tsx?$/.test(path))
       .flatMap((path) => checkScript(sheet(path), siteSteps));
-    const list = new URL('../../art/text-debt.json', import.meta.url);
-    const debt = existsSync(list) ? (JSON.parse(read(list)) as Violation[]) : [];
     expect(stale).toEqual([]);
-    expect(compareDebt([...violations, ...scripts], debt)).toEqual({ added: [], gone: [] });
+    expect(undescribed).toEqual([]);
+    expect([...violations, ...scripts]).toEqual([]);
   });
 });

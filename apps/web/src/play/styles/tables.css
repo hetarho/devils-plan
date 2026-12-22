@@ -718,7 +718,10 @@ button.gem-slot:has(> .gem-pin) { animation-name: gem-invite; }
   /* A market card is 23 to 34px wide here, too small for its picture and its number: it takes the flat face of the seats. */
   #game .gem .gem-slot > .gem-card:has(> .gem-card-flat) { display: grid; place-content: center; justify-items: center; isolation: isolate; }
   #game .gem .gem-slot > .gem-card:has(> .gem-card-flat)::before { content: ""; position: absolute; inset: 6% 14%; z-index: -1; border: 1px solid #a58a62; border-radius: 14%; background: #30241b; }
-  :root[data-image-free] #game .gem .gem-slot > .gem-card:has(> .gem-card-flat)::before { content: none; }
+  /* The kind in words ("다이아", 36px) is wider than the card, so the image-free themes show the sign as well. */
+  :root[data-image-free] #game .gem .gem-slot > .gem-card:has(> .gem-card-flat) { gap: 0; }
+  :root[data-image-free] #game .gem .gem-slot > .gem-card:has(> .gem-card-flat)::before,
+  :root[data-image-free] #game .gem .gem-slot > .gem-card:has(> .gem-card-flat)::after { content: none; }
   #game .gem .gem-slot > .gem-card > .gem-card-flat { display: block; --sign-size: 18px; }
   #game .gem .gem-slot > .gem-card:has(> .gem-card-flat) > .sprite { display: none; }
   #game .gem .gem-slot > .gem-card:has(> .gem-card-flat) > .gem-card-value { position: static; min-width: 0; height: auto; border: 0; background: none; }

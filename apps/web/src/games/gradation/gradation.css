@@ -847,13 +847,17 @@ button.grad-cup {
   text-shadow: none;
 }
 :root[data-image-free] .grad .grad-plaque-score {
-  border: 1px solid var(--plain-line);
+  box-shadow: inset 0 0 0 1px var(--plain-line);
   border-radius: 3px;
   background: var(--plain-panel);
 }
 
+:root[data-image-free] .grad-plate {
+  border-radius: 3px;
+  background: var(--plain-panel);
+  box-shadow: inset 0 0 0 1px var(--plain-line);
+}
 :root[data-image-free] .grad-screen,
-:root[data-image-free] .grad-plate,
 :root[data-image-free] .grad-stand {
   border: 1px solid var(--plain-line);
   border-radius: 3px;

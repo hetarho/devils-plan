@@ -30,13 +30,14 @@
   display: none;
 }
 
-:root[data-image-free] .match-seat-plate,
-:root[data-image-free] .match-mini-card {
-  border: 1px solid var(--plain-line);
+/* The line lies inside the box, so the words keep the room they have beside the pictures. */
+:root[data-image-free] .match-seat-plate {
   border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--plain-line);
 }
 
 :root[data-image-free] .match-mini-card {
+  outline-color: var(--plain-line);
   background-color: var(--plain-panel);
   color: var(--ink);
 }
@@ -46,7 +47,7 @@
 }
 
 :root[data-image-free] [data-seat-turn] .match-seat-plate {
-  border-color: var(--ink-amber);
+  box-shadow: inset 0 0 0 2px var(--ink-amber);
 }
 
 :root[data-image-free]
@@ -88,7 +89,7 @@
   display: grid;
   place-items: center;
   rotate: none !important; /* Orientation is part of the text marker. */
-  font: 700 clamp(12px, 3vmin, 20px) / 1 var(--font-text);
+  font: 700 clamp(var(--type-tight), 3vmin, var(--type-value)) / 1 var(--font-text);
   color: var(--ink);
   background-color: var(--plain-panel);
   border: 1px solid var(--plain-line);
@@ -158,7 +159,7 @@
 :root[data-image-free] .sprite[data-art-fallback] {
   display: inline-grid;
   place-items: center;
-  font: 700 clamp(12px, 2.7vh, 24px) / 1 var(--font-text);
+  font: 700 clamp(var(--type-tight), 2.7vh, var(--type-heading)) / 1 var(--font-text);
   color: var(--ink-amber);
 }
 
@@ -197,25 +198,15 @@
   text-shadow: none;
 }
 
-/* The label under the number names the kind. */
-:root[data-image-free] #game .gem .gem-card > .gem-card-flat {
-  display: none;
-}
-
 :root[data-image-free] .gem-pin-tag {
-  border: 1px solid var(--plain-line);
+  box-shadow: inset 0 0 0 1px var(--plain-line);
   background: var(--plain-panel);
   color: var(--ink);
 }
 
-:root[data-image-free] :is(.auction .auc-seat, .roulette-plate) {
-  border: 1px solid var(--plain-line);
+:root[data-image-free] .roulette-plate {
+  box-shadow: inset 0 0 0 1px var(--plain-line);
   background-color: var(--plain-panel);
-}
-
-:root[data-image-free] .roulette-chip:not(.is-fresh) .roulette-chip-label {
-  display: inline;
-  color: var(--ink);
 }
 
 :root[data-image-free] :is(.wall-pass-on, .wall-pass-back) .wall-then::after {

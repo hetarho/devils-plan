@@ -83,6 +83,29 @@ const GRAD_BANNER =
 /** The boxes of the site. A screen that is repaired adds its boxes here. */
 export const TEXT_RULES: TextRules = {
   boxes: [
+    // The shared frame and the boxes that set a padding of their own in it.
+    { draws: ['.frame'], kits: ['panel'], padding: ['.frame'] },
+    ...[
+      ':where(button).frame',
+      '.form-panel',
+      '.answer-panel',
+      '.game-choice',
+      '.mode-card',
+      '.room-code',
+      '.reveal-box',
+      '.invite',
+      '.tour-stage',
+      '.tour-me',
+      '.tour-trial',
+      '.tour-zone',
+      '.tour-log',
+    ].map((box): KitBox => ({ draws: ['.frame'], kits: ['panel'], padding: ['.frame', box] })),
+    { draws: ['.heavy-slot'], kits: ['panel'], padding: ['.heavy-slot'] },
+    ...["input:not([type='checkbox'], [type='radio'])", 'select', '.puzzle-tile'].map(
+      (field): KitBox => ({ draws: [field], kits: ['field'], padding: [field] }),
+    ),
+    { draws: ['select'], kits: ['field'], padding: ['select', '.settings-grid select'] },
+    { draws: ['.inductee-choice'], kits: ['inductee-card'], padding: ['.inductee-choice'] },
     {
       draws: [':where(:root:not([data-image-free])) .primary'],
       kits: ['button-primary'],
@@ -219,6 +242,11 @@ export const TEXT_RULES: TextRules = {
       draws: [`${ART} [data-match-style='fence'] .match-grid`],
       kits: ['puzzle-sand-board'],
       padding: ["[data-match-style='fence'] .match-grid"],
+    },
+    {
+      draws: [`${ART} [data-match-style='paper'] .match-grid`],
+      kits: ['puzzle-plinth'],
+      padding: [`${ART} [data-match-style='paper'] .match-grid`],
     },
     // The four card games.
     {
@@ -451,6 +479,21 @@ export const TEXT_RULES: TextRules = {
       padding: ['.grad-plate'],
     },
     {
+      draws: ['.grad-plaque-score'],
+      kits: ['gradation-plaque'],
+      padding: ['.grad-plaque-score'],
+    },
+    {
+      draws: [".grad-plate[data-state='waiting'] small"],
+      kits: ['gradation-queue'],
+      padding: [".grad-plate[data-state='waiting'] small"],
+    },
+    ...['.grad-cups', '.grad-track'].map((rail): KitBox => ({
+      draws: [rail],
+      kits: ['gradation-rail'],
+      padding: [rail],
+    })),
+    {
       draws: [GRAD_BANNER, `${GRAD_BANNER}::before`],
       kits: ['gradation-ribbon'],
       padding: ['.fx-banner-plate'],
@@ -459,6 +502,16 @@ export const TEXT_RULES: TextRules = {
         { name: 'gradation-ribbon-right', side: 'right' },
       ],
     },
+    // Russian Roulette: the nameplates and the exchange, as a tool and as the chip of a fresh action.
+    { draws: ['.roulette-plate'], kits: ['roulette-plate'], padding: ['.roulette-plate'] },
+    ...[
+      ".roulette-tool[data-tool='swap']:enabled",
+      ".roulette-chip.is-fresh[data-tool='swap']",
+    ].map((voucher): KitBox => ({
+      draws: [voucher],
+      kits: ['roulette-voucher'],
+      padding: [voucher],
+    })),
     // 버티는 손: the clock face.
     {
       draws: ['.hold-bid-clock::before'],
@@ -912,11 +965,14 @@ export interface TextSources {
   steps: ReadonlyMap<string, number>;
 }
 
-/** Every violation in the sheets, and the entries of the tables that name nothing. */
+/**
+ * Every violation in the sheets, the entries of the tables that name nothing, and the kits that are
+ * neither the frame of a described box nor drawn by a surface named as wordless.
+ */
 export function checkSheets(
   { sheets, kitSheet, kits, steps }: TextSources,
   { boxes, wordless, unread }: TextRules,
-): { violations: Violation[]; stale: string[] } {
+): { violations: Violation[]; stale: string[]; undescribed: string[] } {
   const rules = sheets.flatMap(readRules);
   const values = new Values([...rules, ...readRules(kitSheet)], steps);
   const body = steps.get('--type-body') ?? ROOT_PX;
@@ -1057,6 +1113,7 @@ export function checkSheets(
   );
   const stale: string[] = [];
   const drawn = new Set<string>();
+  const described = new Set(boxes.flatMap((box) => box.kits));
   for (const rule of rules) {
     for (const { value } of rule.declarations) {
       const pieces = [...value.matchAll(/var\(--(kit|orn)-([a-z0-9-]+)\)/g)]
@@ -1064,7 +1121,10 @@ export function checkSheets(
         .filter(({ type, name }) => type === 'kit' || !/-(?:width|height)$/.test(name));
       for (const selector of rule.selectors) {
         for (const { type, name } of pieces) {
-          if (excepted(wordless, rule, selector)) continue;
+          if (excepted(wordless, rule, selector)) {
+            if (type === 'kit') described.add(name);
+            continue;
+          }
           const box = drawnBy.get(selector);
           const known = type === 'kit' ? box?.kits : box?.ornaments?.map((item) => item.name);
           if (box && known?.includes(name)) {
@@ -1110,7 +1170,8 @@ export function checkSheets(
         report(rule, selector, 'size', `${property}: ${value}`);
     }
   }
-  return { violations: unique(violations), stale };
+  const undescribed = [...kits.keys()].filter((name) => !described.has(name));
+  return { violations: unique(violations), stale, undescribed };
 }
 
 /** Text sizes set in a script: canvas fonts, inline styles and size utilities. */
@@ -1147,20 +1208,4 @@ const keyOf = ({ file, selector, value, kind, at = '' }: Violation) =>
 
 function unique(violations: Violation[]): Violation[] {
   return [...new Map(violations.map((item) => [keyOf(item), item])).values()];
-}
-
-/** What the list of known violations misses, and what it lists that is repaired or listed twice. */
-export function compareDebt(
-  found: Violation[],
-  debt: Violation[],
-): { added: Violation[]; gone: Violation[] } {
-  const now = new Set(found.map(keyOf));
-  const listed = new Set<string>();
-  const gone = debt.filter((item) => {
-    const key = keyOf(item);
-    if (!now.has(key) || listed.has(key)) return true;
-    listed.add(key);
-    return false;
-  });
-  return { added: found.filter((item) => !listed.has(keyOf(item))), gone };
 }

@@ -27,7 +27,6 @@
     .match-info > .match-results,
     .wall-seat,
     .gem-seat,
-    .auc-seat,
     input:not([type='checkbox'], [type='radio']),
     select
   ) {

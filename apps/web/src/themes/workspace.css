@@ -22,6 +22,12 @@
   --surface-stage: var(--surface-field);
 }
 
+/* A monospace space is as wide as a digit, twice the space of the other themes. Taking half of it back keeps the
+   words of every screen in the room worked out for them. Set on each element, so it follows its own text size. */
+:root[data-workspace-theme] * {
+  word-spacing: -0.3em;
+}
+
 .theme-picker {
   display: grid;
   place-items: center;
