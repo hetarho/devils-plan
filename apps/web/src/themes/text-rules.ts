@@ -374,6 +374,12 @@ export const TEXT_RULES: TextRules = {
       kits: ['hi-lo-high', 'hi-lo-low', 'hi-lo-swing'],
       padding: ['.hi-lo-marker'],
     },
+    // 버티는 손: the clock face.
+    {
+      draws: ['.hold-bid-clock::before'],
+      kits: ['hold-bid-clock'],
+      padding: ['.hold-bid-clock'],
+    },
   ],
   wordless: [
     {

@@ -2544,8 +2544,9 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   --lone-number-card-height: 32px;
   --lone-number-touch: 44px;
   --lone-number-used-height: 18px;
-  /* Two slots, six used cards, their gaps and the seat's padding: a seat is never narrower than this. */
-  --lone-number-seat: calc(var(--lone-number-card-height) * 1.52 + var(--lone-number-used-height) * 4.56 + 26px);
+  /* The two slots beside the longest seat note, "퇴장 · 3위", with the seat's padding and edges: a seat is never
+     narrower than this. Six used cards are narrower. */
+  --lone-number-seat: calc(var(--lone-number-card-height) * 1.52 + 86px);
   --dock-column: clamp(196px, 29cqw, 290px);
   gap: 6px;
   padding: clamp(6px, 1.2vw, 14px);
@@ -2565,7 +2566,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   min-height: var(--lone-number-touch);
 }
 #game [data-match-layout="lone-number"] .match-table { align-content: start; }
-#game [data-match-layout="lone-number"] .match-dock { justify-content: start; }
+#game [data-match-layout="lone-number"] .match-dock { justify-content: start; container: lone-dock / inline-size; }
 
 .lone-number-board, .lone-number-dock { display: grid; gap: 5px; width: 100%; min-width: 0; }
 .lone-number-summary, .lone-number-seat, .lone-number-dock {
@@ -2579,7 +2580,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   gap: 2px 6px;
   align-items: center;
   padding: 3px 6px;
-  font-size: 12px;
+  font-size: var(--type-note);
+  line-height: 1.2;
 }
 .lone-number-ladder {
   display: flex;
@@ -2599,21 +2601,25 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   color: var(--lone-number-accent);
   font-weight: 700;
 }
+/* One line that keeps its room. Only the winner's name gives way; the number and the void ones stay whole. */
 .lone-number-outcome {
   grid-column: 1 / -1;
+  display: flex;
   min-width: 0;
-  min-height: 15px;
+  min-height: 20px;
   margin: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: pre;
   color: var(--lone-number-accent);
+  font-size: var(--type-body);
   font-weight: 700;
-  line-height: 15px;
+  line-height: 20px;
 }
-@container (min-width: 500px) {
+.lone-number-winner { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lone-number-verdict { flex: none; }
+@container (min-width: 560px) {
   .lone-number-summary { grid-template-columns: auto auto minmax(0, 1fr); }
-  .lone-number-outcome { grid-column: auto; justify-self: end; }
+  .lone-number-outcome { grid-column: auto; justify-content: flex-end; }
 }
 
 .lone-number-seats {
@@ -2621,7 +2627,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--lone-number-seat)), 1fr));
   gap: 5px;
 }
-.lone-number-seat { display: grid; min-width: 0; gap: 2px; padding: 4px 5px; }
+.lone-number-seat { display: grid; min-width: 0; gap: 2px; padding: 4px; }
 .lone-number-seat[data-me] {
   border-inline-start: 4px solid var(--lone-number-accent);
   background: color-mix(in srgb, var(--lone-number-accent) 9%, var(--lone-number-surface));
@@ -2631,15 +2637,28 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   box-shadow: inset 0 0 0 2px var(--lone-number-accent);
   background: color-mix(in srgb, var(--lone-number-accent) 16%, var(--lone-number-surface));
 }
-.lone-number-name, .lone-number-state { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lone-number-name { font-size: 14px; line-height: 18px; }
-.lone-number-stats, .lone-number-markers, .lone-number-seat-cards, .lone-number-slots {
+/* Three rows that keep their place: name and points, my slots beside the markers and the seat note, used cards. */
+.lone-number-head, .lone-number-row, .lone-number-markers, .lone-number-slots {
   display: flex;
   min-width: 0;
   align-items: center;
   gap: 3px;
 }
-.lone-number-stats { font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lone-number-head { align-items: baseline; gap: 4px; font-size: var(--type-body); line-height: 20px; }
+.lone-number-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lone-number-points { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lone-number-row { gap: 4px; }
+.lone-number-slots { flex: none; gap: 2px; }
+.lone-number-notes {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--type-note);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lone-number-state { min-height: 18px; }
 .lone-number-markers .lone-number-art { display: none; }
 :root:not([data-image-free]) .lone-number-markers::before {
   content: "";
@@ -2649,15 +2668,13 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   background: #e7be68;
   clip-path: polygon(50% 0, 64% 32%, 100% 38%, 74% 63%, 81% 100%, 50% 82%, 19% 100%, 26% 63%, 0 38%, 36% 32%);
 }
-.lone-number-state { margin-inline-start: auto; }
-.lone-number-seat-cards { gap: 5px; }
 .lone-number-used {
   min-width: 0;
+  min-height: var(--lone-number-used-height);
   display: flex;
-  flex: 1;
   gap: 1px;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--type-note);
   line-height: 1;
 }
 /* The six places are named for a screen reader by the group; the row itself is all cards. */
@@ -2680,7 +2697,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   block-size: var(--lone-number-card-height);
   border-radius: 4px;
   color: #24180d;
-  font-size: 15px;
+  font-size: var(--type-body);
   line-height: 1;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
@@ -2700,7 +2717,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   overflow-clip-margin: 1px;
 }
 .lone-number-card[data-kept] { outline: 1px solid var(--lone-number-accent); }
-.lone-number-used .lone-number-card { --lone-number-card-height: var(--lone-number-used-height); font-size: 12px; }
+.lone-number-used .lone-number-card { --lone-number-card-height: var(--lone-number-used-height); }
 /* The compact history uses the same seat order and colours as the face atlas. */
 .lone-number-seat:nth-child(1) { --lone-number-rim: #aa4638; }
 .lone-number-seat:nth-child(2) { --lone-number-rim: #3f6496; }
@@ -2720,7 +2737,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   padding: 4px 6px;
-  font-size: 12px;
+  font-size: var(--type-note);
+  line-height: 18px;
 }
 .lone-number-dock > strong { grid-area: 1 / 1; }
 .lone-number-hand {
@@ -2733,7 +2751,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   gap: 2px;
   min-height: calc(var(--lone-number-touch) * 2 + 2px);
 }
-@container (min-width: 500px) {
+@container lone-dock (min-width: 500px) {
   [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-hand {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     min-height: var(--lone-number-touch);
@@ -2750,7 +2768,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .lone-number-keep {
   grid-area: 3 / 2;
   grid-template-columns: repeat(2, minmax(var(--lone-number-touch), 1fr));
-  min-height: calc(var(--lone-number-touch) + 16px);
+  min-height: calc(var(--lone-number-touch) + 20px);
 }
 .lone-number-keep > strong { grid-column: 1 / -1; }
 #game .match-panel[data-match-layout="lone-number"] .lone-number-dock .match-control {
@@ -2765,10 +2783,9 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 }
 #game .lone-number-dock .match-control[aria-pressed="true"] { outline: 2px solid var(--lone-number-accent); outline-offset: -2px; }
 
-[data-match-layout="lone-number"][data-arrange="side"] .lone-number-dock { grid-template-columns: 1fr; }
 [data-match-layout="lone-number"][data-arrange="side"] .lone-number-dock > * { grid-area: auto; }
 #game .match-panel[data-match-layout="lone-number"][data-arrange="side"] .match-dock { justify-content: start; }
-[data-match-layout="lone-number"][data-arrange="side"] .lone-number-dock { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+[data-match-layout="lone-number"][data-arrange="side"] .lone-number-dock { grid-template-columns: minmax(0, 1fr) auto; }
 [data-match-layout="lone-number"][data-arrange="side"] .lone-number-dock > strong,
 [data-match-layout="lone-number"][data-arrange="side"] .lone-number-hand { grid-column: 1 / -1; }
 [data-match-layout="lone-number"][data-arrange="side"] .lone-number-keep {
@@ -2791,18 +2808,37 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-layout="lone-number"][data-density="2"]:not([data-arrange="side"]) .lone-number-dock > strong { display: none; }
 [data-match-layout="lone-number"][data-density="2"]:not([data-arrange="side"]) .lone-number-hand { grid-row: 1 / span 3; }
 [data-match-layout="lone-number"][data-density="2"]:not([data-arrange="side"]) .lone-number-waiting { display: flex; gap: 6px; }
-[data-match-layout="lone-number"][data-density="2"] .lone-number-name { font-size: 13px; line-height: 16px; }
-[data-match-layout="lone-number"][data-density="2"] .lone-number-stats { line-height: 15px; }
+[data-match-layout="lone-number"][data-density="2"] .lone-number-head { font-size: var(--type-note); line-height: 17px; }
+[data-match-layout="lone-number"][data-density="2"] .lone-number-notes { line-height: 17px; }
+[data-match-layout="lone-number"][data-density="2"] .lone-number-state { min-height: 17px; }
+[data-match-layout="lone-number"][data-density="2"] .lone-number-used .lone-number-card { font-size: var(--type-note); }
+[data-match-layout="lone-number"][data-density="2"] .lone-number-outcome { min-height: 17px; font-size: var(--type-note); line-height: 17px; }
+/* Under 292px the hand beside the two cards to keep would be narrower than the press size: my cards take the whole
+   row, with the waiting card and the two to keep under them. */
+@container lone-dock (max-width: 291.98px) {
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-dock { grid-template-columns: auto minmax(0, 1fr); }
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-dock > strong { grid-area: 1 / 1 / 2 / -1; }
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-hand { grid-area: 2 / 1 / 3 / -1; }
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-waiting {
+    grid-area: 3 / 1;
+    display: flex;
+    gap: 6px;
+  }
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-keep {
+    grid-area: 3 / 2;
+    grid-template-columns: auto repeat(2, minmax(var(--lone-number-touch), 1fr));
+    min-height: var(--lone-number-touch);
+  }
+  #game [data-match-layout="lone-number"]:not([data-arrange="side"]) .lone-number-keep > strong { grid-column: auto; }
+}
 /* A roomy stage gets larger faces: the table scales to the room it gets. */
 @media (min-width: 1000px) and (min-height: 700px) {
   #game .match-panel[data-match-layout="lone-number"][data-density="0"] {
     --lone-number-card-height: 44px;
     --lone-number-used-height: 24px;
   }
-  [data-match-layout="lone-number"][data-density="0"] .lone-number-name { font-size: 16px; line-height: 21px; }
-  [data-match-layout="lone-number"][data-density="0"] .lone-number-stats { font-size: 14px; line-height: 19px; }
-  [data-match-layout="lone-number"][data-density="0"] .lone-number-used .lone-number-card { font-size: 15px; }
-  [data-match-layout="lone-number"][data-density="0"] .lone-number-card { font-size: 20px; }
+  [data-match-layout="lone-number"][data-density="0"] .lone-number-card { font-size: var(--type-value); }
+  [data-match-layout="lone-number"][data-density="0"] .lone-number-used .lone-number-card { font-size: var(--type-body); }
 }
 /* A dragged hand card is drawn outside the panel, where the panel's sizes are not defined. */
 .match-drag-ghost .lone-number-card { --lone-number-card-height: 32px; }

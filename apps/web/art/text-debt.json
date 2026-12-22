@@ -185,37 +185,6 @@
     "at": "@media (min-width: 1024px)"
   },
   {
-    "file": "games/hold-bid/hold-bid.css",
-    "selector": ".hold-bid-clock",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "games/hold-bid/hold-bid.css",
-    "selector": ".hold-bid-result",
-    "kind": "size",
-    "value": "15px"
-  },
-  {
-    "file": "games/hold-bid/hold-bid.css",
-    "selector": ".hold-bid-button",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "games/hold-bid/hold-bid.css",
-    "selector": ".hold-bid-seat",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "games/hold-bid/hold-bid.css",
-    "selector": "#game .table-layout:has(.hold-bid-table) > .answer-panel > #answer-clock[data-idle]",
-    "kind": "size",
-    "value": "14px",
-    "at": "@media (max-width: 1179px), (max-height: 599px)"
-  },
-  {
     "file": "games/spot-diff/spot.css",
     "selector": ".spot-changes",
     "kind": "size",
@@ -256,68 +225,6 @@
     "selector": ".sym-feedback",
     "kind": "size",
     "value": "13px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".lone-number-summary",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".lone-number-name",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".lone-number-stats",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".lone-number-used",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".lone-number-card",
-    "kind": "size",
-    "value": "15px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".lone-number-used .lone-number-card",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".lone-number-dock",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": "[data-match-layout='lone-number'][data-density='2'] .lone-number-name",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": "[data-match-layout='lone-number'][data-density='0'] .lone-number-stats",
-    "kind": "size",
-    "value": "14px",
-    "at": "@media (min-width: 1000px) and (min-height: 700px)"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": "[data-match-layout='lone-number'][data-density='0'] .lone-number-used .lone-number-card",
-    "kind": "size",
-    "value": "15px",
-    "at": "@media (min-width: 1000px) and (min-height: 700px)"
   },
   {
     "file": "play/styles/play.css",
@@ -1857,12 +1764,6 @@
     "selector": ":root:not([data-image-free]):has(#game .grad) .fx-banner[data-tone='gold'] .fx-banner-plate::before",
     "kind": "ornament",
     "value": "gradation-ribbon-right: not described"
-  },
-  {
-    "file": "games/hold-bid/hold-bid.css",
-    "selector": ".hold-bid-clock::before",
-    "kind": "padding",
-    "value": "hold-bid-clock: not described"
   },
   {
     "file": "play/styles/tables.css",

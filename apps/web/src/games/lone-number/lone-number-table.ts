@@ -64,14 +64,22 @@ export function loneNumberBoard(model: LoneNumberTable, phase: View['phase']) {
 
   const result = phase === 'result' || phase === 'finished' ? model.last : null;
   const outcome = element('p', undefined, 'lone-number-outcome');
-  if (result) {
+  if (result?.winner) {
     const winner = model.seats.find(({ id }) => id === result.winner);
-    outcome.textContent = result.winner
-      ? `${winner ? winner.name + ' · ' : ''}${String(result.number)} 승리`
-      : '모두 겹쳐 승자 없음';
-    if (result.winner && result.voided.length)
-      outcome.append(` · ${result.voided.join(', ')} 무효`);
-  }
+    if (winner) {
+      const name = element('span', winner.name, 'lone-number-winner');
+      name.title = winner.name;
+      outcome.append(name);
+    }
+    const voided = result.voided.length ? ` · ${result.voided.join(', ')} 무효` : '';
+    outcome.append(
+      element(
+        'span',
+        `${winner ? ' · ' : ''}${String(result.number)} 승리${voided}`,
+        'lone-number-verdict',
+      ),
+    );
+  } else if (result) outcome.textContent = '모두 겹쳐 승자 없음';
   const summary = element('div', undefined, 'lone-number-summary');
   summary.append(element('strong', '생존'), ladder, outcome);
   board.append(summary);
@@ -84,20 +92,19 @@ export function loneNumberBoard(model: LoneNumberTable, phase: View['phase']) {
     if (result?.winner === seat.id) spot.dataset.winner = '';
     const name = element('strong', seat.name, 'lone-number-name');
     name.title = seat.name;
-    const state = element(
-      'span',
-      [seat.left ? '퇴장' : '', seat.status].filter(Boolean).join(' · '),
-      'lone-number-state',
-    );
-    const stats = element('div', undefined, 'lone-number-stats');
+    // A seat that walked out plays on at random: only its place is added, so the note stays whole on one line.
+    const left = seat.status.endsWith('위') ? `퇴장 · ${seat.status}` : '퇴장';
+    const state = element('span', seat.left ? left : seat.status, 'lone-number-state');
+    const head = element('div', undefined, 'lone-number-head');
+    head.append(name, element('span', `${String(seat.points)}점`, 'lone-number-points'));
     const markers = element('span', undefined, 'lone-number-markers');
     markers.append(
       sprite('lone-number-art', loneNumberArt('marker')),
       element('span', `표식 ${String(seat.markers)}`),
     );
-    stats.append(element('span', `${String(seat.points)}점`), markers, state);
+    const notes = element('div', undefined, 'lone-number-notes');
+    notes.append(markers, state);
 
-    const cards = element('div', undefined, 'lone-number-seat-cards');
     const pair = seat.out ?? (seat.me ? model.me?.out : undefined);
     const slots = element('div', undefined, 'lone-number-slots');
     for (const [side, label] of LONE_NUMBER_SIDES.entries()) {
@@ -122,8 +129,9 @@ export function loneNumberBoard(model: LoneNumberTable, phase: View['phase']) {
       ...seat.used.map((value) => loneNumberCard(value, index)),
     );
     if (!seat.used.length) used.append(element('span', '—'));
-    cards.append(slots, used);
-    spot.append(name, stats, cards);
+    const row = element('div', undefined, 'lone-number-row');
+    row.append(slots, notes);
+    spot.append(head, row, used);
     seats.append(spot);
   }
   board.append(seats);
