@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { NET_CONFIG } from '../net/config.ts';
 import { RoomRequestError } from '../net/rooms-api.ts';
 import type { Session } from '../net/session.ts';
+import { ThemeImage } from '../themes/ThemeImage.tsx';
 import { Sheet } from '../ui/Sheet.tsx';
 import { useApp } from '../store.ts';
 import type { AppStore } from '../store.ts';
@@ -22,6 +23,7 @@ import {
 import type { ModeCard, RoomList } from './screen-logic.ts';
 import { Sprite } from './Sprite.tsx';
 import { useScreenEntry } from './useScreenEntry.ts';
+import './rooms-empty.css';
 
 const TITLE_MAX = 32;
 const NOT_CONNECTED = '서버에 연결할 수 없어요. 다시 시도해 주세요.';
@@ -199,11 +201,22 @@ export function Rooms({ store, session }: { store: AppStore; session: Session })
         <div id="room-list">
           {items.length === 0 ? (
             <p className="empty-list" role="status">
-              {list === 'loading'
-                ? '방 목록을 불러오고 있어요.'
-                : list === 'retrying'
-                  ? '방 목록을 다시 불러오고 있어요.'
-                  : '아직 열린 방이 없어요.'}
+              {list === 'loading' ? (
+                '방 목록을 불러오고 있어요.'
+              ) : list === 'retrying' ? (
+                '방 목록을 다시 불러오고 있어요.'
+              ) : (
+                <>
+                  <ThemeImage
+                    className="rooms-empty-picture"
+                    src="/assets/design/rooms-empty.webp"
+                    alt=""
+                    width={384}
+                    height={384}
+                  />
+                  아직 열린 방이 없어요.
+                </>
+              )}
             </p>
           ) : (
             items.map((item) => (

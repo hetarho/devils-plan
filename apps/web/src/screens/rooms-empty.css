@@ -1,0 +1,7 @@
+.rooms-empty-picture {
+  display: block;
+  width: clamp(72px, 18vw, 112px);
+  height: auto;
+  margin-inline: auto;
+  margin-block-end: var(--space-3);
+}
