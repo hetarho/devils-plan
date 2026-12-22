@@ -13,7 +13,6 @@ export function Entry({ store, session }: { store: AppStore; session: Session })
   const saved = useApp(store, (state) => state.name);
   const entryRoom = useApp(store, (state) => state.entryRoom);
   const admin = useApp(store, (state) => state.admin);
-  const notice = useApp(store, (state) => state.notice);
   const [name, setName] = useState(saved);
   const [password, setPassword] = useState('');
   useScreenEntry('identity-heading');
@@ -111,7 +110,6 @@ export function Entry({ store, session }: { store: AppStore; session: Session })
               <button className="frame" type="submit">
                 확인
               </button>
-              {notice && <p role="status">{notice}</p>}
             </form>
           )}
         </details>

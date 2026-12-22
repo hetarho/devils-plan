@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T10:58:58.679Z",
+  "sourceCommit": "436af059504b05b769772a6cddb1caaa2cb0772d",
+  "group": {
+    "id": "noticeonce",
+    "branch": "yammy/dsnui5h3/3",
+    "status": "active",
+    "createdAt": "2026-12-22T10:56:03.033Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T514"
+    ],
+    "runner": {
+      "id": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T10:56:05.429Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "group": "noticeonce",
+      "taskId": "T514",
+      "tasks": [
+        "T514"
+      ],
+      "lane": null,
+      "owner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8/worker-1",
+      "contributors": [
+        "dea9d18d-b40d-4ea3-9aed-67408a9c85a8/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T10:56:05.581Z",
+      "startCommit": "436af059504b05b769772a6cddb1caaa2cb0772d",
+      "verifiedCommit": "2a4df453f04e93490bac219276192170706b56c1",
+      "submittedBase": "436af059504b05b769772a6cddb1caaa2cb0772d",
+      "submissionId": "8a6dcf2e-eab6-4e6e-9a50-a8e00aa0b0cc",
+      "submittedAt": "2026-12-22T10:58:00.865Z",
+      "risk": null,
+      "dispatch": {
+        "id": "bed89b50-e59a-4f0e-bc7c-18f39d994d1f",
+        "runner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T10:58:13.441Z",
+        "finishedAt": "2026-12-22T10:58:47.032Z",
+        "error": null,
+        "summary": "T514의 커밋 2a4df453은 입장 화면의 중복 알림을 제거하고 공통 셸의 알림을 유지합니다. 워커의 타입 검사와 웹 테스트 통과 근거를 확인했습니다. 모바일 화면에서의 실제 가시성은 확인되지 않았으며, 최종 검수는 코디네이터 호스트에 인계합니다."
+      },
+      "review": {
+        "id": "16216cce-edb5-470b-a988-6a442b04f13b",
+        "owner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T514의 커밋 2a4df453은 입장 화면의 중복 알림을 제거하고 공통 셸의 알림을 유지합니다. 워커의 타입 검사와 웹 테스트 통과 근거를 확인했습니다. 모바일 화면에서의 실제 가시성은 확인되지 않았으며, 최종 검수는 코디네이터 호스트에 인계합니다.",
+        "findings": [],
+        "commit": "2a4df453f04e93490bac219276192170706b56c1",
+        "baseCommit": "436af059504b05b769772a6cddb1caaa2cb0772d",
+        "submissionId": "8a6dcf2e-eab6-4e6e-9a50-a8e00aa0b0cc",
+        "createdAt": "2026-12-22T10:58:01.217Z",
+        "finishedAt": "2026-12-22T10:58:47.007Z"
+      },
+      "steps": [
+        {
+          "taskId": "T514",
+          "commit": "2a4df453f04e93490bac219276192170706b56c1",
+          "at": "2026-12-22T10:58:00.844Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T10:57:54.885Z",
+              "finishedAt": "2026-12-22T10:58:00.661Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T10:57:54.885Z",
+          "finishedAt": "2026-12-22T10:58:00.661Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 496,
+      "at": "2026-12-22T10:56:03.074Z",
+      "type": "group",
+      "group": "noticeonce",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "noticeonce",
+        "branch": "yammy/dsnui5h3/3",
+        "status": "preparing",
+        "createdAt": "2026-12-22T10:56:03.033Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T514"
+        ]
+      }
+    },
+    {
+      "sequence": 497,
+      "at": "2026-12-22T10:56:03.122Z",
+      "type": "group",
+      "group": "noticeonce",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 498,
+      "at": "2026-12-22T10:56:05.443Z",
+      "type": "group",
+      "group": "noticeonce",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:56:05.429Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 499,
+      "at": "2026-12-22T10:56:05.581Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+        "group": "noticeonce",
+        "taskId": "T514",
+        "tasks": [
+          "T514"
+        ],
+        "lane": null,
+        "owner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8/worker-1",
+        "contributors": [
+          "dea9d18d-b40d-4ea3-9aed-67408a9c85a8/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T10:56:05.581Z",
+        "startCommit": "436af059504b05b769772a6cddb1caaa2cb0772d"
+      }
+    },
+    {
+      "sequence": 506,
+      "at": "2026-12-22T10:56:18.640Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 507,
+      "at": "2026-12-22T10:56:23.832Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "36d37521-1f5b-49f4-b0a6-1ee53bf3c612",
+          "runner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:56:23.831Z"
+        }
+      }
+    },
+    {
+      "sequence": 508,
+      "at": "2026-12-22T10:56:23.871Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "36d37521-1f5b-49f4-b0a6-1ee53bf3c612",
+          "runner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T10:56:23.831Z"
+        }
+      }
+    },
+    {
+      "sequence": 511,
+      "at": "2026-12-22T10:57:54.488Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 512,
+      "at": "2026-12-22T10:57:54.718Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 513,
+      "at": "2026-12-22T10:57:54.767Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 514,
+      "at": "2026-12-22T10:58:00.865Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "2a4df453f04e93490bac219276192170706b56c1",
+        "submittedBase": "436af059504b05b769772a6cddb1caaa2cb0772d",
+        "submissionId": "8a6dcf2e-eab6-4e6e-9a50-a8e00aa0b0cc",
+        "submittedAt": "2026-12-22T10:58:00.865Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T514",
+            "commit": "2a4df453f04e93490bac219276192170706b56c1",
+            "at": "2026-12-22T10:58:00.844Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T10:57:54.885Z",
+                "finishedAt": "2026-12-22T10:58:00.661Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T10:57:54.885Z",
+            "finishedAt": "2026-12-22T10:58:00.661Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 515,
+      "at": "2026-12-22T10:58:00.898Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "36d37521-1f5b-49f4-b0a6-1ee53bf3c612",
+          "runner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:56:23.831Z",
+          "finishedAt": "2026-12-22T10:58:00.898Z",
+          "error": null,
+          "summary": "T514를 구현했습니다. 입장 화면의 알림은 이제 다른 화면과 같은 자리(셸, `role=\"status\"`)에만 나옵니다. 변경은 커밋하지 않았고 호스트 러너에 넘깁니다.\n\n- **변경:** `apps/web/src/screens/Entry.tsx`에서 관리자 폼 안의 알림 복사본과 `notice` 선택자 두 줄만 지웠습니다.\n- **테스트:** `apps/web/src/screens/entry-notice.test.ts`를 새로 추가했고, 태스크의 완료기준 3개를 체크하고 result를 적었습니다.\n- **알림 경로:** 거절된 관리자 비밀번호는 서버 `error` → `net/session.ts` → 스토어 `setNotice` → `App.tsx` 순서로 화면에 나옵니다. 폼 안 복사본으로만 볼 수 있는 알림은 없었습니다.\n- **검사:** `vibe check --tier task`를 통과했습니다. typecheck, web 테스트 316개, 바꾼 두 파일의 ESLint·Prettier를 확인했습니다. spec lint는 오류 없이 경고 26건과 검토 후보 3건이 나왔고, 표시된 항목에 T514는 없었습니다.\n- **확인하지 않은 것:** 휴대폰에서 폼 아래쪽의 확인을 눌렀을 때 화면 맨 위 알림이 보이는지는 브라우저를 띄우지 않아 모릅니다. `pnpm test`, 빌드, 통합 검사는 최종 관문 몫입니다."
+        }
+      }
+    },
+    {
+      "sequence": 516,
+      "at": "2026-12-22T10:58:01.217Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "16216cce-edb5-470b-a988-6a442b04f13b",
+          "owner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8/reviewer-1",
+          "status": "reviewing",
+          "commit": "2a4df453f04e93490bac219276192170706b56c1",
+          "baseCommit": "436af059504b05b769772a6cddb1caaa2cb0772d",
+          "submissionId": "8a6dcf2e-eab6-4e6e-9a50-a8e00aa0b0cc",
+          "createdAt": "2026-12-22T10:58:01.217Z"
+        }
+      }
+    },
+    {
+      "sequence": 517,
+      "at": "2026-12-22T10:58:13.441Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "bed89b50-e59a-4f0e-bc7c-18f39d994d1f",
+          "runner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:58:13.441Z"
+        }
+      }
+    },
+    {
+      "sequence": 518,
+      "at": "2026-12-22T10:58:13.472Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "bed89b50-e59a-4f0e-bc7c-18f39d994d1f",
+          "runner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T10:58:13.441Z"
+        }
+      }
+    },
+    {
+      "sequence": 522,
+      "at": "2026-12-22T10:58:47.008Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "16216cce-edb5-470b-a988-6a442b04f13b",
+          "owner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T514의 커밋 2a4df453은 입장 화면의 중복 알림을 제거하고 공통 셸의 알림을 유지합니다. 워커의 타입 검사와 웹 테스트 통과 근거를 확인했습니다. 모바일 화면에서의 실제 가시성은 확인되지 않았으며, 최종 검수는 코디네이터 호스트에 인계합니다.",
+          "findings": [],
+          "commit": "2a4df453f04e93490bac219276192170706b56c1",
+          "baseCommit": "436af059504b05b769772a6cddb1caaa2cb0772d",
+          "submissionId": "8a6dcf2e-eab6-4e6e-9a50-a8e00aa0b0cc",
+          "createdAt": "2026-12-22T10:58:01.217Z",
+          "finishedAt": "2026-12-22T10:58:47.007Z"
+        }
+      }
+    },
+    {
+      "sequence": 523,
+      "at": "2026-12-22T10:58:47.032Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "bed89b50-e59a-4f0e-bc7c-18f39d994d1f",
+          "runner": "dea9d18d-b40d-4ea3-9aed-67408a9c85a8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:58:13.441Z",
+          "finishedAt": "2026-12-22T10:58:47.032Z",
+          "error": null,
+          "summary": "T514의 커밋 2a4df453은 입장 화면의 중복 알림을 제거하고 공통 셸의 알림을 유지합니다. 워커의 타입 검사와 웹 테스트 통과 근거를 확인했습니다. 모바일 화면에서의 실제 가시성은 확인되지 않았으며, 최종 검수는 코디네이터 호스트에 인계합니다."
+        }
+      }
+    },
+    {
+      "sequence": 524,
+      "at": "2026-12-22T10:58:47.118Z",
+      "type": "attempt",
+      "group": "noticeonce",
+      "attemptId": "8e00761c-1d79-40f2-a380-ea9aae7ef3b0",
+      "taskId": "T514",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
