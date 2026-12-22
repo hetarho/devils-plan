@@ -62,7 +62,7 @@
 | T450 | Piggy Bank and Mystery Exchange on sliced kits | DESIGN ARCH | T446 T448 | todo | - |
 | T456 | Puzzle tiles, vault and shared props at full resolution | DESIGN ARCH | T446 T448 | todo | - |
 | T457 | Legend covers and the last check that no picture is left to fix | DESIGN ARCH GAMES | T447 T448 T449 T450 T451 T452 T453 T454 T455 T456 | todo | - |
-| T475 | Fix phase 3 gate failure | ARCH | - | todo |
+| T475 | Fix phase 3 gate failure | ARCH | - | doing@261222.uiart |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

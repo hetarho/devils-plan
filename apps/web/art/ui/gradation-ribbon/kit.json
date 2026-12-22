@@ -3,13 +3,7 @@
   "corner": 12,
   "edge": "round",
   "ornaments": {
-    "gradation-ribbon-left": [
-      14,
-      24
-    ],
-    "gradation-ribbon-right": [
-      14,
-      24
-    ]
+    "gradation-ribbon-left": [14, 24],
+    "gradation-ribbon-right": [14, 24]
   }
 }
