@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T10:20:37.801Z",
+  "sourceCommit": "2e71cb4c42cda8d40dd29e34428369172f469ce1",
+  "group": {
+    "id": "entrymark",
+    "branch": "yammy/dsnart5h/3",
+    "status": "active",
+    "createdAt": "2026-12-22T10:12:15.663Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T510"
+    ],
+    "lastRun": {
+      "id": "98fb761b-bb0c-47df-8c28-fc654809657c",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T10:20:03.687Z",
+      "stoppedAt": "2026-12-22T10:20:04.889Z",
+      "dispatched": 0,
+      "outcome": "needs-attention",
+      "failures": [
+        {
+          "attempt": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+          "role": "worker",
+          "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+        }
+      ],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 0,
+    "remaining": 1,
+    "running": 0,
+    "review": 0,
+    "blocked": 1,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T510",
+      "title": "The entry screen opens with the four-tile mark as a picture",
+      "dep": [],
+      "status": "blocked"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "group": "entrymark",
+      "taskId": "T510",
+      "tasks": [
+        "T510"
+      ],
+      "lane": null,
+      "owner": "98fb761b-bb0c-47df-8c28-fc654809657c/worker-1",
+      "contributors": [
+        "9d082967-e4b5-49fd-b86e-2d306fd42a0c/worker-1",
+        "98fb761b-bb0c-47df-8c28-fc654809657c/worker-1"
+      ],
+      "status": "blocked",
+      "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요.",
+      "createdAt": "2026-12-22T10:12:23.946Z",
+      "startCommit": "4761ae2572e510067de057f963245fb8960e62dd",
+      "dispatch": {
+        "id": "f78d7818-196b-489c-939e-8c947bc6a4c9",
+        "runner": "9d082967-e4b5-49fd-b86e-2d306fd42a0c",
+        "role": "worker",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.2-sol",
+        "status": "finished",
+        "startedAt": "2026-12-22T10:13:07.633Z",
+        "finishedAt": "2026-12-22T10:19:08.065Z",
+        "error": "T510: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+        "summary": "T510을 구현했습니다. 삽화 테마에서 ID 입력 제목 위에 네 타일 표식이 표시되며, 창 높이가 560px 미만이면 숨겨집니다. Codex로 생성한 투명 WebP는 512×512, 42,160바이트이며 밝고 어두운 바탕에서 확인했습니다. 타입 검사, 변경 범위 단위 검사 21개, ESLint 및 포맷 검사를 통과했습니다. 전체 웹 스위트, 빌드, 통합 검증은 공동 최종 관문에 인계했습니다. 실제 브라우저 배치와 네트워크 요청은 관찰하지 않았습니다."
+      }
+    }
+  ],
+  "history": [
+    {
+      "sequence": 342,
+      "at": "2026-12-22T10:12:15.840Z",
+      "type": "group",
+      "group": "entrymark",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "entrymark",
+        "branch": "yammy/dsnart5h/3",
+        "status": "preparing",
+        "createdAt": "2026-12-22T10:12:15.663Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T510"
+        ]
+      }
+    },
+    {
+      "sequence": 343,
+      "at": "2026-12-22T10:12:16.029Z",
+      "type": "group",
+      "group": "entrymark",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 344,
+      "at": "2026-12-22T10:12:23.592Z",
+      "type": "group",
+      "group": "entrymark",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "9d082967-e4b5-49fd-b86e-2d306fd42a0c",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:12:23.550Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 345,
+      "at": "2026-12-22T10:12:23.946Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+        "group": "entrymark",
+        "taskId": "T510",
+        "tasks": [
+          "T510"
+        ],
+        "lane": null,
+        "owner": "9d082967-e4b5-49fd-b86e-2d306fd42a0c/worker-1",
+        "contributors": [
+          "9d082967-e4b5-49fd-b86e-2d306fd42a0c/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T10:12:23.946Z",
+        "startCommit": "4761ae2572e510067de057f963245fb8960e62dd"
+      }
+    },
+    {
+      "sequence": 346,
+      "at": "2026-12-22T10:13:00.659Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 347,
+      "at": "2026-12-22T10:13:07.633Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "f78d7818-196b-489c-939e-8c947bc6a4c9",
+          "runner": "9d082967-e4b5-49fd-b86e-2d306fd42a0c",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:13:07.633Z"
+        }
+      }
+    },
+    {
+      "sequence": 348,
+      "at": "2026-12-22T10:13:07.716Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "f78d7818-196b-489c-939e-8c947bc6a4c9",
+          "runner": "9d082967-e4b5-49fd-b86e-2d306fd42a0c",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T10:13:07.633Z"
+        }
+      }
+    },
+    {
+      "sequence": 363,
+      "at": "2026-12-22T10:19:07.474Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 364,
+      "at": "2026-12-22T10:19:07.919Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "committing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T510: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 365,
+      "at": "2026-12-22T10:19:08.065Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "f78d7818-196b-489c-939e-8c947bc6a4c9",
+          "runner": "9d082967-e4b5-49fd-b86e-2d306fd42a0c",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:13:07.633Z",
+          "finishedAt": "2026-12-22T10:19:08.065Z",
+          "error": "T510: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+          "summary": "T510을 구현했습니다. 삽화 테마에서 ID 입력 제목 위에 네 타일 표식이 표시되며, 창 높이가 560px 미만이면 숨겨집니다. Codex로 생성한 투명 WebP는 512×512, 42,160바이트이며 밝고 어두운 바탕에서 확인했습니다. 타입 검사, 변경 범위 단위 검사 21개, ESLint 및 포맷 검사를 통과했습니다. 전체 웹 스위트, 빌드, 통합 검증은 공동 최종 관문에 인계했습니다. 실제 브라우저 배치와 네트워크 요청은 관찰하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 366,
+      "at": "2026-12-22T10:19:09.419Z",
+      "type": "group",
+      "group": "entrymark",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "9d082967-e4b5-49fd-b86e-2d306fd42a0c",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:12:23.550Z",
+          "stoppedAt": "2026-12-22T10:19:09.419Z",
+          "dispatched": 1,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+              "role": "worker",
+              "error": "T510: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 367,
+      "at": "2026-12-22T10:19:56.514Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 368,
+      "at": "2026-12-22T10:20:03.716Z",
+      "type": "group",
+      "group": "entrymark",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "98fb761b-bb0c-47df-8c28-fc654809657c",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:20:03.687Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 369,
+      "at": "2026-12-22T10:20:03.793Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "98fb761b-bb0c-47df-8c28-fc654809657c/worker-1",
+        "contributors": [
+          "9d082967-e4b5-49fd-b86e-2d306fd42a0c/worker-1",
+          "98fb761b-bb0c-47df-8c28-fc654809657c/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 370,
+      "at": "2026-12-22T10:20:03.929Z",
+      "type": "attempt",
+      "group": "entrymark",
+      "attemptId": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+      "taskId": "T510",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+      }
+    },
+    {
+      "sequence": 371,
+      "at": "2026-12-22T10:20:04.889Z",
+      "type": "group",
+      "group": "entrymark",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "98fb761b-bb0c-47df-8c28-fc654809657c",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:20:03.687Z",
+          "stoppedAt": "2026-12-22T10:20:04.889Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "0e68fb93-ee26-4ff1-b95c-c85601d81340",
+              "role": "worker",
+              "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
