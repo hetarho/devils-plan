@@ -30,7 +30,15 @@ const ruleFor = (target: string) => {
   return rule;
 };
 const source = () => ruleFor('.match-drag-source');
-const ghost = () => ruleFor('.match-drag-ghost:not(.match-poker-marker)');
+const ghost = () =>
+  ruleFor(
+    '.match-drag-ghost:not(.match-poker-marker, :has(> .match-shape), .match-control[data-puzzle="peg"])',
+  );
+/** The tray pieces that are wider than the cell they go to. */
+const wide = '.match-drag-ghost:is(:has(> .match-shape), .match-control[data-puzzle="peg"])';
+const widePiece = () => ruleFor(wide);
+const wideWords = () => ruleFor(`${wide} > :is(.match-token-label, .match-token-detail)`);
+const wideShape = () => ruleFor(`${wide} > .match-shape`);
 const marker = () => ruleFor('.match-drag-ghost.match-poker-marker');
 const over = () => ruleFor('.match-drop.match-drop-ready.match-drop-over');
 
@@ -68,16 +76,18 @@ const blend = (hex: string, under: string, opacity: number): Rgb => {
 /** A colour of the dragged piece, at the opacity match.css gives the piece. */
 const asDragged = (hex: string, under: string) =>
   blend(hex, under, Number(/[ ;]opacity: ([\d.]+)/.exec(bodyOf('.match-drag-ghost'))?.[1]));
-/** The outline and the dark ring of a cue, as each theme paints them. */
+/** The outline of a cue, the dark ring of the dragged piece and the ring of the place, as each theme paints them. */
 const cues = () => {
   const focus = /--focus: (#[0-9a-f]{6});/.exec(read('../styles/design-system.css'))?.[1] ?? '';
   const ring = hexes(over().declarations.get('box-shadow') ?? '')[0] ?? '';
+  const ghostRing = hexes(ghost().declarations.get('box-shadow') ?? '')[0] ?? '';
   return themes.map((theme) => {
     const tokens: Partial<Record<string, string>> = theme.workspace?.tokens ?? {};
     return {
       id: theme.id,
       light: tokens['--workspace-accent'] ?? focus,
-      dark: tokens['--workspace-canvas'] ?? ring,
+      dark: tokens['--workspace-canvas'] ?? ghostRing,
+      ring,
     };
   });
 };
@@ -169,12 +179,58 @@ describe('drag cues', () => {
     expect(opacity).toBeGreaterThanOrEqual(0.38);
     const golds = hexes(bodyOf('.match-tone-amber, .match-tone-gold'));
     expect(golds).toHaveLength(2);
-    for (const { id, light, dark } of cues())
+    for (const { id, light, ring } of cues())
       for (const gold of golds)
         expect(
-          contrast(blend(gold, light, opacity), blend(gold, dark, opacity)),
+          contrast(blend(gold, light, opacity), blend(gold, ring, opacity)),
           id,
         ).toBeGreaterThan(3);
+  });
+
+  it('shows the target cell, the words and the shape of a tray piece that covers the cell', () => {
+    // Piece Puzzle and Color Link reach seven columns. On a 320px screen a cell is under 48px even with no padding
+    // around the board, and the tray keeps a shape at 48px or more and a peg at 47px or more.
+    const engine = (name: string) => read(`../../../../packages/engine/src/${name}`);
+    expect(engine('games/piece-fit.ts')).toContain('8: { rows: 5, width: 7,');
+    expect(engine('levels.ts')).toContain(
+      "entry('size', '판 크기', '', [5, 5, 6, 6, 7], 'up', square)",
+    );
+    expect(matchSheet).toContain('gap: clamp(2px, .5vw, 5px); }');
+    expect(read('../play/styles/play.css')).toContain('minmax(48px, 1fr)); gap: 6px; }');
+    expect(matchSheet).toContain(
+      '.match-control { font-size: 13px; padding: 5px 9px; min-width: 47px; }',
+    );
+    expect((320 - 6 * 2) / 7).toBeLessThan(47);
+    // So nothing outside the piece can be counted on: the whole cue is taken as covered.
+    const { declarations } = widePiece();
+    const opacity = Number(declarations.get('opacity'));
+    // The backing hides every tone, so one colour stands for all the pieces.
+    const [, backing = ''] =
+      /^inset 0 0 0 100vmax (#[0-9a-f]{6})$/.exec(declarations.get('box-shadow') ?? '') ?? [];
+    expect(wideWords().declarations.get('filter')).toBe('brightness(0) invert(1)');
+    expect(wideWords().declarations.get('opacity')).toBe('1');
+    const words = '#ffffff';
+    const gain = Number(
+      /^brightness\(([\d.]+)\)$/.exec(wideShape().declarations.get('filter') ?? '')?.[1],
+    );
+    const squares = [
+      '.match-shape i',
+      ...['mint', 'blue', 'red', 'purple'].map((tone) => `.match-tone-${tone} .match-shape i`),
+    ].map((selector) => {
+      const colour = /background: (#[0-9a-f]{6})/.exec(bodyOf(selector))?.[1] ?? '';
+      const lit = rgb(colour).map((value) => Math.min(255, Math.round(value * gain)));
+      return `#${lit.map((value) => value.toString(16).padStart(2, '0')).join('')}`;
+    });
+    for (const { id, light, ring } of cues()) {
+      const seen = (colour: string, under: string) => blend(colour, under, opacity);
+      expect(contrast(seen(backing, light), seen(backing, ring)), id).toBeGreaterThanOrEqual(3);
+      // The words and the squares may lie on the outline, the ring, an empty cell or a pale piece beside it.
+      for (const under of [light, ring, emptyPlace(), ...ivory().backgrounds]) {
+        expect(contrast(seen(words, under), seen(backing, under)), id).toBeGreaterThan(4.5);
+        for (const square of squares)
+          expect(contrast(seen(square, under), seen(backing, under)), id).toBeGreaterThan(3);
+      }
+    }
   });
 
   it('keeps the number on the dragged piece readable over an empty place', () => {
@@ -221,13 +277,13 @@ describe('drag cues', () => {
   });
 
   it('leaves Card Janggi and the slot frames to match.css', () => {
-    expect(rules).toHaveLength(4);
+    expect(rules).toHaveLength(7);
     for (const { selector } of [source(), over()])
       expect(selector).toMatch(
         /^(?:#game )?\.match-panel\.match-holding:not\(\[data-match-layout="janggi"\]\) [^\s,]+$/,
       );
     // The dragged piece hangs on `body`; the same guard decides whether it changes.
-    for (const { selector } of [ghost(), marker()])
+    for (const { selector } of [ghost(), marker(), widePiece(), wideWords(), wideShape()])
       expect(selector).toContain(
         'body:has(#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-over) > .match-drag-ghost',
       );
