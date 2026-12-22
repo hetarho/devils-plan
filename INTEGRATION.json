@@ -5789,11 +5789,12 @@
       "branch": "gusta-session-start-uiart-993c33b8",
       "head": "aa871d6d899d250a969e6b54ab92f9161dbba0f4",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-22T01:45:47.403Z",
+      "status": "paused",
+      "at": "2026-12-22T01:45:50.161Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "landed": "8437cf047d17302b0671b3d593db3d2094891e5d"
+      "landed": "8437cf047d17302b0671b3d593db3d2094891e5d",
+      "reason": "session-ended"
     }
   },
   "gate": null,
