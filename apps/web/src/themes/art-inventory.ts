@@ -27,10 +27,10 @@ export interface ArtUse {
   /** The named atlas frame drawn here; every use of an atlas names one. */
   frame?: string;
   verdict: 'ok' | 'fix';
-  /** The task that fixes a `fix` use. */
+  /** The task that handled this use. */
   task?: string;
-  /** The inbox suggestion that raised a `fix` use no task covers. */
-  suggestion?: string;
+  /** The inbox entry for a parked `fix` use. */
+  parked?: string;
 }
 
 export interface ArtEntry {
@@ -105,9 +105,9 @@ export function validateArtInventory(
   files: ReadonlyMap<string, ImageSize>,
   kits: ReadonlySet<string>,
   atlases: ArtAtlases = new Map(),
-): { errors: string[]; fixes: number } {
+  parkedFixes: ReadonlySet<ArtUse> = new Set(),
+): { errors: string[] } {
   const errors: string[] = [];
-  let fixes = 0;
   const listed = new Set<string>();
   for (const entry of entries) {
     if (listed.has(entry.file)) errors.push(`${entry.file}: duplicate entry`);
@@ -142,15 +142,6 @@ export function validateArtInventory(
       if (!frames && use.frame !== undefined) {
         errors.push(`${label}: frame named without an atlas manifest`);
       }
-      if (use.verdict === 'fix') {
-        fixes++;
-        const raised =
-          use.task === undefined
-            ? /^[0-9a-f]{8}$/.test(use.suggestion ?? '')
-            : /^T45[0-7]$|^T44[7-9]$/.test(use.task);
-        if (!raised) errors.push(`${label}: fix needs a task T447–T457 or an inbox suggestion`);
-        continue;
-      }
       // A vector picture has no pixel count to run out of.
       const vector = entry.file.endsWith('.svg');
       const drawnFrom = frame ?? file;
@@ -160,6 +151,10 @@ export function validateArtInventory(
         (use.source.width > drawnFrom.width || use.source.height > drawnFrom.height)
       ) {
         errors.push(`${label}: source exceeds file`);
+      }
+      if (use.verdict === 'fix') {
+        if (!parkedFixes.has(use)) errors.push(`${label}: unresolved fix`);
+        continue;
       }
       const ratio =
         use.kind === 'sliced' ||
@@ -195,7 +190,7 @@ export function validateArtInventory(
     }
   }
   for (const file of files.keys()) if (!listed.has(file)) errors.push(`${file}: unlisted file`);
-  return { errors, fixes };
+  return { errors };
 }
 
 /**

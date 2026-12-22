@@ -115,19 +115,16 @@ describe('inventory validation', () => {
     expect(check([e], files, new Set(['panel'])).errors).toEqual([]);
   });
 
-  it('counts fixes without failing their art limits, but requires a follow-up task', () => {
+  it('fails an unresolved fix unless that use is explicitly parked', () => {
     const { e, use } = sample();
     use.verdict = 'fix';
     use.source.width = 1;
-    use.task = 'T447';
-    expect(check([e])).toEqual({ errors: [], fixes: 1 });
-    use.task = 'T446';
-    use.suggestion = '0123abcd';
-    expect(check([e]).errors.join()).toContain('fix needs a task');
-    delete use.task;
-    expect(check([e])).toEqual({ errors: [], fixes: 1 });
-    delete use.suggestion;
-    expect(check([e]).errors.join()).toContain('fix needs a task');
+    expect(check([e]).errors).toEqual(['picture.png: .picture: unresolved fix']);
+    use.parked = '0123abcd';
+    expect(check([e]).errors).toEqual(['picture.png: .picture: unresolved fix']);
+    expect(validateArtInventory([e], files, new Set(), new Map(), new Set([use])).errors).toEqual(
+      [],
+    );
   });
 
   it('fails a source larger than the file, but not the pixels of a vector', () => {
@@ -192,6 +189,24 @@ describe('the committed inventory', () => {
   const read = (url: URL) => JSON.parse(readFileSync(url, 'utf8')) as unknown;
   const paths = readdirSync(root, { recursive: true, encoding: 'utf8' });
   const images = paths.filter((path) => /\.(png|jpe?g|webp|gif|avif|svg|ico|bmp)$/i.test(path));
+  // Each parked picture has an inbox record and a bound on the number of known affected uses.
+  const parkedPictures = new Map([
+    ['assets/spot/layers/camping.webp', { inbox: '6d39357c', uses: 49 }], // T238 redraws the scene.
+    ['assets/fx/fx-atlas.webp', { inbox: 'f0de7b76', uses: 4 }], // Canvas draws from 512px cells.
+    ['assets/flags/qa.png', { inbox: 'da8e6dfd', uses: 1 }], // Short flag in the five-column puzzle.
+    ['favicon.ico', { inbox: '6b1ac0f0', uses: 1 }],
+    ['apple-touch-icon.png', { inbox: '6b1ac0f0', uses: 1 }],
+    ['assets/icons/icon-192.png', { inbox: '6b1ac0f0', uses: 1 }],
+    ['assets/icons/icon-512.png', { inbox: '6b1ac0f0', uses: 1 }],
+    ['assets/icons/maskable-512.png', { inbox: '6b1ac0f0', uses: 1 }],
+    ['assets/share/og.jpg', { inbox: '6b1ac0f0', uses: 1 }],
+  ]);
+  const obsoleteSpotArt = new Set([
+    'assets/spot/camping.webp',
+    ...['coast', 'garden', 'kitchen', 'studio', 'travel'].map(
+      (scene) => `assets/matches/spot-${scene}.webp`,
+    ),
+  ]);
 
   it('lists every public image and atlas frame and holds the art limits', () => {
     const files = new Map(
@@ -228,9 +243,23 @@ describe('the committed inventory', () => {
     const manifest = new URL('assets/ui/ui-kits.json', root);
     const { kits, errors: kitErrors } = kitNames(existsSync(manifest) ? read(manifest) : {}, files);
     const inventory = read(new URL('../../art/inventory.json', import.meta.url)) as ArtEntry[];
-    const { errors, fixes } = validateArtInventory(inventory, files, kits, atlases);
-    process.stdout.write(`art inventory: ${String(fixes)} uses marked fix\n`);
+    const parkedFixes = new Set<ArtUse>();
+    for (const entry of inventory) {
+      const parked = parkedPictures.get(entry.file);
+      if (!parked) continue;
+      const uses = entry.uses.filter((use) => use.verdict === 'fix' && use.parked === parked.inbox);
+      if (uses.length <= parked.uses) uses.forEach((use) => parkedFixes.add(use));
+    }
+    const { errors } = validateArtInventory(inventory, files, kits, atlases, parkedFixes);
     expect([...kitErrors, ...errors]).toEqual([]);
+  });
+
+  it('accounts for whole unused files only from the old Spot the Difference art', () => {
+    const inventory = read(new URL('../../art/inventory.json', import.meta.url)) as ArtEntry[];
+    const unused = inventory
+      .filter((entry) => entry.file.startsWith('assets/') && entry.uses.length === 0)
+      .map((entry) => entry.file);
+    expect(unused.filter((file) => !obsoleteSpotArt.has(file))).toEqual([]);
   });
 });
 

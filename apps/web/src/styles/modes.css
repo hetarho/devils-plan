@@ -86,7 +86,7 @@
 .tour-chip b { font-weight: 650; overflow-wrap: anywhere; }
 .tour-chip small { color: var(--ink-soft); font-size: 11px; white-space: nowrap; }
 .tour-chip .tour-pieces { display: inline-flex; align-items: center; align-self: center; gap: 3px; }
-.tour-chip .sprite { --sprite-size: 22px; margin-block: -3px; filter: drop-shadow(0 1px 2px #000a); }
+.tour-chip .sprite { --sprite-size: 34px; margin-block: -3px; filter: drop-shadow(0 1px 2px #000a); }
 .tour-chip[data-self] { border-color: #f0ce9d; background: #5c3a2499; box-shadow: 0 0 12px #e9b56c55; }
 .tour-chip[data-bot] b { color: var(--ink-muted); }
 .tour-begin { margin-top: var(--space-3); min-height: 54px; font-size: 16px; }
