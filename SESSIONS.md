@@ -295,6 +295,7 @@
 - 261222 suggest T485: T483 left the phone Vault cell (container up to 429px) growing from 55 to about 88px when it carries an action, since the place and the action take two lines each at 14 and 12px. T485 should reserve one height for every row or show the action elsewhere, so the wall keeps one size.
 - 261222 decided T484: DESIGN-21: five queued Card Janggi cards under about 350px cannot hold a three-letter name at 14px → that name alone goes down to the 12px tight step, the hand card keeps the full size (alt: queue in two rows, which takes 60px from the board | a one-pixel gap)
 - 261222 suggest T484: DESIGN-7: the rules sheet of Card Janggi does not list the instructions of the five movement cards; at density 2 the hand shows them only for the held or focused card. Add the list to the rules text
+- 261222 decided DESIGN-7: T485: 좁은 판에서 비밀금고 칸을 55px 한 높이로 둘까 → 둔다. 여백을 벽 테두리에서 가져오고, 두 줄 이름에 둘째 줄이 있는 피스 구멍·물음표 벽과 빈 금고의 돌 장식은 그림 없이 글과 색만 보이며, 장소 이름은 459px 이하에서 14px (대안: 모든 줄을 88px로 키우기 / 행동 글을 다른 곳에 보이기). 화면 확인 필요
 
 ## unlanded
 | id | tag | branch | commit | at |
