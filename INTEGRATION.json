@@ -5807,7 +5807,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 4017610
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "8437cf047d17302b0671b3d593db3d2094891e5d",
     "cohort": [
@@ -5945,14 +5945,99 @@
     "at": "2026-12-22T04:54:47.172Z",
     "deadline": "2026-12-22T08:52:50.410Z",
     "candidate": "e436b344a46d66b5188ac1aeb5df25e783097463",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 96930,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "8437cf047d17302b0671b3d593db3d2094891e5d",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "stage": "beta",
+        "commit": "e436b344a46d66b5188ac1aeb5df25e783097463",
+        "tree": "aadda39b8a541ea62fad302bbfb5403adfa03bff",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-7b0d24bc-2dbd-4657-ba2b-17f2b48e8398.log",
+        "tail": [
+          "> prettier --check package.json tsconfig*.json eslint.config.mjs vitest.config.ts packages apps playwright.config.ts tests/e2e",
+          "",
+          "Checking formatting...",
+          "[warn] apps/web/art/ui/market-ledger/kit.json",
+          "[warn] apps/web/art/ui/market-stock-sealed/kit.json",
+          "[warn] Code style issues found in 2 files. Run Prettier with --write to fix.",
+          " ELIFECYCLE  Command failed with exit code 1.",
+          " ELIFECYCLE  Test failed. See above for more details."
+        ],
+        "failedTests": [],
+        "failure": "unclassified",
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "e436b344a46d66b5188ac1aeb5df25e783097463",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 96930,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "8437cf047d17302b0671b3d593db3d2094891e5d",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "stage": "beta",
+            "commit": "e436b344a46d66b5188ac1aeb5df25e783097463",
+            "tree": "aadda39b8a541ea62fad302bbfb5403adfa03bff",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-7b0d24bc-2dbd-4657-ba2b-17f2b48e8398.log",
+            "tail": [
+              "> prettier --check package.json tsconfig*.json eslint.config.mjs vitest.config.ts packages apps playwright.config.ts tests/e2e",
+              "",
+              "Checking formatting...",
+              "[warn] apps/web/art/ui/market-ledger/kit.json",
+              "[warn] apps/web/art/ui/market-stock-sealed/kit.json",
+              "[warn] Code style issues found in 2 files. Run Prettier with --write to fix.",
+              " ELIFECYCLE  Command failed with exit code 1.",
+              " ELIFECYCLE  Test failed. See above for more details."
+            ],
+            "failedTests": [],
+            "failure": "unclassified",
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-22T04:56:46.542Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-244d00ed-c99a-48bf-9a2b-ca775046a656",
     "branch": "integration/244d00ed-c99a-48bf-9a2b-ca775046a656",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
