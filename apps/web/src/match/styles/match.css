@@ -218,16 +218,10 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 [data-match-style="janggi-revealed"] .match-control-list,
 [data-match-style="janggi-commands"] .match-control-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 [data-match-style="janggi-remaining"] .match-control-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-/* The printed area of the three props-atlas cards is 313 × 439 px at (100,36) in each 512px cell.
-   Keep the pictures on the surface so the same labels, diagrams and drag targets work in every theme. */
+/* Fixed-proportion backs keep their printed pattern inside the card's original target.
+   Stock and recessed slots fill their different boxes with sliced frames. */
 :root {
-  --match-stock: var(--theme-asset-image, url("/assets/matches/props-atlas.webp"));
-  --match-card-size: 654.313% 466.515%;
-  --match-front: var(--match-stock) 64.784% 65.879% / var(--match-card-size) no-repeat;
-  /* Crop inside the border where multiline text or a diagram needs the whole face. */
-  --match-paper-fill: var(--match-stock) 64.402% 65.419% / 767.041% 523.785% no-repeat;
-  --match-back: var(--match-stock) 94.294% 65.879% / var(--match-card-size) no-repeat;
-  --match-slot: var(--match-stock) 5.764% 97.7% / var(--match-card-size) no-repeat;
+  --match-back: var(--theme-asset-image, url("/assets/matches/props-card-back.webp"));
 }
 .match-janggi-card, .match-janggi-back, .match-janggi-empty, .match-janggi-used { min-width: 0; }
 .match-janggi-card {
@@ -242,7 +236,8 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 }
 /* The paper stays dark under white ink in the image-free hand. Drop highlights still win. */
 :where(:root[data-theme]:not([data-image-free])) .match-janggi-card {
-  background: var(--match-paper-fill), #e5d2ae;
+  background: #e5d2ae;
+  border-image: var(--kit-match-card-stock);
   --janggi-drop-fill: var(--wall-drop-cell);
   --janggi-drop-ring: #254329;
   border-color: #c7a775;
@@ -261,7 +256,7 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 .match-janggi-empty, .match-janggi-used {
   min-height: 82px;
   border: 1px dashed #9a9e85a8;
-  background: var(--match-slot), #1e251f;
+  background: #1e251f;
   color: #ccc6af;
   box-shadow: inset 0 2px 5px #0008;
   font-size: 11px;
@@ -277,12 +272,14 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 [data-match-style="janggi-queue"] .match-drop-over {
   outline: 2px solid var(--janggi-drop-ring, #e8efbb);
   outline-offset: -2px;
+  border-image: none;
   background: var(--janggi-drop-fill, #62754e);
 }
 @media (hover: hover) {
   [data-match-style="janggi-queue"] .match-drop-ready:hover {
     outline: 2px solid var(--janggi-drop-ring, #e8efbb);
     outline-offset: -2px;
+    border-image: none;
     background: var(--janggi-drop-fill, #62754e);
   }
 }
@@ -360,11 +357,11 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   position: relative;
   border: 1px solid #b88d5a;
   border-radius: 6px;
-  background: var(--card-print, var(--match-front)), radial-gradient(ellipse at 20% 8%, #faf0d7, #d7bf93);
+  background: radial-gradient(ellipse at 20% 8%, #faf0d7, #d7bf93);
+  border-image: var(--kit-match-card-stock);
   box-shadow: inset 0 0 0 2px #fff2d077, 0 2px #735337, 0 4px 6px #0006;
   color: #322218;
 }
-.match-code-clue { --card-print: var(--match-paper-fill); }
 /* A seven-column deck and the shared hand can be narrow even in a wide window. Scale the print
    to each face so the suit or stamp stays between the two corner values. */
 .match-poker-face, .match-code-card { container-type: inline-size; }
@@ -514,8 +511,11 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
   min-height: 56px;
   border-style: dashed;
   border-color: #a99268;
-  background: var(--match-slot), var(--surface-field);
+  background: var(--surface-field);
   color: #d3bc95;
+}
+:where(:root[data-theme]:not([data-image-free])) :is(.match-janggi-empty, .match-janggi-used, .match-code-empty):not(.match-drop-over) {
+  border-image: var(--kit-match-card-slot);
 }
 @media (max-width: 480px) {
   [data-match-style="code-deck"] .match-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -582,7 +582,14 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-prop-sealed-envelope { --prop-size: 92px; --prop-trim: 17px; }
 .match-prop-mark { position: absolute; z-index: 1; left: 50%; top: calc(2px + 31px * var(--prop-scale, 1)); translate: -50% -50%;
   color: #ffe9c6; font: 700 calc(17px * var(--prop-scale, 1))/1 var(--font-display, inherit); text-shadow: 0 1px 2px #3b0d0b; pointer-events: none; }
-.match-prop-word-slip { --prop-size: 136px; --prop-trim: 36px; }
+.match-prop-word-slip { --prop-size: 136px; }
+.match-prop-word-slip > .match-picture {
+  aspect-ratio: 136 / 64;
+  align-self: stretch;
+  background-image: none !important; /* The sprite node carries the slip's layout. */
+  border: 0 solid;
+  border-image: var(--kit-match-word-slip);
+}
 .match-prop-word-slip > .match-token-label { width: 76%; color: #3a2a1a; text-shadow: none; font-size: calc(16px * var(--prop-scale, 1)); line-height: 1.1; }
 /* Hidden Word: the hints, the answers and the reveal are records on the table, every value at a size that reads.
    A record packs its cells at their own width, in the order given, so that more stand in a row before rows are added. */
@@ -700,9 +707,10 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 #game .match-panel[data-match-layout="word"][data-arrange="side"] .match-dock .match-control-list:has(> .match-prop-word-slip) {
   grid-template-columns: repeat(auto-fill, minmax(max(80px, calc((100% - 12px) / 3)), 1fr)); }
 #game .match-panel[data-match-layout="word"] .match-dock .match-control.match-prop-word-slip { grid-template-columns: minmax(0, 1fr); min-width: 0; padding: 0; }
-[data-match-layout="word"] .match-dock .match-prop-word-slip > .match-picture { width: min(100%, var(--prop-size));
-  margin-block: calc(min(100%, var(--prop-size)) * -36 / 136); }
-[data-match-layout="word"] .match-dock .match-prop-word-slip > .match-token-label { width: 88%; font-size: 15px; overflow-wrap: anywhere; }
+[data-match-layout="word"] .match-dock .match-prop-word-slip > .match-picture { width: min(100%, var(--prop-size)); }
+[data-match-layout="word"] .match-dock .match-prop-word-slip > .match-token-label {
+  width: calc(min(100%, var(--prop-size)) - 16px); font-size: 15px; overflow-wrap: anywhere;
+}
 /* On a narrow stage the envelope takes its own row with its caption over the slips, so the slips get the row's width
    and the entry under them keeps its own. */
 @container stage (max-width: 559px) {
@@ -836,6 +844,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 /* A phone held sideways keeps my move beside the table; the table scrolls inside its column as one piece. */
 @media (orientation: landscape) and (max-height: 500px) {
   #game .match-panel[data-match-layout="bank"][data-match-layout][data-match-layout] { overflow: hidden; --bank-height: 50px;
+    --bank-pig-picture: var(--theme-asset-image, url("/assets/matches/match-marks.svg"));
     grid-template: "head head" auto "table dock" minmax(0, 1fr) / minmax(0, 1fr) clamp(240px, 38cqw, 340px) !important; }
   #game .match-panel[data-match-layout="bank"][data-match-layout] .match-table { overflow: hidden auto; min-height: 0; container-type: inline-size; overscroll-behavior: contain; scrollbar-width: thin; }
   #game .match-panel[data-match-layout="bank"][data-match-layout] .match-dock { flex-direction: column; flex-wrap: nowrap; overflow: visible; min-height: 0; }
@@ -857,6 +866,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 @media (orientation: portrait) and (max-width: 450px) {
   [data-match-layout="bank"] [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) {
     --bank-height: 50px;
+    --bank-pig-picture: var(--theme-asset-image, url("/assets/matches/match-marks.svg"));
     grid-template-areas: "seat-a seat-a seat-b seat-b" "upper-a lower-a upper-b lower-b" "seat-c seat-c seat-d seat-d" "upper-c lower-c upper-d lower-d" "goal goal goal goal";
   }
   [data-match-layout="bank"] [data-match-style="bank-table"] > .match-grid:has(> [data-role="seat"]:nth-child(4)) > * {
@@ -917,6 +927,13 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   background-size: 467.617% 1061.008% !important; background-position: 97.701% 36.172% !important; filter: drop-shadow(0 2px 3px #000a); }
 [data-match-style="bank-notice"] .match-prop-call-plaque > :is(.match-token-label, .match-token-detail) { color: #3a2614; text-shadow: none; }
 [data-match-style="bank-notice"] .match-prop-call-plaque[data-role="answer"] > .match-token-label { color: #7d1f16; }
+/* Narrow banks and the opening notice show simple signs at the existing picture size. */
+[data-match-style="bank-table"] :is(.match-prop-piggy-bank, .match-prop-piggy-bank-passed) > .match-picture {
+  background-image: var(--bank-pig-picture, var(--theme-asset-image, url("/assets/matches/props-atlas.webp"))) !important;
+}
+[data-match-style="bank-notice"] .match-prop-piggy-bank-open > .match-picture {
+  background-image: var(--theme-asset-image, url("/assets/matches/match-marks.svg")) !important;
+}
 /* An opened bank is the open pig beside its contents, on the paper the opening was read from. */
 [data-match-style="bank-notice"] .match-cell.match-prop-piggy-bank-open { position: relative; isolation: isolate; color: #372c23; background: linear-gradient(140deg, #eee1be, #caaf86); }
 [data-match-style="bank-notice"] .match-cell.match-prop.match-prop-piggy-bank-open > .match-picture {
@@ -977,7 +994,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 }
 /* The position and the player's own marker must read over the ornament on an unrevealed card. */
 :root[data-theme]:not([data-image-free]) :is(.match-poker-back, .match-janggi-back) {
-  background: radial-gradient(ellipse, #1c121cba, transparent 88%), var(--match-back), #33242c;
+  background: radial-gradient(ellipse, #1c121cba, transparent 88%), var(--match-back) center / contain no-repeat, #33242c;
   color: #fff5df;
   text-shadow: 0 1px 2px #170d10;
 }
@@ -997,7 +1014,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   .match-control :is(.match-token-label, .match-token-detail):has(> .match-inset) {
     display: flex; align-items: center; gap: 2px; max-width: calc(100% + 12px); margin-inline: -6px;
   }
-  .match-control .match-inset { flex: none; width: 18px; }
+  .match-control .match-inset { flex: none; width: 18px; filter: none; }
   .match-control .match-inset-captain { width: 20px; }
   .match-control .match-token-detail > .match-inset { width: 16px; margin-block: -2px; }
 
@@ -1019,7 +1036,16 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
     [data-match-style="vault-wall"] .match-cell:not(:only-child):has(> .match-inset) {
       grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); height: 55px; row-gap: 1px;
     }
-    .match-cell:not(:only-child) > .match-inset { grid-row: auto; width: auto; height: 100%; min-height: 0; }
+    [data-match-style="vault-wall"] .match-cell:not(:only-child) > .match-inset:not(.match-inset-stone) {
+      grid-row: auto; width: auto; height: 100%; min-height: 0;
+      /* Match the atlas indices with flat silhouettes at the tightest faces. */
+      background-image: var(--vault-signs, var(--theme-asset-image, url("/assets/tabletop/vault-signs.svg"))) !important;
+      filter: none;
+    }
+    [data-match-style="vault-wall"] .match-inset-prize-token {
+      --vault-signs: var(--theme-asset-image, url("/assets/matches/match-marks.svg"));
+    }
+    [data-match-style="vault-wall"] .match-inset-marked-wall::before { font-size: 12px; }
     .match-cell:not(:only-child) > .match-inset + .match-token-label { grid-row: auto; }
   }
 
@@ -1028,6 +1054,9 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   .match-cell > .match-inset.match-inset-stone {
     position: absolute; inset: 0; width: 100%; height: 100%;
     aspect-ratio: auto; border-radius: inherit; filter: brightness(.62);
+    background-image: none !important;
+    border: 0 solid;
+    border-image: var(--kit-puzzle-neutral);
   }
   .match-inset-stone ~ :is(.match-token-label, .match-token-detail) { position: relative; }
 }

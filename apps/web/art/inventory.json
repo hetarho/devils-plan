@@ -6303,663 +6303,833 @@
         "informative": false,
         "growing": false,
         "verdict": "fix",
-        "task": "T456"
+        "suggestion": "da7e8ca9"
       }
     ]
   },
   {
     "file": "assets/tabletop/puzzle-atlas.webp",
-    "unused": [],
+    "unused": [
+      "spare:0",
+      "spare:1",
+      "spare:2",
+      "spare:3",
+      "spare:4",
+      "spare:5",
+      "spare:6",
+      "spare:7",
+      "spare:8",
+      "spare:9",
+      "spare:10",
+      "spare:12",
+      "spare:13",
+      "spare:15"
+    ],
     "uses": [
       {
-        "frame": "ivory",
-        "location": "board-art.css [data-puzzle=\"number\"].match-tone-ivory: magic placed tiles, square mosaic cells 3 to 7 columns; 1440px 3 columns, 320px 7 columns; a lone board can be shorter in a low window",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 328.4,
-          "height": 328.4
-        },
-        "smallest": {
-          "width": 34,
-          "height": 34
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "ivory",
-        "location": "board-art.css [data-puzzle=\"number\"].match-tone-ivory: magic tile rack buttons (.match-rack grid, minmax(34px,1fr)); widest 37.5x36 at 320px, 34x32 tightest; button stretched out of square",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 37.5,
-          "height": 36
-        },
-        "smallest": {
-          "width": 34,
-          "height": 32
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "ivory",
-        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-ivory: equation-tower number blocks, 5 columns; 40px high at 1440px, 26px at 320px density 2",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 189.44,
-          "height": 40
-        },
-        "smallest": {
-          "width": 44.4,
-          "height": 26
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "ivory",
-        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-paper:has(.match-token-label): filled assembly slot, 5 to 9 columns; min-height 36px to 22px",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 195.04,
-          "height": 36
-        },
-        "smallest": {
-          "width": 26.44,
-          "height": 22
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "slate",
-        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-stone: equation-tower operator blocks, 5 columns; 40px high at 1440px, 26px at 320px density 2",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 189.44,
-          "height": 40
-        },
-        "smallest": {
-          "width": 44.4,
-          "height": 26
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "denim",
-        "location": "board-art.css [data-puzzle=\"symbol\"]: equation-code sealed and answer equation cells (eq-line and plain boards), 5 to 9 columns",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 195.04,
-          "height": 36
-        },
-        "smallest": {
-          "width": 26.44,
-          "height": 22
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "denim",
-        "location": "board-art.css [data-puzzle=\"symbol\"]: equation-code tile buttons (eq-tiles); widest estimate is the 8-column grid at density 1 on 1440px, smallest 320px density 2",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 120.9,
-          "height": 44
-        },
-        "smallest": {
-          "width": 28.25,
-          "height": 40
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "brass",
-        "location": "board-art.css [data-puzzle=\"number\"].match-tone-amber: magic fixed start cell, 3 to 7 columns",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 328.4,
-          "height": 328.4
-        },
-        "smallest": {
-          "width": 34,
-          "height": 34
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "brass",
-        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-amber: equation-code yellow signal cells, 5 to 9 columns",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 195.04,
-          "height": 36
-        },
-        "smallest": {
-          "width": 26.44,
-          "height": 22
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "neutral",
-        "location": "board-art.css [data-puzzle=\"block\"]::before (--puzzle-tile, hard-light): piece-fit (5 to 7 columns) and vault key (7 to 10) placed cells and their drag ghosts",
-        "kind": "texture",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 195.04,
-          "height": 195.04
-        },
-        "smallest": {
-          "width": 23.2,
-          "height": 23.2
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "neutral",
-        "location": "board-art.css [data-puzzle=\"route\"]::before (--puzzle-tile, soft-light): color-path route cells, 5 to 7 columns",
-        "kind": "texture",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 195.04,
-          "height": 195.04
-        },
-        "smallest": {
-          "width": 34,
-          "height": 34
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "neutral",
-        "location": "board-art.css .match-control:has(> .match-shape)::before: piece-fit and vault piece tray buttons and drag ghosts; size follows the shape and label (estimate 68x95 to 48x50)",
-        "kind": "texture",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 68,
-          "height": 95
-        },
-        "smallest": {
-          "width": 48,
-          "height": 50
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "neutral",
-        "location": "board-art.css .match-shape i::before: one square of a tray piece, 10px, 8px at stage 559px or less",
-        "kind": "texture",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 10,
-          "height": 10
-        },
-        "smallest": {
-          "width": 8,
-          "height": 8
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "frame": "neutral",
-        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-red::before: equation-code red signal cells, 5 to 9 columns",
-        "kind": "texture",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 195.04,
-          "height": 36
-        },
-        "smallest": {
-          "width": 26.44,
-          "height": 22
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "neutral",
-        "location": "vault-art.ts vaultCell -> match.css .match-inset-stone: emptied chamber cell of the 1x3 vault scene, inset 0 at 100% x 100% of a 55px-high cell; 1440px 321.7x55, 320px 75.3x55",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 321.7,
-          "height": 55
-        },
-        "smallest": {
-          "width": 75.33,
-          "height": 55
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "felt-socket",
-        "location": "board-art.css [data-puzzle=\"socket\"]: empty mosaic-recess cells of magic (3 to 7 columns), piece-fit and vault key (up to 10)",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 328.4,
-          "height": 328.4
-        },
-        "smallest": {
-          "width": 23.2,
-          "height": 23.2
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "leather-slot",
-        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-paper: empty assembly slot, 5 to 9 columns",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 195.04,
-          "height": 36
-        },
-        "smallest": {
-          "width": 26.44,
-          "height": 22
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "jade",
-        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-mint: equation-tower selected blocks, 5 columns",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 189.44,
-          "height": 40
-        },
-        "smallest": {
-          "width": 44.4,
-          "height": 26
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "jade",
-        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-mint: equation-code green signal cells, 5 to 9 columns",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 195.04,
-          "height": 36
-        },
-        "smallest": {
-          "width": 26.44,
-          "height": 22
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "paper",
-        "location": "board-art.css [data-match-style=\"paper\"] .match-cell: rect-sum number and blank cells (also inside Either Or), 3 to 7 columns",
-        "kind": "texture",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 325.73,
-          "height": 325.73
-        },
-        "smallest": {
-          "width": 32,
-          "height": 32
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "cutout",
-        "location": "board-art.css [data-match-style=\"paper\"] .match-cell.match-tone-hole: rect-sum holes, step 5 only, 7 columns",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 138.74,
-          "height": 138.74
-        },
-        "smallest": {
-          "width": 32,
-          "height": 32
-        },
-        "informative": false,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "sand-board",
-        "location": "board-art.css [data-match-style=\"fence\"] .match-grid background (luminosity blend): loop-fence board, square, 4x4 to 10x10",
-        "kind": "texture",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 995.2,
-          "height": 995.2
-        },
-        "smallest": {
-          "width": 264,
-          "height": 264
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
         "frame": "stud",
-        "location": "board-art.css [data-match-style=\"fence\"] .match-tone-fence-dot::before and its drag ghost: fence posts, fixed 8px (2 x --fence-rail)",
+        "location": "board-art.css fence post and drag ghost, 4px canvas in game information and 8px on the playing table",
         "kind": "whole",
         "source": {
-          "width": 160,
-          "height": 160
+          "width": 278,
+          "height": 282
         },
         "largest": {
-          "width": 8,
-          "height": 8
+          "width": 5.15,
+          "height": 5.22
         },
         "smallest": {
-          "width": 8,
-          "height": 8
+          "width": 2.57,
+          "height": 2.61
         },
         "informative": false,
         "growing": false,
         "verdict": "ok"
       },
       {
-        "frame": "rail",
-        "location": "board-art.css .match-tone-fence-h-on::before: drawn horizontal rail, two cells plus 4px long and 4px thick; 9 to 21 grid columns",
-        "kind": "texture",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 223.38,
-          "height": 4
-        },
-        "smallest": {
-          "width": 28.38,
-          "height": 4
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "rail",
-        "location": "board-art.css .match-tone-fence-v-on::before: drawn vertical rail, 4px thick and two cells plus 4px long; 9 to 21 grid rows",
-        "kind": "texture",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 4,
-          "height": 223.38
-        },
-        "smallest": {
-          "width": 4,
-          "height": 28.38
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "plinth",
-        "location": "board-art.css [data-match-style=\"paper\"] .match-grid background: rect-sum board behind the cells",
-        "kind": "texture",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 995.2,
-          "height": 995.2
-        },
-        "smallest": {
-          "width": 250,
-          "height": 250
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "plinth",
-        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-amber: equation-tower stand cells, 5 columns",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 189.44,
-          "height": 40
-        },
-        "smallest": {
-          "width": 44.4,
-          "height": 26
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
         "frame": "disc",
-        "location": "board-art.css [data-puzzle=\"peg\"].match-cell::before: color-path end cells, 5 to 7 columns",
+        "location": "board-art.css [data-puzzle=\"peg\"].match-cell::before: grey disc inside the square route cell; 34–195.04 CSS px canvas",
         "kind": "whole",
         "source": {
-          "width": 160,
-          "height": 160
+          "width": 415,
+          "height": 420
         },
         "largest": {
-          "width": 195.04,
-          "height": 195.04
+          "width": 187.37,
+          "height": 189.62
         },
         "smallest": {
-          "width": 34,
-          "height": 34
+          "width": 32.66,
+          "height": 33.05
         },
         "informative": false,
         "growing": false,
-        "verdict": "fix",
-        "task": "T456"
+        "verdict": "ok"
       },
       {
         "frame": "disc",
-        "location": "board-art.css [data-puzzle=\"peg\"]::before: color-path colour buttons (place tray and trace-color), widest estimate 47x40, stretched out of square",
+        "location": "board-art.css [data-puzzle=\"peg\"].match-control::before: whole disc centered in a fixed 28px tray inset",
         "kind": "whole",
         "source": {
-          "width": 160,
-          "height": 160
+          "width": 415,
+          "height": 420
         },
         "largest": {
-          "width": 47,
-          "height": 40
+          "width": 26.9,
+          "height": 27.22
         },
         "smallest": {
-          "width": 34,
-          "height": 32
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "slate-slot",
-        "location": "board-art.css [data-puzzle=\"slot\"]: color-path empty cells, 5 to 7 columns",
-        "kind": "whole",
-        "source": {
-          "width": 160,
-          "height": 160
-        },
-        "largest": {
-          "width": 195.04,
-          "height": 195.04
-        },
-        "smallest": {
-          "width": 34,
-          "height": 34
+          "width": 26.9,
+          "height": 27.22
         },
         "informative": false,
         "growing": false,
-        "verdict": "fix",
-        "task": "T456"
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-ivory.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-puzzle=\"number\"].match-tone-ivory: fixed 8px slices; 34×34 to 328.4×328.4 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-ivory",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "board-art.css [data-puzzle=\"number\"].match-tone-ivory: fixed 8px slices; 34×32 to 37.5×36 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-ivory",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-ivory: fixed 8px slices; 44.4×26 to 189.44×40 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-ivory",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-paper:has(.match-token-label): fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-ivory",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-slate.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-stone: fixed 8px slices; 44.4×26 to 189.44×40 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-slate",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-denim.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-puzzle=\"symbol\"]: fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-denim",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "board-art.css [data-puzzle=\"symbol\"]: fixed 8px slices; 28.25×40 to 120.9×44 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-denim",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-brass.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-puzzle=\"number\"].match-tone-amber: fixed 8px slices; 34×34 to 328.4×328.4 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-brass",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-amber: fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-brass",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-neutral.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-puzzle=\"block\"]::before (--puzzle-tile, hard-light): fixed 8px slices; 23.2×23.2 to 195.04×195.04 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-neutral",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "board-art.css [data-puzzle=\"route\"]::before (--puzzle-tile, soft-light): fixed 8px slices; 34×34 to 195.04×195.04 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-neutral",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "board-art.css .match-control:has(> .match-shape)::before: fixed 8px slices; 48×50 to 68×95 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-neutral",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-red::before: fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-neutral",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "match.css .match-inset-stone: dim stone in the empty 1×3 vault chamber; fixed 8px slices on 75.33×55 to 321.7×55 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-neutral",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/tabletop/puzzle-grain.webp",
+    "uses": [
+      {
+        "location": "board-art.css .match-shape i::before: a 12px grain repeat clipped to the 8–10px coloured tray squares",
+        "kind": "texture",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-felt-socket.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-puzzle=\"socket\"]: fixed 8px slices; 23.2×23.2 to 328.4×328.4 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-felt-socket",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-leather-slot.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-paper: fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-leather-slot",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-jade.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-mint: fixed 8px slices; 44.4×26 to 189.44×40 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-jade",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "board-art.css [data-match-style=\"eq-line\"] .match-tone-mint: fixed 8px slices; 26.44×22 to 195.04×36 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-jade",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-paper.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-match-style=\"paper\"] .match-cell: fixed 8px slices; 32×32 to 325.73×325.73 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-paper",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-cutout.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-match-style=\"paper\"] .match-cell.match-tone-hole: fixed 8px slices; 32×32 to 138.74×138.74 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-cutout",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-sand-board.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-match-style=\"fence\"] .match-grid background (luminosity blend): fixed 12px slices; 264×264 to 995.2×995.2 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-sand-board",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-rail.webp",
+    "uses": [
+      {
+        "location": "board-art.css fence horizontal rail: 8px fixed caps along the rail, 2–4px cross section, including the information board; about 24–224 CSS px total length; draws the middle strip of the kit",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-rail",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "board-art.css fence vertical rail: 8px fixed caps along the rail, 2–4px cross section, including the information board; about 24–224 CSS px total length; draws the middle strip of the kit",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-rail",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-plinth.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-match-style=\"paper\"] .match-grid background: fixed 12px slices; 250×250 to 995.2×995.2 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 36,
+          "height": 36
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-plinth",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-plinth-tile.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-puzzle=\"tower\"].match-tone-amber: fixed 8px slices; 44.4×26 to 189.44×40 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-plinth-tile",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/puzzle-slate-slot.webp",
+    "uses": [
+      {
+        "location": "board-art.css [data-puzzle=\"slot\"]: fixed 8px slices; 34×34 to 195.04×195.04 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "puzzle-slate-slot",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
       }
     ]
   },
   {
     "file": "assets/tabletop/vault-atlas.webp",
-    "unused": ["torn-wall"],
+    "unused": ["spare:12"],
     "uses": [
       {
         "frame": "bed",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect bed; visible object 279x262 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "location": "match.css vault .match-inset-bed: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 282,
+          "height": 286
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 38.77,
+          "height": 39.33
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 38.77,
+          "height": 39.33
         },
         "informative": true,
         "growing": false,
@@ -6967,19 +7137,19 @@
       },
       {
         "frame": "vanity",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, plain outlet (inspect vanity); visible object 225x280 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "location": "match.css vault .match-inset-vanity: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 236,
+          "height": 298
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 32.45,
+          "height": 40.98
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 32.45,
+          "height": 40.98
         },
         "informative": true,
         "growing": false,
@@ -6987,19 +7157,19 @@
       },
       {
         "frame": "sofa",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect sofa; visible object 279x210 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "location": "match.css vault .match-inset-sofa: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 295,
+          "height": 238
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 40.56,
+          "height": 32.73
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 40.56,
+          "height": 32.73
         },
         "informative": true,
         "growing": false,
@@ -7007,19 +7177,19 @@
       },
       {
         "frame": "gym",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect gym; visible object 239x279 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "location": "match.css vault .match-inset-gym: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 262,
+          "height": 299
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 36.02,
+          "height": 41.11
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 36.02,
+          "height": 41.11
         },
         "informative": true,
         "growing": false,
@@ -7027,11 +7197,256 @@
       },
       {
         "frame": "dress",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect dress; visible object 212x279 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "location": "match.css vault .match-inset-dress: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 227,
+          "height": 288
+        },
+        "largest": {
+          "width": 31.21,
+          "height": 39.6
+        },
+        "smallest": {
+          "width": 31.21,
+          "height": 39.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall",
+        "location": "match.css vault .match-inset-wall: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 246,
+          "height": 276
+        },
+        "largest": {
+          "width": 33.83,
+          "height": 37.95
+        },
+        "smallest": {
+          "width": 33.83,
+          "height": 37.95
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall",
+        "location": "match.css vault .match-inset-marked-wall: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 246,
+          "height": 276
+        },
+        "largest": {
+          "width": 33.83,
+          "height": 37.95
+        },
+        "smallest": {
+          "width": 33.83,
+          "height": 37.95
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "snack",
+        "location": "match.css vault .match-inset-snack: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 241,
+          "height": 284
+        },
+        "largest": {
+          "width": 33.14,
+          "height": 39.05
+        },
+        "smallest": {
+          "width": 33.14,
+          "height": 39.05
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "glass",
+        "location": "match.css vault .match-inset-glass: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 284,
+          "height": 222
+        },
+        "largest": {
+          "width": 39.05,
+          "height": 30.52
+        },
+        "smallest": {
+          "width": 39.05,
+          "height": 30.52
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "board",
+        "location": "match.css vault .match-inset-board: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 282,
+          "height": 237
+        },
+        "largest": {
+          "width": 38.77,
+          "height": 32.59
+        },
+        "smallest": {
+          "width": 38.77,
+          "height": 32.59
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "outlet",
+        "location": "match.css vault .match-inset-outlet: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 262,
+          "height": 268
+        },
+        "largest": {
+          "width": 36.02,
+          "height": 36.85
+        },
+        "smallest": {
+          "width": 36.02,
+          "height": 36.85
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "socket",
+        "location": "match.css vault .match-inset-socket: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 261,
+          "height": 268
+        },
+        "largest": {
+          "width": 35.89,
+          "height": 36.85
+        },
+        "smallest": {
+          "width": 35.89,
+          "height": 36.85
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "keyed",
+        "location": "match.css vault .match-inset-keyed: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 262,
+          "height": 268
+        },
+        "largest": {
+          "width": 36.02,
+          "height": 36.85
+        },
+        "smallest": {
+          "width": 36.02,
+          "height": 36.85
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "seal",
+        "location": "match.css vault .match-inset-seal: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 288,
+          "height": 287
+        },
+        "largest": {
+          "width": 39.6,
+          "height": 39.46
+        },
+        "smallest": {
+          "width": 39.6,
+          "height": 39.46
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "tower",
+        "location": "match.css vault .match-inset-tower: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 236,
+          "height": 287
+        },
+        "largest": {
+          "width": 32.45,
+          "height": 39.46
+        },
+        "smallest": {
+          "width": 32.45,
+          "height": 39.46
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "fallen",
+        "location": "match.css vault .match-inset-fallen: 44px square canvas; room artwork if the table exceeds 429px, or the seal is alone",
+        "kind": "whole",
+        "source": {
+          "width": 289,
+          "height": 195
+        },
+        "largest": {
+          "width": 39.74,
+          "height": 26.81
+        },
+        "smallest": {
+          "width": 39.74,
+          "height": 26.81
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/tabletop/vault-signs.svg",
+    "uses": [
+      {
+        "frame": "bed",
+        "location": "match.css vault .match-inset-bed: flat sign in the stacked 55px cell at container widths up to 429px",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7041,17 +7456,17 @@
           "width": 35.5,
           "height": 35.5
         },
-        "informative": true,
+        "informative": false,
         "growing": false,
         "verdict": "ok"
       },
       {
-        "frame": "wall",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect wall; visible object 237x278 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "frame": "vanity",
+        "location": "match.css vault .match-inset-vanity: flat sign in the stacked 55px cell at container widths up to 429px",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7061,17 +7476,97 @@
           "width": 35.5,
           "height": 35.5
         },
-        "informative": true,
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "sofa",
+        "location": "match.css vault .match-inset-sofa: flat sign in the stacked 55px cell at container widths up to 429px",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gym",
+        "location": "match.css vault .match-inset-gym: flat sign in the stacked 55px cell at container widths up to 429px",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "dress",
+        "location": "match.css vault .match-inset-dress: flat sign in the stacked 55px cell at container widths up to 429px",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": false,
         "growing": false,
         "verdict": "ok"
       },
       {
         "frame": "wall",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, marked wall to tear, with a 15px \"?\" over it (.match-inset-marked-wall); under the 20px floor; visible object 237x278 of the 320px cell; 1440px 44px, 320px 14.2px (text-metric estimate)",
+        "location": "match.css vault .match-inset-wall: flat sign in the stacked 55px cell at container widths up to 429px",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 35.5,
+          "height": 35.5
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall",
+        "location": "match.css vault .match-inset-marked-wall: flat sign in the stacked 55px cell at container widths up to 429px",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7081,18 +7576,17 @@
           "width": 14.2,
           "height": 14.2
         },
-        "informative": true,
+        "informative": false,
         "growing": false,
-        "verdict": "fix",
-        "task": "T456"
+        "verdict": "ok"
       },
       {
         "frame": "snack",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect snack; visible object 235x278 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "location": "match.css vault .match-inset-snack: flat sign in the stacked 55px cell at container widths up to 429px",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7102,17 +7596,17 @@
           "width": 35.5,
           "height": 35.5
         },
-        "informative": true,
+        "informative": false,
         "growing": false,
         "verdict": "ok"
       },
       {
         "frame": "glass",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect glass; visible object 279x191 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "location": "match.css vault .match-inset-glass: flat sign in the stacked 55px cell at container widths up to 429px",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7122,17 +7616,17 @@
           "width": 35.5,
           "height": 35.5
         },
-        "informative": true,
+        "informative": false,
         "growing": false,
         "verdict": "ok"
       },
       {
         "frame": "board",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, inspect board; visible object 278x226 of the 320px cell; 1440px 44px, 320px 35.5px (text-metric estimate)",
+        "location": "match.css vault .match-inset-board: flat sign in the stacked 55px cell at container widths up to 429px",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7142,17 +7636,17 @@
           "width": 35.5,
           "height": 35.5
         },
-        "informative": true,
+        "informative": false,
         "growing": false,
         "verdict": "ok"
       },
       {
         "frame": "outlet",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, dead outlet to tear; visible object 264x279 of the 320px cell; 1440px 44px, 320px 25.7px (text-metric estimate)",
+        "location": "match.css vault .match-inset-outlet: flat sign in the stacked 55px cell at container widths up to 429px",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7162,17 +7656,17 @@
           "width": 25.7,
           "height": 25.7
         },
-        "informative": true,
+        "informative": false,
         "growing": false,
         "verdict": "ok"
       },
       {
         "frame": "socket",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, open socket (insert); visible object 265x279 of the 320px cell; 1440px 44px, 320px 25.7px (text-metric estimate)",
+        "location": "match.css vault .match-inset-socket: flat sign in the stacked 55px cell at container widths up to 429px",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7182,17 +7676,17 @@
           "width": 25.7,
           "height": 25.7
         },
-        "informative": true,
+        "informative": false,
         "growing": false,
         "verdict": "ok"
       },
       {
         "frame": "keyed",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): room cell, piece fitted; object 19.7px, under the 20px floor; visible object 263x279 of the 320px cell; 1440px 44px, 320px 24px (text-metric estimate)",
+        "location": "match.css vault .match-inset-keyed: flat sign in the stacked 55px cell at container widths up to 429px",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7202,38 +7696,17 @@
           "width": 24,
           "height": 24
         },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "seal",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): lone chamber cell (only child, keeps 44px at 320px); visible object 273x278 of the 320px cell; 1440px 44px, 320px 44px (text-metric estimate)",
-        "kind": "whole",
-        "source": {
-          "width": 320,
-          "height": 320
-        },
-        "largest": {
-          "width": 44,
-          "height": 44
-        },
-        "smallest": {
-          "width": 44,
-          "height": 44
-        },
-        "informative": true,
+        "informative": false,
         "growing": false,
         "verdict": "ok"
       },
       {
         "frame": "tower",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): stone tower cells of the 1x3 vault scene; object 17.3px wide at 320px; visible object 215x278 of the 320px cell; 1440px 44px, 320px 25.7px (text-metric estimate)",
+        "location": "match.css vault .match-inset-tower: flat sign in the stacked 55px cell at container widths up to 429px",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7243,18 +7716,17 @@
           "width": 25.7,
           "height": 25.7
         },
-        "informative": true,
+        "informative": false,
         "growing": false,
-        "verdict": "fix",
-        "task": "T456"
+        "verdict": "ok"
       },
       {
         "frame": "fallen",
-        "location": "vault-art.ts -> .match-inset in [data-match-style=\"vault-wall\"] (match.css): fallen tower cells of the vault scene (curse); object 13.8px high at 320px, 23.7px at 1440px; visible object 279x172 of the 320px cell; 1440px 44px, 320px 25.7px (text-metric estimate)",
+        "location": "match.css vault .match-inset-fallen: flat sign in the stacked 55px cell at container widths up to 429px",
         "kind": "whole",
         "source": {
-          "width": 320,
-          "height": 320
+          "width": 32,
+          "height": 32
         },
         "largest": {
           "width": 44,
@@ -7264,12 +7736,12 @@
           "width": 25.7,
           "height": 25.7
         },
-        "informative": true,
+        "informative": false,
         "growing": false,
-        "verdict": "fix",
-        "task": "T456"
+        "verdict": "ok"
       }
-    ]
+    ],
+    "unused": ["spare:12", "spare:13"]
   },
   {
     "file": "assets/ui/panel.webp",
@@ -10256,69 +10728,6 @@
         "task": "T450"
       },
       {
-        "frame": "circle-box",
-        "location": "branch-choice-art.ts -> .match-inset-ballot in the vote button (match.css); 18px; visible object 385x379 of the 512px cell; fix: object 13.3px at the largest, under 24px, object 13.3px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 18,
-          "height": 18
-        },
-        "smallest": {
-          "width": 18,
-          "height": 18
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "triangle-box",
-        "location": "branch-choice-art.ts -> .match-inset-ballot in the vote button (match.css); 18px; visible object 384x377 of the 512px cell; fix: object 13.3px at the largest, under 24px, object 13.3px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 18,
-          "height": 18
-        },
-        "smallest": {
-          "width": 18,
-          "height": 18
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "star-token",
-        "location": "branch-choice-art.ts -> .match-inset-alliance in the token button (match.css); 18px in the label, 16px in the detail line; visible object 389x379 of the 512px cell; fix: object 13.3px at the largest, under 24px, object 11.8px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 18,
-          "height": 18
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
         "location": "AuctionGame .auc-box-art, raster only at stage ≥560×582 CSS px; 64–110px cell at 0.72–1 zoom, compact stages use a CSS sign; sizes exclude the transparent margin",
         "kind": "whole",
         "source": {
@@ -10382,6 +10791,7 @@
     "unused": [
       "spare:0",
       "spare:1",
+      "star-token",
       "spare:6",
       "spare:7",
       "spare:8",
@@ -11366,7 +11776,7 @@
   },
   {
     "file": "assets/matches/gems-atlas.webp",
-    "unused": ["spare:6", "spare:9", "spare:11", "spare:12", "spare:13"],
+    "unused": ["spare:6", "spare:9", "first-player-marker", "spare:11", "spare:12", "spare:13"],
     "uses": [
       {
         "frame": "diamond-card",
@@ -11751,27 +12161,6 @@
       },
       {
         "frame": "piece-token",
-        "location": "branch-choice-art.ts -> .match-inset-pledge in the vote button (match.css); 18px; visible object 364x372 of the 512px cell; fix: object 12.8px at the largest, under 24px, object 12.8px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 18,
-          "height": 18
-        },
-        "smallest": {
-          "width": 18,
-          "height": 18
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "piece-token",
         "location": "results/Tournament.tsx .tour-chip .sprite (styles/modes.css): pieces a player holds; 22px; visible object 364x372 of the 512px cell; fix: object 15.6px at the largest, under 24px, object 15.6px at the smallest, under 20px",
         "kind": "whole",
         "source": {
@@ -11790,27 +12179,6 @@
         "growing": false,
         "verdict": "fix",
         "task": "T457"
-      },
-      {
-        "frame": "first-player-marker",
-        "location": "branch-choice-art.ts -> .match-inset-captain in the captain button (match.css); 20px in the label, 16px in the detail line; visible object 217x369 of the 512px cell; fix: object 8.5px at the largest, under 24px, object 6.8px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 20,
-          "height": 20
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T456"
       },
       {
         "frame": "score-gem",
@@ -14257,24 +14625,23 @@
       },
       {
         "frame": "prize-token",
-        "location": "vault-art.ts vaultCell -> .match-inset-prize-token: the amber reward cell of the 1x3 vault scene; 1440px 44px, 320px 25.7px (as the tower cell, estimate); visible object 373x406 of the 512px cell; fix: object 18.72px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "location": "match.css .match-inset-prize-token: reward token in wide vault cells, inside a 44px inset",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 373,
+          "height": 406
         },
         "largest": {
-          "width": 44,
-          "height": 44
+          "width": 32.06,
+          "height": 34.89
         },
         "smallest": {
-          "width": 25.7,
-          "height": 25.7
+          "width": 32.06,
+          "height": 34.89
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T450"
+        "verdict": "ok"
       }
     ]
   },
@@ -14283,80 +14650,19 @@
     "uses": [
       {
         "frame": "sealed-envelope",
-        "location": "match-art.ts sealed-envelope -> .match-prop-sealed-envelope > .match-picture: a Hidden Word envelope button with its number on the seal; --prop-size 92px, x.68 at density 2; visible object 439x285 of the 512px cell",
+        "location": "match-art.ts sealed-envelope -> .match-prop-sealed-envelope > .match-picture: a Hidden Word envelope button with its number on the seal; --prop-size 92px, x.68 at density 2",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 218,
+          "height": 141
         },
         "largest": {
-          "width": 92,
-          "height": 92
+          "width": 78.34,
+          "height": 50.67
         },
         "smallest": {
-          "width": 62.56,
-          "height": 62.56
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "frame": "word-slip",
-        "location": "match.css .match-prop-word-slip > .match-picture: a word button of my envelope, width min(100%, 136px) of its grid cell, about 136px at 1440px and 80px at 320px (estimate); visible object 445x189; fix: a slip that grows with its cell is one whole picture, not drawn from pieces (DESIGN-19)",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 136,
-          "height": 136
-        },
-        "smallest": {
-          "width": 80,
-          "height": 80
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "buzzer",
-        "location": "match.css .match-prop-buzzer > .match-picture: the buzz, doubt and dare button; --prop-size 76px, down to x.58 in the short portrait bank dock; visible object 420x382",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 76,
-          "height": 76
-        },
-        "smallest": {
-          "width": 44.08,
-          "height": 44.08
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "frame": "buzzer-lit",
-        "location": "match.css button.match-prop-buzzer:hover/:active > .match-picture: the lit buzzer; visible object 418x369",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 76,
-          "height": 76
-        },
-        "smallest": {
-          "width": 44.08,
-          "height": 44.08
+          "width": 53.27,
+          "height": 34.46
         },
         "informative": true,
         "growing": false,
@@ -14364,61 +14670,99 @@
       },
       {
         "frame": "buzzer",
-        "location": "symmetric.css .sym-buzzer::before: the buzzer mark beside the label, 30x30 at every width; visible object 420x382, 22.4px tall; fix: under 24px at the normal faces; no T447-T457 task touches symmetric.css (inbox c50cd779)",
+        "location": "match.css .match-prop-buzzer > .match-picture: the buzz, doubt and dare button; --prop-size 76px, down to x.58 in the short portrait bank dock",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 245,
+          "height": 224
         },
         "largest": {
-          "width": 30,
-          "height": 30
+          "width": 72.73,
+          "height": 66.5
         },
         "smallest": {
-          "width": 30,
-          "height": 30
+          "width": 42.19,
+          "height": 38.57
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "suggestion": "c50cd779"
+        "verdict": "ok"
       },
       {
         "frame": "buzzer-lit",
-        "location": "symmetric.css .sym-buzzer:active/:focus-visible::before: the lit buzzer mark, 30x30; visible object 418x369, 22.1px tall; fix: under 24px at the normal faces; no T447-T457 task touches symmetric.css (inbox c50cd779)",
+        "location": "match.css button.match-prop-buzzer:hover/:active > .match-picture: the lit buzzer",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 241,
+          "height": 207
         },
         "largest": {
-          "width": 30,
-          "height": 30
+          "width": 71.55,
+          "height": 61.45
         },
         "smallest": {
-          "width": 30,
-          "height": 30
+          "width": 41.5,
+          "height": 35.64
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "suggestion": "c50cd779"
+        "verdict": "ok"
+      },
+      {
+        "frame": "buzzer",
+        "location": "symmetric.css .sym-buzzer::before: the buzzer mark beside the label, 30x30 at every width",
+        "kind": "whole",
+        "source": {
+          "width": 245,
+          "height": 224
+        },
+        "largest": {
+          "width": 28.71,
+          "height": 26.25
+        },
+        "smallest": {
+          "width": 28.71,
+          "height": 26.25
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "buzzer-lit",
+        "location": "symmetric.css .sym-buzzer:active/:focus-visible::before: the lit buzzer mark, 30x30",
+        "kind": "whole",
+        "source": {
+          "width": 241,
+          "height": 207
+        },
+        "largest": {
+          "width": 28.24,
+          "height": 24.26
+        },
+        "smallest": {
+          "width": 28.24,
+          "height": 24.26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
       },
       {
         "frame": "reset-button",
-        "location": "match.css [data-match-style=bank-reset] .match-prop-reset-button > .match-picture: the reset request, 40x40; visible object 408x381",
+        "location": "match.css [data-match-style=bank-reset] .match-prop-reset-button > .match-picture: the reset request, 40x40",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 201,
+          "height": 186
         },
         "largest": {
-          "width": 40,
-          "height": 40
+          "width": 31.41,
+          "height": 29.06
         },
         "smallest": {
-          "width": 40,
-          "height": 40
+          "width": 31.41,
+          "height": 29.06
         },
         "informative": true,
         "growing": false,
@@ -14426,61 +14770,39 @@
       },
       {
         "frame": "piggy-bank",
-        "location": "match.css [data-match-style=bank-table] .match-prop-piggy-bank(-passed) > .match-picture: a bank with its number, height --bank-height less 21px: 79px at 1440x900, 25px on a short upright phone; visible object 391x328, 16px tall at the smallest; fix: under 20px at the tightest face",
+        "location": "match.css bank-table bank and passed bank pictures; 47–79px canvas outside the compact bank layouts",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 193,
+          "height": 160
         },
         "largest": {
-          "width": 79,
-          "height": 79
+          "width": 59.56,
+          "height": 49.38
         },
         "smallest": {
-          "width": 25,
-          "height": 25
+          "width": 35.43,
+          "height": 29.38
         },
         "informative": true,
         "growing": false,
-        "verdict": "fix",
-        "task": "T450"
-      },
-      {
-        "frame": "piggy-bank-open",
-        "location": "match.css [data-match-style=bank-notice] .match-prop-piggy-bank-open > .match-picture: the latest opening, 30px wide; visible object 444x315, 18.5px tall; fix: under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 30,
-          "height": 30
-        },
-        "smallest": {
-          "width": 30,
-          "height": 30
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T450"
+        "verdict": "ok"
       },
       {
         "frame": "piggy-bank-open",
         "location": "match.css [data-match-style=bank-dare] .match-prop-piggy-bank-open > .match-picture: a faded pig behind an opened bank, height 100% of its cell, about 50px at 1440px and 40px at 320px (estimate)",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 222,
+          "height": 154
         },
         "largest": {
-          "width": 50,
-          "height": 50
+          "width": 43.36,
+          "height": 30.08
         },
         "smallest": {
-          "width": 40,
-          "height": 40
+          "width": 34.69,
+          "height": 24.06
         },
         "informative": false,
         "growing": false,
@@ -14488,19 +14810,19 @@
       },
       {
         "frame": "black-coin",
-        "location": "match.css [data-match-style=bank-coins] .match-prop-black-coin > .match-picture: put a black coin, 60px x.8 at every width; visible object 429x430",
+        "location": "match.css [data-match-style=bank-coins] .match-prop-black-coin > .match-picture: put a black coin, 60px x.8 at every width",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 212,
+          "height": 213
         },
         "largest": {
-          "width": 48,
-          "height": 48
+          "width": 39.75,
+          "height": 39.94
         },
         "smallest": {
-          "width": 48,
-          "height": 48
+          "width": 39.75,
+          "height": 39.94
         },
         "informative": true,
         "growing": false,
@@ -14508,19 +14830,19 @@
       },
       {
         "frame": "white-coin",
-        "location": "match.css [data-match-style=bank-coins] .match-prop-white-coin > .match-picture: put a white coin, 60px x.8 at every width; visible object 428x430",
+        "location": "match.css [data-match-style=bank-coins] .match-prop-white-coin > .match-picture: put a white coin, 60px x.8 at every width",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 212,
+          "height": 213
         },
         "largest": {
-          "width": 48,
-          "height": 48
+          "width": 39.75,
+          "height": 39.94
         },
         "smallest": {
-          "width": 48,
-          "height": 48
+          "width": 39.75,
+          "height": 39.94
         },
         "informative": true,
         "growing": false,
@@ -14528,123 +14850,39 @@
       },
       {
         "frame": "card-face",
-        "location": "match.css [data-match-style=card-board] .match-prop-card-face > .match-picture: my open card in HIT, STAY, 76px from 900px wide, 58px below, 44px at density 2; visible object 319x444",
+        "location": "match.css [data-match-style=card-board] .match-prop-card-face > .match-picture: my open card in HIT, STAY, 76px from 900px wide, 58px below, 44px at density 2",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 158,
+          "height": 221
         },
         "largest": {
-          "width": 76,
-          "height": 76
+          "width": 46.91,
+          "height": 65.61
         },
         "smallest": {
-          "width": 44,
-          "height": 44
+          "width": 27.16,
+          "height": 37.98
         },
         "informative": true,
         "growing": false,
         "verdict": "ok"
-      },
-      {
-        "frame": "card-face",
-        "location": "match.css --match-front on .match-poker-face: a Memory Poker card, the printed face stretched to an 8/9 cell, 140x158 (3 columns) at 1440px to about 45x51 at 320px (estimate); fix: a card face stretched out of its proportions (DESIGN-19)",
-        "kind": "whole",
-        "source": {
-          "width": 313,
-          "height": 439
-        },
-        "largest": {
-          "width": 140,
-          "height": 157.5
-        },
-        "smallest": {
-          "width": 45,
-          "height": 50.6
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "card-face",
-        "location": "match.css --match-front on .match-code-card (density 0): a Secret Code card, the printed face stretched to its column, about 90x64 at 1440px and 37x44 at 320px (estimate); fix: a card face stretched out of its proportions (DESIGN-19)",
-        "kind": "whole",
-        "source": {
-          "width": 313,
-          "height": 439
-        },
-        "largest": {
-          "width": 90,
-          "height": 64
-        },
-        "smallest": {
-          "width": 37,
-          "height": 44
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "card-face",
-        "location": "match.css --match-paper-fill on .match-janggi-card: a Card Janggi card, paper inside the card border stretched over the button, up to about 280x128 at 1440px and 60x82 at 320px (estimate); fix: paper cut from one card and stretched, too few pixels at the largest (DESIGN-19, DESIGN-20)",
-        "kind": "texture",
-        "source": {
-          "width": 267,
-          "height": 391
-        },
-        "largest": {
-          "width": 280,
-          "height": 128
-        },
-        "smallest": {
-          "width": 60,
-          "height": 82
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "card-face",
-        "location": "match.css --match-paper-fill on .match-code-clue and on .match-code-card at density 1 and 2: the same paper crop stretched, about 200x55 at 1440px and 37x34 at 320px (estimate); fix: paper cut from one card and stretched (DESIGN-19)",
-        "kind": "texture",
-        "source": {
-          "width": 267,
-          "height": 391
-        },
-        "largest": {
-          "width": 200,
-          "height": 55
-        },
-        "smallest": {
-          "width": 37,
-          "height": 34
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
       },
       {
         "frame": "card-back",
-        "location": "match.css .match-prop-card-back > .match-picture: the fold button, 84px on a comfortable face, 34px in the HIT, STAY dock at density 1 and 2; visible object 319x444, 21px wide at the tightest",
+        "location": "match.css .match-prop-card-back > .match-picture: the fold button, 84px on a comfortable face, 34px in the HIT, STAY dock at density 1 and 2",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 158,
+          "height": 222
         },
         "largest": {
-          "width": 84,
-          "height": 84
+          "width": 51.84,
+          "height": 72.84
         },
         "smallest": {
-          "width": 34,
-          "height": 34
+          "width": 20.98,
+          "height": 29.48
         },
         "informative": true,
         "growing": false,
@@ -14655,78 +14893,16 @@
         "location": "draw-limit-cue.ts --card-back-frame on .hit-card-turn > .match-picture: the back of a drawn card while it turns over, 76px to 44px",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 158,
+          "height": 222
         },
         "largest": {
-          "width": 76,
-          "height": 76
+          "width": 46.91,
+          "height": 65.91
         },
         "smallest": {
-          "width": 44,
-          "height": 44
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "ok"
-      },
-      {
-        "frame": "card-back",
-        "location": "match.css --match-back on .match-poker-back: a hidden Memory Poker card, stretched to an 8/9 cell, 140x158 at 1440px to about 45x51 at 320px (estimate); fix: a card back stretched out of its proportions (DESIGN-19)",
-        "kind": "whole",
-        "source": {
-          "width": 313,
-          "height": 439
-        },
-        "largest": {
-          "width": 140,
-          "height": 157.5
-        },
-        "smallest": {
-          "width": 45,
-          "height": 50.6
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "card-back",
-        "location": "match.css --match-back on .match-janggi-back: a hidden Card Janggi card, about 140x128 at 1440px and 60x82 at 320px (estimate); fix: a card back stretched out of its proportions (DESIGN-19)",
-        "kind": "whole",
-        "source": {
-          "width": 313,
-          "height": 439
-        },
-        "largest": {
-          "width": 140,
-          "height": 128
-        },
-        "smallest": {
-          "width": 60,
-          "height": 82
-        },
-        "informative": true,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "card-slot",
-        "location": "match.css [data-match-style=card-board] .match-prop-card-slot > .match-picture: the place to reveal a card, 76px to 44px, 34px at density 1 and 2; visible object 319x444",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 76,
-          "height": 76
-        },
-        "smallest": {
-          "width": 34,
-          "height": 34
+          "width": 27.16,
+          "height": 38.16
         },
         "informative": true,
         "growing": false,
@@ -14734,61 +14910,39 @@
       },
       {
         "frame": "card-slot",
-        "location": "match.css --match-slot on .match-janggi-empty and .match-janggi-used: an empty Card Janggi place, about 280x128 at 1440px and 60x82 at 320px (estimate); fix: a framed slot stretched to its place (DESIGN-19)",
+        "location": "match.css [data-match-style=card-board] .match-prop-card-slot > .match-picture: the place to reveal a card, 76px to 44px, 34px at density 1 and 2",
         "kind": "whole",
         "source": {
-          "width": 313,
-          "height": 439
+          "width": 158,
+          "height": 221
         },
         "largest": {
-          "width": 280,
-          "height": 128
+          "width": 46.91,
+          "height": 65.61
         },
         "smallest": {
-          "width": 60,
-          "height": 82
+          "width": 20.98,
+          "height": 29.35
         },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
-      },
-      {
-        "frame": "card-slot",
-        "location": "match.css --match-slot on .match-code-empty: an empty Secret Code place, about 160x56 at 1440px and 60x56 at 320px (estimate); fix: a framed slot stretched to its place (DESIGN-19)",
-        "kind": "whole",
-        "source": {
-          "width": 313,
-          "height": 439
-        },
-        "largest": {
-          "width": 160,
-          "height": 56
-        },
-        "smallest": {
-          "width": 60,
-          "height": 56
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T456"
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
       },
       {
         "frame": "card-deck",
-        "location": "match.css .match-prop-card-deck > .match-picture: the hit button, 84px on a comfortable face, 34px at density 1 and 2; visible object 384x432",
+        "location": "match.css .match-prop-card-deck > .match-picture: the hit button, 84px on a comfortable face, 34px at density 1 and 2",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 188,
+          "height": 212
         },
         "largest": {
-          "width": 84,
-          "height": 84
+          "width": 61.69,
+          "height": 69.56
         },
         "smallest": {
-          "width": 34,
-          "height": 34
+          "width": 24.97,
+          "height": 28.16
         },
         "informative": true,
         "growing": false,
@@ -14799,16 +14953,16 @@
         "location": "match.css [data-match-style=hit-gauge] [data-role=deck] > .match-picture: the deck on the table, 54px from 900px wide, 42px below, 38px at density 1 and 2",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 188,
+          "height": 212
         },
         "largest": {
-          "width": 54,
-          "height": 54
+          "width": 39.66,
+          "height": 44.72
         },
         "smallest": {
-          "width": 38,
-          "height": 38
+          "width": 27.91,
+          "height": 31.47
         },
         "informative": true,
         "growing": false,
@@ -14816,19 +14970,19 @@
       },
       {
         "frame": "chip",
-        "location": "match.css .match-prop-chip > .match-picture: the call and raise-one buttons, 84px on a comfortable face, 34px at density 1 and 2; visible object 428x429",
+        "location": "match.css .match-prop-chip > .match-picture: the call and raise-one buttons, 84px on a comfortable face, 34px at density 1 and 2",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 212,
+          "height": 212
         },
         "largest": {
-          "width": 84,
-          "height": 84
+          "width": 69.56,
+          "height": 69.56
         },
         "smallest": {
-          "width": 34,
-          "height": 34
+          "width": 28.16,
+          "height": 28.16
         },
         "informative": true,
         "growing": false,
@@ -14836,26 +14990,427 @@
       },
       {
         "frame": "chip-stack",
-        "location": "match.css .match-prop-chip-stack > .match-picture: the largest raise, 84px on a comfortable face, 34px at density 1 and 2; visible object 439x405",
+        "location": "match.css .match-prop-chip-stack > .match-picture: the largest raise, 84px on a comfortable face, 34px at density 1 and 2",
         "kind": "whole",
         "source": {
-          "width": 512,
-          "height": 512
+          "width": 217,
+          "height": 198
         },
         "largest": {
-          "width": 84,
-          "height": 84
+          "width": 71.2,
+          "height": 64.97
         },
         "smallest": {
-          "width": 34,
-          "height": 34
+          "width": 28.82,
+          "height": 26.3
         },
         "informative": true,
         "growing": false,
         "verdict": "ok"
       }
     ],
-    "unused": ["open-envelope"]
+    "unused": ["spare:1", "spare:2"]
+  },
+  {
+    "file": "assets/matches/match-marks.svg",
+    "uses": [
+      {
+        "frame": "circle-ballot",
+        "location": "match.css .match-control .match-inset-ballot: circle-ballot flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 18,
+          "height": 18
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "triangle-ballot",
+        "location": "match.css .match-control .match-inset-ballot: triangle-ballot flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 18,
+          "height": 18
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "alliance",
+        "location": "match.css .match-control .match-inset-alliance: alliance flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 18,
+          "height": 18
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "pledge",
+        "location": "match.css .match-control .match-inset-pledge: pledge flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 18,
+          "height": 18
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "captain",
+        "location": "match.css .match-control .match-inset-captain: captain flat sign",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "prize-token",
+        "location": "match.css .match-inset-prize-token: flat reward token at container widths up to 429px",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 25.7,
+          "height": 25.7
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "piggy-bank",
+        "location": "match.css bank-table piggy-bank and passed bank: compact flat sign in the existing bank picture box",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 29,
+          "height": 29
+        },
+        "smallest": {
+          "width": 25,
+          "height": 25
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "piggy-bank-open",
+        "location": "match.css bank-notice .match-prop-piggy-bank-open: flat opening sign",
+        "kind": "whole",
+        "source": {
+          "width": 32,
+          "height": 32
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ],
+    "unused": [
+      "spare:0",
+      "spare:1",
+      "spare:5",
+      "spare:9",
+      "spare:11",
+      "spare:12",
+      "spare:14",
+      "spare:15"
+    ]
+  },
+  {
+    "file": "assets/ui/match-word-slip.webp",
+    "uses": [
+      {
+        "location": "match.css .match-prop-word-slip: fixed 8px slices on 80×37.65 to 136×64 CSS px boxes; row can grow to fit text",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "match-word-slip",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/match-card-stock.webp",
+    "uses": [
+      {
+        "location": "match.css .match-poker-face: fixed 8px slices; 45×50.6 to 140×157.5 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "match-card-stock",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "match.css .match-code-card (density 0): fixed 8px slices; 37×44 to 90×64 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "match-card-stock",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "match.css .match-janggi-card: fixed 8px slices; 60×82 to 280×128 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "match-card-stock",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "match.css .match-code-clue and on .match-code-card at density 1 and 2: fixed 8px slices; 37×34 to 200×55 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "match-card-stock",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/props-card-back.webp",
+    "uses": [
+      {
+        "location": "match.css .match-poker-back: whole printed back centered inside its existing hit box",
+        "kind": "whole",
+        "source": {
+          "width": 315,
+          "height": 442
+        },
+        "largest": {
+          "width": 112.25,
+          "height": 157.5
+        },
+        "smallest": {
+          "width": 36.06,
+          "height": 50.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "match.css .match-janggi-back: whole printed back centered inside its existing hit box",
+        "kind": "whole",
+        "source": {
+          "width": 315,
+          "height": 442
+        },
+        "largest": {
+          "width": 91.22,
+          "height": 128
+        },
+        "smallest": {
+          "width": 58.44,
+          "height": 82
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/ui/match-card-slot.webp",
+    "uses": [
+      {
+        "location": "match.css .match-janggi-empty and .match-janggi-used: fixed 8px slices; 60×82 to 280×128 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "match-card-slot",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      },
+      {
+        "location": "match.css .match-code-empty: fixed 8px slices; 60×56 to 160×56 CSS px boxes",
+        "kind": "sliced",
+        "source": {
+          "width": 24,
+          "height": 24
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "ok",
+        "kit": "match-card-slot",
+        "corner": {
+          "size": 8,
+          "surface": "control"
+        }
+      }
+    ]
   },
   {
     "file": "assets/matches/roulette-atlas.webp",

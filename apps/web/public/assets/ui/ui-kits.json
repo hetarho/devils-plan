@@ -365,6 +365,36 @@
     "family": "inductee-card",
     "ornaments": []
   },
+  "match-card-slot": {
+    "file": "assets/ui/match-card-slot.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "match-card-slot",
+    "ornaments": []
+  },
+  "match-card-stock": {
+    "file": "assets/ui/match-card-stock.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "match-card-stock",
+    "ornaments": []
+  },
+  "match-word-slip": {
+    "file": "assets/ui/match-word-slip.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "match-word-slip",
+    "ornaments": []
+  },
   "panel": {
     "file": "assets/ui/panel.webp",
     "scale": 3,
@@ -408,6 +438,156 @@
         "height": 24
       }
     ]
+  },
+  "puzzle-brass": {
+    "file": "assets/ui/puzzle-brass.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-brass",
+    "ornaments": []
+  },
+  "puzzle-cutout": {
+    "file": "assets/ui/puzzle-cutout.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-cutout",
+    "ornaments": []
+  },
+  "puzzle-denim": {
+    "file": "assets/ui/puzzle-denim.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-denim",
+    "ornaments": []
+  },
+  "puzzle-felt-socket": {
+    "file": "assets/ui/puzzle-felt-socket.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-felt-socket",
+    "ornaments": []
+  },
+  "puzzle-ivory": {
+    "file": "assets/ui/puzzle-ivory.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-ivory",
+    "ornaments": []
+  },
+  "puzzle-jade": {
+    "file": "assets/ui/puzzle-jade.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-jade",
+    "ornaments": []
+  },
+  "puzzle-leather-slot": {
+    "file": "assets/ui/puzzle-leather-slot.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-leather-slot",
+    "ornaments": []
+  },
+  "puzzle-neutral": {
+    "file": "assets/ui/puzzle-neutral.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-neutral",
+    "ornaments": []
+  },
+  "puzzle-paper": {
+    "file": "assets/ui/puzzle-paper.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-paper",
+    "ornaments": []
+  },
+  "puzzle-plinth": {
+    "file": "assets/ui/puzzle-plinth.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "puzzle-plinth",
+    "ornaments": []
+  },
+  "puzzle-plinth-tile": {
+    "file": "assets/ui/puzzle-plinth-tile.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-plinth-tile",
+    "ornaments": []
+  },
+  "puzzle-rail": {
+    "file": "assets/ui/puzzle-rail.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-rail",
+    "ornaments": []
+  },
+  "puzzle-sand-board": {
+    "file": "assets/ui/puzzle-sand-board.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "puzzle-sand-board",
+    "ornaments": []
+  },
+  "puzzle-slate": {
+    "file": "assets/ui/puzzle-slate.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-slate",
+    "ornaments": []
+  },
+  "puzzle-slate-slot": {
+    "file": "assets/ui/puzzle-slate-slot.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "puzzle-slate-slot",
+    "ornaments": []
   },
   "ribbon": {
     "file": "assets/ui/ribbon.webp",

@@ -14,25 +14,26 @@ import { wordCell } from '../games/word-compass/word-art.ts';
 export const PROPS_ATLAS = '/assets/matches/props-atlas.webp';
 export const GEMS_ATLAS = '/assets/matches/gems-atlas.webp';
 
-/** Frame order of props-atlas.json: a 4×4 sheet of square cells. */
-export const PROPS = frames([
-  'sealed-envelope',
-  'open-envelope',
-  'word-slip',
-  'buzzer',
-  'buzzer-lit',
-  'reset-button',
-  'piggy-bank',
-  'piggy-bank-open',
-  'black-coin',
-  'white-coin',
-  'card-face',
-  'card-back',
-  'card-slot',
-  'card-deck',
-  'chip',
-  'chip-stack',
-] as const);
+const BUTTON_MARKS = '/assets/matches/match-marks.svg';
+const FLAT_BUTTON_MARKS = new Set(['alliance', 'ballot', 'captain', 'pledge']);
+
+/** The occupied cells in props-atlas.json, a 4×4 sheet. */
+export const PROPS = {
+  'sealed-envelope': 0,
+  buzzer: 3,
+  'buzzer-lit': 4,
+  'reset-button': 5,
+  'piggy-bank': 6,
+  'piggy-bank-open': 7,
+  'black-coin': 8,
+  'white-coin': 9,
+  'card-face': 10,
+  'card-back': 11,
+  'card-slot': 12,
+  'card-deck': 13,
+  chip: 14,
+  'chip-stack': 15,
+} as const;
 type PropFrame = keyof typeof PROPS;
 
 export const GEMS_PIECE_TOKEN = 8;
@@ -55,7 +56,13 @@ export const insetArt = (
   frame: number,
   prop: string,
   inset: NonNullable<Art['inset']>,
-): Art => ({ atlas, frame, prop, inset, overlay: false });
+): Art => ({
+  atlas: FLAT_BUTTON_MARKS.has(prop) ? BUTTON_MARKS : atlas,
+  frame,
+  prop,
+  inset,
+  overlay: false,
+});
 
 /** Where one frame of a 4×4 sheet sits, as a CSS background position for a sheet drawn at 400% of its element. */
 export const frameAt = (frame: number) =>
@@ -197,7 +204,8 @@ export function artFor(
       ...prop('sealed-envelope', false),
       ...(Number.isInteger(index) && { mark: String((index ?? 0) + 1) }),
     };
-  if (type === 'choose' && gameId === 'word-compass') return prop('word-slip', true);
+  if (type === 'choose' && gameId === 'word-compass')
+    return { atlas: '/assets/ui/match-word-slip.webp', frame: 0, prop: 'word-slip', overlay: true };
   if (type === 'buzz') return prop('buzzer', false, 'buzzer-lit');
   if (gameId === 'branch-choice') return branchChoiceControl(model, phase);
   if (gameId === 'draw-limit') return drawLimitControl(type, model, parent);

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <g id="ballot">
+      <rect x="3" y="7" width="26" height="21" rx="3" fill="#874d35" stroke="#eac17c" stroke-width="2"/>
+      <path d="M9 11h14" stroke="#3c241b" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g transform="translate(64)" fill="#edbe57" stroke="#623d21" stroke-width="1.5" stroke-linejoin="round">
+    <path d="m16 2 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#ballot"/>
+    <circle cx="16" cy="20" r="5" fill="#799be0" stroke="#f5d28a" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(0 32)">
+    <use href="#ballot"/>
+    <path d="m16 14 6 11H10z" fill="#83bd83" stroke="#f5d28a" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(64 32)" stroke="#713d34" stroke-width="1.5" fill="#eeaa94" stroke-linejoin="round">
+    <path d="M26 20v7h-5v-4H10v4H5v-6l-3-3v-6h5l3-6 4 4c7-1 13 3 13 8l3-1"/>
+    <path d="M16 12h5" fill="none" stroke-linecap="round"/>
+    <circle cx="8" cy="15" r="1" fill="#713d34" stroke="none"/>
+  </g>
+  <g transform="translate(96 32)" stroke="#713d34" stroke-width="1.5" fill="#eeaa94" stroke-linejoin="round">
+    <path d="M14 10l-4-4-3 6H2v6l3 3v6h5v-4h3l-2-4 3-4-2-3zm4 0c5 0 9 4 9 8l3-1-4 4v6h-5v-4h-4l3-4-3-4 3-3z"/>
+    <circle cx="8" cy="15" r="1" fill="#713d34" stroke="none"/>
+    <circle cx="15" cy="27" r="2" fill="#e4b95b" stroke="#87602e"/>
+  </g>
+  <g transform="translate(0 64)" stroke="#5a3f1d" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M5 4h19l3 5v15l-5 4H6l-3-5V8z" fill="#dbb471"/>
+    <path d="M9 8h13v14H9z" fill="#f9dd9a"/>
+  </g>
+  <g transform="translate(64 64)" fill="#f1ce81" stroke="#68401e" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M7 27h18v3H7zm2-5a10 10 0 0 1 4-9 6 6 0 1 1 6 0c3 2 4 5 4 9l2 5H7z"/>
+  </g>
+  <g transform="translate(32 96)" stroke="#6b4b23" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M8 4h16l5 8-13 16L3 12z" fill="#e9b752"/>
+    <path d="M8 4l5 8-5 4m16-12-5 8 5 4M3 12h26" fill="none"/>
+  </g>
+</svg>

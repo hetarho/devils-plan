@@ -1,0 +1,22 @@
+{
+  "cell": 32,
+  "columns": 4,
+  "frames": [
+    "bed",
+    "vanity",
+    "sofa",
+    "gym",
+    "dress",
+    "wall",
+    "snack",
+    "glass",
+    "board",
+    "outlet",
+    "socket",
+    "keyed",
+    "spare",
+    "spare",
+    "tower",
+    "fallen"
+  ]
+}

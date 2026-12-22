@@ -1,10 +1,10 @@
 {
-  "cell": 512,
+  "cell": 256,
   "columns": 4,
   "frames": [
     "sealed-envelope",
-    "open-envelope",
-    "word-slip",
+    "spare",
+    "spare",
     "buzzer",
     "buzzer-lit",
     "reset-button",

@@ -1,22 +1,22 @@
 {
-  "cell": 160,
+  "cell": 432,
   "columns": 4,
   "frames": [
-    "ivory",
-    "slate",
-    "denim",
-    "brass",
-    "neutral",
-    "felt-socket",
-    "leather-slot",
-    "jade",
-    "paper",
-    "cutout",
-    "sand-board",
+    "spare",
+    "spare",
+    "spare",
+    "spare",
+    "spare",
+    "spare",
+    "spare",
+    "spare",
+    "spare",
+    "spare",
+    "spare",
     "stud",
-    "rail",
-    "plinth",
+    "spare",
+    "spare",
     "disc",
-    "slate-slot"
+    "spare"
   ]
 }
