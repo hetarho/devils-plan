@@ -5807,7 +5807,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 3821753
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "8437cf047d17302b0671b3d593db3d2094891e5d",
     "cohort": [
@@ -5945,14 +5945,107 @@
     "at": "2026-12-22T01:57:52.062Z",
     "deadline": "2026-12-22T08:52:50.410Z",
     "candidate": "b0548bb361e00f8fea3728ed8c10de7d90e8a227",
-    "checks": [],
+    "checks": [
+      {
+        "command": "pnpm test",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 432711,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "8437cf047d17302b0671b3d593db3d2094891e5d",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "stage": "beta",
+        "commit": "b0548bb361e00f8fea3728ed8c10de7d90e8a227",
+        "tree": "66e3982018ace05b2a6142f820c00392ab300a8f",
+        "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-6da4a1d0-86e4-45e2-ae2c-ed2f1073a8fc.log",
+        "tail": [
+          "",
+          " Test Files  1 failed | 133 passed | 16 skipped (150)",
+          "      Tests  1 failed | 1650 passed | 20 skipped (1671)",
+          "   Start at  11:03:11",
+          "   Duration  133.33s (tests 85%, import 12%, transform 3%)",
+          "",
+          " ELIFECYCLE  Command failed with exit code 1.",
+          " ELIFECYCLE  Test failed. See above for more details."
+        ],
+        "failedTests": [
+          "× takes 버스 기사 for 버스 from a person and never gives it, over 200 seeds 5379ms",
+          "FAIL  |engine| packages/engine/test/games/word-compass.edition.test.ts > the current edition > takes 버스 기사 for 버스 from a person and never gives it, over 200 seeds"
+        ],
+        "failure": "timeout",
+        "reran": true,
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "b0548bb361e00f8fea3728ed8c10de7d90e8a227",
+        "checks": [
+          {
+            "command": "pnpm test",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 432711,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "8437cf047d17302b0671b3d593db3d2094891e5d",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "stage": "beta",
+            "commit": "b0548bb361e00f8fea3728ed8c10de7d90e8a227",
+            "tree": "66e3982018ace05b2a6142f820c00392ab300a8f",
+            "log": "/home/deep/haeram/devils-plan/.git/gusta/v1/logs/check-6da4a1d0-86e4-45e2-ae2c-ed2f1073a8fc.log",
+            "tail": [
+              "",
+              " Test Files  1 failed | 133 passed | 16 skipped (150)",
+              "      Tests  1 failed | 1650 passed | 20 skipped (1671)",
+              "   Start at  11:03:11",
+              "   Duration  133.33s (tests 85%, import 12%, transform 3%)",
+              "",
+              " ELIFECYCLE  Command failed with exit code 1.",
+              " ELIFECYCLE  Test failed. See above for more details."
+            ],
+            "failedTests": [
+              "× takes 버스 기사 for 버스 from a person and never gives it, over 200 seeds 5379ms",
+              "FAIL  |engine| packages/engine/test/games/word-compass.edition.test.ts > the current edition > takes 버스 기사 for 버스 from a person and never gives it, over 200 seeds"
+            ],
+            "failure": "timeout",
+            "reran": true,
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-22T02:05:26.759Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/integration-c56bd684-d38b-4b6e-a4a1-c65efdab94c7",
     "branch": "integration/c56bd684-d38b-4b6e-a4a1-c65efdab94c7",
     "version": {
       "skipped": "off"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
