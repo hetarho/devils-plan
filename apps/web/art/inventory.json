@@ -10040,5 +10040,3918 @@
         "verdict": "fix"
       }
     ]
+  },
+  {
+    "file": "assets/matches/auction-atlas.webp",
+    "uses": [
+      {
+        "frame": "circle-token",
+        "location": "AuctionGame .auc-box-name .sprite: lot name; 1440px 26px; hidden at 320px and on a sideways phone; visible object 349x368 of the 512px cell; fix: object 17.7px at the largest, under 24px, object 17.7px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "triangle-token",
+        "location": "AuctionGame .auc-box-name .sprite: lot name; 1440px 26px; hidden at 320px and on a sideways phone; visible object 379x364 of the 512px cell; fix: object 18.5px at the largest, under 24px, object 18.5px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "star-token",
+        "location": "AuctionGame .auc-box-name .sprite: lot name; 1440px 26px; hidden at 320px and on a sideways phone; visible object 389x379 of the 512px cell; fix: object 19.2px at the largest, under 24px, object 19.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "circle-token",
+        "location": "AuctionGame .auc-lot .sprite: tokens a lot pays; 1440px 30px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 349x368 of the 512px cell; fix: object 20.4px at the largest, under 24px, object 8.8px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 13.0,
+          "height": 13.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "triangle-token",
+        "location": "AuctionGame .auc-lot .sprite: tokens a lot pays; 1440px 30px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 379x364 of the 512px cell; fix: object 21.3px at the largest, under 24px, object 9.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 13.0,
+          "height": 13.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "star-token",
+        "location": "AuctionGame .auc-lot .sprite: tokens a lot pays; 1440px 30px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 389x379 of the 512px cell; fix: object 22.2px at the largest, under 24px, object 9.6px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 13.0,
+          "height": 13.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "circle-token",
+        "location": "AuctionGame .auc-final .auc-slot .auc-token: 76% of a final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 10.6px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 349x368 of the 512px cell; fix: object 19.4px at the largest, under 24px, object 5.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28.4,
+          "height": 28.4
+        },
+        "smallest": {
+          "width": 7.6,
+          "height": 7.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "triangle-token",
+        "location": "AuctionGame .auc-final .auc-slot .auc-token: 76% of a final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 10.6px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 379x364 of the 512px cell; fix: object 20.2px at the largest, under 24px, object 5.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28.4,
+          "height": 28.4
+        },
+        "smallest": {
+          "width": 7.6,
+          "height": 7.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "star-token",
+        "location": "AuctionGame .auc-final .auc-slot .auc-token: 76% of a final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 10.6px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 389x379 of the 512px cell; fix: object 21px at the largest, under 24px, object 5.6px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28.4,
+          "height": 28.4
+        },
+        "smallest": {
+          "width": 7.6,
+          "height": 7.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "circle-token",
+        "location": "AuctionGame .auc-final-text .sprite: final haul; 1440px 20px, 320px 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 349x368 of the 512px cell; fix: object 13.6px at the largest, under 24px, object 7.9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 11.5,
+          "height": 11.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "triangle-token",
+        "location": "AuctionGame .auc-final-text .sprite: final haul; 1440px 20px, 320px 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 379x364 of the 512px cell; fix: object 14.2px at the largest, under 24px, object 8.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 11.5,
+          "height": 11.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "star-token",
+        "location": "AuctionGame .auc-final-text .sprite: final haul; 1440px 20px, 320px 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 389x379 of the 512px cell; fix: object 14.8px at the largest, under 24px, object 8.5px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 11.5,
+          "height": 11.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "circle-token",
+        "location": "AuctionGame Record .auc-record-head .sprite in the game information; 22px at 1440px and 320px; visible object 349x368 of the 512px cell; fix: object 15px at the largest, under 24px, object 15px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 22,
+          "height": 22
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "triangle-token",
+        "location": "AuctionGame Record .auc-record-head .sprite in the game information; 22px at 1440px and 320px; visible object 379x364 of the 512px cell; fix: object 15.6px at the largest, under 24px, object 15.6px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 22,
+          "height": 22
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "star-token",
+        "location": "AuctionGame Record .auc-record-head .sprite in the game information; 22px at 1440px and 320px; visible object 389x379 of the 512px cell; fix: object 16.3px at the largest, under 24px, object 16.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 22,
+          "height": 22
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "circle-token",
+        "location": "AuctionGame Record .auc-record-round .sprite: my bid shape in the game information; 16px; visible object 349x368 of the 512px cell; fix: object 10.9px at the largest, under 24px, object 10.9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "triangle-token",
+        "location": "AuctionGame Record .auc-record-round .sprite: my bid shape in the game information; 16px; visible object 379x364 of the 512px cell; fix: object 11.4px at the largest, under 24px, object 11.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "star-token",
+        "location": "AuctionGame Record .auc-record-round .sprite: my bid shape in the game information; 16px; visible object 389x379 of the 512px cell; fix: object 11.8px at the largest, under 24px, object 11.8px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "circle-box",
+        "location": "AuctionGame .auc-box-art: lot box, min(100%, 110px, 11cqh) with the 110px cap; 320px 40px; smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 385x379 of the 512px cell; fix: detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 28.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "triangle-box",
+        "location": "AuctionGame .auc-box-art: lot box, min(100%, 110px, 11cqh) with the 110px cap; 320px 40px; smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 384x377 of the 512px cell; fix: detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 28.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "star-box",
+        "location": "AuctionGame .auc-box-art: lot box, min(100%, 110px, 11cqh) with the 110px cap; 320px 40px; smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 384x375 of the 512px cell; fix: detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 28.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "empty-circle-slot",
+        "location": "AuctionGame .auc-mine .auc-slot .sprite: shared card square; 1440px (236px card cap) 69px, 320px 21px; smallest is the 21px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x381 of the 512px cell; fix: object 11.1px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 68.7,
+          "height": 68.7
+        },
+        "smallest": {
+          "width": 15.1,
+          "height": 15.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "empty-triangle-slot",
+        "location": "AuctionGame .auc-mine .auc-slot .sprite: shared card square; 1440px (236px card cap) 69px, 320px 21px; smallest is the 21px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x384 of the 512px cell; fix: object 11.1px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 68.7,
+          "height": 68.7
+        },
+        "smallest": {
+          "width": 15.1,
+          "height": 15.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "empty-star-slot",
+        "location": "AuctionGame .auc-mine .auc-slot .sprite: shared card square; 1440px (236px card cap) 69px, 320px 21px; smallest is the 21px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x381 of the 512px cell; fix: object 11.1px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 68.7,
+          "height": 68.7
+        },
+        "smallest": {
+          "width": 15.1,
+          "height": 15.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "empty-circle-slot",
+        "location": "AuctionGame .auc-final .auc-slot .sprite: final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 14px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x381 of the 512px cell; fix: object 7.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 37.3,
+          "height": 37.3
+        },
+        "smallest": {
+          "width": 10.1,
+          "height": 10.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "empty-triangle-slot",
+        "location": "AuctionGame .auc-final .auc-slot .sprite: final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 14px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x384 of the 512px cell; fix: object 7.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 37.3,
+          "height": 37.3
+        },
+        "smallest": {
+          "width": 10.1,
+          "height": 10.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "empty-star-slot",
+        "location": "AuctionGame .auc-final .auc-slot .sprite: final-board square; 120px card cap, 44px card for 5-8 seats at 320px; smallest is the 14px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 377x381 of the 512px cell; fix: object 7.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 37.3,
+          "height": 37.3
+        },
+        "smallest": {
+          "width": 10.1,
+          "height": 10.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-1",
+        "location": "AuctionGame .auc-coin .sprite: purse and bid tray; 1440px clamp cap 58px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 301x313 of the 512px cell; fix: object 15.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 58,
+          "height": 58
+        },
+        "smallest": {
+          "width": 25.9,
+          "height": 25.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-2",
+        "location": "AuctionGame .auc-coin .sprite: purse and bid tray; 1440px clamp cap 58px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 319x332 of the 512px cell; fix: object 16.1px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 58,
+          "height": 58
+        },
+        "smallest": {
+          "width": 25.9,
+          "height": 25.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-3",
+        "location": "AuctionGame .auc-coin .sprite: purse and bid tray; 1440px clamp cap 58px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 339x351 of the 512px cell; fix: object 17.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 58,
+          "height": 58
+        },
+        "smallest": {
+          "width": 25.9,
+          "height": 25.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-5",
+        "location": "AuctionGame .auc-coin .sprite: purse and bid tray; 1440px clamp cap 58px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 346x371 of the 512px cell; fix: object 17.5px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 58,
+          "height": 58
+        },
+        "smallest": {
+          "width": 25.9,
+          "height": 25.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-10",
+        "location": "AuctionGame .auc-coin .sprite: purse and bid tray; 1440px clamp cap 58px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 382x398 of the 512px cell; fix: object 19.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 58,
+          "height": 58
+        },
+        "smallest": {
+          "width": 25.9,
+          "height": 25.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-1",
+        "location": "AuctionGame .auc-price .auc-stack .sprite: posted price stack; 1440px 36px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 301x313 of the 512px cell; fix: object 21.2px at the largest, under 24px, object 10.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 36,
+          "height": 36
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-2",
+        "location": "AuctionGame .auc-price .auc-stack .sprite: posted price stack; 1440px 36px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 319x332 of the 512px cell; fix: object 22.4px at the largest, under 24px, object 10.8px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 36,
+          "height": 36
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-3",
+        "location": "AuctionGame .auc-price .auc-stack .sprite: posted price stack; 1440px 36px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 339x351 of the 512px cell; fix: object 23.8px at the largest, under 24px, object 11.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 36,
+          "height": 36
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-5",
+        "location": "AuctionGame .auc-price .auc-stack .sprite: posted price stack; 1440px 36px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 346x371 of the 512px cell; fix: object 11.7px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 36,
+          "height": 36
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-10",
+        "location": "AuctionGame .auc-price .auc-stack .sprite: posted price stack; 1440px 36px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 382x398 of the 512px cell; fix: object 12.9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 36,
+          "height": 36
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-1",
+        "location": "AuctionGame .auc-last .auc-stack .sprite: last price on its tag; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 301x313 of the 512px cell; fix: object 14.1px at the largest, under 24px, object 8.5px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 14.4,
+          "height": 14.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-2",
+        "location": "AuctionGame .auc-last .auc-stack .sprite: last price on its tag; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 319x332 of the 512px cell; fix: object 15px at the largest, under 24px, object 9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 14.4,
+          "height": 14.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-3",
+        "location": "AuctionGame .auc-last .auc-stack .sprite: last price on its tag; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 339x351 of the 512px cell; fix: object 15.9px at the largest, under 24px, object 9.5px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 14.4,
+          "height": 14.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-5",
+        "location": "AuctionGame .auc-last .auc-stack .sprite: last price on its tag; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 346x371 of the 512px cell; fix: object 16.2px at the largest, under 24px, object 9.7px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 14.4,
+          "height": 14.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-10",
+        "location": "AuctionGame .auc-last .auc-stack .sprite: last price on its tag; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 382x398 of the 512px cell; fix: object 17.9px at the largest, under 24px, object 10.7px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 14.4,
+          "height": 14.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-1",
+        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 301x313 of the 512px cell; fix: object 12.9px at the largest, under 24px, object 12.9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 22,
+          "height": 22
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-2",
+        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 319x332 of the 512px cell; fix: object 13.7px at the largest, under 24px, object 13.7px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 22,
+          "height": 22
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-3",
+        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 339x351 of the 512px cell; fix: object 14.6px at the largest, under 24px, object 14.6px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 22,
+          "height": 22
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-5",
+        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 346x371 of the 512px cell; fix: object 14.9px at the largest, under 24px, object 14.9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 22,
+          "height": 22
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "coin-10",
+        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 382x398 of the 512px cell; fix: object 16.4px at the largest, under 24px, object 16.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 22,
+          "height": 22
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "name-ticket",
+        "location": "AuctionGame .auc-ticket .sprite: name tag on a lot (hidden past four tags); 1440px 32px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 396x213 of the 512px cell; fix: object 13.3px at the largest, under 24px, object 7.2px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 32,
+          "height": 32
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "name-ticket",
+        "location": "AuctionGame .auc-seat .sprite: seat not yet done; 1440px 26px (34px between breakpoints), 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 396x213 of the 512px cell; fix: object 10.8px at the largest, under 24px, object 5.4px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 13.0,
+          "height": 13.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "secret-seal",
+        "location": "AuctionGame .auc-seal .sprite in the seal button; 1440px 34px, 320px 26px; smallest is the 26px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 356x361 of the 512px cell; fix: object 23.6px at the largest, under 24px, object 13px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 34,
+          "height": 34
+        },
+        "smallest": {
+          "width": 18.7,
+          "height": 18.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "secret-seal",
+        "location": "AuctionGame .auc-sealed .sprite: my sealed bid; 64px at 1440px and 320px; smallest is the 64px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 356x361 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 64,
+          "height": 64
+        },
+        "smallest": {
+          "width": 46.1,
+          "height": 46.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "secret-seal",
+        "location": "AuctionGame .auc-price .sprite: secret price; 1440px 34px, 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 356x361 of the 512px cell; fix: object 23.6px at the largest, under 24px, object 12px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 34,
+          "height": 34
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "secret-seal",
+        "location": "AuctionGame .auc-last .sprite: last secret price; 1440px 24px, 320px 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 356x361 of the 512px cell; fix: object 16.7px at the largest, under 24px, object 10px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 14.4,
+          "height": 14.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "secret-seal",
+        "location": "AuctionGame .auc-seat .sprite: seat done; 1440px 26px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 356x361 of the 512px cell; fix: object 18.1px at the largest, under 24px, object 9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 13.0,
+          "height": 13.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "secret-seal",
+        "location": "AuctionGame Record .auc-record-cell .sprite in the game information; 22px; visible object 356x361 of the 512px cell; fix: object 15.3px at the largest, under 24px, object 15.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 22,
+          "height": 22
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "secret-seal",
+        "location": "market-art.ts -> .match-prop-secret-seal in the Mystery Exchange dock (match.css crop of the object); 1440px 24px, 320px 18px, 15px on a sideways phone; visible object 356x361 of the 512px cell; fix: object 16.7px at the largest, under 24px, object 10.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 366,
+          "height": 371
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "circle-box",
+        "location": "branch-choice-art.ts -> .match-inset-ballot in the vote button (match.css); 18px; visible object 385x379 of the 512px cell; fix: object 13.3px at the largest, under 24px, object 13.3px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 18,
+          "height": 18
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "triangle-box",
+        "location": "branch-choice-art.ts -> .match-inset-ballot in the vote button (match.css); 18px; visible object 384x377 of the 512px cell; fix: object 13.3px at the largest, under 24px, object 13.3px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 18,
+          "height": 18
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "star-token",
+        "location": "branch-choice-art.ts -> .match-inset-alliance in the token button (match.css); 18px in the label, 16px in the detail line; visible object 389x379 of the 512px cell; fix: object 13.3px at the largest, under 24px, object 11.8px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 18,
+          "height": 18
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/auction-table-atlas.webp",
+    "unused": ["spare:10", "spare:11", "spare:12", "spare:13", "spare:14", "spare:15"],
+    "uses": [
+      {
+        "frame": "bid-tray",
+        "location": "AuctionGame .auc-tray-bed wear(TRAY): my bid; 1440px about 297x76 (text-metric estimate), 320px about 288x43; smallest is the 43px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 445,
+          "height": 156
+        },
+        "largest": {
+          "width": 297,
+          "height": 76
+        },
+        "smallest": {
+          "width": 207.4,
+          "height": 31.0
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "purse-pouch",
+        "location": "AuctionGame .auc-pouch: beside my coin total; 1440px 34px, 320px 30px (28px on a sideways phone); smallest is the 28px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 289x379 of the 512px cell; fix: object 19.2px at the largest, under 24px, object 11.4px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 34,
+          "height": 34
+        },
+        "smallest": {
+          "width": 20.2,
+          "height": 20.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "exchange-plaque",
+        "location": "AuctionGame .auc-plaque wear(PLAQUE): exchange button, min 200x52px; 1440px about 297x52, 320px about 200x46 (text-metric estimate); smallest is the 46px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 447,
+          "height": 146
+        },
+        "largest": {
+          "width": 297,
+          "height": 52
+        },
+        "smallest": {
+          "width": 144.0,
+          "height": 33.1
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "forfeit-flag",
+        "location": "AuctionGame .auc-pass .sprite: give-up button; 1440px 34px, 320px 30px (28px on a sideways phone); smallest is the 28px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 327x417 of the 512px cell; fix: object 21.7px at the largest, under 24px, object 12.9px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 34,
+          "height": 34
+        },
+        "smallest": {
+          "width": 20.2,
+          "height": 20.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "seat-plate",
+        "location": "AuctionGame .auc-seat wear(PLATE): another seat; 1440px about 240x52 for a long name, 320px about 70x42 four a row (text-metric estimate); smallest is the 42px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 442,
+          "height": 149
+        },
+        "largest": {
+          "width": 240,
+          "height": 52
+        },
+        "smallest": {
+          "width": 50.4,
+          "height": 30.2
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "seat-plate-lit",
+        "location": "AuctionGame .auc-seat wear(PLATE_LIT): my seat; 1440px about 240x52, 320px about 70x42 (text-metric estimate); smallest is the 42px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 442,
+          "height": 160
+        },
+        "largest": {
+          "width": 240,
+          "height": 52
+        },
+        "smallest": {
+          "width": 50.4,
+          "height": 30.2
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "round-token",
+        "location": "AuctionGame .auc-round-token: round track; 1440px 22px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 366x366 of the 512px cell; fix: object 15.7px at the largest, under 24px, object 9.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 13.0,
+          "height": 13.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "round-token-lit",
+        "location": "AuctionGame .auc-round-token: round track; 1440px 22px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 376x377 of the 512px cell; fix: object 16.2px at the largest, under 24px, object 9.5px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 13.0,
+          "height": 13.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "round-token-done",
+        "location": "AuctionGame .auc-round-token: round track; 1440px 22px, 320px 18px; smallest is the 18px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 366x366 of the 512px cell; fix: object 15.7px at the largest, under 24px, object 9.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 13.0,
+          "height": 13.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T451"
+      },
+      {
+        "frame": "price-tag",
+        "location": "AuctionGame .auc-last wear(PRICE_TAG): last price; 1440px about 168x60, 320px about 92x38 (text-metric estimate); smallest is the 38px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box, cord and eyelet included",
+        "kind": "whole",
+        "source": {
+          "width": 447,
+          "height": 190
+        },
+        "largest": {
+          "width": 168,
+          "height": 60
+        },
+        "smallest": {
+          "width": 66.2,
+          "height": 27.4
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T451"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/bank-atlas.webp",
+    "unused": ["spare:9", "spare:10", "spare:11", "spare:12", "spare:13", "spare:14", "spare:15"],
+    "uses": [
+      {
+        "frame": "bank-seat-plate",
+        "location": "match.css bank-table .match-prop-bank-seat(-lead) > .match-picture: seat plate; 1440px up to about 320x60 (two seats, dock beside), 320px about 95x60 (three seats), 46px high on a sideways phone (text-metric estimate); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 438,
+          "height": 181
+        },
+        "largest": {
+          "width": 320,
+          "height": 60
+        },
+        "smallest": {
+          "width": 95,
+          "height": 46
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "bank-seat-plate-lit",
+        "location": "match.css bank-table .match-prop-bank-seat(-lead) > .match-picture: seat plate; 1440px up to about 320x60 (two seats, dock beside), 320px about 95x60 (three seats), 46px high on a sideways phone (text-metric estimate); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 438,
+          "height": 181
+        },
+        "largest": {
+          "width": 320,
+          "height": 60
+        },
+        "smallest": {
+          "width": 95,
+          "height": 46
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "lead-marker",
+        "location": "match.css .match-prop-bank-seat-lead > .match-token-detail::after: lead mark; 16px; the 406x438 crop is squeezed into a square; visible object 406x438 of the 512px cell; fix: object 12.7px at the largest, under 24px, object 12.7px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 406,
+          "height": 438
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "reset-flag",
+        "location": "match.css div[data-role=seat] > .match-badge::before: reset request; 16px; the 414x438 crop is squeezed into a square; visible object 414x438 of the 512px cell; fix: object 12.9px at the largest, under 24px, object 12.9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 414,
+          "height": 438
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "pass-hand",
+        "location": "match.css button[data-role=seat] > .match-badge::before: pass the bank; 16px; the 332x438 crop is widened into a square; visible object 332x438 of the 512px cell; fix: object 10.4px at the largest, under 24px, object 10.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 332,
+          "height": 438
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "bank-cradle",
+        "location": "match.css bank-table .match-prop-bank-cradle > .match-picture: empty place, height --bank-height less 21px; 1440x900 79px, 320px 25px; visible object 438x329 of the 512px cell; fix: object 16.1px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 79,
+          "height": 79
+        },
+        "smallest": {
+          "width": 25,
+          "height": 25
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "coin-tray",
+        "location": "match.css bank-coins .match-prop-coin-tray > .match-picture: coins I put in; 18px high over the count cell, about 48px wide at 1440px and 34px at 320px; fix: whole frame stretched out of its own proportions to the box",
+        "kind": "whole",
+        "source": {
+          "width": 438,
+          "height": 177
+        },
+        "largest": {
+          "width": 48,
+          "height": 18
+        },
+        "smallest": {
+          "width": 34,
+          "height": 18
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "call-plaque",
+        "location": "match.css bank-notice .match-prop-call-plaque > .match-picture: announcement and answer; 1440px about 320x52, 320px about 140x44 (text-metric estimate); fix: whole frame stretched out of its own proportions to the box, under 2 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 438,
+          "height": 193
+        },
+        "largest": {
+          "width": 320,
+          "height": 52
+        },
+        "smallest": {
+          "width": 140,
+          "height": 44
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "reset-button-pressed",
+        "location": "match.css bank-reset .match-prop-reset-button-pressed: my reset request; 40px at 1440px and 320px; visible object 438x362 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 40,
+          "height": 40
+        },
+        "smallest": {
+          "width": 40,
+          "height": 40
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/boards-atlas.webp",
+    "unused": ["garden-tree", "garden-manhole-plus", "garden-manhole-minus"],
+    "uses": [
+      {
+        "frame": "gomoku-black-stone",
+        "location": "tabletop.css .gomoku-cell.black/.ivory::before: stone, 92% of a point; 1440px 35px points, 320px 15px points; visible object 444x444 of the 512px cell; fix: object 12px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 32.2,
+          "height": 32.2
+        },
+        "smallest": {
+          "width": 13.8,
+          "height": 13.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "gomoku-ivory-stone",
+        "location": "tabletop.css .gomoku-cell.black/.ivory::before: stone, 92% of a point; 1440px 35px points, 320px 15px points; visible object 444x444 of the 512px cell; fix: object 12px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 32.2,
+          "height": 32.2
+        },
+        "smallest": {
+          "width": 13.8,
+          "height": 13.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "gomoku-black-stone",
+        "location": "GomokuGame .gomoku-last-stone: last round recap; 16px; visible object 444x444 of the 512px cell; fix: object 13.9px at the largest, under 24px, object 13.9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "gomoku-ivory-stone",
+        "location": "GomokuGame .gomoku-last-stone: last round recap; 16px; visible object 444x444 of the 512px cell; fix: object 13.9px at the largest, under 24px, object 13.9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "gomoku-black-stone",
+        "location": "GomokuGame .gomoku-seat-stone: seat colour; 20px; visible object 444x444 of the 512px cell; fix: object 17.3px at the largest, under 24px, object 17.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 20,
+          "height": 20
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "gomoku-ivory-stone",
+        "location": "GomokuGame .gomoku-seat-stone: seat colour; 20px; visible object 444x444 of the 512px cell; fix: object 17.3px at the largest, under 24px, object 17.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 20,
+          "height": 20
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "gomoku-target-marker",
+        "location": "tabletop.css .gomoku-cell.marked/.cursor/.pickable:hover::before: marked or hovered point, 116% of a point; 1440px 40.6px, 320px 17.4px; visible object 401x401 of the 512px cell; fix: object 13.6px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 40.6,
+          "height": 40.6
+        },
+        "smallest": {
+          "width": 17.4,
+          "height": 17.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "gomoku-target-marker",
+        "location": "tabletop.css .gomoku-order: number pin of a bid row; 24px; visible object 401x401 of the 512px cell; fix: object 18.8px at the largest, under 24px, object 18.8px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "gomoku-target-marker",
+        "location": "GomokuGame .gomoku-seat-marker: the seat that chooses; 18px; visible object 401x401 of the 512px cell; fix: object 14.1px at the largest, under 24px, object 14.1px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 18,
+          "height": 18
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "gomoku-halo",
+        "location": "tabletop.css .gomoku-cell.five::after: winning five, 176% of a point; 1440px 62px, 320px 26.4px; visible object 402x396 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 61.6,
+          "height": 61.6
+        },
+        "smallest": {
+          "width": 26.4,
+          "height": 26.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gomoku-halo",
+        "location": "tabletop.css .gomoku-cell.recent::after: last round stones, 144% of a point; 1440px 50px, 320px 21.6px; visible object 402x396 of the 512px cell; fix: object 16.7px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 50.4,
+          "height": 50.4
+        },
+        "smallest": {
+          "width": 21.6,
+          "height": 21.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "bet-chip",
+        "location": "tabletop.css .gomoku-cell.marked[data-stake]::after: stake beside a point, 112% of a point; 1440px 39px, 320px 16.8px; visible object 440x442 of the 512px cell; fix: object 14.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 39.2,
+          "height": 39.2
+        },
+        "smallest": {
+          "width": 16.8,
+          "height": 16.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "bet-chip",
+        "location": "tabletop.css .gomoku-coin: bid stepper chip; 36px; visible object 440x442 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 36,
+          "height": 36
+        },
+        "smallest": {
+          "width": 36,
+          "height": 36
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "chip-stack",
+        "location": "GomokuGame .gomoku-stack: chips left; 38px; visible object 371x432 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 38,
+          "height": 38
+        },
+        "smallest": {
+          "width": 38,
+          "height": 38
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "bet-chip",
+        "location": "match.css .match-card-symbol[data-shape=marker]: Memory Poker marker on a face-down card and its dock piece, clamp(20px, 4vw, 36px), a 440px crop of the frame; 1440px 36px, 320px 20px",
+        "kind": "whole",
+        "source": {
+          "width": 440,
+          "height": 440
+        },
+        "largest": {
+          "width": 36,
+          "height": 36
+        },
+        "smallest": {
+          "width": 20,
+          "height": 20
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-blue-square",
+        "location": "tabletop.css .wall-pawn: Wall Go pawn, 71% of a square; 1440px about 66px, 320px about 24px (low screens); visible object 442x444 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 66,
+          "height": 66
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-blue-round",
+        "location": "tabletop.css .wall-pawn: Wall Go pawn, 71% of a square; 1440px about 66px, 320px about 24px (low screens); visible object 440x442 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 66,
+          "height": 66
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-gold-square",
+        "location": "tabletop.css .wall-pawn: Wall Go pawn, 71% of a square; 1440px about 66px, 320px about 24px (low screens); visible object 442x444 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 66,
+          "height": 66
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-gold-round",
+        "location": "tabletop.css .wall-pawn: Wall Go pawn, 71% of a square; 1440px about 66px, 320px about 24px (low screens); visible object 440x442 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 66,
+          "height": 66
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-red-square",
+        "location": "tabletop.css .wall-pawn: Wall Go pawn, 71% of a square; 1440px about 66px, 320px about 24px (low screens); visible object 442x444 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 66,
+          "height": 66
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-red-round",
+        "location": "tabletop.css .wall-pawn: Wall Go pawn, 71% of a square; 1440px about 66px, 320px about 24px (low screens); visible object 440x442 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 66,
+          "height": 66
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-blue-square",
+        "location": "tabletop.css .wall-seat/.wall-score i::before and ::after: seat mark; 19px; visible object 442x444 of the 512px cell; fix: object 16.4px at the largest, under 24px, object 16.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19,
+          "height": 19
+        },
+        "smallest": {
+          "width": 19,
+          "height": 19
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-blue-round",
+        "location": "tabletop.css .wall-seat/.wall-score i::before and ::after: seat mark; 19px; visible object 440x442 of the 512px cell; fix: object 16.3px at the largest, under 24px, object 16.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19,
+          "height": 19
+        },
+        "smallest": {
+          "width": 19,
+          "height": 19
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-gold-square",
+        "location": "tabletop.css .wall-seat/.wall-score i::before and ::after: seat mark; 19px; visible object 442x444 of the 512px cell; fix: object 16.4px at the largest, under 24px, object 16.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19,
+          "height": 19
+        },
+        "smallest": {
+          "width": 19,
+          "height": 19
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-gold-round",
+        "location": "tabletop.css .wall-seat/.wall-score i::before and ::after: seat mark; 19px; visible object 440x442 of the 512px cell; fix: object 16.3px at the largest, under 24px, object 16.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19,
+          "height": 19
+        },
+        "smallest": {
+          "width": 19,
+          "height": 19
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-red-square",
+        "location": "tabletop.css .wall-seat/.wall-score i::before and ::after: seat mark; 19px; visible object 442x444 of the 512px cell; fix: object 16.4px at the largest, under 24px, object 16.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19,
+          "height": 19
+        },
+        "smallest": {
+          "width": 19,
+          "height": 19
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-red-round",
+        "location": "tabletop.css .wall-seat/.wall-score i::before and ::after: seat mark; 19px; visible object 440x442 of the 512px cell; fix: object 16.3px at the largest, under 24px, object 16.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19,
+          "height": 19
+        },
+        "smallest": {
+          "width": 19,
+          "height": 19
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-blue-square",
+        "location": "tabletop.css .wall-kind-pawn: pawn-kind button; 30px; visible object 442x444 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-blue-round",
+        "location": "tabletop.css .wall-kind-pawn: pawn-kind button; 30px; visible object 440x442 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-gold-square",
+        "location": "tabletop.css .wall-kind-pawn: pawn-kind button; 30px; visible object 442x444 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-gold-round",
+        "location": "tabletop.css .wall-kind-pawn: pawn-kind button; 30px; visible object 440x442 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-red-square",
+        "location": "tabletop.css .wall-kind-pawn: pawn-kind button; 30px; visible object 442x444 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-red-round",
+        "location": "tabletop.css .wall-kind-pawn: pawn-kind button; 30px; visible object 440x442 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-blue-round",
+        "location": "match.css .match-janggi-soldier .match-card-symbol: card janggi soldier, a 440px crop, 61% of a square of a board capped at 460px; 1440px 55px, 320px 32px; the matching .match-janggi-royal base rule (wall-blue-square, wall-red-square) is always overridden by janggi-kings.webp or drops the image",
+        "kind": "whole",
+        "source": {
+          "width": 440,
+          "height": 440
+        },
+        "largest": {
+          "width": 55,
+          "height": 55
+        },
+        "smallest": {
+          "width": 32,
+          "height": 32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-red-round",
+        "location": "match.css .match-janggi-soldier .match-card-symbol: card janggi soldier, a 440px crop, 61% of a square of a board capped at 460px; 1440px 55px, 320px 32px; the matching .match-janggi-royal base rule (wall-blue-square, wall-red-square) is always overridden by janggi-kings.webp or drops the image",
+        "kind": "whole",
+        "source": {
+          "width": 440,
+          "height": 440
+        },
+        "largest": {
+          "width": 55,
+          "height": 55
+        },
+        "smallest": {
+          "width": 32,
+          "height": 32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "wall-rubble",
+        "location": "tabletop.css .wall-seat small.wall-breaker::after: wall break left; 15x8.2px crop of the frame; fix: 15x8px, under the 20px floor",
+        "kind": "whole",
+        "source": {
+          "width": 439,
+          "height": 241
+        },
+        "largest": {
+          "width": 15,
+          "height": 8.2
+        },
+        "smallest": {
+          "width": 15,
+          "height": 8.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "wall-rubble",
+        "location": "tabletop.css .wall-edge.wall-broken::before: crumbling wall, 15cqw of the board, 0.5s effect; 1440px 100px, 320px 39px; visible object 429x234 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 100,
+          "height": 100
+        },
+        "smallest": {
+          "width": 39,
+          "height": 39
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/curios.jpg",
+    "unused": [
+      "whole file: 1000x1000 sheet of 16 objects with no frame manifest and no runtime reference; T457 allows no unused image"
+    ],
+    "uses": []
+  },
+  {
+    "file": "assets/matches/gems-atlas.webp",
+    "uses": [
+      {
+        "frame": "diamond-card",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 38.9,
+          "height": 38.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-card",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 38.9,
+          "height": 38.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "silver-card",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x405 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 38.9,
+          "height": 38.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "bronze-card",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 38.9,
+          "height": 38.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "bomb-card",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x404 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 38.9,
+          "height": 38.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "card-back",
+        "location": "GemGame .gem-market .gem-card and .gem-reveal: market card; 1440px clamp cap 108px, 320px 58px (54px on a sideways phone); smallest is the 54px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 38.9,
+          "height": 38.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "diamond-card",
+        "location": "GemGame .gem-seats .gem-card: seat card; 1440px 108px cap, 320px full room 46px (40px on a sideways phone); smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x406 of the 512px cell; fix: object 17px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 28.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "gold-card",
+        "location": "GemGame .gem-seats .gem-card: seat card; 1440px 108px cap, 320px full room 46px (40px on a sideways phone); smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell; fix: object 17px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 28.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "silver-card",
+        "location": "GemGame .gem-seats .gem-card: seat card; 1440px 108px cap, 320px full room 46px (40px on a sideways phone); smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x405 of the 512px cell; fix: object 17px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 28.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "bronze-card",
+        "location": "GemGame .gem-seats .gem-card: seat card; 1440px 108px cap, 320px full room 46px (40px on a sideways phone); smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell; fix: object 17px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 28.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "bomb-card",
+        "location": "GemGame .gem-seats .gem-card: seat card; 1440px 108px cap, 320px full room 46px (40px on a sideways phone); smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x404 of the 512px cell; fix: object 17px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 28.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "card-back",
+        "location": "GemGame .gem-seats .gem-card: seat card; 1440px 108px cap, 320px full room 46px (40px on a sideways phone); smallest is the 40px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell; fix: object 17px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 108,
+          "height": 108
+        },
+        "smallest": {
+          "width": 28.8,
+          "height": 28.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "diamond-card",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 49.0,
+          "height": 49.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-card",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 49.0,
+          "height": 49.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "silver-card",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x405 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 49.0,
+          "height": 49.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "bronze-card",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 49.0,
+          "height": 49.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "bomb-card",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x404 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 49.0,
+          "height": 49.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "card-back",
+        "location": "GemGame .gem-card-large: my card; 1440px clamp cap 190px, 320px 78px (68px on a sideways phone); smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 49.0,
+          "height": 49.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "diamond-card",
+        "location": "GemGame .gem-pin > .gem-card: card I saw, half of its pin; 1440px about 62px, 320px full room about 28px; smallest is the 28px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x406 of the 512px cell; fix: object 11.9px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 62,
+          "height": 62
+        },
+        "smallest": {
+          "width": 20.2,
+          "height": 20.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "gold-card",
+        "location": "GemGame .gem-pin > .gem-card: card I saw, half of its pin; 1440px about 62px, 320px full room about 28px; smallest is the 28px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell; fix: object 11.9px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 62,
+          "height": 62
+        },
+        "smallest": {
+          "width": 20.2,
+          "height": 20.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "silver-card",
+        "location": "GemGame .gem-pin > .gem-card: card I saw, half of its pin; 1440px about 62px, 320px full room about 28px; smallest is the 28px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x405 of the 512px cell; fix: object 11.9px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 62,
+          "height": 62
+        },
+        "smallest": {
+          "width": 20.2,
+          "height": 20.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "bronze-card",
+        "location": "GemGame .gem-pin > .gem-card: card I saw, half of its pin; 1440px about 62px, 320px full room about 28px; smallest is the 28px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell; fix: object 11.9px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 62,
+          "height": 62
+        },
+        "smallest": {
+          "width": 20.2,
+          "height": 20.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "bomb-card",
+        "location": "GemGame .gem-pin > .gem-card: card I saw, half of its pin; 1440px about 62px, 320px full room about 28px; smallest is the 28px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x404 of the 512px cell; fix: object 11.9px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 62,
+          "height": 62
+        },
+        "smallest": {
+          "width": 20.2,
+          "height": 20.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "diamond-card",
+        "location": "GemGame .gem-catalogue-card: cards in play on the plaque; 1440px 26px (32px between breakpoints), 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x406 of the 512px cell; fix: object 15.3px at the largest, under 24px, object 10.2px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "gold-card",
+        "location": "GemGame .gem-catalogue-card: cards in play on the plaque; 1440px 26px (32px between breakpoints), 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell; fix: object 15.4px at the largest, under 24px, object 10.2px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "silver-card",
+        "location": "GemGame .gem-catalogue-card: cards in play on the plaque; 1440px 26px (32px between breakpoints), 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 302x405 of the 512px cell; fix: object 15.3px at the largest, under 24px, object 10.2px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "bronze-card",
+        "location": "GemGame .gem-catalogue-card: cards in play on the plaque; 1440px 26px (32px between breakpoints), 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell; fix: object 15.4px at the largest, under 24px, object 10.2px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "bomb-card",
+        "location": "GemGame .gem-catalogue-card: cards in play on the plaque; 1440px 26px (32px between breakpoints), 320px 24px; smallest is the 24px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x404 of the 512px cell; fix: object 15.4px at the largest, under 24px, object 10.2px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 26,
+          "height": 26
+        },
+        "smallest": {
+          "width": 17.3,
+          "height": 17.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "diamond-card",
+        "location": "GemGame Deck .gem-deck-kind .sprite in the game information; 44px; visible object 302x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-card",
+        "location": "GemGame Deck .gem-deck-kind .sprite in the game information; 44px; visible object 303x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "silver-card",
+        "location": "GemGame Deck .gem-deck-kind .sprite in the game information; 44px; visible object 302x405 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "bronze-card",
+        "location": "GemGame Deck .gem-deck-kind .sprite in the game information; 44px; visible object 303x406 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "bomb-card",
+        "location": "GemGame Deck .gem-deck-kind .sprite in the game information; 44px; visible object 303x404 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "card-back",
+        "location": "GemGame .gem-catalogue-mine .sprite: my card in the scoring rule; 1440px 22px (26px between breakpoints), 320px 24px; smallest is the 22px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x406 of the 512px cell; fix: object 13px at the largest, under 24px, object 9.4px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 15.8,
+          "height": 15.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "bomb-card",
+        "location": "GemGame .gem-bonus .sprite: bomb bonus chip; 1440px 20px, 320px full room 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 303x404 of the 512px cell; fix: object 11.8px at the largest, under 24px, object 6.8px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 11.5,
+          "height": 11.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "buyer-tray",
+        "location": "GemGame .gem-place-art: buyer tray under a market card, min(118%, 170px); 1440px 170px, 320px about 77px; smallest is the 77px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 400x347 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 170,
+          "height": 170
+        },
+        "smallest": {
+          "width": 55.4,
+          "height": 55.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "buyer-tray",
+        "location": "GemGame .gem-catalogue-tray: tray in the scoring rule; 1440px 22px, 320px 24px; smallest is the 22px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 400x347 of the 512px cell; fix: object 14.9px at the largest, under 24px, object 10.7px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 15.8,
+          "height": 15.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "waste-bin",
+        "location": "GemGame .gem-place-bin .gem-place-art, min(104%, 150px); 1440px 150px, 320px about 68px; smallest is the 68px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 280x362 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 49.0,
+          "height": 49.0
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "waste-bin",
+        "location": "GemGame .gem-catalogue-bin .sprite: bin in the scoring rule; 1440px 22px, 320px 24px; smallest is the 22px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 280x362 of the 512px cell; fix: object 12px at the largest, under 24px, object 8.7px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 15.8,
+          "height": 15.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "piece-token",
+        "location": "GemGame .gem-catalogue-piece .sprite: diamond earns a piece; 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 364x372 of the 512px cell; fix: object 11.4px at the largest, under 24px, object 8.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 11.5,
+          "height": 11.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "piece-token",
+        "location": "GemGame .gem-seat-text .sprite: pieces held; 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 364x372 of the 512px cell; fix: object 11.4px at the largest, under 24px, object 8.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 11.5,
+          "height": 11.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "piece-token",
+        "location": "GemGame .gem-bonus-piece .sprite: piece earned; 1440px 20px, 320px full room 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 364x372 of the 512px cell; fix: object 14.2px at the largest, under 24px, object 8.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 11.5,
+          "height": 11.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "piece-token",
+        "location": "GemGame .gem-pile .sprite: first-player bid choices; 34px; smallest is the 34px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 364x372 of the 512px cell; fix: object 17.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 34,
+          "height": 34
+        },
+        "smallest": {
+          "width": 24.5,
+          "height": 24.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "piece-token",
+        "location": "market-art.ts -> .match-prop-piece-token in the Mystery Exchange dock (match.css crop of the object); 1440px 24px, 320px 18px, 15px on a sideways phone; visible object 364x372 of the 512px cell; fix: object 17.1px at the largest, under 24px, object 10.7px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 373,
+          "height": 382
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "piece-token",
+        "location": "match-art.ts use-piece -> .match-prop-piece-token in the Hidden Word dock; 30px times prop scale, 20.4px at the tightest density; visible object 364x372 of the 512px cell; fix: object 21.3px at the largest, under 24px, object 14.5px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 20.4,
+          "height": 20.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T447"
+      },
+      {
+        "frame": "piece-token",
+        "location": "branch-choice-art.ts -> .match-inset-pledge in the vote button (match.css); 18px; visible object 364x372 of the 512px cell; fix: object 12.8px at the largest, under 24px, object 12.8px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 18,
+          "height": 18
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "piece-token",
+        "location": "results/Tournament.tsx .tour-chip .sprite (styles/modes.css): pieces a player holds; 22px; visible object 364x372 of the 512px cell; fix: object 15.6px at the largest, under 24px, object 15.6px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 22,
+          "height": 22
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T457"
+      },
+      {
+        "frame": "secret-partner-mask",
+        "location": "GemGame .gem-manito .sprite: whose score mine multiplies, during the bid; 1440px 56px, 320px 36px; smallest is the 36px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 405x312 of the 512px cell; fix: object 15.8px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 56,
+          "height": 56
+        },
+        "smallest": {
+          "width": 25.9,
+          "height": 25.9
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "secret-partner-mask",
+        "location": "GemGame .gem-mask-chip .sprite: mask chip on my seat; 18px, 14px under a pin; smallest is the 14px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 405x312 of the 512px cell; fix: object 11px at the largest, under 24px, object 6.1px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 18,
+          "height": 18
+        },
+        "smallest": {
+          "width": 10.1,
+          "height": 10.1
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "secret-partner-mask",
+        "location": "GemGame .gem-final-text .sprite: final result line; 22px; smallest is the 22px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 405x312 of the 512px cell; fix: object 13.4px at the largest, under 24px, object 9.7px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 15.8,
+          "height": 15.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "first-player-marker",
+        "location": "GemGame .gem-pawn: lead seat; 1440px 36px (26px in a full room), hidden at 320px; smallest is the 26px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 217x369 of the 512px cell; fix: object 15.3px at the largest, under 24px, object 7.9px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 36,
+          "height": 36
+        },
+        "smallest": {
+          "width": 18.7,
+          "height": 18.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "first-player-marker",
+        "location": "GemGame .gem-track-piece: lead in the exchange order; 1440px 32px, 320px 14.7px with nine seats; smallest is the 14.7px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 217x369 of the 512px cell; fix: object 13.6px at the largest, under 24px, object 4.5px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 32,
+          "height": 32
+        },
+        "smallest": {
+          "width": 10.6,
+          "height": 10.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "first-player-marker",
+        "location": "GemGame .gem-track-crown: next lead; 28px; smallest is the 28px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 217x369 of the 512px cell; fix: object 11.9px at the largest, under 24px, object 8.5px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28,
+          "height": 28
+        },
+        "smallest": {
+          "width": 20.2,
+          "height": 20.2
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "first-player-marker",
+        "location": "branch-choice-art.ts -> .match-inset-captain in the captain button (match.css); 20px in the label, 16px in the detail line; visible object 217x369 of the 512px cell; fix: object 8.5px at the largest, under 24px, object 6.8px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T456"
+      },
+      {
+        "frame": "player-marker",
+        "location": "GemGame .gem-pawn: seat; 1440px 36px (26px in a full room), hidden at 320px; smallest is the 26px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 230x352 of the 512px cell; fix: object 16.2px at the largest, under 24px, object 8.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 36,
+          "height": 36
+        },
+        "smallest": {
+          "width": 18.7,
+          "height": 18.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "player-marker",
+        "location": "GemGame .gem-track-piece: exchange order; 1440px 32px, 320px 14.7px with nine seats; smallest is the 14.7px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 230x352 of the 512px cell; fix: object 14.4px at the largest, under 24px, object 4.8px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 32,
+          "height": 32
+        },
+        "smallest": {
+          "width": 10.6,
+          "height": 10.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "peek-icon",
+        "location": "GemGame .gem-peek .sprite: peek button; 1440px 28px, 320px 22px; smallest is the 22px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 351x383 of the 512px cell; fix: object 19.2px at the largest, under 24px, object 10.9px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 28,
+          "height": 28
+        },
+        "smallest": {
+          "width": 15.8,
+          "height": 15.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "exchange-icon",
+        "location": "GemGame .gem-swap-mini .sprite: exchange sign on a pinned slot; 20px; smallest is the 20px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 360x369 of the 512px cell; fix: object 14.1px at the largest, under 24px, object 10.1px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 14.4,
+          "height": 14.4
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "exchange-icon",
+        "location": "GemGame History .gem-history .sprite in the game information; 24px; visible object 360x369 of the 512px cell; fix: object 16.9px at the largest, under 24px, object 16.9px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "score-gem",
+        "location": "GemGame .gem-seat-text .sprite: points; 16px; smallest is the 16px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 351x332 of the 512px cell; fix: object 10.4px at the largest, under 24px, object 7.5px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 11.5,
+          "height": 11.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "score-gem",
+        "location": "GemGame .gem-final-text .sprite: final result line; 22px; smallest is the 22px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 351x332 of the 512px cell; fix: object 14.3px at the largest, under 24px, object 10.3px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 15.8,
+          "height": 15.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "score-gem",
+        "location": "GemGame .gem-flying: settlement gem flying to a seat, effect; 30px; visible object 351x332 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 30,
+          "height": 30
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "sealed-bid-pouch",
+        "location": "GemGame .gem-pouch: first-player bid; 1440px clamp cap 150px, 320px 84px; smallest is the 84px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 344x379 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 60.5,
+          "height": 60.5
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/gems-table-atlas.webp",
+    "unused": [
+      "spare:8",
+      "spare:9",
+      "spare:10",
+      "spare:11",
+      "spare:12",
+      "spare:13",
+      "spare:14",
+      "spare:15"
+    ],
+    "uses": [
+      {
+        "frame": "catalogue-plaque",
+        "location": "tables.css .gem-catalogue-plaque i: three-part cut, end caps 72x136 and a stretched 80x136 middle; ends about 35x66px at 1440px and 37x70px at 320px (text-metric estimate); smallest is the 37px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: three-part cut with no kit, under 3 source px per CSS px",
+        "kind": "sliced",
+        "source": {
+          "width": 72,
+          "height": 136
+        },
+        "largest": {
+          "width": 35,
+          "height": 66
+        },
+        "smallest": {
+          "width": 26.6,
+          "height": 50.4
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "memo-tag",
+        "location": "tables.css .gem-pin-tag: note on a card I saw; 1440px about 63x55px, 320px about 34x40px (text-metric estimate); smallest is the 34px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box",
+        "kind": "whole",
+        "source": {
+          "width": 236,
+          "height": 316
+        },
+        "largest": {
+          "width": 63,
+          "height": 55
+        },
+        "smallest": {
+          "width": 24.5,
+          "height": 28.8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "memo-tag-stale",
+        "location": "tables.css .gem-pin-tag[data-frame=\"2\"]: note on a card I saw; 1440px about 63x55px, 320px about 34x40px (text-metric estimate); smallest is the 34px rule x 0.72 stage-zoom floor (stage-fit.ts); fix: whole frame stretched out of its own proportions to the box",
+        "kind": "whole",
+        "source": {
+          "width": 236,
+          "height": 316
+        },
+        "largest": {
+          "width": 63,
+          "height": 55
+        },
+        "smallest": {
+          "width": 24.5,
+          "height": 28.8
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "order-arrow",
+        "location": "GemGame .gem-track-arrow .sprite, 72% of the track pawn; 1440px 23px, 320px 10.6px with nine seats; smallest is the 10.6px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 401x246 of the 512px cell; fix: object 11.1px at the largest, under 24px, object 3.7px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 23,
+          "height": 23
+        },
+        "smallest": {
+          "width": 7.6,
+          "height": 7.6
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "done-seal",
+        "location": "GemGame .gem-track-seal, 60% of the track pawn; 1440px 19px, 320px 8.8px with nine seats; smallest is the 8.8px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 357x371 of the 512px cell; fix: object 13.4px at the largest, under 24px, object 4.4px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 19.2,
+          "height": 19.2
+        },
+        "smallest": {
+          "width": 6.3,
+          "height": 6.3
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "buyer-sold-stamp",
+        "location": "GemGame .gem-sold: sold buyer tray, clamp(26px, 34%, 40px); 1440px 40px, 320px 26px; smallest is the 26px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 373x381 of the 512px cell; fix: object 13.6px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 40,
+          "height": 40
+        },
+        "smallest": {
+          "width": 18.7,
+          "height": 18.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      },
+      {
+        "frame": "bomb-blast",
+        "location": "GemGame .gem-blast: bomb effect, 140% of the card slot growing to 1.25x; 1440px 151px, 320px full room 64px; smallest is the 56px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 426x428 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 151,
+          "height": 151
+        },
+        "smallest": {
+          "width": 40.3,
+          "height": 40.3
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "notebook-page",
+        "location": "GemGame .gem-notes-icon: my notebook caption; 22px; smallest is the 22px rule x 0.72 stage-zoom floor (stage-fit.ts); visible object 324x443 of the 512px cell; fix: object 13.9px at the largest, under 24px, object 10px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 15.8,
+          "height": 15.8
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T452"
+      }
+    ]
   }
 ]
