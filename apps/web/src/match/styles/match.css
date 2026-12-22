@@ -43,6 +43,7 @@ button.match-cell:focus-visible, button.match-control:focus-visible { outline: 2
 /* Tighter faces give up spacing first; only the tightest take the smaller step of each text. A game's own rules win. */
 :where(.match-panel[data-density="1"]) :is(.match-cell, .match-control) { min-height: 32px; }
 :where(.match-panel[data-density="2"]) :is(.match-cell, .match-control) { font-size: var(--type-note); min-height: 28px; }
+:where(.match-panel[data-density="1"]) .match-control { padding: 4px 8px; }
 :where(.match-panel[data-density="2"]) .match-control { padding: 4px 7px; }
 :where(.match-panel[data-density="2"]) .match-control-list { gap: 5px; }
 :where(.match-panel[data-density="2"]) .match-token-detail { font-size: var(--type-tight); line-height: 1.25; }
