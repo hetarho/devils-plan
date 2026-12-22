@@ -59,7 +59,6 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T477 | Shared text steps, kit insets and the test that guards them | ARCH DESIGN | - | doing@261222.uiux | - |
 | T478 | Hidden Word table: words that fit their plates, tabs, cards and ribbon | ARCH DESIGN | T477 | todo | - |
 | T479 | Hidden Word dock, envelopes, practice list and first answer | ARCH DESIGN | T478 | todo | - |
 | T480 | Play shell, sheets, buttons, fields and the clock | ARCH DESIGN | T479 | todo | - |
@@ -96,7 +95,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
-- gusta-implement-task T477
+- gusta-implement-task T478
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405
 - inspect work board for remaining tasks
