@@ -72,6 +72,7 @@ const TIGHT_PANEL = ".match-panel:is([data-density='1'], [data-density='2'])";
 const CARD_SLOTS =
   ':where(:root[data-theme]:not([data-image-free])) :is(.match-janggi-empty, .match-janggi-used, .match-code-empty):not(.match-drop-over)';
 const BOARD_ART = 'match/styles/board-art.css';
+const BANK_TABLE = "[data-match-style='bank-table']";
 
 /** The boxes of the site. A screen that is repaired adds its boxes here. */
 export const TEXT_RULES: TextRules = {
@@ -297,6 +298,27 @@ export const TEXT_RULES: TextRules = {
         '.match-cell',
         ".match-panel[data-density='1'] [data-match-style='eq-tiles'] .match-control",
         ".match-panel[data-density='2'] [data-match-style='eq-tiles'] .match-control",
+      ],
+    },
+    // Piggy Bank: the seats, the announced and answered notices and the counted coins.
+    {
+      draws: [
+        `${BANK_TABLE} .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead)`,
+        `${BANK_TABLE} .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead).match-tone-gold`,
+      ],
+      kits: ['bank-seat', 'bank-seat-lit'],
+      padding: [`${BANK_TABLE} .match-cell:is(.match-prop-bank-seat, .match-prop-bank-seat-lead)`],
+    },
+    {
+      draws: ["[data-match-style='bank-notice'] .match-cell.match-prop-call-plaque"],
+      kits: ['bank-call'],
+      padding: ["[data-match-style='bank-notice'] .match-cell.match-prop-call-plaque"],
+    },
+    {
+      draws: ["[data-match-style='bank-coins'] .match-prop-coin-tray > .match-picture"],
+      kits: ['bank-coin-tray'],
+      padding: [
+        "#game .match-panel[data-match-layout='bank'] [data-match-style='bank-coins'] .match-prop.match-prop-coin-tray",
       ],
     },
   ],

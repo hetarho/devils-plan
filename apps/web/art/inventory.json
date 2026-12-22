@@ -11253,7 +11253,7 @@
     "file": "assets/matches/bank-flag.svg",
     "uses": [
       {
-        "location": "match.css seat reset request, flat sign",
+        "location": "match.css seat reset request, flat sign, where the bank table is 460px or wider",
         "kind": "whole",
         "source": {
           "width": 16,
@@ -11264,8 +11264,8 @@
           "height": 14
         },
         "smallest": {
-          "width": 10,
-          "height": 10
+          "width": 14,
+          "height": 14
         },
         "informative": false,
         "growing": false,
@@ -11278,7 +11278,7 @@
     "file": "assets/matches/bank-hand.svg",
     "uses": [
       {
-        "location": "match.css seat pass control, flat sign",
+        "location": "match.css seat pass control, flat sign, where the bank table is 460px or wider",
         "kind": "whole",
         "source": {
           "width": 16,
@@ -11289,8 +11289,8 @@
           "height": 14
         },
         "smallest": {
-          "width": 10,
-          "height": 10
+          "width": 14,
+          "height": 14
         },
         "informative": false,
         "growing": false,
@@ -11303,7 +11303,7 @@
     "file": "assets/matches/bank-lead.svg",
     "uses": [
       {
-        "location": "match.css seat lead after score, flat sign",
+        "location": "match.css seat lead after the score, or before the name where the bank table is narrower than 460px, flat sign",
         "kind": "whole",
         "source": {
           "width": 16,
@@ -11314,8 +11314,8 @@
           "height": 14
         },
         "smallest": {
-          "width": 10,
-          "height": 10
+          "width": 14,
+          "height": 14
         },
         "informative": false,
         "growing": false,
@@ -14750,19 +14750,19 @@
       },
       {
         "frame": "piggy-bank",
-        "location": "match.css bank-table bank and passed bank pictures; 47–79px canvas outside the compact bank layouts",
+        "location": "match.css bank-table bank and passed bank pictures; 46–78px canvas outside the compact bank layouts",
         "kind": "whole",
         "source": {
           "width": 193,
           "height": 160
         },
         "largest": {
-          "width": 59.56,
-          "height": 49.38
+          "width": 58.79,
+          "height": 48.75
         },
         "smallest": {
-          "width": 35.43,
-          "height": 29.38
+          "width": 34.67,
+          "height": 28.75
         },
         "informative": true,
         "growing": false,
@@ -14771,7 +14771,7 @@
       },
       {
         "frame": "piggy-bank-open",
-        "location": "match.css [data-match-style=bank-dare] .match-prop-piggy-bank-open > .match-picture: a faded pig behind an opened bank, height 100% of its cell, about 50px at 1440px and 40px at 320px (estimate)",
+        "location": "match.css [data-match-style=bank-dare] .match-prop-piggy-bank-open > .match-picture: a faded pig behind an opened bank, height 100% of its cell, about 45px to 64px (estimate)",
         "kind": "whole",
         "source": {
           "width": 222,
@@ -15134,19 +15134,19 @@
       },
       {
         "frame": "piggy-bank",
-        "location": "match.css bank-table piggy-bank and passed bank: compact flat sign in the existing bank picture box",
+        "location": "match.css bank-table piggy-bank and passed bank: compact flat sign, 20px (the asked bank on a short or sideways phone) to 34px",
         "kind": "whole",
         "source": {
           "width": 32,
           "height": 32
         },
         "largest": {
-          "width": 29,
-          "height": 29
+          "width": 34,
+          "height": 34
         },
         "smallest": {
-          "width": 25,
-          "height": 25
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,
@@ -16907,7 +16907,7 @@
     "file": "assets/ui/bank-call.webp",
     "uses": [
       {
-        "location": "match.css bank-notice call and answer, audit boxes 106×40 to 320×52 CSS px, fixed corner",
+        "location": "match.css bank-notice call and answer, audit boxes 106×56 to 320×90 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16937,7 +16937,7 @@
     "file": "assets/ui/bank-coin-tray.webp",
     "uses": [
       {
-        "location": "match.css bank-coins deposit count, audit boxes 34×18 to 48×18 CSS px, fixed corner",
+        "location": "match.css bank-coins deposit count, audit boxes 34×22 to 80×26 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -16967,7 +16967,7 @@
     "file": "assets/ui/bank-seat-lit.webp",
     "uses": [
       {
-        "location": "match.css bank-table seat (lit), audit boxes 70×46 to 320×60 CSS px, fixed corner",
+        "location": "match.css bank-table seat (lit), audit boxes 88×50 to 320×70 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16997,7 +16997,7 @@
     "file": "assets/ui/bank-seat.webp",
     "uses": [
       {
-        "location": "match.css bank-table seat (plain), audit boxes 70×46 to 320×60 CSS px, fixed corner",
+        "location": "match.css bank-table seat (plain), audit boxes 88×50 to 320×70 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
