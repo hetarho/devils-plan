@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T10:48:05.068Z",
-  "sourceCommit": "79643702a6462e622f65dc30676e9566f55249e5",
+  "snapshotAt": "2026-12-22T11:14:43.189Z",
+  "sourceCommit": "1a14292d22a0a5cc1395d1f89699edd8709090ee",
   "group": {
     "id": "coverwall",
     "branch": "yammy/dsnart5h/4",
@@ -18,7 +18,7 @@
       "T511"
     ],
     "lastRun": {
-      "id": "369a0f5b-7a44-490b-b882-75bfa7b44cba",
+      "id": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,17 +39,11 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-22T10:41:11.179Z",
-      "stoppedAt": "2026-12-22T10:47:50.001Z",
-      "dispatched": 1,
-      "outcome": "needs-attention",
-      "failures": [
-        {
-          "attempt": "67d93d80-0f38-445d-be83-e9c6c78eea92",
-          "role": "worker",
-          "error": "T511: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
-        }
-      ],
+      "startedAt": "2026-12-22T10:48:26.910Z",
+      "stoppedAt": "2026-12-22T11:14:24.512Z",
+      "dispatched": 6,
+      "outcome": "dispatch-limit",
+      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -80,27 +74,112 @@
         "T511"
       ],
       "lane": null,
-      "owner": "369a0f5b-7a44-490b-b882-75bfa7b44cba/worker-1",
+      "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/worker-1",
       "contributors": [
-        "369a0f5b-7a44-490b-b882-75bfa7b44cba/worker-1"
+        "369a0f5b-7a44-490b-b882-75bfa7b44cba/worker-1",
+        "fd30dfb0-1d9f-4f41-87c2-c41249faa272/worker-1"
       ],
       "status": "blocked",
-      "reason": "T511: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+      "reason": "decision: 정사각형에서 피사체 크기를 맞추는 기준과 가로 띠에서 보드 전체를 표시하는 기준 중 어느 쪽을 우선할까요?",
       "createdAt": "2026-12-22T10:41:11.672Z",
       "startCommit": "79643702a6462e622f65dc30676e9566f55249e5",
+      "submittedBase": "1a14292d22a0a5cc1395d1f89699edd8709090ee",
+      "submissionId": "cbe77518-ae72-4755-b8c2-c7a7cdc2c281",
+      "submittedAt": "2026-12-22T11:05:07.416Z",
+      "risk": null,
       "dispatch": {
-        "id": "bc03ee6f-78be-419e-8222-22fe25007976",
-        "runner": "369a0f5b-7a44-490b-b882-75bfa7b44cba",
+        "id": "d5a16259-296d-407d-9500-37368ea80d49",
+        "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
         "role": "worker",
         "slot": 1,
         "provider": "codex",
         "model": "gpt-6.2-sol",
         "status": "finished",
-        "startedAt": "2026-12-22T10:41:34.683Z",
-        "finishedAt": "2026-12-22T10:47:49.292Z",
-        "error": "T511: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
-        "summary": "Codex 이미지 생성으로 [Wall Go 커버](/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/coverwall-T511-67d93d80/apps/web/public/assets/covers/boundary.webp)를 교체했습니다. 불투명 1440×640 WebP는 230,876바이트이며, 보드는 가운데 정사각형 너비의 88.3%를 차지합니다. 96px 정사각형과 1440×317 가로 띠에서 말 네 개를 확인했습니다. 타입 검사와 ARCH-15 단위 검사 18개가 통과했습니다. 전체 웹 스위트, 빌드, 통합 검사는 공유 최종 관문에 인계했습니다."
-      }
+        "startedAt": "2026-12-22T11:11:17.275Z",
+        "finishedAt": "2026-12-22T11:14:24.187Z",
+        "error": null,
+        "summary": "재생성 후보는 앞뒤 모두 7열이고 숯빛 직조가 뚜렷하지만, 일부 벽이 격자선에 맞지 않아 커버 교체를 보류했습니다. 가장 좁은 가로 띠에 보드 전체를 담으려면 높이가 정사각형의 49.5% 이하여야 합니다. 비교 커버의 피사체 높이는 78–85%입니다. 측정 결과를 T511에 기록하고 후보와 비교 시트를 작업용 폴더에 보관했습니다."
+      },
+      "reviewHistory": [
+        {
+          "id": "b9d10df5-c1af-4726-975a-93c6539f8dbf",
+          "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The new Wall Go picture is good and should be kept, but in the app three of its five uses still show the board cut off on the left. Those square crops are taken at 69% from the left, not from the centre as T511 assumed, and fixing that means changing a CSS rule the task was told not to touch.\n\nCommit 53b53536 (base da4003f8):\n- **File checks:** 1440×640 opaque WebP, 230,876 bytes.\n- **Picture:** the board and pieces are 565 px wide (88.3% of the middle square), on charcoal cloth with two red and two blue pieces.\n- **Wide cards:** their crops are centred, so the composition works there.\n- **Tests:** I did not run tests or a browser. The worker records typecheck and web tests passing (27 files, 313 tests); the final gate stays with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T511 · apps/web/src/styles/style.css:92",
+              "message": "`.game-art` sets `object-position: 69% center`, a rule written for the Cube Count cover. Nothing overrides it for the picker setup cover, the game tile or the tournament stage, which are three of this file's five uses.\n\n**Effect:** a square box shows source x 552–1192, not the middle square 400–1040. The board spans x 429–993, so 123 px (22% of its width) is cut off at the left and 198 px of bare cloth is left on the right. All four pieces stay visible. To reproduce, crop the file to 640×640 starting at x=552.\n\n**Why checks missed it:** the implementer looked at a centre crop, which these three places never draw. The centre-crop assumption comes from spec/review/cover-wall-261222.md. This is not new with this commit: the old cover was cut the same way.\n\n**A new picture cannot fix it:** the middle square and the app's window overlap by only 488 px, below the required 80% board width (512 px).\n\n**Needed (coordinator decision):** extend T511 to style.css, or add a follow-up task, and correct that assumption. Limit the 69% rule to `/assets/cube-cover.webp` so other covers crop from the centre. Keep this picture, then re-check the square crop as the app draws it. By eye, the same rule also clips hi-lo, lone-number and hold-bid in the setup step."
+            },
+            {
+              "priority": "P3",
+              "where": "T511 · spec/tasks/T511.cover-wall.md (result, verified)",
+              "message": "The recorded blue-piece range y=289–395 is wrong: the shaded side of the blue cylinder reaches about y=420. It is still inside the middle half (160–480) and the 1440×317 strip, so only the record needs correcting."
+            }
+          ],
+          "commit": "53b53536f14ccaa5825e4ec49602aa1921506581",
+          "baseCommit": "da4003f8da3f9198aae2fae2d0259044f2f97d99",
+          "submissionId": "ec535027-314c-442f-ab18-cedcbfc5a3c6",
+          "createdAt": "2026-12-22T10:49:30.700Z",
+          "finishedAt": "2026-12-22T10:54:45.098Z",
+          "invalidatedAt": "2026-12-22T10:54:45.173Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "4ae3bbb1-7689-4d39-8734-ab91ddc1de08",
+          "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The crop problem from the last review is fixed: the whole board and all four pieces now show in the square tiles and the wide cards. The new picture still needs work. Its board grid is broken, it no longer looks like the same table as the other covers, and its subject is much smaller than theirs.\n\nCommit 9bd31cc5 (base 1a14292d):\n- **File:** 1440×640 opaque lossy WebP, 247,070 bytes. The inventory is unchanged.\n- **Crop:** the board spans x 610–1160, inside the 552–1192 square and about 86% of its width.\n- **Tests:** the worker records typecheck and web tests passing (27 files, 313 tests) on a tree with this same image. I did not rerun them or open a browser, so the final gate stays with the coordinator host.\n- **Missing evidence:** the contact sheet is not in the repository, so I compared the picture with the four reference covers directly.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T511 · apps/web/public/assets/covers/boundary.webp (board grid)",
+              "message": "The grid does not make one board. Behind the walls it has 8 columns, with lines at x ≈ 731, 782, 832, 882, 933, 984 and 1035 (rows y 220–246). In front of the walls it has 9, with lines at x ≈ 688, 745, 802, 857, 915, 971, 1027 and 1083 (rows y 376–398).\n\n**Effect:** the lines do not continue across the board. The middle wall at x ≈ 886 follows a line at the back but lands in the middle of a front cell (857–915). The two wall frames look like trays laid on top. Wall Go is 7×7 (packages/engine/src/games/boundary/board.ts:9), and the old cover the task names as the model has its walls along the grid.\n\n**Needed:** a picture with the same columns in front of and behind the walls (preferably 7×7) and the walls on grid lines. Verify by counting the columns on both sides."
+            },
+            {
+              "priority": "P2",
+              "where": "T511 · apps/web/public/assets/covers/boundary.webp (cloth and light)",
+              "message": "The cloth is an almost flat, dark brown fill, not the charcoal weave of the other covers.\n\n| Cover | Cloth mean RGB | Weave contrast |\n|---|---|---|\n| This picture | 30, 24, 22 | 1.9 |\n| gem-exchange, gradation, word-compass | 34–37, 33–36, 34–39 | 3.6–5.8 |\n| First try (53b53536) | 38, 33, 31 | 5.2 |\n\nWeave contrast is the spread of brightness against the 5 px horizontal average, on 32×32 cloth patches. The light is also flat, the pieces cast hardly any shadow, and the surfaces look like a smooth render.\n\n**Misses:** the goal, acceptance 2 (woven charcoal cloth, warm light from above, soft contact shadow), acceptance 4 (one ground, one light, one material family) and DESIGN-16's dark neutral table.\n\n**Needed:** regenerate with the four reference covers as inputs (the first try is also a useful look reference) until weave, tone and light match, then redo the contact sheet."
+            },
+            {
+              "priority": "P2",
+              "where": "T511 · acceptance 3 and 4 (subject size)",
+              "message": "In the 640×640 crop the board is 86% wide but only 34% tall (y 212–428). The subjects in gem-exchange, gradation, word-compass and symmetric are 78–85% tall, and the first try was 75%. At 96 px this board is about 32 px high, with wide bare bands above and below. The result records only the subject's width.\n\n**Planning conflict (coordinator decision):** acceptance 3 also wants the whole board in the wide uses. The 108 px strip shows only 317 px of source height, about 50% of the square, so a whole board cannot also be as tall as the other subjects.\n\n**Options:**\n- Let that strip trim the board's edges, so a three-quarter view like the first try can be used.\n- Keep the whole-board rule, define \"same size\" as width, and raise the viewpoint so the board uses more of the 317 px."
+            }
+          ],
+          "commit": "9bd31cc5647a8380e499a9ca1e2701e27dd16d73",
+          "baseCommit": "1a14292d22a0a5cc1395d1f89699edd8709090ee",
+          "submissionId": "cbe77518-ae72-4755-b8c2-c7a7cdc2c281",
+          "createdAt": "2026-12-22T11:05:08.371Z",
+          "finishedAt": "2026-12-22T11:11:16.358Z",
+          "invalidatedAt": "2026-12-22T11:11:16.546Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T511",
+          "commit": "9bd31cc5647a8380e499a9ca1e2701e27dd16d73",
+          "at": "2026-12-22T11:05:07.347Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T11:04:55.432Z",
+              "finishedAt": "2026-12-22T11:05:06.820Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T11:04:55.432Z",
+          "finishedAt": "2026-12-22T11:05:06.820Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -352,6 +431,1051 @@
               "error": "T511: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
             }
           ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 435,
+      "at": "2026-12-22T10:48:23.954Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 436,
+      "at": "2026-12-22T10:48:26.923Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:48:26.910Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 437,
+      "at": "2026-12-22T10:48:26.950Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/worker-1",
+        "contributors": [
+          "369a0f5b-7a44-490b-b882-75bfa7b44cba/worker-1",
+          "fd30dfb0-1d9f-4f41-87c2-c41249faa272/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 441,
+      "at": "2026-12-22T10:48:32.129Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5b48776e-a637-42de-95a3-0b1ffe1e1834",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:48:32.129Z"
+        }
+      }
+    },
+    {
+      "sequence": 442,
+      "at": "2026-12-22T10:48:32.165Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5b48776e-a637-42de-95a3-0b1ffe1e1834",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T10:48:32.129Z"
+        }
+      }
+    },
+    {
+      "sequence": 445,
+      "at": "2026-12-22T10:49:10.721Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 446,
+      "at": "2026-12-22T10:49:11.585Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 447,
+      "at": "2026-12-22T10:49:11.706Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 448,
+      "at": "2026-12-22T10:49:29.812Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "53b53536f14ccaa5825e4ec49602aa1921506581",
+        "submittedBase": "da4003f8da3f9198aae2fae2d0259044f2f97d99",
+        "submissionId": "ec535027-314c-442f-ab18-cedcbfc5a3c6",
+        "submittedAt": "2026-12-22T10:49:29.812Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T511",
+            "commit": "53b53536f14ccaa5825e4ec49602aa1921506581",
+            "at": "2026-12-22T10:49:29.765Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T10:49:12.153Z",
+                "finishedAt": "2026-12-22T10:49:29.128Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T10:49:12.153Z",
+            "finishedAt": "2026-12-22T10:49:29.128Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 449,
+      "at": "2026-12-22T10:49:29.851Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "5b48776e-a637-42de-95a3-0b1ffe1e1834",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:48:32.129Z",
+          "finishedAt": "2026-12-22T10:49:29.851Z",
+          "error": null,
+          "summary": "T511의 타입 검사와 전체 웹 프로젝트 검사 313개가 커밋 `72481d975e866b463e8f335e78d25af3e100a89b`에서 통과했습니다. 마지막 완료 기준과 검증 SHA를 기록했습니다. 태스크 문서 변경을 호스트 러너에 인계합니다."
+        }
+      }
+    },
+    {
+      "sequence": 450,
+      "at": "2026-12-22T10:49:30.700Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "b9d10df5-c1af-4726-975a-93c6539f8dbf",
+          "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+          "status": "reviewing",
+          "commit": "53b53536f14ccaa5825e4ec49602aa1921506581",
+          "baseCommit": "da4003f8da3f9198aae2fae2d0259044f2f97d99",
+          "submissionId": "ec535027-314c-442f-ab18-cedcbfc5a3c6",
+          "createdAt": "2026-12-22T10:49:30.700Z"
+        }
+      }
+    },
+    {
+      "sequence": 451,
+      "at": "2026-12-22T10:50:02.309Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "eb77af39-8ec2-4ded-9c43-4f8df72bf9a0",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:50:02.309Z"
+        }
+      }
+    },
+    {
+      "sequence": 452,
+      "at": "2026-12-22T10:50:02.454Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "eb77af39-8ec2-4ded-9c43-4f8df72bf9a0",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T10:50:02.309Z"
+        }
+      }
+    },
+    {
+      "sequence": 483,
+      "at": "2026-12-22T10:54:45.098Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "The new Wall Go picture is good and should be kept, but in the app three of its five uses still show the board cut off on the left. Those square crops are taken at 69% from the left, not from the centre as T511 assumed, and fixing that means changing a CSS rule the task was told not to touch.\n\nCommit 53b53536 (base da4003f8):\n- **File checks:** 1440×640 opaque WebP, 230,876 bytes.\n- **Picture:** the board and pieces are 565 px wide (88.3% of the middle square), on charcoal cloth with two red and two blue pieces.\n- **Wide cards:** their crops are centred, so the composition works there.\n- **Tests:** I did not run tests or a browser. The worker records typecheck and web tests passing (27 files, 313 tests); the final gate stays with the coordinator host.",
+        "review": {
+          "id": "b9d10df5-c1af-4726-975a-93c6539f8dbf",
+          "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The new Wall Go picture is good and should be kept, but in the app three of its five uses still show the board cut off on the left. Those square crops are taken at 69% from the left, not from the centre as T511 assumed, and fixing that means changing a CSS rule the task was told not to touch.\n\nCommit 53b53536 (base da4003f8):\n- **File checks:** 1440×640 opaque WebP, 230,876 bytes.\n- **Picture:** the board and pieces are 565 px wide (88.3% of the middle square), on charcoal cloth with two red and two blue pieces.\n- **Wide cards:** their crops are centred, so the composition works there.\n- **Tests:** I did not run tests or a browser. The worker records typecheck and web tests passing (27 files, 313 tests); the final gate stays with the coordinator host.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T511 · apps/web/src/styles/style.css:92",
+              "message": "`.game-art` sets `object-position: 69% center`, a rule written for the Cube Count cover. Nothing overrides it for the picker setup cover, the game tile or the tournament stage, which are three of this file's five uses.\n\n**Effect:** a square box shows source x 552–1192, not the middle square 400–1040. The board spans x 429–993, so 123 px (22% of its width) is cut off at the left and 198 px of bare cloth is left on the right. All four pieces stay visible. To reproduce, crop the file to 640×640 starting at x=552.\n\n**Why checks missed it:** the implementer looked at a centre crop, which these three places never draw. The centre-crop assumption comes from spec/review/cover-wall-261222.md. This is not new with this commit: the old cover was cut the same way.\n\n**A new picture cannot fix it:** the middle square and the app's window overlap by only 488 px, below the required 80% board width (512 px).\n\n**Needed (coordinator decision):** extend T511 to style.css, or add a follow-up task, and correct that assumption. Limit the 69% rule to `/assets/cube-cover.webp` so other covers crop from the centre. Keep this picture, then re-check the square crop as the app draws it. By eye, the same rule also clips hi-lo, lone-number and hold-bid in the setup step."
+            },
+            {
+              "priority": "P3",
+              "where": "T511 · spec/tasks/T511.cover-wall.md (result, verified)",
+              "message": "The recorded blue-piece range y=289–395 is wrong: the shaded side of the blue cylinder reaches about y=420. It is still inside the middle half (160–480) and the 1440×317 strip, so only the record needs correcting."
+            }
+          ],
+          "commit": "53b53536f14ccaa5825e4ec49602aa1921506581",
+          "baseCommit": "da4003f8da3f9198aae2fae2d0259044f2f97d99",
+          "submissionId": "ec535027-314c-442f-ab18-cedcbfc5a3c6",
+          "createdAt": "2026-12-22T10:49:30.700Z",
+          "finishedAt": "2026-12-22T10:54:45.098Z"
+        }
+      }
+    },
+    {
+      "sequence": 484,
+      "at": "2026-12-22T10:54:45.122Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "eb77af39-8ec2-4ded-9c43-4f8df72bf9a0",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:50:02.309Z",
+          "finishedAt": "2026-12-22T10:54:45.122Z",
+          "error": null,
+          "summary": "The new Wall Go picture is good and should be kept, but in the app three of its five uses still show the board cut off on the left. Those square crops are taken at 69% from the left, not from the centre as T511 assumed, and fixing that means changing a CSS rule the task was told not to touch.\n\nCommit 53b53536 (base da4003f8):\n- **File checks:** 1440×640 opaque WebP, 230,876 bytes.\n- **Picture:** the board and pieces are 565 px wide (88.3% of the middle square), on charcoal cloth with two red and two blue pieces.\n- **Wide cards:** their crops are centred, so the composition works there.\n- **Tests:** I did not run tests or a browser. The worker records typecheck and web tests passing (27 files, 313 tests); the final gate stays with the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 485,
+      "at": "2026-12-22T10:54:45.173Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "b9d10df5-c1af-4726-975a-93c6539f8dbf",
+            "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The new Wall Go picture is good and should be kept, but in the app three of its five uses still show the board cut off on the left. Those square crops are taken at 69% from the left, not from the centre as T511 assumed, and fixing that means changing a CSS rule the task was told not to touch.\n\nCommit 53b53536 (base da4003f8):\n- **File checks:** 1440×640 opaque WebP, 230,876 bytes.\n- **Picture:** the board and pieces are 565 px wide (88.3% of the middle square), on charcoal cloth with two red and two blue pieces.\n- **Wide cards:** their crops are centred, so the composition works there.\n- **Tests:** I did not run tests or a browser. The worker records typecheck and web tests passing (27 files, 313 tests); the final gate stays with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T511 · apps/web/src/styles/style.css:92",
+                "message": "`.game-art` sets `object-position: 69% center`, a rule written for the Cube Count cover. Nothing overrides it for the picker setup cover, the game tile or the tournament stage, which are three of this file's five uses.\n\n**Effect:** a square box shows source x 552–1192, not the middle square 400–1040. The board spans x 429–993, so 123 px (22% of its width) is cut off at the left and 198 px of bare cloth is left on the right. All four pieces stay visible. To reproduce, crop the file to 640×640 starting at x=552.\n\n**Why checks missed it:** the implementer looked at a centre crop, which these three places never draw. The centre-crop assumption comes from spec/review/cover-wall-261222.md. This is not new with this commit: the old cover was cut the same way.\n\n**A new picture cannot fix it:** the middle square and the app's window overlap by only 488 px, below the required 80% board width (512 px).\n\n**Needed (coordinator decision):** extend T511 to style.css, or add a follow-up task, and correct that assumption. Limit the 69% rule to `/assets/cube-cover.webp` so other covers crop from the centre. Keep this picture, then re-check the square crop as the app draws it. By eye, the same rule also clips hi-lo, lone-number and hold-bid in the setup step."
+              },
+              {
+                "priority": "P3",
+                "where": "T511 · spec/tasks/T511.cover-wall.md (result, verified)",
+                "message": "The recorded blue-piece range y=289–395 is wrong: the shaded side of the blue cylinder reaches about y=420. It is still inside the middle half (160–480) and the 1440×317 strip, so only the record needs correcting."
+              }
+            ],
+            "commit": "53b53536f14ccaa5825e4ec49602aa1921506581",
+            "baseCommit": "da4003f8da3f9198aae2fae2d0259044f2f97d99",
+            "submissionId": "ec535027-314c-442f-ab18-cedcbfc5a3c6",
+            "createdAt": "2026-12-22T10:49:30.700Z",
+            "finishedAt": "2026-12-22T10:54:45.098Z",
+            "invalidatedAt": "2026-12-22T10:54:45.173Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 486,
+      "at": "2026-12-22T10:54:45.343Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "311ad13e-a64d-45e4-b769-6a615d4c9bb0",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:54:45.343Z"
+        }
+      }
+    },
+    {
+      "sequence": 487,
+      "at": "2026-12-22T10:54:45.378Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "311ad13e-a64d-45e4-b769-6a615d4c9bb0",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T10:54:45.343Z"
+        }
+      }
+    },
+    {
+      "sequence": 493,
+      "at": "2026-12-22T10:55:30.769Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "decision: 정사각형 커버 잘림을 어느 태스크에서 수정할까요?"
+      }
+    },
+    {
+      "sequence": 494,
+      "at": "2026-12-22T10:55:30.789Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "311ad13e-a64d-45e4-b769-6a615d4c9bb0",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:54:45.343Z",
+          "finishedAt": "2026-12-22T10:55:30.789Z",
+          "error": null,
+          "summary": "새 커버를 유지하고 파란 원통의 아래쪽 경계를 약 y=425로 정정했습니다. 파일 기반 재현 검사에서 실제 정사각형 크롭 세 곳이 보드 왼쪽 123px(약 22%)을 잘라내는 것을 확인했습니다. 현재 T511은 수정에 필요한 `style.css`를 편집 범위에서 제외합니다. 기존 타입 검사와 웹 검사 313개의 통과 기록은 검증 SHA와 함께 보존했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 495,
+      "at": "2026-12-22T10:55:31.059Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:48:26.910Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-22T10:55:31.048Z",
+            "deadlineAt": "2026-12-22T11:10:30.678Z",
+            "attempts": [
+              {
+                "attempt": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+                "taskId": "T511",
+                "question": "정사각형 커버 잘림을 어느 태스크에서 수정할까요?",
+                "requestedAt": "2026-12-22T10:55:30.769Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 525,
+      "at": "2026-12-22T10:58:48.220Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 526,
+      "at": "2026-12-22T10:58:52.281Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:48:26.910Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 527,
+      "at": "2026-12-22T10:58:52.501Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d761c406-ed7f-4c09-bf3e-6445a2149109",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:58:52.501Z"
+        }
+      }
+    },
+    {
+      "sequence": 528,
+      "at": "2026-12-22T10:58:52.543Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d761c406-ed7f-4c09-bf3e-6445a2149109",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T10:58:52.501Z"
+        }
+      }
+    },
+    {
+      "sequence": 548,
+      "at": "2026-12-22T11:04:54.021Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 549,
+      "at": "2026-12-22T11:04:54.837Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 550,
+      "at": "2026-12-22T11:04:54.975Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 551,
+      "at": "2026-12-22T11:05:07.416Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "1a14292d22a0a5cc1395d1f89699edd8709090ee",
+        "submissionId": "cbe77518-ae72-4755-b8c2-c7a7cdc2c281",
+        "submittedAt": "2026-12-22T11:05:07.416Z",
+        "steps": [
+          {
+            "taskId": "T511",
+            "commit": "9bd31cc5647a8380e499a9ca1e2701e27dd16d73",
+            "at": "2026-12-22T11:05:07.347Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T11:04:55.432Z",
+                "finishedAt": "2026-12-22T11:05:06.820Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T11:04:55.432Z",
+            "finishedAt": "2026-12-22T11:05:06.820Z"
+          }
+        ],
+        "verifiedCommit": "9bd31cc5647a8380e499a9ca1e2701e27dd16d73"
+      }
+    },
+    {
+      "sequence": 552,
+      "at": "2026-12-22T11:05:07.504Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "d761c406-ed7f-4c09-bf3e-6445a2149109",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:58:52.501Z",
+          "finishedAt": "2026-12-22T11:05:07.504Z",
+          "error": null,
+          "summary": "Wall Go 커버를 오른쪽에 배치한 낮은 시점의 이미지로 다시 생성했습니다. 1440×640 불투명 WebP는 247,070바이트입니다. 보드는 실제 69% 정사각형 크롭 너비의 85.6%를 차지하며, 96px 정사각형과 1440×317 가로 띠 모두에서 보드 전체와 말 네 개가 보입니다. 타입 검사와 전체 웹 테스트 313개가 통과했습니다. 완료 기준과 검증 결과를 기록해 호스트 러너에 인계합니다."
+        }
+      }
+    },
+    {
+      "sequence": 553,
+      "at": "2026-12-22T11:05:08.371Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "4ae3bbb1-7689-4d39-8734-ab91ddc1de08",
+          "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+          "status": "reviewing",
+          "commit": "9bd31cc5647a8380e499a9ca1e2701e27dd16d73",
+          "baseCommit": "1a14292d22a0a5cc1395d1f89699edd8709090ee",
+          "submissionId": "cbe77518-ae72-4755-b8c2-c7a7cdc2c281",
+          "createdAt": "2026-12-22T11:05:08.371Z"
+        }
+      }
+    },
+    {
+      "sequence": 554,
+      "at": "2026-12-22T11:05:26.482Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "e2b0c5be-d7e6-4eef-a488-f0efb509c535",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:05:26.481Z"
+        }
+      }
+    },
+    {
+      "sequence": 555,
+      "at": "2026-12-22T11:05:26.563Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "e2b0c5be-d7e6-4eef-a488-f0efb509c535",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T11:05:26.481Z"
+        }
+      }
+    },
+    {
+      "sequence": 588,
+      "at": "2026-12-22T11:11:16.358Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "The crop problem from the last review is fixed: the whole board and all four pieces now show in the square tiles and the wide cards. The new picture still needs work. Its board grid is broken, it no longer looks like the same table as the other covers, and its subject is much smaller than theirs.\n\nCommit 9bd31cc5 (base 1a14292d):\n- **File:** 1440×640 opaque lossy WebP, 247,070 bytes. The inventory is unchanged.\n- **Crop:** the board spans x 610–1160, inside the 552–1192 square and about 86% of its width.\n- **Tests:** the worker records typecheck and web tests passing (27 files, 313 tests) on a tree with this same image. I did not rerun them or open a browser, so the final gate stays with the coordinator host.\n- **Missing evidence:** the contact sheet is not in the repository, so I compared the picture with the four reference covers directly.",
+        "review": {
+          "id": "4ae3bbb1-7689-4d39-8734-ab91ddc1de08",
+          "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The crop problem from the last review is fixed: the whole board and all four pieces now show in the square tiles and the wide cards. The new picture still needs work. Its board grid is broken, it no longer looks like the same table as the other covers, and its subject is much smaller than theirs.\n\nCommit 9bd31cc5 (base 1a14292d):\n- **File:** 1440×640 opaque lossy WebP, 247,070 bytes. The inventory is unchanged.\n- **Crop:** the board spans x 610–1160, inside the 552–1192 square and about 86% of its width.\n- **Tests:** the worker records typecheck and web tests passing (27 files, 313 tests) on a tree with this same image. I did not rerun them or open a browser, so the final gate stays with the coordinator host.\n- **Missing evidence:** the contact sheet is not in the repository, so I compared the picture with the four reference covers directly.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T511 · apps/web/public/assets/covers/boundary.webp (board grid)",
+              "message": "The grid does not make one board. Behind the walls it has 8 columns, with lines at x ≈ 731, 782, 832, 882, 933, 984 and 1035 (rows y 220–246). In front of the walls it has 9, with lines at x ≈ 688, 745, 802, 857, 915, 971, 1027 and 1083 (rows y 376–398).\n\n**Effect:** the lines do not continue across the board. The middle wall at x ≈ 886 follows a line at the back but lands in the middle of a front cell (857–915). The two wall frames look like trays laid on top. Wall Go is 7×7 (packages/engine/src/games/boundary/board.ts:9), and the old cover the task names as the model has its walls along the grid.\n\n**Needed:** a picture with the same columns in front of and behind the walls (preferably 7×7) and the walls on grid lines. Verify by counting the columns on both sides."
+            },
+            {
+              "priority": "P2",
+              "where": "T511 · apps/web/public/assets/covers/boundary.webp (cloth and light)",
+              "message": "The cloth is an almost flat, dark brown fill, not the charcoal weave of the other covers.\n\n| Cover | Cloth mean RGB | Weave contrast |\n|---|---|---|\n| This picture | 30, 24, 22 | 1.9 |\n| gem-exchange, gradation, word-compass | 34–37, 33–36, 34–39 | 3.6–5.8 |\n| First try (53b53536) | 38, 33, 31 | 5.2 |\n\nWeave contrast is the spread of brightness against the 5 px horizontal average, on 32×32 cloth patches. The light is also flat, the pieces cast hardly any shadow, and the surfaces look like a smooth render.\n\n**Misses:** the goal, acceptance 2 (woven charcoal cloth, warm light from above, soft contact shadow), acceptance 4 (one ground, one light, one material family) and DESIGN-16's dark neutral table.\n\n**Needed:** regenerate with the four reference covers as inputs (the first try is also a useful look reference) until weave, tone and light match, then redo the contact sheet."
+            },
+            {
+              "priority": "P2",
+              "where": "T511 · acceptance 3 and 4 (subject size)",
+              "message": "In the 640×640 crop the board is 86% wide but only 34% tall (y 212–428). The subjects in gem-exchange, gradation, word-compass and symmetric are 78–85% tall, and the first try was 75%. At 96 px this board is about 32 px high, with wide bare bands above and below. The result records only the subject's width.\n\n**Planning conflict (coordinator decision):** acceptance 3 also wants the whole board in the wide uses. The 108 px strip shows only 317 px of source height, about 50% of the square, so a whole board cannot also be as tall as the other subjects.\n\n**Options:**\n- Let that strip trim the board's edges, so a three-quarter view like the first try can be used.\n- Keep the whole-board rule, define \"same size\" as width, and raise the viewpoint so the board uses more of the 317 px."
+            }
+          ],
+          "commit": "9bd31cc5647a8380e499a9ca1e2701e27dd16d73",
+          "baseCommit": "1a14292d22a0a5cc1395d1f89699edd8709090ee",
+          "submissionId": "cbe77518-ae72-4755-b8c2-c7a7cdc2c281",
+          "createdAt": "2026-12-22T11:05:08.371Z",
+          "finishedAt": "2026-12-22T11:11:16.358Z"
+        }
+      }
+    },
+    {
+      "sequence": 589,
+      "at": "2026-12-22T11:11:16.416Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "e2b0c5be-d7e6-4eef-a488-f0efb509c535",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:05:26.481Z",
+          "finishedAt": "2026-12-22T11:11:16.416Z",
+          "error": null,
+          "summary": "The crop problem from the last review is fixed: the whole board and all four pieces now show in the square tiles and the wide cards. The new picture still needs work. Its board grid is broken, it no longer looks like the same table as the other covers, and its subject is much smaller than theirs.\n\nCommit 9bd31cc5 (base 1a14292d):\n- **File:** 1440×640 opaque lossy WebP, 247,070 bytes. The inventory is unchanged.\n- **Crop:** the board spans x 610–1160, inside the 552–1192 square and about 86% of its width.\n- **Tests:** the worker records typecheck and web tests passing (27 files, 313 tests) on a tree with this same image. I did not rerun them or open a browser, so the final gate stays with the coordinator host.\n- **Missing evidence:** the contact sheet is not in the repository, so I compared the picture with the four reference covers directly."
+        }
+      }
+    },
+    {
+      "sequence": 590,
+      "at": "2026-12-22T11:11:16.547Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "b9d10df5-c1af-4726-975a-93c6539f8dbf",
+            "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The new Wall Go picture is good and should be kept, but in the app three of its five uses still show the board cut off on the left. Those square crops are taken at 69% from the left, not from the centre as T511 assumed, and fixing that means changing a CSS rule the task was told not to touch.\n\nCommit 53b53536 (base da4003f8):\n- **File checks:** 1440×640 opaque WebP, 230,876 bytes.\n- **Picture:** the board and pieces are 565 px wide (88.3% of the middle square), on charcoal cloth with two red and two blue pieces.\n- **Wide cards:** their crops are centred, so the composition works there.\n- **Tests:** I did not run tests or a browser. The worker records typecheck and web tests passing (27 files, 313 tests); the final gate stays with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T511 · apps/web/src/styles/style.css:92",
+                "message": "`.game-art` sets `object-position: 69% center`, a rule written for the Cube Count cover. Nothing overrides it for the picker setup cover, the game tile or the tournament stage, which are three of this file's five uses.\n\n**Effect:** a square box shows source x 552–1192, not the middle square 400–1040. The board spans x 429–993, so 123 px (22% of its width) is cut off at the left and 198 px of bare cloth is left on the right. All four pieces stay visible. To reproduce, crop the file to 640×640 starting at x=552.\n\n**Why checks missed it:** the implementer looked at a centre crop, which these three places never draw. The centre-crop assumption comes from spec/review/cover-wall-261222.md. This is not new with this commit: the old cover was cut the same way.\n\n**A new picture cannot fix it:** the middle square and the app's window overlap by only 488 px, below the required 80% board width (512 px).\n\n**Needed (coordinator decision):** extend T511 to style.css, or add a follow-up task, and correct that assumption. Limit the 69% rule to `/assets/cube-cover.webp` so other covers crop from the centre. Keep this picture, then re-check the square crop as the app draws it. By eye, the same rule also clips hi-lo, lone-number and hold-bid in the setup step."
+              },
+              {
+                "priority": "P3",
+                "where": "T511 · spec/tasks/T511.cover-wall.md (result, verified)",
+                "message": "The recorded blue-piece range y=289–395 is wrong: the shaded side of the blue cylinder reaches about y=420. It is still inside the middle half (160–480) and the 1440×317 strip, so only the record needs correcting."
+              }
+            ],
+            "commit": "53b53536f14ccaa5825e4ec49602aa1921506581",
+            "baseCommit": "da4003f8da3f9198aae2fae2d0259044f2f97d99",
+            "submissionId": "ec535027-314c-442f-ab18-cedcbfc5a3c6",
+            "createdAt": "2026-12-22T10:49:30.700Z",
+            "finishedAt": "2026-12-22T10:54:45.098Z",
+            "invalidatedAt": "2026-12-22T10:54:45.173Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "4ae3bbb1-7689-4d39-8734-ab91ddc1de08",
+            "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The crop problem from the last review is fixed: the whole board and all four pieces now show in the square tiles and the wide cards. The new picture still needs work. Its board grid is broken, it no longer looks like the same table as the other covers, and its subject is much smaller than theirs.\n\nCommit 9bd31cc5 (base 1a14292d):\n- **File:** 1440×640 opaque lossy WebP, 247,070 bytes. The inventory is unchanged.\n- **Crop:** the board spans x 610–1160, inside the 552–1192 square and about 86% of its width.\n- **Tests:** the worker records typecheck and web tests passing (27 files, 313 tests) on a tree with this same image. I did not rerun them or open a browser, so the final gate stays with the coordinator host.\n- **Missing evidence:** the contact sheet is not in the repository, so I compared the picture with the four reference covers directly.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T511 · apps/web/public/assets/covers/boundary.webp (board grid)",
+                "message": "The grid does not make one board. Behind the walls it has 8 columns, with lines at x ≈ 731, 782, 832, 882, 933, 984 and 1035 (rows y 220–246). In front of the walls it has 9, with lines at x ≈ 688, 745, 802, 857, 915, 971, 1027 and 1083 (rows y 376–398).\n\n**Effect:** the lines do not continue across the board. The middle wall at x ≈ 886 follows a line at the back but lands in the middle of a front cell (857–915). The two wall frames look like trays laid on top. Wall Go is 7×7 (packages/engine/src/games/boundary/board.ts:9), and the old cover the task names as the model has its walls along the grid.\n\n**Needed:** a picture with the same columns in front of and behind the walls (preferably 7×7) and the walls on grid lines. Verify by counting the columns on both sides."
+              },
+              {
+                "priority": "P2",
+                "where": "T511 · apps/web/public/assets/covers/boundary.webp (cloth and light)",
+                "message": "The cloth is an almost flat, dark brown fill, not the charcoal weave of the other covers.\n\n| Cover | Cloth mean RGB | Weave contrast |\n|---|---|---|\n| This picture | 30, 24, 22 | 1.9 |\n| gem-exchange, gradation, word-compass | 34–37, 33–36, 34–39 | 3.6–5.8 |\n| First try (53b53536) | 38, 33, 31 | 5.2 |\n\nWeave contrast is the spread of brightness against the 5 px horizontal average, on 32×32 cloth patches. The light is also flat, the pieces cast hardly any shadow, and the surfaces look like a smooth render.\n\n**Misses:** the goal, acceptance 2 (woven charcoal cloth, warm light from above, soft contact shadow), acceptance 4 (one ground, one light, one material family) and DESIGN-16's dark neutral table.\n\n**Needed:** regenerate with the four reference covers as inputs (the first try is also a useful look reference) until weave, tone and light match, then redo the contact sheet."
+              },
+              {
+                "priority": "P2",
+                "where": "T511 · acceptance 3 and 4 (subject size)",
+                "message": "In the 640×640 crop the board is 86% wide but only 34% tall (y 212–428). The subjects in gem-exchange, gradation, word-compass and symmetric are 78–85% tall, and the first try was 75%. At 96 px this board is about 32 px high, with wide bare bands above and below. The result records only the subject's width.\n\n**Planning conflict (coordinator decision):** acceptance 3 also wants the whole board in the wide uses. The 108 px strip shows only 317 px of source height, about 50% of the square, so a whole board cannot also be as tall as the other subjects.\n\n**Options:**\n- Let that strip trim the board's edges, so a three-quarter view like the first try can be used.\n- Keep the whole-board rule, define \"same size\" as width, and raise the viewpoint so the board uses more of the 317 px."
+              }
+            ],
+            "commit": "9bd31cc5647a8380e499a9ca1e2701e27dd16d73",
+            "baseCommit": "1a14292d22a0a5cc1395d1f89699edd8709090ee",
+            "submissionId": "cbe77518-ae72-4755-b8c2-c7a7cdc2c281",
+            "createdAt": "2026-12-22T11:05:08.371Z",
+            "finishedAt": "2026-12-22T11:11:16.358Z",
+            "invalidatedAt": "2026-12-22T11:11:16.546Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 591,
+      "at": "2026-12-22T11:11:17.275Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d5a16259-296d-407d-9500-37368ea80d49",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:11:17.275Z"
+        }
+      }
+    },
+    {
+      "sequence": 592,
+      "at": "2026-12-22T11:11:17.445Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d5a16259-296d-407d-9500-37368ea80d49",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T11:11:17.275Z"
+        }
+      }
+    },
+    {
+      "sequence": 605,
+      "at": "2026-12-22T11:14:24.130Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "decision: 정사각형에서 피사체 크기를 맞추는 기준과 가로 띠에서 보드 전체를 표시하는 기준 중 어느 쪽을 우선할까요?"
+      }
+    },
+    {
+      "sequence": 606,
+      "at": "2026-12-22T11:14:24.187Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "d5a16259-296d-407d-9500-37368ea80d49",
+          "runner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:11:17.275Z",
+          "finishedAt": "2026-12-22T11:14:24.187Z",
+          "error": null,
+          "summary": "재생성 후보는 앞뒤 모두 7열이고 숯빛 직조가 뚜렷하지만, 일부 벽이 격자선에 맞지 않아 커버 교체를 보류했습니다. 가장 좁은 가로 띠에 보드 전체를 담으려면 높이가 정사각형의 49.5% 이하여야 합니다. 비교 커버의 피사체 높이는 78–85%입니다. 측정 결과를 T511에 기록하고 후보와 비교 시트를 작업용 폴더에 보관했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 607,
+      "at": "2026-12-22T11:14:24.512Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "fd30dfb0-1d9f-4f41-87c2-c41249faa272",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:48:26.910Z",
+          "stoppedAt": "2026-12-22T11:14:24.512Z",
+          "dispatched": 6,
+          "outcome": "dispatch-limit",
+          "failures": [],
           "autopilot": true,
           "decisionWaitMs": 900000
         }
