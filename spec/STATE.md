@@ -84,7 +84,6 @@
 | T498 | Russian Roulette nameplates, tools and hub | ARCH DESIGN | T480 | todo | - |
 | T499 | Picture and shape puzzles: spot, symmetry, cubes, observation and flags | ARCH DESIGN | T480 | todo | - |
 | T500 | Every screen meets the text rules, and the list of exceptions is gone | ARCH DESIGN | T478 T479 T481 T482 T484 T485 T486 T487 T488 T489 T490 T491 T493 T494 T495 T496 T497 T498 T499 | todo | - |
-| T511 | The Wall Go cover lies on the shared charcoal table | ARCH | - | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -96,7 +95,7 @@
 | visit12 | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-12-12T09:35:53.255Z | [history](work/visit12.json) |
 | walltone | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-12-12T13:25:26.921Z | [history](work/walltone.json) |
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
-| coverwall | 2 | 1 | 0 | 1 | 0 | 0 | 1 | 2026-12-22T11:56:06.555Z | [history](work/coverwall.json) |
+| coverwall | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-22T12:11:22.346Z | [history](work/coverwall.json) |
 
 ## next
 - gusta-implement-task T477

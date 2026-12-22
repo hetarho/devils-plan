@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T11:56:06.555Z",
-  "sourceCommit": "15b81306428c763b164cc27c02915ea4821d934e",
+  "snapshotAt": "2026-12-22T12:11:22.346Z",
+  "sourceCommit": "9b48cf06d04b96554025c304c43f5e8662747b23",
   "group": {
     "id": "coverwall",
     "branch": "yammy/dsnart5h/4",
@@ -17,6 +17,32 @@
     "taskScope": [
       "T511"
     ],
+    "runner": {
+      "id": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T11:56:19.097Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "79408519-b0f8-4d1c-a71a-829d1adec652",
       "adapter": "builtin",
@@ -60,21 +86,14 @@
   },
   "summary": {
     "total": 1,
-    "completed": 0,
-    "remaining": 1,
+    "completed": 1,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T511",
-      "title": "The Wall Go cover lies on the shared charcoal table",
-      "dep": [],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "67d93d80-0f38-445d-be83-e9c6c78eea92",
@@ -84,33 +103,47 @@
         "T511"
       ],
       "lane": null,
-      "owner": "79408519-b0f8-4d1c-a71a-829d1adec652/worker-1",
+      "owner": "fee1e7fe-c7de-4cec-89b4-eb9331588641/worker-1",
       "contributors": [
         "369a0f5b-7a44-490b-b882-75bfa7b44cba/worker-1",
         "fd30dfb0-1d9f-4f41-87c2-c41249faa272/worker-1",
-        "79408519-b0f8-4d1c-a71a-829d1adec652/worker-1"
+        "79408519-b0f8-4d1c-a71a-829d1adec652/worker-1",
+        "fee1e7fe-c7de-4cec-89b4-eb9331588641/worker-1"
       ],
-      "status": "blocked",
-      "reason": "T511: 태스크 계약(quote·notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-22T10:41:11.672Z",
       "startCommit": "79643702a6462e622f65dc30676e9566f55249e5",
-      "verifiedCommit": "dc14d04ca515905af644f22056a22a4585de1ead",
-      "submittedBase": "172e3941c51ab6abf7a3c22d814454cb4232db94",
-      "submissionId": "57c97e8d-f669-44ec-be13-a78584af904f",
-      "submittedAt": "2026-12-22T11:45:15.016Z",
+      "verifiedCommit": "969ad18a808ad3a951146a2dda147bdcdea9cdfc",
+      "submittedBase": "9b48cf06d04b96554025c304c43f5e8662747b23",
+      "submissionId": "9db1dc74-c869-416e-be32-ef3c8ce2cff9",
+      "submittedAt": "2026-12-22T12:06:55.738Z",
       "risk": null,
       "dispatch": {
-        "id": "4e6c2333-0d85-4578-93ff-c391ca135e3d",
-        "runner": "79408519-b0f8-4d1c-a71a-829d1adec652",
+        "id": "4878aaf3-f9b3-4552-8589-cfb8507fa2e8",
+        "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
         "role": "reviewer",
         "slot": 1,
         "provider": "claude",
         "model": "sonnet",
         "status": "finished",
-        "startedAt": "2026-12-22T11:45:35.165Z",
-        "finishedAt": "2026-12-22T11:54:56.764Z",
-        "error": "T511: 태스크 계약(quote·notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
-        "summary": "커밋 dc14d04c(기준 172e3941)는 승인하지 않는다. 파란 정육면체는 한 칸 안으로 들어갔지만, 크기가 줄어 빨간 정육면체와 눈에 띄게 다르다(P2).\n\n확인된 것:\n- 격자: 홈에 직접 맞춰 7×7임을 확인했다(오차 중앙값 0.19px). 직전 제출과의 큰 화소 차이는 정육면체의 옛 자리와 새 자리에 몰려 있다.\n- 파일: 1440×640 불투명 WebP, 254,964바이트이며 1881×836 원본을 줄였다.\n- 자르기: 정사각형에서 보드는 91.7%×75.8%(폭 상한 92%)이고, 1440×317 띠에서 말 네 개가 온전하다.\n- 인벤토리: 사용처 5곳이 `ok`이고 파일은 바뀌지 않았다. 작업자의 비교 시트도 봤다.\n\n테스트는 작업자 기록(타입 검사와 web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다. 브라우저와 E2E는 실행하지 않았다. 최종 관문은 호스트에 남긴다."
+        "startedAt": "2026-12-22T12:07:07.572Z",
+        "finishedAt": "2026-12-22T12:11:11.341Z",
+        "error": null,
+        "summary": "커밋 969ad18a(기준 9b48cf06)를 승인한다. 지적 사항은 없다. Wall Go 커버가 조정자 결정대로 338e0941의 파일로 바이트 단위까지 복원되어, 지난 지적인 정육면체 크기 차이가 해소됐다(둘 다 폭 약 49px). 파란 말이 격자선에 걸친 것은 기록된 결정이 허용한다.\n\n- 변경: 커버 파일과 T511 문서의 체크·result뿐이다.\n- 파일: 1440×640 불투명 WebP, 256,136바이트다. 1881×836 생성 원본을 줄인 것이며 확대하지 않았다.\n- 자르기(직접 측정): 정사각형에서 보드가 x 570–1157, y 80–566(폭 91.7%, 높이 75.9%)이다. 1440×317 띠에서 말 네 개가 온전하다.\n- 인벤토리: 이전 파일도 1440×640이라 수치가 바뀌지 않았고 사용처 5곳이 `ok`다.\n- 비교 시트: 작업자 임시 폴더의 시트를 확인했다. 같은 폴더의 정사각형·띠 자른 그림은 제출 파일과 픽셀이 같다.\n- 테스트: 커밋 직후 호스트가 남긴 기록(타입 검사, web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다.\n- 한계: 7×7 격자는 다시 재지 않고 같은 파일을 검사한 리뷰 263191c3의 측정을 따랐다. 브라우저와 E2E는 실행하지 않았고 최종 관문은 호스트에 남긴다."
+      },
+      "review": {
+        "id": "87d00f71-7987-46cd-a94c-073b205ed7be",
+        "owner": "fee1e7fe-c7de-4cec-89b4-eb9331588641/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "커밋 969ad18a(기준 9b48cf06)를 승인한다. 지적 사항은 없다. Wall Go 커버가 조정자 결정대로 338e0941의 파일로 바이트 단위까지 복원되어, 지난 지적인 정육면체 크기 차이가 해소됐다(둘 다 폭 약 49px). 파란 말이 격자선에 걸친 것은 기록된 결정이 허용한다.\n\n- 변경: 커버 파일과 T511 문서의 체크·result뿐이다.\n- 파일: 1440×640 불투명 WebP, 256,136바이트다. 1881×836 생성 원본을 줄인 것이며 확대하지 않았다.\n- 자르기(직접 측정): 정사각형에서 보드가 x 570–1157, y 80–566(폭 91.7%, 높이 75.9%)이다. 1440×317 띠에서 말 네 개가 온전하다.\n- 인벤토리: 이전 파일도 1440×640이라 수치가 바뀌지 않았고 사용처 5곳이 `ok`다.\n- 비교 시트: 작업자 임시 폴더의 시트를 확인했다. 같은 폴더의 정사각형·띠 자른 그림은 제출 파일과 픽셀이 같다.\n- 테스트: 커밋 직후 호스트가 남긴 기록(타입 검사, web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다.\n- 한계: 7×7 격자는 다시 재지 않고 같은 파일을 검사한 리뷰 263191c3의 측정을 따랐다. 브라우저와 E2E는 실행하지 않았고 최종 관문은 호스트에 남긴다.",
+        "findings": [],
+        "commit": "969ad18a808ad3a951146a2dda147bdcdea9cdfc",
+        "baseCommit": "9b48cf06d04b96554025c304c43f5e8662747b23",
+        "submissionId": "9db1dc74-c869-416e-be32-ef3c8ce2cff9",
+        "createdAt": "2026-12-22T12:06:56.256Z",
+        "finishedAt": "2026-12-22T12:11:11.293Z"
       },
       "reviewHistory": [
         {
@@ -233,18 +266,39 @@
           "createdAt": "2026-12-22T11:54:57.816Z",
           "invalidatedAt": "2026-12-22T11:54:58.263Z",
           "invalidationReason": "T511: 태스크 계약(quote·notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+        },
+        {
+          "id": "2b9b6a2e-be80-4764-9394-9dcca92e8c09",
+          "owner": "fee1e7fe-c7de-4cec-89b4-eb9331588641/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "커밋 7c5bf081(기준 f6367a42)은 승인하지 않는다. 파일과 자르기 검사는 통과하지만 파란 정육면체가 빨간 것보다 눈에 띄게 작고, 이 차이를 받아들인 결정이 기록에 없다(P2). 조정자가 두 방법 중 하나를 고르면 되며, 어느 쪽도 새로 그릴 필요는 없다.\n\n- 변경: 커버 파일과 T511 문서뿐이다. 커버는 조정자 note가 지목한 `dc14d04c`의 파일과 같다.\n- 파일: 1440×640 불투명 WebP, 254,964바이트.\n- 자르기: 정사각형에서 보드가 폭 91.7%, 높이 75.9%다. 1440×317 띠에 말 네 개가 온전하다.\n- 인벤토리: 파일은 바뀌지 않았고 사용처 5곳이 `ok`다.\n- 지난 정정(선에 걸친 말)은 조정자 결정으로 해소됐다.\n\n테스트는 작업자 기록(타입 검사와 web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다. 브라우저와 E2E는 실행하지 않았다. 최종 관문은 호스트에 남긴다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T511 · apps/web/public/assets/covers/boundary.webp (파란 정육면체, x 932–970 · y 310–360) · spec/tasks/T511.cover-wall.md impl notes",
+              "message": "두 네모 말의 크기가 다르다.\n\n재현(1440×640 원본):\n- 파란 정육면체는 폭 38px, 빨간 정육면체(x 796–845)는 약 49px이다. 한 변이 약 4/5다.\n- 둥근 말은 두 색 모두 폭 약 40px로 같다.\n- `338e0941`의 파란 정육면체는 폭 49px이었다.\n- 파란 말이 화면 아래, 카메라에 더 가까운 쪽이라 원근으로는 설명되지 않는다.\n- 원본과 380px 비교 시트에서 뚜렷하고, 96px에서는 덜 띈다.\n\n문제: 네모 말은 양쪽이 같은 종류의 말이다(GAMES-14, DESIGN-16의 게임 도형 유지). 태스크가 말의 기준으로 정한 기존 커버에서도 두 정육면체의 크기가 거의 같다.\n\n결정과 제출 파일의 불일치:\n- impl notes는 '선에 걸친 말'을 허용하면서 '세 번째 그림'을 커버로 정했다. 그 결정 전에 선에 걸친 말을 지적한 리뷰는 `338e0941`(blob d2030a40)의 것뿐이다.\n- 제출 파일은 그 지적 뒤에 정육면체를 옮기며 작게 다시 그린 `dc14d04c`(blob ef501a77)다.\n- 작업자는 `dc14d04c`를 지목한 조정자 note를 그대로 따랐다. note가 든 이유는 선에 걸친 말뿐이고 크기는 다루지 않는다.\n- `dc14d04c`의 리뷰(71f686f8, 로그 dispatch-4e6c2333)는 이 크기 차이를 P2로 판정했다. 그 판정은 보드에 기록되지 않아(상태 `reviewing`) 조정자에게 전달된 근거가 없다.\n\n필요한 수정(조정자 선택):\n1. 권장: `338e0941`의 파일을 되돌린다. `git show 338e0941:apps/web/public/assets/covers/boundary.webp > apps/web/public/assets/covers/boundary.webp`. 이 파일은 1440×640, 256,136바이트이고 정사각형 91.7%×75.9%다. 파란 정육면체가 선에 걸치는 것은 기록된 결정이 이미 허용한다. result의 커밋과 바이트 수를 함께 고친다.\n2. 지금 그림을 유지하려면 작은 파란 정육면체를 받아들인다는 결정을 impl notes에 적는다. 그러면 그림을 바꾸지 않아도 이 지적은 해소된다.\n\n어느 쪽이든 결정에 커밋 해시를 적어 '세 번째 그림'이 가리키는 파일을 분명히 한다."
+            }
+          ],
+          "commit": "7c5bf0811d57e4f02c9b534f0cda81b9d949da40",
+          "baseCommit": "f6367a42e9be87cef7cedca11dad566fa7a07d1e",
+          "submissionId": "8812031b-71de-44b3-bae1-ccb33a474e98",
+          "createdAt": "2026-12-22T11:57:54.014Z",
+          "finishedAt": "2026-12-22T12:04:01.352Z",
+          "invalidatedAt": "2026-12-22T12:04:01.614Z",
+          "invalidationReason": "correction assigned"
         }
       ],
       "steps": [
         {
           "taskId": "T511",
-          "commit": "dc14d04ca515905af644f22056a22a4585de1ead",
-          "at": "2026-12-22T11:45:14.917Z",
+          "commit": "969ad18a808ad3a951146a2dda147bdcdea9cdfc",
+          "at": "2026-12-22T12:06:55.706Z",
           "verification": [
             {
               "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
-              "startedAt": "2026-12-22T11:45:00.010Z",
-              "finishedAt": "2026-12-22T11:45:14.446Z"
+              "startedAt": "2026-12-22T12:06:50.768Z",
+              "finishedAt": "2026-12-22T12:06:55.585Z"
             }
           ]
         }
@@ -252,8 +306,8 @@
       "verification": [
         {
           "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
-          "startedAt": "2026-12-22T11:45:00.010Z",
-          "finishedAt": "2026-12-22T11:45:14.446Z"
+          "startedAt": "2026-12-22T12:06:50.768Z",
+          "finishedAt": "2026-12-22T12:06:55.585Z"
         }
       ]
     }
@@ -2948,6 +3002,962 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 797,
+      "at": "2026-12-22T11:56:12.620Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null,
+        "verifiedCommit": null
+      }
+    },
+    {
+      "sequence": 798,
+      "at": "2026-12-22T11:56:19.152Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:56:19.097Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 799,
+      "at": "2026-12-22T11:56:19.390Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "fee1e7fe-c7de-4cec-89b4-eb9331588641/worker-1",
+        "contributors": [
+          "369a0f5b-7a44-490b-b882-75bfa7b44cba/worker-1",
+          "fd30dfb0-1d9f-4f41-87c2-c41249faa272/worker-1",
+          "79408519-b0f8-4d1c-a71a-829d1adec652/worker-1",
+          "fee1e7fe-c7de-4cec-89b4-eb9331588641/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 800,
+      "at": "2026-12-22T11:56:26.670Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "527c6fc2-5b40-4760-99c1-8cb52f42fc90",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:56:26.670Z"
+        }
+      }
+    },
+    {
+      "sequence": 801,
+      "at": "2026-12-22T11:56:26.866Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "527c6fc2-5b40-4760-99c1-8cb52f42fc90",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T11:56:26.670Z"
+        }
+      }
+    },
+    {
+      "sequence": 816,
+      "at": "2026-12-22T11:57:35.538Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 817,
+      "at": "2026-12-22T11:57:36.350Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 818,
+      "at": "2026-12-22T11:57:36.455Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 819,
+      "at": "2026-12-22T11:57:52.626Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "f6367a42e9be87cef7cedca11dad566fa7a07d1e",
+        "submissionId": "8812031b-71de-44b3-bae1-ccb33a474e98",
+        "submittedAt": "2026-12-22T11:57:52.625Z",
+        "steps": [
+          {
+            "taskId": "T511",
+            "commit": "7c5bf0811d57e4f02c9b534f0cda81b9d949da40",
+            "at": "2026-12-22T11:57:52.561Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T11:57:36.792Z",
+                "finishedAt": "2026-12-22T11:57:52.021Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T11:57:36.792Z",
+            "finishedAt": "2026-12-22T11:57:52.021Z"
+          }
+        ],
+        "verifiedCommit": "7c5bf0811d57e4f02c9b534f0cda81b9d949da40"
+      }
+    },
+    {
+      "sequence": 820,
+      "at": "2026-12-22T11:57:52.780Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "527c6fc2-5b40-4760-99c1-8cb52f42fc90",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:56:26.670Z",
+          "finishedAt": "2026-12-22T11:57:52.780Z",
+          "error": null,
+          "summary": "현재 커버가 조정자가 승인한 `dc14d04c`의 이미지와 바이트 단위로 일치함을 확인했습니다. T511 문서만 수정해 승인 결정과 검증 결과를 기록하고 완료 기준 6개를 체크했습니다. 병합된 트리에서 타입 검사와 인벤토리 검사를 포함한 웹 단위 테스트 313개가 통과했습니다. 커밋·제출과 전체 테스트·빌드·통합 검사는 호스트에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 821,
+      "at": "2026-12-22T11:57:54.014Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "2b9b6a2e-be80-4764-9394-9dcca92e8c09",
+          "owner": "fee1e7fe-c7de-4cec-89b4-eb9331588641/reviewer-1",
+          "status": "reviewing",
+          "commit": "7c5bf0811d57e4f02c9b534f0cda81b9d949da40",
+          "baseCommit": "f6367a42e9be87cef7cedca11dad566fa7a07d1e",
+          "submissionId": "8812031b-71de-44b3-bae1-ccb33a474e98",
+          "createdAt": "2026-12-22T11:57:54.014Z"
+        }
+      }
+    },
+    {
+      "sequence": 822,
+      "at": "2026-12-22T11:58:14.631Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "2e64951c-5693-4c0a-a60d-b26476429a56",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:58:14.631Z"
+        }
+      }
+    },
+    {
+      "sequence": 823,
+      "at": "2026-12-22T11:58:14.693Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "2e64951c-5693-4c0a-a60d-b26476429a56",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T11:58:14.631Z"
+        }
+      }
+    },
+    {
+      "sequence": 863,
+      "at": "2026-12-22T12:04:01.352Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "커밋 7c5bf081(기준 f6367a42)은 승인하지 않는다. 파일과 자르기 검사는 통과하지만 파란 정육면체가 빨간 것보다 눈에 띄게 작고, 이 차이를 받아들인 결정이 기록에 없다(P2). 조정자가 두 방법 중 하나를 고르면 되며, 어느 쪽도 새로 그릴 필요는 없다.\n\n- 변경: 커버 파일과 T511 문서뿐이다. 커버는 조정자 note가 지목한 `dc14d04c`의 파일과 같다.\n- 파일: 1440×640 불투명 WebP, 254,964바이트.\n- 자르기: 정사각형에서 보드가 폭 91.7%, 높이 75.9%다. 1440×317 띠에 말 네 개가 온전하다.\n- 인벤토리: 파일은 바뀌지 않았고 사용처 5곳이 `ok`다.\n- 지난 정정(선에 걸친 말)은 조정자 결정으로 해소됐다.\n\n테스트는 작업자 기록(타입 검사와 web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다. 브라우저와 E2E는 실행하지 않았다. 최종 관문은 호스트에 남긴다.",
+        "review": {
+          "id": "2b9b6a2e-be80-4764-9394-9dcca92e8c09",
+          "owner": "fee1e7fe-c7de-4cec-89b4-eb9331588641/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "커밋 7c5bf081(기준 f6367a42)은 승인하지 않는다. 파일과 자르기 검사는 통과하지만 파란 정육면체가 빨간 것보다 눈에 띄게 작고, 이 차이를 받아들인 결정이 기록에 없다(P2). 조정자가 두 방법 중 하나를 고르면 되며, 어느 쪽도 새로 그릴 필요는 없다.\n\n- 변경: 커버 파일과 T511 문서뿐이다. 커버는 조정자 note가 지목한 `dc14d04c`의 파일과 같다.\n- 파일: 1440×640 불투명 WebP, 254,964바이트.\n- 자르기: 정사각형에서 보드가 폭 91.7%, 높이 75.9%다. 1440×317 띠에 말 네 개가 온전하다.\n- 인벤토리: 파일은 바뀌지 않았고 사용처 5곳이 `ok`다.\n- 지난 정정(선에 걸친 말)은 조정자 결정으로 해소됐다.\n\n테스트는 작업자 기록(타입 검사와 web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다. 브라우저와 E2E는 실행하지 않았다. 최종 관문은 호스트에 남긴다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T511 · apps/web/public/assets/covers/boundary.webp (파란 정육면체, x 932–970 · y 310–360) · spec/tasks/T511.cover-wall.md impl notes",
+              "message": "두 네모 말의 크기가 다르다.\n\n재현(1440×640 원본):\n- 파란 정육면체는 폭 38px, 빨간 정육면체(x 796–845)는 약 49px이다. 한 변이 약 4/5다.\n- 둥근 말은 두 색 모두 폭 약 40px로 같다.\n- `338e0941`의 파란 정육면체는 폭 49px이었다.\n- 파란 말이 화면 아래, 카메라에 더 가까운 쪽이라 원근으로는 설명되지 않는다.\n- 원본과 380px 비교 시트에서 뚜렷하고, 96px에서는 덜 띈다.\n\n문제: 네모 말은 양쪽이 같은 종류의 말이다(GAMES-14, DESIGN-16의 게임 도형 유지). 태스크가 말의 기준으로 정한 기존 커버에서도 두 정육면체의 크기가 거의 같다.\n\n결정과 제출 파일의 불일치:\n- impl notes는 '선에 걸친 말'을 허용하면서 '세 번째 그림'을 커버로 정했다. 그 결정 전에 선에 걸친 말을 지적한 리뷰는 `338e0941`(blob d2030a40)의 것뿐이다.\n- 제출 파일은 그 지적 뒤에 정육면체를 옮기며 작게 다시 그린 `dc14d04c`(blob ef501a77)다.\n- 작업자는 `dc14d04c`를 지목한 조정자 note를 그대로 따랐다. note가 든 이유는 선에 걸친 말뿐이고 크기는 다루지 않는다.\n- `dc14d04c`의 리뷰(71f686f8, 로그 dispatch-4e6c2333)는 이 크기 차이를 P2로 판정했다. 그 판정은 보드에 기록되지 않아(상태 `reviewing`) 조정자에게 전달된 근거가 없다.\n\n필요한 수정(조정자 선택):\n1. 권장: `338e0941`의 파일을 되돌린다. `git show 338e0941:apps/web/public/assets/covers/boundary.webp > apps/web/public/assets/covers/boundary.webp`. 이 파일은 1440×640, 256,136바이트이고 정사각형 91.7%×75.9%다. 파란 정육면체가 선에 걸치는 것은 기록된 결정이 이미 허용한다. result의 커밋과 바이트 수를 함께 고친다.\n2. 지금 그림을 유지하려면 작은 파란 정육면체를 받아들인다는 결정을 impl notes에 적는다. 그러면 그림을 바꾸지 않아도 이 지적은 해소된다.\n\n어느 쪽이든 결정에 커밋 해시를 적어 '세 번째 그림'이 가리키는 파일을 분명히 한다."
+            }
+          ],
+          "commit": "7c5bf0811d57e4f02c9b534f0cda81b9d949da40",
+          "baseCommit": "f6367a42e9be87cef7cedca11dad566fa7a07d1e",
+          "submissionId": "8812031b-71de-44b3-bae1-ccb33a474e98",
+          "createdAt": "2026-12-22T11:57:54.014Z",
+          "finishedAt": "2026-12-22T12:04:01.352Z"
+        }
+      }
+    },
+    {
+      "sequence": 864,
+      "at": "2026-12-22T12:04:01.399Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "2e64951c-5693-4c0a-a60d-b26476429a56",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:58:14.631Z",
+          "finishedAt": "2026-12-22T12:04:01.399Z",
+          "error": null,
+          "summary": "커밋 7c5bf081(기준 f6367a42)은 승인하지 않는다. 파일과 자르기 검사는 통과하지만 파란 정육면체가 빨간 것보다 눈에 띄게 작고, 이 차이를 받아들인 결정이 기록에 없다(P2). 조정자가 두 방법 중 하나를 고르면 되며, 어느 쪽도 새로 그릴 필요는 없다.\n\n- 변경: 커버 파일과 T511 문서뿐이다. 커버는 조정자 note가 지목한 `dc14d04c`의 파일과 같다.\n- 파일: 1440×640 불투명 WebP, 254,964바이트.\n- 자르기: 정사각형에서 보드가 폭 91.7%, 높이 75.9%다. 1440×317 띠에 말 네 개가 온전하다.\n- 인벤토리: 파일은 바뀌지 않았고 사용처 5곳이 `ok`다.\n- 지난 정정(선에 걸친 말)은 조정자 결정으로 해소됐다.\n\n테스트는 작업자 기록(타입 검사와 web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다. 브라우저와 E2E는 실행하지 않았다. 최종 관문은 호스트에 남긴다."
+        }
+      }
+    },
+    {
+      "sequence": 865,
+      "at": "2026-12-22T12:04:01.614Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "b9d10df5-c1af-4726-975a-93c6539f8dbf",
+            "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The new Wall Go picture is good and should be kept, but in the app three of its five uses still show the board cut off on the left. Those square crops are taken at 69% from the left, not from the centre as T511 assumed, and fixing that means changing a CSS rule the task was told not to touch.\n\nCommit 53b53536 (base da4003f8):\n- **File checks:** 1440×640 opaque WebP, 230,876 bytes.\n- **Picture:** the board and pieces are 565 px wide (88.3% of the middle square), on charcoal cloth with two red and two blue pieces.\n- **Wide cards:** their crops are centred, so the composition works there.\n- **Tests:** I did not run tests or a browser. The worker records typecheck and web tests passing (27 files, 313 tests); the final gate stays with the coordinator host.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T511 · apps/web/src/styles/style.css:92",
+                "message": "`.game-art` sets `object-position: 69% center`, a rule written for the Cube Count cover. Nothing overrides it for the picker setup cover, the game tile or the tournament stage, which are three of this file's five uses.\n\n**Effect:** a square box shows source x 552–1192, not the middle square 400–1040. The board spans x 429–993, so 123 px (22% of its width) is cut off at the left and 198 px of bare cloth is left on the right. All four pieces stay visible. To reproduce, crop the file to 640×640 starting at x=552.\n\n**Why checks missed it:** the implementer looked at a centre crop, which these three places never draw. The centre-crop assumption comes from spec/review/cover-wall-261222.md. This is not new with this commit: the old cover was cut the same way.\n\n**A new picture cannot fix it:** the middle square and the app's window overlap by only 488 px, below the required 80% board width (512 px).\n\n**Needed (coordinator decision):** extend T511 to style.css, or add a follow-up task, and correct that assumption. Limit the 69% rule to `/assets/cube-cover.webp` so other covers crop from the centre. Keep this picture, then re-check the square crop as the app draws it. By eye, the same rule also clips hi-lo, lone-number and hold-bid in the setup step."
+              },
+              {
+                "priority": "P3",
+                "where": "T511 · spec/tasks/T511.cover-wall.md (result, verified)",
+                "message": "The recorded blue-piece range y=289–395 is wrong: the shaded side of the blue cylinder reaches about y=420. It is still inside the middle half (160–480) and the 1440×317 strip, so only the record needs correcting."
+              }
+            ],
+            "commit": "53b53536f14ccaa5825e4ec49602aa1921506581",
+            "baseCommit": "da4003f8da3f9198aae2fae2d0259044f2f97d99",
+            "submissionId": "ec535027-314c-442f-ab18-cedcbfc5a3c6",
+            "createdAt": "2026-12-22T10:49:30.700Z",
+            "finishedAt": "2026-12-22T10:54:45.098Z",
+            "invalidatedAt": "2026-12-22T10:54:45.173Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "4ae3bbb1-7689-4d39-8734-ab91ddc1de08",
+            "owner": "fd30dfb0-1d9f-4f41-87c2-c41249faa272/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The crop problem from the last review is fixed: the whole board and all four pieces now show in the square tiles and the wide cards. The new picture still needs work. Its board grid is broken, it no longer looks like the same table as the other covers, and its subject is much smaller than theirs.\n\nCommit 9bd31cc5 (base 1a14292d):\n- **File:** 1440×640 opaque lossy WebP, 247,070 bytes. The inventory is unchanged.\n- **Crop:** the board spans x 610–1160, inside the 552–1192 square and about 86% of its width.\n- **Tests:** the worker records typecheck and web tests passing (27 files, 313 tests) on a tree with this same image. I did not rerun them or open a browser, so the final gate stays with the coordinator host.\n- **Missing evidence:** the contact sheet is not in the repository, so I compared the picture with the four reference covers directly.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T511 · apps/web/public/assets/covers/boundary.webp (board grid)",
+                "message": "The grid does not make one board. Behind the walls it has 8 columns, with lines at x ≈ 731, 782, 832, 882, 933, 984 and 1035 (rows y 220–246). In front of the walls it has 9, with lines at x ≈ 688, 745, 802, 857, 915, 971, 1027 and 1083 (rows y 376–398).\n\n**Effect:** the lines do not continue across the board. The middle wall at x ≈ 886 follows a line at the back but lands in the middle of a front cell (857–915). The two wall frames look like trays laid on top. Wall Go is 7×7 (packages/engine/src/games/boundary/board.ts:9), and the old cover the task names as the model has its walls along the grid.\n\n**Needed:** a picture with the same columns in front of and behind the walls (preferably 7×7) and the walls on grid lines. Verify by counting the columns on both sides."
+              },
+              {
+                "priority": "P2",
+                "where": "T511 · apps/web/public/assets/covers/boundary.webp (cloth and light)",
+                "message": "The cloth is an almost flat, dark brown fill, not the charcoal weave of the other covers.\n\n| Cover | Cloth mean RGB | Weave contrast |\n|---|---|---|\n| This picture | 30, 24, 22 | 1.9 |\n| gem-exchange, gradation, word-compass | 34–37, 33–36, 34–39 | 3.6–5.8 |\n| First try (53b53536) | 38, 33, 31 | 5.2 |\n\nWeave contrast is the spread of brightness against the 5 px horizontal average, on 32×32 cloth patches. The light is also flat, the pieces cast hardly any shadow, and the surfaces look like a smooth render.\n\n**Misses:** the goal, acceptance 2 (woven charcoal cloth, warm light from above, soft contact shadow), acceptance 4 (one ground, one light, one material family) and DESIGN-16's dark neutral table.\n\n**Needed:** regenerate with the four reference covers as inputs (the first try is also a useful look reference) until weave, tone and light match, then redo the contact sheet."
+              },
+              {
+                "priority": "P2",
+                "where": "T511 · acceptance 3 and 4 (subject size)",
+                "message": "In the 640×640 crop the board is 86% wide but only 34% tall (y 212–428). The subjects in gem-exchange, gradation, word-compass and symmetric are 78–85% tall, and the first try was 75%. At 96 px this board is about 32 px high, with wide bare bands above and below. The result records only the subject's width.\n\n**Planning conflict (coordinator decision):** acceptance 3 also wants the whole board in the wide uses. The 108 px strip shows only 317 px of source height, about 50% of the square, so a whole board cannot also be as tall as the other subjects.\n\n**Options:**\n- Let that strip trim the board's edges, so a three-quarter view like the first try can be used.\n- Keep the whole-board rule, define \"same size\" as width, and raise the viewpoint so the board uses more of the 317 px."
+              }
+            ],
+            "commit": "9bd31cc5647a8380e499a9ca1e2701e27dd16d73",
+            "baseCommit": "1a14292d22a0a5cc1395d1f89699edd8709090ee",
+            "submissionId": "cbe77518-ae72-4755-b8c2-c7a7cdc2c281",
+            "createdAt": "2026-12-22T11:05:08.371Z",
+            "finishedAt": "2026-12-22T11:11:16.358Z",
+            "invalidatedAt": "2026-12-22T11:11:16.546Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "963f6535-f6d4-4cd4-8a87-535bb8eca98c",
+            "owner": "79408519-b0f8-4d1c-a71a-829d1adec652/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "커밋 4a195381(기준 172e3941)은 승인하지 않는다. 그림의 보드가 7×7이 아니라 7×8이다.\n\n지난 리뷰의 세 지적(끊긴 열, 민무늬 천, 작은 피사체)은 해결됐다.\n- 파일: 1440×640 불투명 WebP, 254,870바이트. 1881×836 생성 원본을 줄인 것이며 확대하지 않았다.\n- 정사각형 자르기: 보드가 폭 88.1%, 높이 72.7%다.\n- 가로 띠: 말 네 개가 온전히 보인다.\n- 인벤토리: 사용처 5곳이 `ok`이고 파일은 바뀌지 않았다.\n\n테스트는 작업자 기록(타입 검사와 web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다. 브라우저와 E2E는 실행하지 않았다. 최종 관문은 호스트에 남긴다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T511 · apps/web/public/assets/covers/boundary.webp (보드 격자·벽) · spec/tasks/T511.cover-wall.md impl notes",
+                "message": "보드가 7×7이 아니라 7열×8행이다.\n\n재현 (1440×640 원본):\n- 보드 왼쪽 위 모서리를 따라 난 첫 열에서, 칸을 나누는 홈이 (891,111), (859,141), …, (659,331), (625,364)를 지난다.\n- 양 끝 테두리 홈 사이는 367px이고, 먼 쪽 첫 칸은 44px, 가까운 쪽 끝 칸은 47px이라 8칸이다. 7칸이면 평균 52px로 양 끝 칸보다 커야 해서 원근과 맞지 않는다.\n- 홈 위치에 원근 변환을 맞추면 8행은 평균 0.5px(최대 2px), 7행은 평균 2.6px(최대 11px) 어긋난다.\n- 열을 나누는 홈이 맨 아래 띠도 가로지르므로, 그 띠는 테두리 여백이 아니라 칸이다.\n\n벽: 두 울타리의 뒷벽은 먼 쪽 테두리에서 약 2.6칸, 즉 격자선이 아니라 칸 중간에 서 있다. 오른쪽 울타리 안 바닥의 가로줄도 바깥 격자와 0.15~0.3칸 어긋난다.\n\n문제: impl notes의 결정 '7 by 7 cells … walls on grid lines'와 게임 판(packages/engine/src/games/boundary/board.ts:9, SIZE = 7)에 어긋난다. 기준으로 지정한 첫 시안(53b53536)도 홈 위치가 같은 7×8이어서, 시안에서 위치만 바꾸는 생성에 그대로 옮겨졌다. 결과의 격자 검증은 열만 셌다.\n\n필요한 수정: 7×7이고 벽이 격자선 위에 있는 그림으로 고치고, 두 방향의 칸 수를 모두 세어 확인한다.\n\n조정자 결정 필요: impl notes를 바로잡아 첫 시안은 천·조명·크기의 기준으로만 쓰게 한다. 7×8을 허용하려면(96px에서는 칸 수가 거의 보이지 않는다) 그 결정을 기록하면 되고, 그러면 이 지적은 해소된다."
+              }
+            ],
+            "commit": "4a1953819df000ae2ec4ded177c2822ce18543c3",
+            "baseCommit": "172e3941c51ab6abf7a3c22d814454cb4232db94",
+            "submissionId": "752f1596-dc36-47ae-b859-3da9b6336c90",
+            "createdAt": "2026-12-22T11:20:10.764Z",
+            "finishedAt": "2026-12-22T11:30:52.913Z",
+            "invalidatedAt": "2026-12-22T11:30:53.001Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "263191c3-ada6-43b5-89c9-7517ca3919ca",
+            "owner": "79408519-b0f8-4d1c-a71a-829d1adec652/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "커밋 338e0941(기준 172e3941)은 파란 정육면체가 격자선에 걸쳐 있어 승인하지 않는다. 지난 지적(7×8 보드, 칸 중간의 벽)은 해결됐다.\n- 격자: 원본에서 직접 재니 네 변 모두 내부 홈이 6개라 7×7이다. 벽 밑면은 모두 격자선에 있고(차이 0.08칸 이내), 두 울타리는 2×2와 3×3으로 닫혀 있다.\n- 파일과 자르기: 1440×640 불투명 WebP, 256,136바이트다. OpenAI 생성 정보가 남은 1881×836 원본을 줄인 것이다. 정사각형 자르기에서 보드는 91.7%×75.9%이고, 가로 띠에서 말 네 개가 온전하다.\n- 인벤토리: 사용처 5곳이 `ok`이고 파일은 바뀌지 않았다.\n- 천 색: 리넨 표지 세 장보다 갈색 기가 있다(R−B +8.5 대 −2). 조정자가 기준으로 정한 첫 시안(+8.6)과 같아 지적하지 않는다.\n\n테스트는 작업자 기록(타입 검사와 web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다. 브라우저와 E2E는 실행하지 않았다. 최종 관문은 호스트에 남긴다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T511 · apps/web/public/assets/covers/boundary.webp (파란 정육면체, x 922–971 · y 286–351)",
+                "message": "파란 정육면체가 칸 안이 아니라 격자선 위에 놓였다.\n\n재현:\n- 격자 홈으로 보드 평면을 맞춘다(맞춤 오차 0.02칸 이내). u는 왼쪽 위 테두리, v는 왼쪽 아래 테두리에서 센 칸 수다.\n- 정육면체 바닥은 u 4.69–5.33, v 3.63–4.12다. 중심(u 5.01)이 u=5 선 위에 있고 v=4 선도 넘어 네 칸에 걸친다.\n- 원본에서 u=5 홈은 (929,348) 쪽에서 앞 왼쪽 밑변으로 들어가 뒤쪽 (977,299)에서 다시 나온다.\n- 나머지 말 세 개는 칸 안에 있다.\n\n문제: 벽바둑의 말은 칸에 서고 벽이 칸 사이 선에 선다(GAMES-14, DESIGN-16의 게임 도형 유지). 지금 그림은 게임에 없는 배치를 표지 사용처 5곳에 보여 준다. 다만 acceptance에 말 위치를 정한 문장은 없다. 표시 크기(정사각형 88–190px, 가로 최대 490px)에서는 눈에 덜 띄고, 원본 크기에서는 분명하다.\n\n원인: 생성기에 기하 기준으로 준 도안부터 말이 선에 걸쳐 있다. `/tmp/t511-grid-correction/guide.py`의 `cuboid(4.86,2.94,.57,.60,…)`는 x=5와 y=3 선을 가로지르며, `geometry.png`에서도 보인다.\n\n필요한 수정:\n- 파란 정육면체만 한 칸 안으로 옮긴다. 도안에서는 예를 들어 `cuboid(5.2,3.2,.57,.60,…)`가 빈 칸에 들어간다.\n- 이번 그림과 고친 도안을 참조로 다시 생성한다. 첫 시안(53b53536)은 지난 리뷰에서 7×8로 확인됐으므로 격자 기준으로 쓰지 않는다.\n- 네 말의 바닥이 모두 한 칸 안인지, 7×7·벽 위치·자르기 수치가 유지되는지 확인한다.\n\n조정자 선택: 선 위 배치를 받아들이려면 그 결정을 impl notes에 적는다. 그러면 이 지적은 해소된다."
+              }
+            ],
+            "commit": "338e09411da9bbc3c81203aadf762e9aebc191d0",
+            "baseCommit": "172e3941c51ab6abf7a3c22d814454cb4232db94",
+            "submissionId": "679ec2ba-f0c0-4b5c-b004-ffb83377e989",
+            "createdAt": "2026-12-22T11:33:04.359Z",
+            "finishedAt": "2026-12-22T11:41:58.177Z",
+            "invalidatedAt": "2026-12-22T11:41:58.561Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "71f686f8-ada4-499c-bdc8-f86241f6f508",
+            "owner": "79408519-b0f8-4d1c-a71a-829d1adec652/reviewer-1",
+            "status": "reviewing",
+            "commit": "dc14d04ca515905af644f22056a22a4585de1ead",
+            "baseCommit": "172e3941c51ab6abf7a3c22d814454cb4232db94",
+            "submissionId": "57c97e8d-f669-44ec-be13-a78584af904f",
+            "createdAt": "2026-12-22T11:45:16.072Z",
+            "invalidatedAt": "2026-12-22T11:54:56.598Z",
+            "invalidationReason": "T511: 태스크 계약(quote·notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+          },
+          {
+            "id": "5ebdf162-8c53-4460-b730-d8db6d1c0a61",
+            "owner": "79408519-b0f8-4d1c-a71a-829d1adec652/reviewer-1",
+            "status": "reviewing",
+            "commit": "dc14d04ca515905af644f22056a22a4585de1ead",
+            "baseCommit": "c4011b059123aed1df43d6c14ddc8c5ce6a1f36c",
+            "submissionId": "57c97e8d-f669-44ec-be13-a78584af904f",
+            "createdAt": "2026-12-22T11:54:57.816Z",
+            "invalidatedAt": "2026-12-22T11:54:58.263Z",
+            "invalidationReason": "T511: 태스크 계약(quote·notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+          },
+          {
+            "id": "2b9b6a2e-be80-4764-9394-9dcca92e8c09",
+            "owner": "fee1e7fe-c7de-4cec-89b4-eb9331588641/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "커밋 7c5bf081(기준 f6367a42)은 승인하지 않는다. 파일과 자르기 검사는 통과하지만 파란 정육면체가 빨간 것보다 눈에 띄게 작고, 이 차이를 받아들인 결정이 기록에 없다(P2). 조정자가 두 방법 중 하나를 고르면 되며, 어느 쪽도 새로 그릴 필요는 없다.\n\n- 변경: 커버 파일과 T511 문서뿐이다. 커버는 조정자 note가 지목한 `dc14d04c`의 파일과 같다.\n- 파일: 1440×640 불투명 WebP, 254,964바이트.\n- 자르기: 정사각형에서 보드가 폭 91.7%, 높이 75.9%다. 1440×317 띠에 말 네 개가 온전하다.\n- 인벤토리: 파일은 바뀌지 않았고 사용처 5곳이 `ok`다.\n- 지난 정정(선에 걸친 말)은 조정자 결정으로 해소됐다.\n\n테스트는 작업자 기록(타입 검사와 web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다. 브라우저와 E2E는 실행하지 않았다. 최종 관문은 호스트에 남긴다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T511 · apps/web/public/assets/covers/boundary.webp (파란 정육면체, x 932–970 · y 310–360) · spec/tasks/T511.cover-wall.md impl notes",
+                "message": "두 네모 말의 크기가 다르다.\n\n재현(1440×640 원본):\n- 파란 정육면체는 폭 38px, 빨간 정육면체(x 796–845)는 약 49px이다. 한 변이 약 4/5다.\n- 둥근 말은 두 색 모두 폭 약 40px로 같다.\n- `338e0941`의 파란 정육면체는 폭 49px이었다.\n- 파란 말이 화면 아래, 카메라에 더 가까운 쪽이라 원근으로는 설명되지 않는다.\n- 원본과 380px 비교 시트에서 뚜렷하고, 96px에서는 덜 띈다.\n\n문제: 네모 말은 양쪽이 같은 종류의 말이다(GAMES-14, DESIGN-16의 게임 도형 유지). 태스크가 말의 기준으로 정한 기존 커버에서도 두 정육면체의 크기가 거의 같다.\n\n결정과 제출 파일의 불일치:\n- impl notes는 '선에 걸친 말'을 허용하면서 '세 번째 그림'을 커버로 정했다. 그 결정 전에 선에 걸친 말을 지적한 리뷰는 `338e0941`(blob d2030a40)의 것뿐이다.\n- 제출 파일은 그 지적 뒤에 정육면체를 옮기며 작게 다시 그린 `dc14d04c`(blob ef501a77)다.\n- 작업자는 `dc14d04c`를 지목한 조정자 note를 그대로 따랐다. note가 든 이유는 선에 걸친 말뿐이고 크기는 다루지 않는다.\n- `dc14d04c`의 리뷰(71f686f8, 로그 dispatch-4e6c2333)는 이 크기 차이를 P2로 판정했다. 그 판정은 보드에 기록되지 않아(상태 `reviewing`) 조정자에게 전달된 근거가 없다.\n\n필요한 수정(조정자 선택):\n1. 권장: `338e0941`의 파일을 되돌린다. `git show 338e0941:apps/web/public/assets/covers/boundary.webp > apps/web/public/assets/covers/boundary.webp`. 이 파일은 1440×640, 256,136바이트이고 정사각형 91.7%×75.9%다. 파란 정육면체가 선에 걸치는 것은 기록된 결정이 이미 허용한다. result의 커밋과 바이트 수를 함께 고친다.\n2. 지금 그림을 유지하려면 작은 파란 정육면체를 받아들인다는 결정을 impl notes에 적는다. 그러면 그림을 바꾸지 않아도 이 지적은 해소된다.\n\n어느 쪽이든 결정에 커밋 해시를 적어 '세 번째 그림'이 가리키는 파일을 분명히 한다."
+              }
+            ],
+            "commit": "7c5bf0811d57e4f02c9b534f0cda81b9d949da40",
+            "baseCommit": "f6367a42e9be87cef7cedca11dad566fa7a07d1e",
+            "submissionId": "8812031b-71de-44b3-bae1-ccb33a474e98",
+            "createdAt": "2026-12-22T11:57:54.014Z",
+            "finishedAt": "2026-12-22T12:04:01.352Z",
+            "invalidatedAt": "2026-12-22T12:04:01.614Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 866,
+      "at": "2026-12-22T12:04:01.928Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "f3731d59-9d15-40fb-9e91-4a70b4d2845a",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:04:01.928Z"
+        }
+      }
+    },
+    {
+      "sequence": 867,
+      "at": "2026-12-22T12:04:02.011Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "f3731d59-9d15-40fb-9e91-4a70b4d2845a",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T12:04:01.928Z"
+        }
+      }
+    },
+    {
+      "sequence": 879,
+      "at": "2026-12-22T12:04:57.174Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "decision: T511의 최종 커버로 어느 커밋의 파일을 지정할까요?"
+      }
+    },
+    {
+      "sequence": 880,
+      "at": "2026-12-22T12:04:57.217Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "f3731d59-9d15-40fb-9e91-4a70b4d2845a",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:04:01.928Z",
+          "finishedAt": "2026-12-22T12:04:57.217Z",
+          "error": null,
+          "summary": "현재 커버는 조정자가 지정한 `dc14d04c`와 바이트 단위로 일치합니다. 파란 정육면체의 폭은 현재 파일에서 39px, `338e0941`에서 49px로 측정했습니다. 기존 결정은 격자선에 걸친 배치를 허용하며, 새 리뷰의 크기 지적은 별도 결정이 필요합니다. 커버를 보존하고 T511에 측정값을 기록했습니다. 현재 트리의 타입 검사와 웹 단위 테스트 313개가 통과했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 881,
+      "at": "2026-12-22T12:04:57.766Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:56:19.097Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-22T12:04:57.738Z",
+            "deadlineAt": "2026-12-22T12:19:56.987Z",
+            "attempts": [
+              {
+                "attempt": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+                "taskId": "T511",
+                "question": "T511의 최종 커버로 어느 커밋의 파일을 지정할까요?",
+                "requestedAt": "2026-12-22T12:04:57.173Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 882,
+      "at": "2026-12-22T12:05:45.847Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 883,
+      "at": "2026-12-22T12:05:48.061Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:56:19.097Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 884,
+      "at": "2026-12-22T12:05:48.321Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "95d98c8b-cf15-4cb8-83f9-ba26405fdfc3",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:05:48.321Z"
+        }
+      }
+    },
+    {
+      "sequence": 885,
+      "at": "2026-12-22T12:05:48.385Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "95d98c8b-cf15-4cb8-83f9-ba26405fdfc3",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T12:05:48.321Z"
+        }
+      }
+    },
+    {
+      "sequence": 892,
+      "at": "2026-12-22T12:06:50.367Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 893,
+      "at": "2026-12-22T12:06:50.586Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 894,
+      "at": "2026-12-22T12:06:50.658Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 898,
+      "at": "2026-12-22T12:06:55.738Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "9b48cf06d04b96554025c304c43f5e8662747b23",
+        "submissionId": "9db1dc74-c869-416e-be32-ef3c8ce2cff9",
+        "submittedAt": "2026-12-22T12:06:55.738Z",
+        "steps": [
+          {
+            "taskId": "T511",
+            "commit": "969ad18a808ad3a951146a2dda147bdcdea9cdfc",
+            "at": "2026-12-22T12:06:55.706Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:06:50.768Z",
+                "finishedAt": "2026-12-22T12:06:55.585Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:06:50.768Z",
+            "finishedAt": "2026-12-22T12:06:55.585Z"
+          }
+        ],
+        "verifiedCommit": "969ad18a808ad3a951146a2dda147bdcdea9cdfc"
+      }
+    },
+    {
+      "sequence": 899,
+      "at": "2026-12-22T12:06:55.789Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "95d98c8b-cf15-4cb8-83f9-ba26405fdfc3",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:05:48.321Z",
+          "finishedAt": "2026-12-22T12:06:55.789Z",
+          "error": null,
+          "summary": "T511 커버를 지정된 커밋 338e09411da9bbc3c81203aadf762e9aebc191d0에서 바이트 단위로 복원했습니다. 1440×640 불투명 WebP(256,136바이트)이며, 정사각형 크롭에서 보드가 폭 91.7%, 높이 75.9%를 차지합니다. 가로 띠에서 말 네 개가 온전히 보이고 인벤토리 사용처 5개는 모두 `ok`입니다. 타입 검사와 ARCH-15 인벤토리 검사를 포함한 웹 단위 테스트 313개가 통과했습니다. T511 완료 기준과 결과를 갱신했습니다. 커밋과 제출은 호스트에, 빌드·통합 검사·전체 테스트는 공유 최종 관문에 인계했습니다. 브라우저와 E2E는 실행하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 900,
+      "at": "2026-12-22T12:06:56.256Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "87d00f71-7987-46cd-a94c-073b205ed7be",
+          "owner": "fee1e7fe-c7de-4cec-89b4-eb9331588641/reviewer-1",
+          "status": "reviewing",
+          "commit": "969ad18a808ad3a951146a2dda147bdcdea9cdfc",
+          "baseCommit": "9b48cf06d04b96554025c304c43f5e8662747b23",
+          "submissionId": "9db1dc74-c869-416e-be32-ef3c8ce2cff9",
+          "createdAt": "2026-12-22T12:06:56.256Z"
+        }
+      }
+    },
+    {
+      "sequence": 901,
+      "at": "2026-12-22T12:07:07.572Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "4878aaf3-f9b3-4552-8589-cfb8507fa2e8",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:07:07.572Z"
+        }
+      }
+    },
+    {
+      "sequence": 902,
+      "at": "2026-12-22T12:07:07.622Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "4878aaf3-f9b3-4552-8589-cfb8507fa2e8",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T12:07:07.572Z"
+        }
+      }
+    },
+    {
+      "sequence": 939,
+      "at": "2026-12-22T12:11:11.293Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "87d00f71-7987-46cd-a94c-073b205ed7be",
+          "owner": "fee1e7fe-c7de-4cec-89b4-eb9331588641/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "커밋 969ad18a(기준 9b48cf06)를 승인한다. 지적 사항은 없다. Wall Go 커버가 조정자 결정대로 338e0941의 파일로 바이트 단위까지 복원되어, 지난 지적인 정육면체 크기 차이가 해소됐다(둘 다 폭 약 49px). 파란 말이 격자선에 걸친 것은 기록된 결정이 허용한다.\n\n- 변경: 커버 파일과 T511 문서의 체크·result뿐이다.\n- 파일: 1440×640 불투명 WebP, 256,136바이트다. 1881×836 생성 원본을 줄인 것이며 확대하지 않았다.\n- 자르기(직접 측정): 정사각형에서 보드가 x 570–1157, y 80–566(폭 91.7%, 높이 75.9%)이다. 1440×317 띠에서 말 네 개가 온전하다.\n- 인벤토리: 이전 파일도 1440×640이라 수치가 바뀌지 않았고 사용처 5곳이 `ok`다.\n- 비교 시트: 작업자 임시 폴더의 시트를 확인했다. 같은 폴더의 정사각형·띠 자른 그림은 제출 파일과 픽셀이 같다.\n- 테스트: 커밋 직후 호스트가 남긴 기록(타입 검사, web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다.\n- 한계: 7×7 격자는 다시 재지 않고 같은 파일을 검사한 리뷰 263191c3의 측정을 따랐다. 브라우저와 E2E는 실행하지 않았고 최종 관문은 호스트에 남긴다.",
+          "findings": [],
+          "commit": "969ad18a808ad3a951146a2dda147bdcdea9cdfc",
+          "baseCommit": "9b48cf06d04b96554025c304c43f5e8662747b23",
+          "submissionId": "9db1dc74-c869-416e-be32-ef3c8ce2cff9",
+          "createdAt": "2026-12-22T12:06:56.256Z",
+          "finishedAt": "2026-12-22T12:11:11.293Z"
+        }
+      }
+    },
+    {
+      "sequence": 940,
+      "at": "2026-12-22T12:11:11.341Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "4878aaf3-f9b3-4552-8589-cfb8507fa2e8",
+          "runner": "fee1e7fe-c7de-4cec-89b4-eb9331588641",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:07:07.572Z",
+          "finishedAt": "2026-12-22T12:11:11.341Z",
+          "error": null,
+          "summary": "커밋 969ad18a(기준 9b48cf06)를 승인한다. 지적 사항은 없다. Wall Go 커버가 조정자 결정대로 338e0941의 파일로 바이트 단위까지 복원되어, 지난 지적인 정육면체 크기 차이가 해소됐다(둘 다 폭 약 49px). 파란 말이 격자선에 걸친 것은 기록된 결정이 허용한다.\n\n- 변경: 커버 파일과 T511 문서의 체크·result뿐이다.\n- 파일: 1440×640 불투명 WebP, 256,136바이트다. 1881×836 생성 원본을 줄인 것이며 확대하지 않았다.\n- 자르기(직접 측정): 정사각형에서 보드가 x 570–1157, y 80–566(폭 91.7%, 높이 75.9%)이다. 1440×317 띠에서 말 네 개가 온전하다.\n- 인벤토리: 이전 파일도 1440×640이라 수치가 바뀌지 않았고 사용처 5곳이 `ok`다.\n- 비교 시트: 작업자 임시 폴더의 시트를 확인했다. 같은 폴더의 정사각형·띠 자른 그림은 제출 파일과 픽셀이 같다.\n- 테스트: 커밋 직후 호스트가 남긴 기록(타입 검사, web 테스트 313개 통과)만 확인했고 다시 돌리지 않았다.\n- 한계: 7×7 격자는 다시 재지 않고 같은 파일을 검사한 리뷰 263191c3의 측정을 따랐다. 브라우저와 E2E는 실행하지 않았고 최종 관문은 호스트에 남긴다."
+        }
+      }
+    },
+    {
+      "sequence": 941,
+      "at": "2026-12-22T12:11:11.452Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
