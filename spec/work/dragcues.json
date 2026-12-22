@@ -1,0 +1,1251 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T12:07:03.728Z",
+  "sourceCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+  "group": {
+    "id": "dragcues",
+    "branch": "yammy/dsnui5h3/6",
+    "status": "active",
+    "createdAt": "2026-12-22T11:49:15.638Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T520"
+    ],
+    "lastRun": {
+      "id": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T11:49:21.011Z",
+      "stoppedAt": "2026-12-22T12:06:53.216Z",
+      "dispatched": 6,
+      "outcome": "dispatch-limit",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 0,
+    "remaining": 1,
+    "running": 0,
+    "review": 0,
+    "blocked": 1,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T520",
+      "title": "While a piece is dragged on a match table, its origin dims and the place under it lights up",
+      "dep": [],
+      "status": "changes_requested"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "group": "dragcues",
+      "taskId": "T520",
+      "tasks": [
+        "T520"
+      ],
+      "lane": null,
+      "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/worker-1",
+      "contributors": [
+        "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/worker-1"
+      ],
+      "status": "changes_requested",
+      "reason": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+      "createdAt": "2026-12-22T11:49:21.484Z",
+      "startCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+      "verifiedCommit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+      "submittedBase": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+      "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
+      "submittedAt": "2026-12-22T12:04:19.771Z",
+      "risk": null,
+      "dispatch": {
+        "id": "1dce4a92-a71f-4dac-9a2e-83adc5b58c85",
+        "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T12:04:32.480Z",
+        "finishedAt": "2026-12-22T12:06:53.039Z",
+        "error": null,
+        "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다."
+      },
+      "review": {
+        "id": "2524ad0a-f2ba-4ef8-8d99-edb1d1b5c2f6",
+        "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+        "status": "changes_requested",
+        "verdict": "changes_requested",
+        "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+        "findings": [
+          {
+            "priority": "P2",
+            "where": "apps/web/src/match/styles/match-drag.css:15 (T520)",
+            "message": "터미널 테마의 신의 시험에서 놓인 숫자 타일을 빈 칸 위로 끌면 드래그 이미지 전체의 불투명도가 .88에서 .4로 낮아집니다. 타일의 글자색과 배경색을 빈 칸의 어두운 배경에 합성하면 숫자의 대비가 약 6.8:1에서 2.6:1로 떨어져, 이동 중인 숫자를 식별하기 어려워집니다. 현재 검사는 도착 윤곽선과 그림자의 대비만 계산합니다. 도착 표시를 유지하면서 드래그 이미지의 숫자도 읽을 수 있게 조정하고, 실제 타일과 빈 칸 색상을 이용한 브라우저 없는 집중 검증을 추가해 주세요."
+          }
+        ],
+        "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+        "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+        "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
+        "createdAt": "2026-12-22T12:04:20.292Z",
+        "finishedAt": "2026-12-22T12:06:52.990Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "07145d2d-ed7a-4d36-8452-ecd3a3073a1e",
+          "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 7b898eb9를 기준 커밋 359c1b29와 비교한 결과, 기존 선택 표시가 새 드래그 도착 표시를 가리는 경우가 있습니다. 작업자의 타입 검사와 웹 테스트 319개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:6 (T520)",
+              "message": "외로운 숫자에서 카드 A를 탭해 선택한 뒤 카드 B를 A로 드래그하면, A는 드래그 중에도 aria-pressed=true를 유지합니다. 기존 match.css:2539의 선택 윤곽선이 새 윤곽선보다 우선하고, match.css:2529의 box-shadow:none이 새 그림자를 제거합니다. 따라서 A 위에 포인터가 올라와도 카드 모습이 바뀌지 않아 도착 표시가 드러나지 않습니다. 선택된 카드가 놓기 대상일 때도 새 표시가 적용되도록 우선순위를 조정하고, 이 조합을 브라우저 없는 집중 검사로 확인해 주세요."
+            }
+          ],
+          "commit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+          "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+          "submissionId": "11769ea9-5c9f-4e71-bc80-1c293be70ee9",
+          "createdAt": "2026-12-22T11:54:06.200Z",
+          "finishedAt": "2026-12-22T11:56:28.356Z",
+          "invalidatedAt": "2026-12-22T11:56:28.650Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "f11ee49f-d02b-4e9f-af50-bf76e8a26149",
+          "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 21d795cd에서 선택된 카드의 표시 우선순위는 수정됐지만, 일부 타일 드래그에서는 새 도착 표시가 드래그 이미지에 가려집니다. 작업자의 타입 검사와 웹 테스트 320개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:8 (T520)",
+              "message": "신의 시험에서 놓인 타일을 같은 크기의 빈 칸 중앙으로 끌면, match-view.ts:904–917이 원본과 비슷한 크기의 드래그 이미지를 포인터 중앙에 띄웁니다. 이 이미지는 불투명도 .88로 표시되는데, 새 윤곽선과 대비용 그림자는 모두 대상 칸 안쪽에 있어 대부분 그 뒤에 가려집니다. 터미널 테마의 밝은 타일 색으로 계산하면 가려진 윤곽선의 대비는 약 1.3:1에 그칩니다. 도착 표시가 드래그 이미지와 겹쳐도 보이도록 조정하되, 카드 장기 제외와 레이아웃 크기 불변 조건을 유지해 주세요."
+            }
+          ],
+          "commit": "21d795cd59a6e9522a41c5b096516069b86158dc",
+          "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+          "submissionId": "593e5b68-9971-49e8-94cf-4e0fd7a27011",
+          "createdAt": "2026-12-22T11:59:13.641Z",
+          "finishedAt": "2026-12-22T12:02:28.473Z",
+          "invalidatedAt": "2026-12-22T12:02:28.671Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T520",
+          "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+          "at": "2026-12-22T12:04:19.730Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T12:04:08.269Z",
+              "finishedAt": "2026-12-22T12:04:19.551Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T12:04:08.269Z",
+          "finishedAt": "2026-12-22T12:04:19.551Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 763,
+      "at": "2026-12-22T11:49:15.772Z",
+      "type": "group",
+      "group": "dragcues",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "dragcues",
+        "branch": "yammy/dsnui5h3/6",
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:49:15.638Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T520"
+        ]
+      }
+    },
+    {
+      "sequence": 764,
+      "at": "2026-12-22T11:49:15.930Z",
+      "type": "group",
+      "group": "dragcues",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 765,
+      "at": "2026-12-22T11:49:21.034Z",
+      "type": "group",
+      "group": "dragcues",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:49:21.011Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 766,
+      "at": "2026-12-22T11:49:21.484Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+        "group": "dragcues",
+        "taskId": "T520",
+        "tasks": [
+          "T520"
+        ],
+        "lane": null,
+        "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/worker-1",
+        "contributors": [
+          "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:49:21.484Z",
+        "startCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614"
+      }
+    },
+    {
+      "sequence": 767,
+      "at": "2026-12-22T11:49:40.935Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 768,
+      "at": "2026-12-22T11:49:48.728Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "0af14d25-8859-47c6-aab8-c6cc33a4c919",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:49:48.728Z"
+        }
+      }
+    },
+    {
+      "sequence": 769,
+      "at": "2026-12-22T11:49:48.892Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "0af14d25-8859-47c6-aab8-c6cc33a4c919",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T11:49:48.728Z"
+        }
+      }
+    },
+    {
+      "sequence": 779,
+      "at": "2026-12-22T11:53:50.057Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 780,
+      "at": "2026-12-22T11:53:50.921Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 781,
+      "at": "2026-12-22T11:53:51.105Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 782,
+      "at": "2026-12-22T11:54:05.051Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+        "submittedBase": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+        "submissionId": "11769ea9-5c9f-4e71-bc80-1c293be70ee9",
+        "submittedAt": "2026-12-22T11:54:05.051Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T520",
+            "commit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+            "at": "2026-12-22T11:54:04.961Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T11:53:51.689Z",
+                "finishedAt": "2026-12-22T11:54:04.457Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T11:53:51.689Z",
+            "finishedAt": "2026-12-22T11:54:04.457Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 783,
+      "at": "2026-12-22T11:54:05.200Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "0af14d25-8859-47c6-aab8-c6cc33a4c919",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:49:48.728Z",
+          "finishedAt": "2026-12-22T11:54:05.199Z",
+          "error": null,
+          "summary": "카드 장기를 뺀 모든 매치 테이블에서, 말을 끄는 동안 원래 자리가 흐려지고(opacity .55) 놓일 자리에 `--focus` 색 3px 안쪽 외곽선과 어두운 링이 표시됩니다. 외곽선은 칸 크기를 바꾸지 않습니다.\n\n- **변경:** 새 `match-drag.css`, MatchTable.tsx의 import 한 줄, 새 `match-drag.test.ts`, T520 완료기준과 result입니다. match-view.ts와 기존 CSS는 고치지 않았습니다.\n- **우선순위:** 새 규칙은 선택자 우선순위가 더 높아, match.css와 어떤 순서로 불려도 적용됩니다. 테스트가 이 우선순위를 비교합니다.\n- **검증:** `gusta vibe check --tier task`로 typecheck와 web 테스트 319개가 통과했고, 바뀐 폴더의 eslint와 prettier도 통과했습니다. 전체 `pnpm test`는 돌리지 않았고 최종 관문에 맡깁니다.\n- **화면에서 확인할 것:** 끄는 중 숫자가 읽히는지, 손가락 밑에서 외곽선이 보이는지, 밝은 카드와 작은 울타리 칸, 터미널·에디터 테마에서 잘 보이는지입니다.\n- **한계:** 단색 테마의 조작 버튼에서는 기존 규칙 때문에 어두운 링이 빠지고 외곽선만 남습니다. 탭으로 집은 말에는 이 표시가 나오지 않습니다."
+        }
+      }
+    },
+    {
+      "sequence": 784,
+      "at": "2026-12-22T11:54:06.200Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "07145d2d-ed7a-4d36-8452-ecd3a3073a1e",
+          "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+          "status": "reviewing",
+          "commit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+          "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+          "submissionId": "11769ea9-5c9f-4e71-bc80-1c293be70ee9",
+          "createdAt": "2026-12-22T11:54:06.200Z"
+        }
+      }
+    },
+    {
+      "sequence": 785,
+      "at": "2026-12-22T11:54:22.634Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "d4365c21-b636-454d-861e-a7edf32fe759",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:54:22.634Z"
+        }
+      }
+    },
+    {
+      "sequence": 786,
+      "at": "2026-12-22T11:54:22.746Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "d4365c21-b636-454d-861e-a7edf32fe759",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T11:54:22.634Z"
+        }
+      }
+    },
+    {
+      "sequence": 802,
+      "at": "2026-12-22T11:56:28.356Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T520 커밋 7b898eb9를 기준 커밋 359c1b29와 비교한 결과, 기존 선택 표시가 새 드래그 도착 표시를 가리는 경우가 있습니다. 작업자의 타입 검사와 웹 테스트 319개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "07145d2d-ed7a-4d36-8452-ecd3a3073a1e",
+          "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 7b898eb9를 기준 커밋 359c1b29와 비교한 결과, 기존 선택 표시가 새 드래그 도착 표시를 가리는 경우가 있습니다. 작업자의 타입 검사와 웹 테스트 319개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:6 (T520)",
+              "message": "외로운 숫자에서 카드 A를 탭해 선택한 뒤 카드 B를 A로 드래그하면, A는 드래그 중에도 aria-pressed=true를 유지합니다. 기존 match.css:2539의 선택 윤곽선이 새 윤곽선보다 우선하고, match.css:2529의 box-shadow:none이 새 그림자를 제거합니다. 따라서 A 위에 포인터가 올라와도 카드 모습이 바뀌지 않아 도착 표시가 드러나지 않습니다. 선택된 카드가 놓기 대상일 때도 새 표시가 적용되도록 우선순위를 조정하고, 이 조합을 브라우저 없는 집중 검사로 확인해 주세요."
+            }
+          ],
+          "commit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+          "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+          "submissionId": "11769ea9-5c9f-4e71-bc80-1c293be70ee9",
+          "createdAt": "2026-12-22T11:54:06.200Z",
+          "finishedAt": "2026-12-22T11:56:28.356Z"
+        }
+      }
+    },
+    {
+      "sequence": 803,
+      "at": "2026-12-22T11:56:28.425Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "d4365c21-b636-454d-861e-a7edf32fe759",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:54:22.634Z",
+          "finishedAt": "2026-12-22T11:56:28.425Z",
+          "error": null,
+          "summary": "T520 커밋 7b898eb9를 기준 커밋 359c1b29와 비교한 결과, 기존 선택 표시가 새 드래그 도착 표시를 가리는 경우가 있습니다. 작업자의 타입 검사와 웹 테스트 319개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 804,
+      "at": "2026-12-22T11:56:28.650Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "07145d2d-ed7a-4d36-8452-ecd3a3073a1e",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 7b898eb9를 기준 커밋 359c1b29와 비교한 결과, 기존 선택 표시가 새 드래그 도착 표시를 가리는 경우가 있습니다. 작업자의 타입 검사와 웹 테스트 319개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:6 (T520)",
+                "message": "외로운 숫자에서 카드 A를 탭해 선택한 뒤 카드 B를 A로 드래그하면, A는 드래그 중에도 aria-pressed=true를 유지합니다. 기존 match.css:2539의 선택 윤곽선이 새 윤곽선보다 우선하고, match.css:2529의 box-shadow:none이 새 그림자를 제거합니다. 따라서 A 위에 포인터가 올라와도 카드 모습이 바뀌지 않아 도착 표시가 드러나지 않습니다. 선택된 카드가 놓기 대상일 때도 새 표시가 적용되도록 우선순위를 조정하고, 이 조합을 브라우저 없는 집중 검사로 확인해 주세요."
+              }
+            ],
+            "commit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "11769ea9-5c9f-4e71-bc80-1c293be70ee9",
+            "createdAt": "2026-12-22T11:54:06.200Z",
+            "finishedAt": "2026-12-22T11:56:28.356Z",
+            "invalidatedAt": "2026-12-22T11:56:28.650Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 805,
+      "at": "2026-12-22T11:56:29.437Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5b873038-752f-498f-afc7-c1387031ec5e",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:56:29.437Z"
+        }
+      }
+    },
+    {
+      "sequence": 806,
+      "at": "2026-12-22T11:56:29.580Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5b873038-752f-498f-afc7-c1387031ec5e",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T11:56:29.437Z"
+        }
+      }
+    },
+    {
+      "sequence": 824,
+      "at": "2026-12-22T11:58:59.054Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 825,
+      "at": "2026-12-22T11:58:59.696Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 826,
+      "at": "2026-12-22T11:58:59.814Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 829,
+      "at": "2026-12-22T11:59:12.434Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "593e5b68-9971-49e8-94cf-4e0fd7a27011",
+        "submittedAt": "2026-12-22T11:59:12.434Z",
+        "steps": [
+          {
+            "taskId": "T520",
+            "commit": "21d795cd59a6e9522a41c5b096516069b86158dc",
+            "at": "2026-12-22T11:59:12.408Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T11:59:00.176Z",
+                "finishedAt": "2026-12-22T11:59:12.035Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T11:59:00.176Z",
+            "finishedAt": "2026-12-22T11:59:12.035Z"
+          }
+        ],
+        "verifiedCommit": "21d795cd59a6e9522a41c5b096516069b86158dc"
+      }
+    },
+    {
+      "sequence": 830,
+      "at": "2026-12-22T11:59:12.481Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "5b873038-752f-498f-afc7-c1387031ec5e",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:56:29.437Z",
+          "finishedAt": "2026-12-22T11:59:12.481Z",
+          "error": null,
+          "summary": "검수 지적을 고쳤습니다. 외로운 숫자에서 이미 선택된 카드 위로 다른 카드를 끌어와도, 새 규칙이 기존 선택 표시보다 우선해 도착 표시(`--focus` 외곽선과 안쪽 어두운 링)가 적용됩니다.\n\n- **원인:** 기존 선택 규칙과 그림자 제거 규칙에는 `#game` id가 있어, 클래스만 쓴 새 규칙보다 우선했습니다.\n- **수정:** match-drag.css의 도착 표시 선택자에 `#game`과 `.match-drop`을 더했습니다. 이제 단색 테마의 그림자 제거 규칙보다도 우선하므로, 첫 제출 때 한계로 적었던 '조작 버튼에서 링이 빠짐'도 없어졌습니다. 카드 장기 제외와 흐림 규칙은 그대로입니다.\n- **테스트:** match-drag.test.ts에 선택된 카드가 놓기 대상인 경우를 추가했습니다. 외로운 숫자의 두 규칙, match.css의 단순한 `aria-pressed` 외곽선 규칙, 단색 테마 규칙과 선택자 우선순위를 비교합니다.\n- **검증:** `gusta vibe check --tier task`로 typecheck와 web 테스트 320개가 통과했습니다. 그 뒤 테스트 파일의 lint 오류 하나를 고치고 eslint, typecheck, 해당 테스트 7개를 다시 통과시켰습니다. 전체 `pnpm test`는 돌리지 않았고 최종 관문에 맡깁니다.\n- **화면에서 확인할 것:** 끄는 중 숫자가 읽히는지, 손가락 밑에서 외곽선이 보이는지, 밝은 카드와 작은 울타리 칸, 터미널·에디터 테마에서 잘 보이는지는 아직 확인하지 못했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 834,
+      "at": "2026-12-22T11:59:13.641Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "f11ee49f-d02b-4e9f-af50-bf76e8a26149",
+          "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+          "status": "reviewing",
+          "commit": "21d795cd59a6e9522a41c5b096516069b86158dc",
+          "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+          "submissionId": "593e5b68-9971-49e8-94cf-4e0fd7a27011",
+          "createdAt": "2026-12-22T11:59:13.641Z"
+        }
+      }
+    },
+    {
+      "sequence": 837,
+      "at": "2026-12-22T11:59:35.568Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "8804267f-460c-4a0e-b91e-0cbc136f3eab",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:59:35.568Z"
+        }
+      }
+    },
+    {
+      "sequence": 838,
+      "at": "2026-12-22T11:59:35.740Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "8804267f-460c-4a0e-b91e-0cbc136f3eab",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T11:59:35.568Z"
+        }
+      }
+    },
+    {
+      "sequence": 853,
+      "at": "2026-12-22T12:02:28.473Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T520 커밋 21d795cd에서 선택된 카드의 표시 우선순위는 수정됐지만, 일부 타일 드래그에서는 새 도착 표시가 드래그 이미지에 가려집니다. 작업자의 타입 검사와 웹 테스트 320개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "f11ee49f-d02b-4e9f-af50-bf76e8a26149",
+          "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 21d795cd에서 선택된 카드의 표시 우선순위는 수정됐지만, 일부 타일 드래그에서는 새 도착 표시가 드래그 이미지에 가려집니다. 작업자의 타입 검사와 웹 테스트 320개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:8 (T520)",
+              "message": "신의 시험에서 놓인 타일을 같은 크기의 빈 칸 중앙으로 끌면, match-view.ts:904–917이 원본과 비슷한 크기의 드래그 이미지를 포인터 중앙에 띄웁니다. 이 이미지는 불투명도 .88로 표시되는데, 새 윤곽선과 대비용 그림자는 모두 대상 칸 안쪽에 있어 대부분 그 뒤에 가려집니다. 터미널 테마의 밝은 타일 색으로 계산하면 가려진 윤곽선의 대비는 약 1.3:1에 그칩니다. 도착 표시가 드래그 이미지와 겹쳐도 보이도록 조정하되, 카드 장기 제외와 레이아웃 크기 불변 조건을 유지해 주세요."
+            }
+          ],
+          "commit": "21d795cd59a6e9522a41c5b096516069b86158dc",
+          "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+          "submissionId": "593e5b68-9971-49e8-94cf-4e0fd7a27011",
+          "createdAt": "2026-12-22T11:59:13.641Z",
+          "finishedAt": "2026-12-22T12:02:28.473Z"
+        }
+      }
+    },
+    {
+      "sequence": 854,
+      "at": "2026-12-22T12:02:28.521Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "8804267f-460c-4a0e-b91e-0cbc136f3eab",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:59:35.568Z",
+          "finishedAt": "2026-12-22T12:02:28.521Z",
+          "error": null,
+          "summary": "T520 커밋 21d795cd에서 선택된 카드의 표시 우선순위는 수정됐지만, 일부 타일 드래그에서는 새 도착 표시가 드래그 이미지에 가려집니다. 작업자의 타입 검사와 웹 테스트 320개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 855,
+      "at": "2026-12-22T12:02:28.671Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "07145d2d-ed7a-4d36-8452-ecd3a3073a1e",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 7b898eb9를 기준 커밋 359c1b29와 비교한 결과, 기존 선택 표시가 새 드래그 도착 표시를 가리는 경우가 있습니다. 작업자의 타입 검사와 웹 테스트 319개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:6 (T520)",
+                "message": "외로운 숫자에서 카드 A를 탭해 선택한 뒤 카드 B를 A로 드래그하면, A는 드래그 중에도 aria-pressed=true를 유지합니다. 기존 match.css:2539의 선택 윤곽선이 새 윤곽선보다 우선하고, match.css:2529의 box-shadow:none이 새 그림자를 제거합니다. 따라서 A 위에 포인터가 올라와도 카드 모습이 바뀌지 않아 도착 표시가 드러나지 않습니다. 선택된 카드가 놓기 대상일 때도 새 표시가 적용되도록 우선순위를 조정하고, 이 조합을 브라우저 없는 집중 검사로 확인해 주세요."
+              }
+            ],
+            "commit": "7b898eb98ee23fd3f51c65a2aa99ea1b9072363e",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "11769ea9-5c9f-4e71-bc80-1c293be70ee9",
+            "createdAt": "2026-12-22T11:54:06.200Z",
+            "finishedAt": "2026-12-22T11:56:28.356Z",
+            "invalidatedAt": "2026-12-22T11:56:28.650Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "f11ee49f-d02b-4e9f-af50-bf76e8a26149",
+            "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T520 커밋 21d795cd에서 선택된 카드의 표시 우선순위는 수정됐지만, 일부 타일 드래그에서는 새 도착 표시가 드래그 이미지에 가려집니다. 작업자의 타입 검사와 웹 테스트 320개는 통과했습니다. 최종 검사는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/match/styles/match-drag.css:8 (T520)",
+                "message": "신의 시험에서 놓인 타일을 같은 크기의 빈 칸 중앙으로 끌면, match-view.ts:904–917이 원본과 비슷한 크기의 드래그 이미지를 포인터 중앙에 띄웁니다. 이 이미지는 불투명도 .88로 표시되는데, 새 윤곽선과 대비용 그림자는 모두 대상 칸 안쪽에 있어 대부분 그 뒤에 가려집니다. 터미널 테마의 밝은 타일 색으로 계산하면 가려진 윤곽선의 대비는 약 1.3:1에 그칩니다. 도착 표시가 드래그 이미지와 겹쳐도 보이도록 조정하되, 카드 장기 제외와 레이아웃 크기 불변 조건을 유지해 주세요."
+              }
+            ],
+            "commit": "21d795cd59a6e9522a41c5b096516069b86158dc",
+            "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+            "submissionId": "593e5b68-9971-49e8-94cf-4e0fd7a27011",
+            "createdAt": "2026-12-22T11:59:13.641Z",
+            "finishedAt": "2026-12-22T12:02:28.473Z",
+            "invalidatedAt": "2026-12-22T12:02:28.671Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 856,
+      "at": "2026-12-22T12:02:29.171Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "82c799da-47e9-43a9-9008-4d8fe07e72d6",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:02:29.171Z"
+        }
+      }
+    },
+    {
+      "sequence": 857,
+      "at": "2026-12-22T12:02:29.238Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "82c799da-47e9-43a9-9008-4d8fe07e72d6",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T12:02:29.171Z"
+        }
+      }
+    },
+    {
+      "sequence": 868,
+      "at": "2026-12-22T12:04:07.637Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 869,
+      "at": "2026-12-22T12:04:07.990Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 870,
+      "at": "2026-12-22T12:04:08.070Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 871,
+      "at": "2026-12-22T12:04:19.771Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
+        "submittedAt": "2026-12-22T12:04:19.771Z",
+        "steps": [
+          {
+            "taskId": "T520",
+            "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+            "at": "2026-12-22T12:04:19.730Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:04:08.269Z",
+                "finishedAt": "2026-12-22T12:04:19.551Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:04:08.269Z",
+            "finishedAt": "2026-12-22T12:04:19.551Z"
+          }
+        ],
+        "verifiedCommit": "793c00e7d83cf9a9340f62aaf26b070525c887ab"
+      }
+    },
+    {
+      "sequence": 872,
+      "at": "2026-12-22T12:04:19.839Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "82c799da-47e9-43a9-9008-4d8fe07e72d6",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:02:29.171Z",
+          "finishedAt": "2026-12-22T12:04:19.839Z",
+          "error": null,
+          "summary": "검수 지적을 고쳤습니다. 끌고 있는 타일이 놓일 칸을 덮어도 도착 표시가 보이도록 두 가지를 바꿨습니다.\n\n- **외곽선:** 4px로 넓히고 절반(2px)을 칸 바깥에 걸쳤습니다. 같은 크기의 타일이 칸 한가운데 와도 바깥쪽 2px가 남습니다. outline만 바꿔 레이아웃 크기는 그대로입니다.\n- **끄는 이미지:** 놓을 수 있는 칸 위에 있을 때만 불투명도가 .88에서 .4로 낮아져, 칸보다 큰 타일이어도 외곽선과 어두운 링이 비쳐 보입니다. 숫자가 읽히도록 정한 하한 .38은 지켰습니다. 카드 장기는 계속 제외됩니다.\n- **테스트:** 모든 테마의 실제 색으로, 밝은 아이보리 타일 너머로 보이는 외곽선과 링의 대비가 3:1을 넘는지 계산합니다. 외곽선이 칸 밖으로 2px 나오는지와 카드 장기 제외도 확인합니다.\n- **검증:** `gusta vibe check --tier task`로 typecheck와 web 테스트 321개가 통과했고, 바뀐 폴더의 eslint와 prettier도 통과했습니다. 전체 `pnpm test`는 돌리지 않았고 최종 관문에 맡깁니다.\n- **한계:** 칸 사이 틈이 없는 울타리 판이나 스크롤 영역 끝에서는 바깥쪽 절반이 가려질 수 있고, 안쪽 절반과 링은 남습니다.\n- **화면에서 확인할 것:** 옅어진 타일이 글자가 있는 칸 위에서도 읽히는지, 손가락 밑에서 외곽선이 보이는지, 흐려진 원래 자리의 숫자가 읽히는지, 작은 칸과 터미널·에디터 테마에서 잘 보이는지입니다."
+        }
+      }
+    },
+    {
+      "sequence": 873,
+      "at": "2026-12-22T12:04:20.292Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "2524ad0a-f2ba-4ef8-8d99-edb1d1b5c2f6",
+          "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+          "status": "reviewing",
+          "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+          "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+          "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
+          "createdAt": "2026-12-22T12:04:20.292Z"
+        }
+      }
+    },
+    {
+      "sequence": 877,
+      "at": "2026-12-22T12:04:32.480Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "1dce4a92-a71f-4dac-9a2e-83adc5b58c85",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:04:32.480Z"
+        }
+      }
+    },
+    {
+      "sequence": 878,
+      "at": "2026-12-22T12:04:32.533Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "1dce4a92-a71f-4dac-9a2e-83adc5b58c85",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:04:32.480Z"
+        }
+      }
+    },
+    {
+      "sequence": 895,
+      "at": "2026-12-22T12:06:52.990Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "2524ad0a-f2ba-4ef8-8d99-edb1d1b5c2f6",
+          "owner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/match/styles/match-drag.css:15 (T520)",
+              "message": "터미널 테마의 신의 시험에서 놓인 숫자 타일을 빈 칸 위로 끌면 드래그 이미지 전체의 불투명도가 .88에서 .4로 낮아집니다. 타일의 글자색과 배경색을 빈 칸의 어두운 배경에 합성하면 숫자의 대비가 약 6.8:1에서 2.6:1로 떨어져, 이동 중인 숫자를 식별하기 어려워집니다. 현재 검사는 도착 윤곽선과 그림자의 대비만 계산합니다. 도착 표시를 유지하면서 드래그 이미지의 숫자도 읽을 수 있게 조정하고, 실제 타일과 빈 칸 색상을 이용한 브라우저 없는 집중 검증을 추가해 주세요."
+            }
+          ],
+          "commit": "793c00e7d83cf9a9340f62aaf26b070525c887ab",
+          "baseCommit": "359c1b295a13d69a69eaa336891e3c18cdefe614",
+          "submissionId": "8570ac48-c940-444e-94dc-5872e9e1d6e7",
+          "createdAt": "2026-12-22T12:04:20.292Z",
+          "finishedAt": "2026-12-22T12:06:52.990Z"
+        }
+      }
+    },
+    {
+      "sequence": 896,
+      "at": "2026-12-22T12:06:53.039Z",
+      "type": "attempt",
+      "group": "dragcues",
+      "attemptId": "49d595b2-aeee-497c-b79d-55cbc9c98579",
+      "taskId": "T520",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "1dce4a92-a71f-4dac-9a2e-83adc5b58c85",
+          "runner": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:04:32.480Z",
+          "finishedAt": "2026-12-22T12:06:53.039Z",
+          "error": null,
+          "summary": "T520 커밋 793c00e7은 도착 표시를 추가했지만, 일부 드래그에서 이동 중인 타일의 숫자를 읽기 어렵게 만듭니다. 작업자의 타입 검사와 웹 테스트 321개는 통과했습니다. 화면 관찰은 하지 않았으며, 최종 검사는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 897,
+      "at": "2026-12-22T12:06:53.216Z",
+      "type": "group",
+      "group": "dragcues",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "00a56ca4-cceb-4c32-9db2-dd5f10c5b12e",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:49:21.011Z",
+          "stoppedAt": "2026-12-22T12:06:53.216Z",
+          "dispatched": 6,
+          "outcome": "dispatch-limit",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
