@@ -5,6 +5,8 @@ import {
   gardenTerrain,
   moveCursor,
   orderRow,
+  parkCamera,
+  parkLabelFits,
   previewOf,
   tileFootprint,
   trayText,
@@ -160,5 +162,38 @@ describe('the stage in the room view', () => {
     ).toBe('');
     expect(gardenOf({ match: { turn: 'T3' } } as never)).toBeUndefined();
     expect(gardenOf({} as never)).toBeUndefined();
+  });
+});
+
+describe('words on the park', () => {
+  // The park's height by the sheet's rule, on the stages of 320, 360, 390, 599, 600, 768, 1024 and 1280 px windows.
+  const parks: [number, number][] = [
+    [256, 172],
+    [296, 190],
+    [326, 277],
+    [535, 370],
+    [536, 370],
+    [696, 570],
+    [652, 580],
+    [614, 560],
+  ];
+
+  it('keeps a two-digit tile number in its square at 12px, at the farthest view of the 3D park', () => {
+    for (const [width, height] of parks) {
+      const far = parkCamera(width, height, true);
+      expect(far.cell).toBeLessThanOrEqual(parkCamera(width, height, false).cell);
+      expect(parkLabelFits('13', far.cell)).toBe(true);
+    }
+  });
+
+  it('writes no label in a square too small for it', () => {
+    expect(parkLabelFits('13', 14.3)).toBe(false);
+    expect(parkLabelFits('9', 7.2)).toBe(true);
+    expect(parkLabelFits('+', 7)).toBe(false);
+  });
+
+  it('measures the tilted view as keeping less of its depth', () => {
+    expect(parkCamera(256, 172, true).tilt).toBe(1);
+    expect(parkCamera(256, 172, false).tilt).toBeCloseTo(0.833, 3);
   });
 });

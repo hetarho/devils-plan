@@ -1,72 +1,5 @@
 [
   {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-order li",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-tray h3",
-    "kind": "size",
-    "value": "15px"
-  },
-  {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-tray p",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-choice small",
-    "kind": "size",
-    "value": "11px"
-  },
-  {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-cut-cell",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-cut-fixed",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-mini-tile span",
-    "kind": "size",
-    "value": "800 7px/1 sans-serif"
-  },
-  {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-action",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-preview-status",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-rules",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "games/garden/garden.css",
-    "selector": ".garden-mini-tile span",
-    "kind": "size",
-    "value": "5.5px",
-    "at": "@media (max-width: 460px)"
-  },
-  {
     "file": "games/gradation/gradation.css",
     "selector": ".grad-plaque",
     "kind": "size",
@@ -243,73 +176,6 @@
     "selector": "#game .roulette-token-mark",
     "kind": "size",
     "value": "clamp(10px, 3.6cqw, 17px)"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-order li",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-tray h3",
-    "kind": "size",
-    "value": "15px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-tray p",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-choice small",
-    "kind": "size",
-    "value": "11px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-cut-cell",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-cut-fixed",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-mini-tile span",
-    "kind": "size",
-    "value": "800 7px/1 sans-serif"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-action",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-preview-status",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-rules",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".garden-mini-tile span",
-    "kind": "size",
-    "value": "5.5px",
-    "at": "@media (max-width: 460px)"
   },
   {
     "file": "play/styles/tabletop.css",
@@ -784,11 +650,5 @@
     "selector": ".roulette-chip.is-fresh[data-tool='swap']",
     "kind": "padding",
     "value": "roulette-voucher: not described"
-  },
-  {
-    "file": "games/garden/garden-flat.ts",
-    "selector": "canvas font",
-    "kind": "size",
-    "value": "700 ${String(Math.max(11, cellSize * 0.49))}px sans-serif"
   }
 ]

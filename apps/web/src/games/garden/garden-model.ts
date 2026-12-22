@@ -543,3 +543,27 @@ export function moveCursor(from: Spot | null, key: string): Spot | undefined {
     y: Math.max(0, Math.min(PARK_HEIGHT - 1, y + offset[1])),
   };
 }
+
+// ---- the words drawn on the park (DESIGN-21) ----
+
+/** The least size of a word on the park, in CSS px on the screen. */
+const PARK_TEXT = 12;
+/** The width of a digit or a sign, in ems. */
+const GLYPH = 0.6;
+
+/** Whether a park square `cell` px wide holds this label at the least size; where it does not, the sign stands alone. */
+export const parkLabelFits = (text: string, cell: number): boolean =>
+  text.length * GLYPH * PARK_TEXT <= cell;
+
+/** The width a label takes at the least size, as a share of a square. */
+export const parkLabelWidth = (text: string, cell: number): number =>
+  (text.length * GLYPH * PARK_TEXT) / cell;
+
+/**
+ * The orthographic camera of the 3D park on a canvas of this size: half the height it shows, in squares; the px a square
+ * is wide; and how much of its depth the view keeps. The straight view is the farther of the two.
+ */
+export function parkCamera(width: number, height: number, straight: boolean) {
+  const span = Math.max((7.22 * height) / width, straight ? 5.9 : 4.8);
+  return { span, cell: height / (2 * span), tilt: straight ? 1 : 17.16 / Math.hypot(17.16, 11.4) };
+}

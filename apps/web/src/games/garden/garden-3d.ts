@@ -24,7 +24,16 @@ import {
   WebGLRenderer,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { GARDEN_COLORS, PARK_HEIGHT, PARK_WIDTH, parkCell, tileFootprint } from './garden-model.ts';
+import {
+  GARDEN_COLORS,
+  PARK_HEIGHT,
+  PARK_WIDTH,
+  parkCamera,
+  parkCell,
+  parkLabelFits,
+  parkLabelWidth,
+  tileFootprint,
+} from './garden-model.ts';
 import type { ParkFeature, ParkPlacement, Preview } from './garden-model.ts';
 import type { ParkRenderer } from './garden-flat.ts';
 
@@ -36,6 +45,10 @@ const X = (x: number) => x - (PARK_WIDTH - 1) / 2;
 const Z = (y: number) => y - (PARK_HEIGHT - 1) / 2;
 const grass = [0x88b266, 0x769f58, 0x94b46f, 0x819e5d, 0x8ab563];
 const stone = [0xaaa088, 0xa49981, 0xb0a68c, 0xbab098, 0xa89e89];
+// A label is a square plane whose texture draws its words at 80 of 128 px; these are their sizes in squares.
+const LABEL_PLANE = 0.36;
+const LABEL_EM = (LABEL_PLANE * 80) / 128;
+const DISC = 0.255;
 const material = (color: unknown, options: Record<string, unknown> = {}) =>
   new MeshStandardMaterial({ color, roughness: 0.84, ...options });
 
@@ -188,8 +201,8 @@ export function createGarden3D(canvas: HTMLCanvasElement): ParkRenderer {
   const baseHit = tracked(
     material(0xb6dd7d, { transparent: true, opacity: 0.54, depthWrite: false }),
   );
-  const markerGeometry = tracked(new CylinderGeometry(0.255, 0.27, 0.055, 28));
-  const markerInk = tracked(new PlaneGeometry(0.36, 0.36));
+  const markerGeometry = tracked(new CylinderGeometry(DISC, 0.27, 0.055, 28));
+  const markerInk = tracked(new PlaneGeometry(LABEL_PLANE, LABEL_PLANE));
   const coverGeometry = tracked(new CylinderGeometry(0.32, 0.34, 0.065, 26));
   const grate = tracked(new BoxGeometry(0.032, 0.012, 0.25));
   const trunk = tracked(new CylinderGeometry(0.056, 0.08, 0.51, 7));
@@ -222,7 +235,28 @@ export function createGarden3D(canvas: HTMLCanvasElement): ParkRenderer {
         ),
       );
     }
-    mesh(layer, markerInk, markings.get(key), x, y, z, false).rotation.x = -Math.PI / 2;
+    const label = mesh(layer, markerInk, markings.get(key), x, y, z, false);
+    label.rotation.x = -Math.PI / 2;
+    label.userData.label = text;
+    fit(label);
+  }
+
+  // Words on the park keep 12px on the screen from the camera's own scale (DESIGN-21): a label grows as the park
+  // shrinks, stretched in depth against the tilt, and the disc under a tile's number grows to hold it. A square with
+  // no room for the words shows the disc alone.
+  let view = { cell: 1, tilt: 1 };
+  function fit(part: any) {
+    const { label, holds } = part.userData as { label?: string; holds?: string };
+    if (label !== undefined) {
+      const em = Math.max(LABEL_EM, 12 / view.cell);
+      part.visible = parkLabelFits(label, view.cell);
+      part.scale.set(em / LABEL_EM, em / LABEL_EM / view.tilt, 1);
+    }
+    if (holds !== undefined) {
+      const width = parkLabelFits(holds, view.cell) ? parkLabelWidth(holds, view.cell) : 0;
+      const grow = Math.max(1, width / (2 * DISC));
+      part.scale.set(grow, 1, grow);
+    }
   }
 
   function landscape(
@@ -297,7 +331,7 @@ export function createGarden3D(canvas: HTMLCanvasElement): ParkRenderer {
         }
       }
       if (mark === '@') {
-        mesh(
+        const disc = mesh(
           layer,
           markerGeometry,
           edgeFinishes[color % edgeFinishes.length],
@@ -306,6 +340,8 @@ export function createGarden3D(canvas: HTMLCanvasElement): ParkRenderer {
           pz,
           false,
         );
+        disc.userData.holds = String(value);
+        fit(disc);
         number(layer, String(value), px, 0.217, pz, '#292619');
       }
     }
@@ -316,7 +352,9 @@ export function createGarden3D(canvas: HTMLCanvasElement): ParkRenderer {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
     const aspect = width / height;
-    const span = Math.max(7.22 / aspect, flat ? 5.9 : 4.8);
+    const { span, cell, tilt } = parkCamera(width, height, flat);
+    view = { cell, tilt };
+    scene.traverse(fit);
     camera.left = -span * aspect;
     camera.right = span * aspect;
     camera.bottom = -span;

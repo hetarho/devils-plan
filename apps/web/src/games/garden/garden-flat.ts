@@ -1,4 +1,12 @@
-import { GARDEN_COLORS, PARK_HEIGHT, PARK_WIDTH, parkCell, tileFootprint } from './garden-model.ts';
+import {
+  GARDEN_COLORS,
+  PARK_HEIGHT,
+  PARK_WIDTH,
+  parkCell,
+  parkLabelFits,
+  parkLabelWidth,
+  tileFootprint,
+} from './garden-model.ts';
 import type { ParkFeature, ParkPlacement, Preview } from './garden-model.ts';
 
 /** What a park renderer gives the screen: the board it draws, the cell under a pointer, and its own teardown. */
@@ -49,16 +57,19 @@ export function createGardenFlat(canvas: HTMLCanvasElement): ParkRenderer {
     if (!ctx) return;
     const px = left + (x + 0.5) * cellSize;
     const py = top + (y + 0.5) * cellSize;
+    // A square with no room for the words keeps the disc alone; a small one widens the disc to hold them.
+    const label = text !== undefined && parkLabelFits(String(text), cellSize) ? String(text) : '';
+    const holds = label ? Math.min(0.5, parkLabelWidth(label, cellSize) / 2) : 0;
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.arc(px, py, radius * cellSize, 0, 2 * Math.PI);
+    ctx.arc(px, py, Math.max(radius, holds) * cellSize, 0, 2 * Math.PI);
     ctx.fill();
-    if (text !== undefined) {
+    if (label) {
       ctx.fillStyle = ink;
-      ctx.font = `700 ${String(Math.max(11, cellSize * 0.49))}px sans-serif`;
+      ctx.font = `700 ${String(Math.max(12, cellSize * 0.49))}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(String(text), px, py + 1);
+      ctx.fillText(label, px, py + 1);
     }
   }
 

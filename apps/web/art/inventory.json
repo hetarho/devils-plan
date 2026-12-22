@@ -9663,7 +9663,7 @@
     "file": "assets/garden/turf.png",
     "uses": [
       {
-        "location": "garden.css and tabletop.css .garden-mini-grass: one 512px tile over 110 CSS px, clipped by 7–12px cells. Visible source 32.6–55.9px; the 512px tile matches its opposing borders.",
+        "location": "garden.css .garden-mini-grass: one 512px tile over 110 CSS px, clipped by 7–12px cells. Visible source 32.6–55.9px; the 512px tile matches its opposing borders.",
         "kind": "texture",
         "source": {
           "width": 55.85,
