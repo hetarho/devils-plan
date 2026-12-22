@@ -292,6 +292,7 @@
 | T462 | uiart | gusta-session-start-uiart-993c33b8 | a7cfb6026ab6 | 2026-12-22T03:00Z |
 
 ## log
+- 261222 fix engine test: word-compass edition 200-seed test timeout 5s -> 30s (gate timeouts)
 - 261222 T462 done
 - 261222 T461 done
 - 261222 T460 done
@@ -311,4 +312,3 @@
 - 261222 T464 done
 - 261222 T469 done
 - 261222 T464 split into season 3, T467 legend and bundle, T468 final cover reconciliation; T465 follows T468.
-- 261222 T463 done
