@@ -4,6 +4,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "round",
     "surface": "panel",
     "family": "auc-exchange",
@@ -33,6 +39,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "panel",
     "family": "auc-price-tag",
@@ -43,6 +55,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "auc-seat",
@@ -53,6 +71,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "auc-seat",
@@ -63,6 +87,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "control",
     "family": "auc-ticket",
@@ -80,6 +110,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 7,
+      "right": 6,
+      "bottom": 6,
+      "left": 6
+    },
     "edge": "round",
     "surface": "panel",
     "family": "auc-tray",
@@ -90,6 +126,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "stretch",
     "surface": "panel",
     "family": "bank-call",
@@ -100,6 +142,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "control",
     "family": "bank-coin-tray",
@@ -110,6 +158,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 7,
+      "right": 8,
+      "bottom": 7,
+      "left": 8
+    },
     "edge": "stretch",
     "surface": "panel",
     "family": "bank-seat",
@@ -120,6 +174,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 7,
+      "right": 8,
+      "bottom": 7,
+      "left": 8
+    },
     "edge": "stretch",
     "surface": "panel",
     "family": "bank-seat",
@@ -130,6 +190,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "round",
     "surface": "panel",
     "family": "board-tray",
@@ -140,6 +206,12 @@
     "scale": 3,
     "slice": 42,
     "corner": 14,
+    "inset": {
+      "top": 8,
+      "right": 8,
+      "bottom": 8,
+      "left": 8
+    },
     "edge": "round",
     "surface": "panel",
     "family": "brass-counter",
@@ -157,6 +229,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 2,
+      "right": 2,
+      "bottom": 2,
+      "left": 2
+    },
     "edge": "round",
     "surface": "control",
     "family": "button-primary",
@@ -167,6 +245,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 2,
+      "right": 2,
+      "bottom": 2,
+      "left": 2
+    },
     "edge": "round",
     "surface": "control",
     "family": "button-secondary",
@@ -177,6 +261,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "control",
     "family": "field",
@@ -187,6 +277,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "round",
     "surface": "panel",
     "family": "gem-catalogue",
@@ -197,6 +293,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "control",
     "family": "gem-memo",
@@ -207,6 +309,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "control",
     "family": "gem-memo-stale",
@@ -217,6 +325,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 6,
+      "right": 6,
+      "bottom": 6,
+      "left": 6
+    },
     "edge": "round",
     "surface": "panel",
     "family": "gem-tray",
@@ -227,6 +341,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "gradation-plaque",
@@ -237,6 +357,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "gradation-plate",
@@ -247,6 +373,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "gradation-plate",
@@ -257,6 +389,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "gradation-plate",
@@ -267,6 +405,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "round",
     "surface": "control",
     "family": "gradation-queue",
@@ -277,6 +421,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "round",
     "surface": "panel",
     "family": "gradation-rail",
@@ -287,6 +437,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "gradation-ribbon",
@@ -310,6 +466,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "round",
     "surface": "panel",
     "family": "heavy-plinth",
@@ -320,6 +482,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 6,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "hi-lo-high",
@@ -330,6 +498,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 6,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "hi-lo-low",
@@ -340,6 +514,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 6,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "hi-lo-swing",
@@ -350,6 +530,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "hit-plate",
@@ -360,6 +546,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "hit-plate",
@@ -370,6 +562,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "hit-plate",
@@ -380,6 +578,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "hit-tray",
@@ -390,6 +594,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "panel",
     "family": "hold-bid-clock",
@@ -400,6 +610,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "round",
     "surface": "panel",
     "family": "inductee-card",
@@ -410,6 +626,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "stretch",
     "surface": "panel",
     "family": "market-ledger",
@@ -427,6 +649,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "stretch",
     "surface": "panel",
     "family": "market-stock",
@@ -437,6 +665,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "stretch",
     "surface": "panel",
     "family": "market-stock",
@@ -447,6 +681,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "stretch",
     "surface": "panel",
     "family": "market-stock",
@@ -464,6 +704,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "stretch",
     "surface": "panel",
     "family": "market-stock",
@@ -474,6 +720,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "match-card-slot",
@@ -484,6 +736,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 4,
+      "right": 4,
+      "bottom": 4,
+      "left": 4
+    },
     "edge": "round",
     "surface": "control",
     "family": "match-card-stock",
@@ -494,6 +752,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "control",
     "family": "match-word-slip",
@@ -504,6 +768,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "panel",
     "family": "panel",
@@ -514,6 +784,12 @@
     "scale": 3,
     "slice": 42,
     "corner": 14,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "panel",
     "family": "paper-card",
@@ -531,6 +807,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "panel",
     "family": "paper-slip",
@@ -548,6 +830,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-brass",
@@ -558,6 +846,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-cutout",
@@ -568,6 +862,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-denim",
@@ -578,6 +878,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 6,
+      "right": 6,
+      "bottom": 6,
+      "left": 6
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-felt-socket",
@@ -588,6 +894,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-ivory",
@@ -598,6 +910,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-jade",
@@ -608,6 +926,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 6,
+      "right": 6,
+      "bottom": 6,
+      "left": 6
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-leather-slot",
@@ -618,6 +942,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-neutral",
@@ -628,6 +958,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 2,
+      "right": 2,
+      "bottom": 2,
+      "left": 2
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-paper",
@@ -638,6 +974,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 7,
+      "right": 8,
+      "bottom": 7,
+      "left": 8
+    },
     "edge": "round",
     "surface": "panel",
     "family": "puzzle-plinth",
@@ -648,6 +990,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-plinth-tile",
@@ -658,6 +1006,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-rail",
@@ -668,6 +1022,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "panel",
     "family": "puzzle-sand-board",
@@ -678,6 +1038,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 5,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-slate",
@@ -688,6 +1054,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 6,
+      "right": 5,
+      "bottom": 5,
+      "left": 5
+    },
     "edge": "round",
     "surface": "control",
     "family": "puzzle-slate-slot",
@@ -698,6 +1070,12 @@
     "scale": 3,
     "slice": 102,
     "corner": 34,
+    "inset": {
+      "top": 34,
+      "right": 18,
+      "bottom": 13,
+      "left": 18
+    },
     "edge": "round",
     "surface": "panel",
     "family": "ribbon",
@@ -708,6 +1086,12 @@
     "scale": 3,
     "slice": 36,
     "corner": 12,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "panel",
     "family": "roulette-plate",
@@ -718,6 +1102,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 6,
+      "right": 6,
+      "bottom": 6,
+      "left": 6
+    },
     "edge": "round",
     "surface": "control",
     "family": "roulette-voucher",
@@ -728,6 +1118,12 @@
     "scale": 3,
     "slice": 24,
     "corner": 8,
+    "inset": {
+      "top": 3,
+      "right": 3,
+      "bottom": 3,
+      "left": 3
+    },
     "edge": "round",
     "surface": "control",
     "family": "wall-rail",
@@ -738,6 +1134,12 @@
     "scale": 3,
     "slice": 48,
     "corner": 16,
+    "inset": {
+      "top": 8,
+      "right": 9,
+      "bottom": 8,
+      "left": 9
+    },
     "edge": "round",
     "surface": "panel",
     "family": "walnut-plate",
@@ -755,6 +1157,12 @@
     "scale": 3,
     "slice": 48,
     "corner": 16,
+    "inset": {
+      "top": 8,
+      "right": 9,
+      "bottom": 8,
+      "left": 9
+    },
     "edge": "round",
     "surface": "panel",
     "family": "walnut-plate",

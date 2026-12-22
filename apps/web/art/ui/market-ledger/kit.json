@@ -1,6 +1,7 @@
 {
   "scale": 3,
   "corner": 12,
+  "inset": { "top": 3, "right": 3, "bottom": 3, "left": 3 },
   "edge": "stretch",
   "surface": "panel",
   "ornaments": {

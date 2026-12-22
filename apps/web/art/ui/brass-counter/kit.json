@@ -1,6 +1,7 @@
 {
   "scale": 3,
   "corner": 14,
+  "inset": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
   "edge": "round",
   "ornaments": {
     "crest": [32, 18]

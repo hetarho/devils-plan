@@ -1,6 +1,7 @@
 {
   "scale": 3,
   "corner": 12,
+  "inset": { "top": 7, "right": 8, "bottom": 7, "left": 8 },
   "edge": "stretch",
   "surface": "panel",
   "family": "bank-seat"

@@ -3,6 +3,8 @@
 Each kit supplies a top-left corner, top and left edges, and a middle.
 Explicit right/bottom pieces override mirrored pieces. A pair of cap PNGs,
 when present, supplies the full left and right columns of the source grid.
+The inset is the depth of the visible rim along the middle of each side, in CSS
+pixels and read from the drawn art. It is where words may start (ARCH-16).
 """
 import argparse
 import json
@@ -14,6 +16,7 @@ from PIL import Image, ImageDraw, ImageOps
 ART = Path(__file__).resolve().parent
 SOURCE = ART / "ui"
 OUTPUT = ART.parent / "public/assets/ui"
+SIDES = ("top", "right", "bottom", "left")
 
 
 def read_piece(path, size=None):
@@ -157,6 +160,11 @@ def build(sheet):
         surface = config.get("surface", "panel")
         if surface not in ("panel", "control"):
             raise ValueError(f"{config_path}: invalid corner surface {surface}")
+        inset = config.get("inset")
+        if not isinstance(inset, dict) or tuple(inset) != SIDES or not all(
+            positive_int(depth) and depth <= corner for depth in inset.values()
+        ):
+            raise ValueError(f"{config_path}: inset needs {', '.join(SIDES)} from 1 to the corner")
         slice_px = scale * corner
         images[name] = assemble(folder, slice_px)
         kit_file = f"{name}.webp"
@@ -165,6 +173,7 @@ def build(sheet):
             "scale": scale,
             "slice": slice_px,
             "corner": corner,
+            "inset": inset,
             "edge": edge,
             "surface": surface,
             "family": asset_name(config.get("family", name)),
@@ -174,6 +183,7 @@ def build(sheet):
             f'  --kit-{name}: var(--theme-asset-image, url("/assets/ui/{kit_file}")) '
             f'{slice_px} fill / {corner}px {edge};'
         )
+        rules.extend(f"  --inset-{name}-{side}: {inset[side]}px;" for side in SIDES)
         for ornament, (width, height) in sorted(config.get("ornaments", {}).items()):
             asset_name(ornament)
             if ornament in ornaments or not positive_int(width) or not positive_int(height):

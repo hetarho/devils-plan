@@ -1,6 +1,7 @@
 {
   "scale": 3,
   "corner": 16,
+  "inset": { "top": 8, "right": 9, "bottom": 8, "left": 9 },
   "edge": "round",
   "ornaments": {
     "brass-rivet": [16, 16]

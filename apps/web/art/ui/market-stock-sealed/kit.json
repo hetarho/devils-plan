@@ -1,6 +1,7 @@
 {
   "scale": 3,
   "corner": 12,
+  "inset": { "top": 4, "right": 4, "bottom": 4, "left": 4 },
   "edge": "stretch",
   "surface": "panel",
   "family": "market-stock",

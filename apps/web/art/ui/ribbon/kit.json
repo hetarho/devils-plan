@@ -1,5 +1,6 @@
 {
   "scale": 3,
   "corner": 34,
+  "inset": { "top": 34, "right": 18, "bottom": 13, "left": 18 },
   "edge": "round"
 }

@@ -1,6 +1,7 @@
 {
   "scale": 3,
   "corner": 14,
+  "inset": { "top": 3, "right": 3, "bottom": 3, "left": 3 },
   "edge": "round",
   "ornaments": {
     "green-bow": [28, 26]

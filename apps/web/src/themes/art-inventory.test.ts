@@ -276,6 +276,7 @@ describe('the committed UI kits', () => {
     scale: number;
     slice: number;
     corner: number;
+    inset: Record<string, number>;
     edge: 'round' | 'stretch';
     surface: 'panel' | 'control';
     family: string;
@@ -319,6 +320,7 @@ describe('the committed UI kits', () => {
       expect(base).toBeDefined();
       expect(kit.slice).toBe(base?.slice);
       expect(kit.corner).toBe(base?.corner);
+      expect(kit.inset).toEqual(base?.inset);
     }
   });
 

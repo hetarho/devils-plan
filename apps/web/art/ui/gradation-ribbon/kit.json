@@ -1,6 +1,7 @@
 {
   "scale": 3,
   "corner": 12,
+  "inset": { "top": 5, "right": 5, "bottom": 5, "left": 5 },
   "edge": "round",
   "ornaments": {
     "gradation-ribbon-left": [14, 24],

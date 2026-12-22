@@ -2,6 +2,14 @@
   color-scheme: dark;
   --font-display: "Hahmlet", "Noto Serif KR", serif;
   --font-text: system-ui, "Noto Sans KR", sans-serif;
+  /* Text steps (DESIGN-21). Every size is one of these, or a max() or clamp() that starts at one. */
+  --type-tight: 12px;
+  --type-note: 14px;
+  --type-body: 16px;
+  --type-value: 20px;
+  --type-heading: 24px;
+  --type-title: 32px;
+  --type-result: 44px;
   --ink: #f4efe5;
   --ink-muted: #c5b8a9;
   --ink-soft: #a99a8a;
@@ -45,7 +53,7 @@ body {
   background-image: var(--surface-page);
   background-size: auto, 460px;
   color: var(--ink);
-  font: 400 15px/1.55 var(--font-text);
+  font: 400 var(--type-body)/1.55 var(--font-text);
 }
 h1, h2, p { margin: 0; }
 h1, h2, .display-text { font-family: var(--font-display); font-weight: 650; }
