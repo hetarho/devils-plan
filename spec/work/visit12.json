@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-12T09:35:53.255Z",
+  "sourceCommit": "7c65feed1038c9ed1680f2ed1d2dde769e8b46ab",
+  "group": {
+    "id": "visit12",
+    "branch": "gusta-session-self-improve-visit12-9f59f7df",
+    "status": "active",
+    "createdAt": "2026-12-12T09:20:12.451Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "7c65feed1038c9ed1680f2ed1d2dde769e8b46ab",
+      "at": "2026-12-12T09:35:51.348Z",
+      "verified": false,
+      "owner": {
+        "tag": "visit12",
+        "branch": "gusta-session-self-improve-visit12-9f59f7df"
+      },
+      "checks": [
+        "pnpm test"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T390",
+      "T391",
+      "T392"
+    ]
+  },
+  "summary": {
+    "total": 3,
+    "completed": 3,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "3520a4ad-98ac-472d-a638-473a91958316",
+      "group": "visit12",
+      "taskId": "T390",
+      "tasks": [
+        "T390"
+      ],
+      "lane": null,
+      "owner": "visit-font",
+      "contributors": [
+        "visit-font"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T09:20:12.768Z",
+      "startCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+      "verifiedCommit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+      "submittedBase": "1a861a39dd463ee4eb01536090676c522db96443",
+      "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
+      "submittedAt": "2026-12-12T09:23:01.551Z",
+      "integratedCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+      "integratedAt": "2026-12-12T09:23:49.559Z",
+      "risk": null,
+      "review": {
+        "id": "c196e800-91f4-49d8-b1c8-d6f67d76952d",
+        "owner": "visit-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T390. Matched the pinned checkout to the saved Vite builds, checked the dev CSS transform and dev CSS module, and reran the artifact checks. The initial HTML goes from two stylesheet links to one. Exactly one normal 650 swap face resolves at the existing local URL in each environment. The WOFF2 and license are unchanged, the public CSS resolves independently, and the normalized script graph, theme overrides, output file count and existing warning match. Shell and UI test logs and submission typecheck are green.",
+        "findings": [],
+        "commit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+        "baseCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+        "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
+        "createdAt": "2026-12-12T09:23:03.667Z",
+        "finishedAt": "2026-12-12T09:23:37.481Z"
+      },
+      "steps": [
+        {
+          "taskId": "T390",
+          "commit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+          "at": "2026-12-12T09:23:01.530Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T09:22:50.938Z",
+              "finishedAt": "2026-12-12T09:23:01.395Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T09:22:50.938Z",
+          "finishedAt": "2026-12-12T09:23:01.395Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T09:23:49.216Z",
+          "finishedAt": "2026-12-12T09:23:49.230Z"
+        }
+      ]
+    },
+    {
+      "id": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "group": "visit12",
+      "taskId": "T391",
+      "tasks": [
+        "T391"
+      ],
+      "lane": null,
+      "owner": "visit-seat",
+      "contributors": [
+        "visit-seat"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T09:20:17.142Z",
+      "startCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+      "verifiedCommit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+      "submittedBase": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+      "submissionId": "f631c7f3-cd99-4801-8ef5-340df2929d3e",
+      "submittedAt": "2026-12-12T09:33:53.081Z",
+      "integratedCommit": "5dac3bbfe107ca0513cb15a02080bfc45a466248",
+      "integratedAt": "2026-12-12T09:35:30.184Z",
+      "risk": null,
+      "review": {
+        "id": "e70bb2f9-7a71-4e85-a649-3a742a189b68",
+        "owner": "visit-recheck",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T391 at d39ab4ce approved. The P2 from 5ab8fb83 is fixed. The Space keyup guard limits the release intent to a still-active button and preserves native activation. Rechecked all four earlier Chromium failures against 16 corrected return sequences. An independent isolated component run in both engines, in both seat directions, with and without a repeat after returning focus, produced zero stale requests and one correct Enter or direct click in all 16 cases. Twelve additional mixed-input sequences did not reverse a seat update. Compared all 432 layout records, eight focus recoveries, 126 interaction and 16 held-key cases. No change to access, slot identity, menus or request payloads. The tested tree only differs by task metadata. No app E2E or full suite during review.",
+        "findings": [],
+        "commit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+        "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+        "submissionId": "f631c7f3-cd99-4801-8ef5-340df2929d3e",
+        "createdAt": "2026-12-12T09:33:55.587Z",
+        "finishedAt": "2026-12-12T09:35:15.323Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "5ab8fb83-8ddd-403f-bde4-bc1d9fda6c11",
+          "owner": "visit-review",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T391 keeps the focused node, but Chromium drops a deliberate activation after a canceled Space press returns to the updated seat before keyup.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T391 apps/web/src/screens/Lobby.tsx:225-254",
+              "message": "Reproduced in the isolated submitted Lobby in Chromium with slot 2 empty. Focus Add, hold Space, Shift+Tab to #copy-room, inject the bot view, Tab twice through the new difficulty menu back to Remove, then release Space. Chromium emits no click for this canceled press, so addOnRelease still refers to Add. The next fresh Enter or direct button.click() emits a click but sends zero room.seat requests. A real mouse click works. WebKit emits a click at Space release, so clearing the guard on blur alone risks reversing the update there. Limit stale intent to the canceled activation and verify both engines send nothing at stale release and exactly one occupied:false for each subsequent independent Enter, direct click or pointer activation. Retain held Enter protection and recheck the opposite seat transition."
+            }
+          ],
+          "commit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+          "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+          "submissionId": "416d4bca-790a-4c20-8754-4b8eda76ab73",
+          "createdAt": "2026-12-12T09:30:21.258Z",
+          "finishedAt": "2026-12-12T09:31:13.081Z",
+          "invalidatedAt": "2026-12-12T09:31:39.102Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T391",
+          "commit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+          "at": "2026-12-12T09:33:53.057Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T09:33:52.387Z",
+              "finishedAt": "2026-12-12T09:33:52.897Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T09:33:52.387Z",
+          "finishedAt": "2026-12-12T09:33:52.897Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T09:35:29.636Z",
+          "finishedAt": "2026-12-12T09:35:29.655Z"
+        }
+      ]
+    },
+    {
+      "id": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "group": "visit12",
+      "taskId": "T392",
+      "tasks": [
+        "T392"
+      ],
+      "lane": null,
+      "owner": "visit-room",
+      "contributors": [
+        "visit-room"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T09:23:14.665Z",
+      "startCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+      "verifiedCommit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+      "submittedBase": "b81d706b67d0238d6df22867dd93334368b2cf45",
+      "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
+      "submittedAt": "2026-12-12T09:25:32.295Z",
+      "integratedCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+      "integratedAt": "2026-12-12T09:26:48.718Z",
+      "risk": null,
+      "review": {
+        "id": "6c2cbe45-e41a-4a20-9a7b-972bd76c5a49",
+        "owner": "visit-room-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T392 at e4440caf approved. Room codes are unique six-digit strings in the live room list. The single Rooms screen keys rows by code and both actions reference that row's new ID on its existing visible code. No callback, ordering, confirmation, permission or CSS changes. Compared all 120 paired isolated fixtures. Descriptions match the correct row on 240 join and 120 admin close buttons, including after reorder and in disabled states. Names, visible text, geometry, 40 tab sequences and 176 callback targets matched. The tested tree differs from the submission only in the task record. Focused logs show 26 passes and successful typecheck. These browser matchers do not validate screen reader speech.",
+        "findings": [],
+        "commit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+        "baseCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+        "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
+        "createdAt": "2026-12-12T09:25:50.664Z",
+        "finishedAt": "2026-12-12T09:26:38.949Z"
+      },
+      "steps": [
+        {
+          "taskId": "T392",
+          "commit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+          "at": "2026-12-12T09:25:32.273Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck",
+              "startedAt": "2026-12-12T09:25:31.611Z",
+              "finishedAt": "2026-12-12T09:25:32.094Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck",
+          "startedAt": "2026-12-12T09:25:31.611Z",
+          "finishedAt": "2026-12-12T09:25:32.094Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+          "startedAt": "2026-12-12T09:26:47.819Z",
+          "finishedAt": "2026-12-12T09:26:47.863Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 1155,
+      "at": "2026-12-12T09:20:12.497Z",
+      "type": "group",
+      "group": "visit12",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "visit12",
+        "branch": "gusta-session-self-improve-visit12-9f59f7df",
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:20:12.451Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T390",
+          "T391",
+          "T392"
+        ]
+      }
+    },
+    {
+      "sequence": 1156,
+      "at": "2026-12-12T09:20:12.555Z",
+      "type": "group",
+      "group": "visit12",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 1157,
+      "at": "2026-12-12T09:20:12.768Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "3520a4ad-98ac-472d-a638-473a91958316",
+        "group": "visit12",
+        "taskId": "T390",
+        "tasks": [
+          "T390"
+        ],
+        "lane": null,
+        "owner": "visit-font",
+        "contributors": [
+          "visit-font"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:20:12.768Z",
+        "startCommit": "1a861a39dd463ee4eb01536090676c522db96443"
+      }
+    },
+    {
+      "sequence": 1158,
+      "at": "2026-12-12T09:20:16.867Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1159,
+      "at": "2026-12-12T09:20:17.143Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+        "group": "visit12",
+        "taskId": "T391",
+        "tasks": [
+          "T391"
+        ],
+        "lane": null,
+        "owner": "visit-seat",
+        "contributors": [
+          "visit-seat"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:20:17.142Z",
+        "startCommit": "1a861a39dd463ee4eb01536090676c522db96443"
+      }
+    },
+    {
+      "sequence": 1160,
+      "at": "2026-12-12T09:20:21.121Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1161,
+      "at": "2026-12-12T09:22:50.778Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1162,
+      "at": "2026-12-12T09:23:01.551Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+        "submittedBase": "1a861a39dd463ee4eb01536090676c522db96443",
+        "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
+        "submittedAt": "2026-12-12T09:23:01.551Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T390",
+            "commit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+            "at": "2026-12-12T09:23:01.530Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T09:22:50.938Z",
+                "finishedAt": "2026-12-12T09:23:01.395Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T09:22:50.938Z",
+            "finishedAt": "2026-12-12T09:23:01.395Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1163,
+      "at": "2026-12-12T09:23:03.667Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "c196e800-91f4-49d8-b1c8-d6f67d76952d",
+          "owner": "visit-review",
+          "status": "reviewing",
+          "commit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+          "baseCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+          "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
+          "createdAt": "2026-12-12T09:23:03.667Z"
+        }
+      }
+    },
+    {
+      "sequence": 1164,
+      "at": "2026-12-12T09:23:14.665Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+        "group": "visit12",
+        "taskId": "T392",
+        "tasks": [
+          "T392"
+        ],
+        "lane": null,
+        "owner": "visit-room",
+        "contributors": [
+          "visit-room"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:23:14.665Z",
+        "startCommit": "1a861a39dd463ee4eb01536090676c522db96443"
+      }
+    },
+    {
+      "sequence": 1165,
+      "at": "2026-12-12T09:23:18.902Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1166,
+      "at": "2026-12-12T09:23:37.481Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "c196e800-91f4-49d8-b1c8-d6f67d76952d",
+          "owner": "visit-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T390. Matched the pinned checkout to the saved Vite builds, checked the dev CSS transform and dev CSS module, and reran the artifact checks. The initial HTML goes from two stylesheet links to one. Exactly one normal 650 swap face resolves at the existing local URL in each environment. The WOFF2 and license are unchanged, the public CSS resolves independently, and the normalized script graph, theme overrides, output file count and existing warning match. Shell and UI test logs and submission typecheck are green.",
+          "findings": [],
+          "commit": "981c26a630430eeb0e3711957cb8829f62b1e22c",
+          "baseCommit": "1a861a39dd463ee4eb01536090676c522db96443",
+          "submissionId": "36b26b9a-3988-4499-b72f-381034496424",
+          "createdAt": "2026-12-12T09:23:03.667Z",
+          "finishedAt": "2026-12-12T09:23:37.481Z"
+        }
+      }
+    },
+    {
+      "sequence": 1167,
+      "at": "2026-12-12T09:23:44.096Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1168,
+      "at": "2026-12-12T09:23:49.323Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T09:23:49.216Z",
+            "finishedAt": "2026-12-12T09:23:49.230Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1169,
+      "at": "2026-12-12T09:23:49.559Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "3520a4ad-98ac-472d-a638-473a91958316",
+      "taskId": "T390",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+        "integratedAt": "2026-12-12T09:23:49.559Z"
+      }
+    },
+    {
+      "sequence": 1170,
+      "at": "2026-12-12T09:25:31.454Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1171,
+      "at": "2026-12-12T09:25:32.295Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+        "submittedBase": "b81d706b67d0238d6df22867dd93334368b2cf45",
+        "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
+        "submittedAt": "2026-12-12T09:25:32.295Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T392",
+            "commit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+            "at": "2026-12-12T09:25:32.273Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T09:25:31.611Z",
+                "finishedAt": "2026-12-12T09:25:32.094Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T09:25:31.611Z",
+            "finishedAt": "2026-12-12T09:25:32.094Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1172,
+      "at": "2026-12-12T09:25:50.664Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "6c2cbe45-e41a-4a20-9a7b-972bd76c5a49",
+          "owner": "visit-room-review",
+          "status": "reviewing",
+          "commit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+          "baseCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+          "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
+          "createdAt": "2026-12-12T09:25:50.664Z"
+        }
+      }
+    },
+    {
+      "sequence": 1173,
+      "at": "2026-12-12T09:26:38.949Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "6c2cbe45-e41a-4a20-9a7b-972bd76c5a49",
+          "owner": "visit-room-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T392 at e4440caf approved. Room codes are unique six-digit strings in the live room list. The single Rooms screen keys rows by code and both actions reference that row's new ID on its existing visible code. No callback, ordering, confirmation, permission or CSS changes. Compared all 120 paired isolated fixtures. Descriptions match the correct row on 240 join and 120 admin close buttons, including after reorder and in disabled states. Names, visible text, geometry, 40 tab sequences and 176 callback targets matched. The tested tree differs from the submission only in the task record. Focused logs show 26 passes and successful typecheck. These browser matchers do not validate screen reader speech.",
+          "findings": [],
+          "commit": "e4440cafbd61bfa579708b93cc91593c5129569c",
+          "baseCommit": "b81d706b67d0238d6df22867dd93334368b2cf45",
+          "submissionId": "62424d75-540f-42dd-b05b-8e8855456bd7",
+          "createdAt": "2026-12-12T09:25:50.664Z",
+          "finishedAt": "2026-12-12T09:26:38.949Z"
+        }
+      }
+    },
+    {
+      "sequence": 1174,
+      "at": "2026-12-12T09:26:39.725Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1175,
+      "at": "2026-12-12T09:26:48.064Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T09:26:47.819Z",
+            "finishedAt": "2026-12-12T09:26:47.863Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1176,
+      "at": "2026-12-12T09:26:48.718Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "522cb8ac-56d6-44bc-a1ef-28cb62b27365",
+      "taskId": "T392",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+        "integratedAt": "2026-12-12T09:26:48.718Z"
+      }
+    },
+    {
+      "sequence": 1177,
+      "at": "2026-12-12T09:30:19.072Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1178,
+      "at": "2026-12-12T09:30:20.106Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+        "submittedBase": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+        "submissionId": "416d4bca-790a-4c20-8754-4b8eda76ab73",
+        "submittedAt": "2026-12-12T09:30:20.106Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T391",
+            "commit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+            "at": "2026-12-12T09:30:20.082Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T09:30:19.292Z",
+                "finishedAt": "2026-12-12T09:30:19.916Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T09:30:19.292Z",
+            "finishedAt": "2026-12-12T09:30:19.916Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1179,
+      "at": "2026-12-12T09:30:21.258Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5ab8fb83-8ddd-403f-bde4-bc1d9fda6c11",
+          "owner": "visit-review",
+          "status": "reviewing",
+          "commit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+          "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+          "submissionId": "416d4bca-790a-4c20-8754-4b8eda76ab73",
+          "createdAt": "2026-12-12T09:30:21.258Z"
+        }
+      }
+    },
+    {
+      "sequence": 1180,
+      "at": "2026-12-12T09:31:13.081Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T391 keeps the focused node, but Chromium drops a deliberate activation after a canceled Space press returns to the updated seat before keyup.",
+        "review": {
+          "id": "5ab8fb83-8ddd-403f-bde4-bc1d9fda6c11",
+          "owner": "visit-review",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T391 keeps the focused node, but Chromium drops a deliberate activation after a canceled Space press returns to the updated seat before keyup.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T391 apps/web/src/screens/Lobby.tsx:225-254",
+              "message": "Reproduced in the isolated submitted Lobby in Chromium with slot 2 empty. Focus Add, hold Space, Shift+Tab to #copy-room, inject the bot view, Tab twice through the new difficulty menu back to Remove, then release Space. Chromium emits no click for this canceled press, so addOnRelease still refers to Add. The next fresh Enter or direct button.click() emits a click but sends zero room.seat requests. A real mouse click works. WebKit emits a click at Space release, so clearing the guard on blur alone risks reversing the update there. Limit stale intent to the canceled activation and verify both engines send nothing at stale release and exactly one occupied:false for each subsequent independent Enter, direct click or pointer activation. Retain held Enter protection and recheck the opposite seat transition."
+            }
+          ],
+          "commit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+          "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+          "submissionId": "416d4bca-790a-4c20-8754-4b8eda76ab73",
+          "createdAt": "2026-12-12T09:30:21.258Z",
+          "finishedAt": "2026-12-12T09:31:13.081Z"
+        }
+      }
+    },
+    {
+      "sequence": 1181,
+      "at": "2026-12-12T09:31:39.102Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "5ab8fb83-8ddd-403f-bde4-bc1d9fda6c11",
+            "owner": "visit-review",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T391 keeps the focused node, but Chromium drops a deliberate activation after a canceled Space press returns to the updated seat before keyup.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T391 apps/web/src/screens/Lobby.tsx:225-254",
+                "message": "Reproduced in the isolated submitted Lobby in Chromium with slot 2 empty. Focus Add, hold Space, Shift+Tab to #copy-room, inject the bot view, Tab twice through the new difficulty menu back to Remove, then release Space. Chromium emits no click for this canceled press, so addOnRelease still refers to Add. The next fresh Enter or direct button.click() emits a click but sends zero room.seat requests. A real mouse click works. WebKit emits a click at Space release, so clearing the guard on blur alone risks reversing the update there. Limit stale intent to the canceled activation and verify both engines send nothing at stale release and exactly one occupied:false for each subsequent independent Enter, direct click or pointer activation. Retain held Enter protection and recheck the opposite seat transition."
+              }
+            ],
+            "commit": "d090dc1c850bfb295ef04404d41f0871075e6d1e",
+            "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+            "submissionId": "416d4bca-790a-4c20-8754-4b8eda76ab73",
+            "createdAt": "2026-12-12T09:30:21.258Z",
+            "finishedAt": "2026-12-12T09:31:13.081Z",
+            "invalidatedAt": "2026-12-12T09:31:39.102Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1182,
+      "at": "2026-12-12T09:33:52.233Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1183,
+      "at": "2026-12-12T09:33:53.081Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "f631c7f3-cd99-4801-8ef5-340df2929d3e",
+        "submittedAt": "2026-12-12T09:33:53.081Z",
+        "steps": [
+          {
+            "taskId": "T391",
+            "commit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+            "at": "2026-12-12T09:33:53.057Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck",
+                "startedAt": "2026-12-12T09:33:52.387Z",
+                "finishedAt": "2026-12-12T09:33:52.897Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck",
+            "startedAt": "2026-12-12T09:33:52.387Z",
+            "finishedAt": "2026-12-12T09:33:52.897Z"
+          }
+        ],
+        "verifiedCommit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5"
+      }
+    },
+    {
+      "sequence": 1184,
+      "at": "2026-12-12T09:33:55.587Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "e70bb2f9-7a71-4e85-a649-3a742a189b68",
+          "owner": "visit-recheck",
+          "status": "reviewing",
+          "commit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+          "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+          "submissionId": "f631c7f3-cd99-4801-8ef5-340df2929d3e",
+          "createdAt": "2026-12-12T09:33:55.587Z"
+        }
+      }
+    },
+    {
+      "sequence": 1185,
+      "at": "2026-12-12T09:35:15.323Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "e70bb2f9-7a71-4e85-a649-3a742a189b68",
+          "owner": "visit-recheck",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T391 at d39ab4ce approved. The P2 from 5ab8fb83 is fixed. The Space keyup guard limits the release intent to a still-active button and preserves native activation. Rechecked all four earlier Chromium failures against 16 corrected return sequences. An independent isolated component run in both engines, in both seat directions, with and without a repeat after returning focus, produced zero stale requests and one correct Enter or direct click in all 16 cases. Twelve additional mixed-input sequences did not reverse a seat update. Compared all 432 layout records, eight focus recoveries, 126 interaction and 16 held-key cases. No change to access, slot identity, menus or request payloads. The tested tree only differs by task metadata. No app E2E or full suite during review.",
+          "findings": [],
+          "commit": "d39ab4ce74bfb60c6a4fa700779457d318193ce5",
+          "baseCommit": "dd0f08d16dcdf5792843def1e2d6e303ee3e8f3c",
+          "submissionId": "f631c7f3-cd99-4801-8ef5-340df2929d3e",
+          "createdAt": "2026-12-12T09:33:55.587Z",
+          "finishedAt": "2026-12-12T09:35:15.323Z"
+        }
+      }
+    },
+    {
+      "sequence": 1186,
+      "at": "2026-12-12T09:35:22.912Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1187,
+      "at": "2026-12-12T09:35:29.797Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check \"$GUSTA_DIFF_BASE\" HEAD",
+            "startedAt": "2026-12-12T09:35:29.636Z",
+            "finishedAt": "2026-12-12T09:35:29.655Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1188,
+      "at": "2026-12-12T09:35:30.184Z",
+      "type": "attempt",
+      "group": "visit12",
+      "attemptId": "d6ed5fe6-01af-4dfa-a3a3-bd9fa06718b4",
+      "taskId": "T391",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "5dac3bbfe107ca0513cb15a02080bfc45a466248",
+        "integratedAt": "2026-12-12T09:35:30.184Z"
+      }
+    },
+    {
+      "sequence": 1189,
+      "at": "2026-12-12T09:35:51.364Z",
+      "type": "group",
+      "group": "visit12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "7c65feed1038c9ed1680f2ed1d2dde769e8b46ab",
+          "at": "2026-12-12T09:35:51.348Z",
+          "verified": false,
+          "owner": {
+            "tag": "visit12",
+            "branch": "gusta-session-self-improve-visit12-9f59f7df"
+          },
+          "checks": [
+            "pnpm test"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}
