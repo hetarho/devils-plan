@@ -85,6 +85,16 @@
     "family": "auc-tray",
     "ornaments": []
   },
+  "board-tray": {
+    "file": "assets/ui/board-tray.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "board-tray",
+    "ornaments": []
+  },
   "brass-counter": {
     "file": "assets/ui/brass-counter.webp",
     "scale": 3,
@@ -255,6 +265,16 @@
       }
     ]
   },
+  "heavy-plinth": {
+    "file": "assets/ui/heavy-plinth.webp",
+    "scale": 3,
+    "slice": 36,
+    "corner": 12,
+    "edge": "round",
+    "surface": "panel",
+    "family": "heavy-plinth",
+    "ornaments": []
+  },
   "hit-plate": {
     "file": "assets/ui/hit-plate.webp",
     "scale": 3,
@@ -377,6 +397,16 @@
     "edge": "round",
     "surface": "control",
     "family": "roulette-voucher",
+    "ornaments": []
+  },
+  "wall-rail": {
+    "file": "assets/ui/wall-rail.webp",
+    "scale": 3,
+    "slice": 24,
+    "corner": 8,
+    "edge": "round",
+    "surface": "control",
+    "family": "wall-rail",
     "ornaments": []
   },
   "walnut-plate": {

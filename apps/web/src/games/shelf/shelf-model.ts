@@ -17,13 +17,10 @@ export const SECOND_SET = 8;
 export const VISIBLE_ROCKS = 8;
 const WILD = 3;
 
-// Frames of the heavy atlas: seven rocks (index = weight), three stands, four chips (index = tint), the first-player
-// marker and the back of a rock card.
+// Used frames of the heavy atlas: seven rocks, four chips and the back of a rock card.
 export const ATLAS = '/assets/matches/heavy-atlas.webp';
 export const ROCK = 0;
-export const STAND = 7;
 export const CHIP = 10;
-export const FIRST = 14;
 export const CARD = 15;
 
 export interface HeavyChoice {

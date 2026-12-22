@@ -8,12 +8,10 @@ import {
   ATLAS,
   CARD,
   CHIP,
-  FIRST,
   LIMIT,
   ROCK,
   RULES,
   SHADES,
-  STAND,
   canLock,
   canPass,
   canPlace,
@@ -72,18 +70,15 @@ function Pieces({ bet, label }: { bet: BetPieces; label: string | undefined }) {
           style={{ '--w': bet.rock } as CSSProperties}
           aria-hidden="true"
         >
-          <AtlasSprite url={ATLAS} frame={ROCK + bet.rock} />
           {String(bet.rock)}
         </span>
       )}
       {bet.card && <AtlasSprite url={ATLAS} frame={CARD} className="heavy-card" />}
       {bet.chip !== undefined && (
         <span
-          className="heavy-chip"
+          className={`heavy-chip heavy-tint-${String(bet.chip)}`}
           {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
-        >
-          <AtlasSprite url={ATLAS} frame={CHIP + bet.chip} />
-        </span>
+        />
       )}
     </>
   );
@@ -132,7 +127,7 @@ function Slot({ slot }: { slot: SlotModel }) {
       </span>
       {slot.first && (
         <span className="heavy-first" role="img" aria-label="선">
-          <AtlasSprite url={ATLAS} frame={FIRST} />
+          선
         </span>
       )}
       {slot.pieces !== undefined && (
@@ -193,6 +188,7 @@ function Rack({
             // The newest rock lies on top of its pile; each lies over the ones beneath it, so a number is never covered.
             key={`${String(order)}/${String(rack.top.length)}`}
             className="heavy-rock"
+            data-weight={weight}
             style={{ '--w': weight, zIndex: rack.top.length - order } as CSSProperties}
           >
             <AtlasSprite url={ATLAS} frame={ROCK + weight} />
@@ -203,7 +199,6 @@ function Rack({
       </span>
       <span className="heavy-base">
         <span className="heavy-plinth">
-          <AtlasSprite url={ATLAS} frame={STAND + rack.index} />
           <span className="heavy-total display-text">
             <b>{String(rack.sum)}</b>
             <small>{`/${String(LIMIT)}`}</small>
@@ -588,7 +583,6 @@ export function ShelfGame({
                   setWeight(card);
                 }}
               >
-                <AtlasSprite url={ATLAS} frame={ROCK + card} />
                 {String(card)}
               </button>
             ))}
@@ -599,7 +593,7 @@ export function ShelfGame({
                 // The chips are listed by colour; the count is text over the picture.
                 key={SHADES[color] ?? color}
                 type="button"
-                className="heavy-chip"
+                className={`heavy-chip heavy-tint-${String(color)}`}
                 data-tint={color}
                 aria-label={`${SHADES[color] ?? ''} 칩 ${String(count)}개`}
                 aria-pressed={tint === color}

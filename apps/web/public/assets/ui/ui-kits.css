@@ -18,6 +18,7 @@
   --orn-auc-eyelet-width: 11px;
   --orn-auc-eyelet-height: 5px;
   --kit-auc-tray: var(--theme-asset-image, url("/assets/ui/auc-tray.webp")) 36 fill / 12px round;
+  --kit-board-tray: var(--theme-asset-image, url("/assets/ui/board-tray.webp")) 36 fill / 12px round;
   --kit-brass-counter: var(--theme-asset-image, url("/assets/ui/brass-counter.webp")) 42 fill / 14px round;
   --orn-crest: var(--theme-asset-image, url("/assets/ui/orn-crest.webp"));
   --orn-crest-width: 32px;
@@ -42,6 +43,7 @@
   --orn-gradation-ribbon-right: var(--theme-asset-image, url("/assets/ui/orn-gradation-ribbon-right.webp"));
   --orn-gradation-ribbon-right-width: 14px;
   --orn-gradation-ribbon-right-height: 24px;
+  --kit-heavy-plinth: var(--theme-asset-image, url("/assets/ui/heavy-plinth.webp")) 36 fill / 12px round;
   --kit-hit-plate: var(--theme-asset-image, url("/assets/ui/hit-plate.webp")) 36 fill / 12px round;
   --kit-hit-plate-dim: var(--theme-asset-image, url("/assets/ui/hit-plate-dim.webp")) 36 fill / 12px round;
   --kit-hit-plate-lit: var(--theme-asset-image, url("/assets/ui/hit-plate-lit.webp")) 36 fill / 12px round;
@@ -59,6 +61,7 @@
   --kit-ribbon: var(--theme-asset-image, url("/assets/ui/ribbon.webp")) 102 fill / 34px round;
   --kit-roulette-plate: var(--theme-asset-image, url("/assets/ui/roulette-plate.webp")) 36 fill / 12px round;
   --kit-roulette-voucher: var(--theme-asset-image, url("/assets/ui/roulette-voucher.webp")) 24 fill / 8px round;
+  --kit-wall-rail: var(--theme-asset-image, url("/assets/ui/wall-rail.webp")) 24 fill / 8px round;
   --kit-walnut-plate: var(--theme-asset-image, url("/assets/ui/walnut-plate.webp")) 48 fill / 16px round;
   --orn-brass-rivet: var(--theme-asset-image, url("/assets/ui/orn-brass-rivet.webp"));
   --orn-brass-rivet-width: 16px;

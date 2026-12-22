@@ -42,10 +42,7 @@ export type OnGomokuPlay = (turn: string, action: GomokuAction) => unknown;
 
 // Frames of the boards atlas (assets/matches/boards-atlas.json) this table draws as pictures of its own.
 const BOARDS_ATLAS = '/assets/matches/boards-atlas.webp';
-const BLACK_STONE = 0;
-const IVORY_STONE = 1;
 const CHIP_STACK = 3;
-const TARGET_MARKER = 14;
 
 /** How long a press waits for its answer before the board takes another. */
 const WAITING_MS = 700;
@@ -57,8 +54,6 @@ const SOUND_LAG_MS = 180;
 
 const starLines = [3, (GOMOKU_SIZE - 1) / 2, GOMOKU_SIZE - 4];
 const STARS = new Set(starLines.flatMap((y) => starLines.map((x) => y * GOMOKU_SIZE + x)));
-
-const stone = (color: number) => (color ? IVORY_STONE : BLACK_STONE);
 
 function Note({ parts }: { parts: readonly NotePart[] }) {
   return (
@@ -298,10 +293,9 @@ export function GomokuGame({
           {recap.map((part) => (
             <span key={part.color} className="gomoku-last-part">
               <span className="gomoku-dot"> · </span>
-              <AtlasSprite
-                url={BOARDS_ATLAS}
-                frame={stone(part.color)}
-                className="gomoku-last-stone"
+              <span
+                aria-hidden="true"
+                className={`gomoku-last-stone${part.color ? ' ivory' : ''}`}
               />
               {`${part.words} ${String(part.count)}`}
             </span>
@@ -314,20 +308,12 @@ export function GomokuGame({
             key={seat.id}
             className={`gomoku-seat ${seat.color ? 'gomoku-white-label' : 'gomoku-black-label'}`}
           >
-            <AtlasSprite
-              url={BOARDS_ATLAS}
-              frame={stone(seat.color)}
-              className="gomoku-seat-stone"
-            />
+            <span aria-hidden="true" className={`gomoku-seat-stone${seat.color ? ' ivory' : ''}`} />
             <span className="gomoku-seat-name">{seat.name}</span>
             {seat.selector && (
               <span className="gomoku-seat-role">
                 <span className="gomoku-gap"> · </span>
-                <AtlasSprite
-                  url={BOARDS_ATLAS}
-                  frame={TARGET_MARKER}
-                  className="gomoku-seat-marker"
-                />
+                <span className="gomoku-seat-marker" aria-hidden="true" />
                 고르는 사람
               </span>
             )}
