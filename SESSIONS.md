@@ -273,6 +273,7 @@
 - 261222 decided T453: Use the cup row, existing queue label and existing duel result for the rail, tag and ribbon; keep their table positions. Alternative: retain unused atlas props, which would leave the acceptance disconnected from play.
 - 261222 decided T454: 잔디 교체 파일 경로는? → 정해진 touches 안에서 기존 turf.png를 새 무경계 텍스처로 교체한다. 대안은 WebP 경로로 바꾸는 것. Garden의 CSS와 3D 로더 파일은 이 단위의 touches 밖이고 기존 두 호출자가 같은 파일을 쓴다.
 - 261222 suggest T454: ARCH-15 잔디 포맷 후속: Garden의 garden.css·garden-3d.ts와 tabletop.css가 함께 쓰는 turf.png를 WebP로 옮기는 태스크에 두 Garden 파일을 포함한다. T454는 기존 URL에 새 타일을 연결했다.
+- 261222 decided T456: T456: keep the existing 55px vault rows and 16–20px button marks by using matched flat silhouettes in compact cells and the generated vault objects in wide cells (alt: enlarge the rows and targets; this would change board fit). The separately stretched Symmetric grain remains in audit suggestion da7e8ca9.
 
 ## unlanded
 | id | tag | branch | commit | at |
