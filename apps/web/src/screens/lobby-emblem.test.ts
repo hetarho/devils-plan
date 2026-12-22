@@ -51,11 +51,12 @@ describe('lobby emblem', () => {
     expect(html).not.toContain('lobby-emblem');
   });
 
-  it('keeps 56px beside the title and hides on phones and in image-free themes', () => {
+  it('keeps 56px, wraps under a long title and hides on phones and in image-free themes', () => {
     const css = readFileSync(new URL('./lobby-emblem.css', import.meta.url), 'utf8');
     const rules = css.replace(/\s+/g, ' ');
     const rule = '.screen-heading > .lobby-emblem';
-    expect(rules).toContain(`*/ ${rule} { --sprite-size: 56px; flex: none;`);
+    expect(rules).toContain('.screen-heading:has(> .lobby-emblem) { flex-wrap: wrap; }');
+    expect(rules).toContain(`} ${rule} { --sprite-size: 56px; flex: none;`);
     expect(rules).toContain(`@media (width < 480px) { ${rule} { display: none; } }`);
     expect(rules).toContain(`:root[data-image-free] ${rule} { display: none; }`);
   });
