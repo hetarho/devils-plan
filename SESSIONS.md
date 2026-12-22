@@ -261,6 +261,7 @@
 - 261222 suggest T466 DESIGN-20: No T447-T457 task owns Spot the Difference art (T457 leaves it to T238, which does not name DESIGN-20): spot/layers/camping.webp has 49 fix uses in the inventory, 0.91 image px per CSS px at the 1440px width bound and 24 of 48 thing states under 20px on a 320px screen. Add the DESIGN-20 limits to T238 or give the fix its own task.
 - 261222 suggest T466 DESIGN-20: T457 cannot fix the effects within its touches: the burst flare and glow are drawn up to 612px from 512px cells, the cell size is CELL in apps/web/src/ui/effects.ts, and that canvas caps its backing at 2x (games/garden/garden-3d.ts caps the 3D park at 1.6x), so a 3x phone upscales both.
 - 261222 suggest T466 ARCH-15: games/spot-diff/SpotGame.tsx loads spot/layers/camping.webp directly, not behind --theme-asset-image, so an image-free theme still requests and draws it (ARCH-15, DESIGN-14). Seen in the code, not in a browser; decide whether the spot picture is an exception.
+- 261222 suggest T451: T451 and T452: the auction and gem tables are drawn down to 0.72x (games/gem-exchange/stage-fit.ts MIN_ZOOM, imported by AuctionGame), so a picture needs about 28px of visible object in CSS to stay at 20px; T451 touches exclude stage-fit.ts. Check the zoom in both tasks when sizing marks.
 
 ## unlanded
 | id | tag | branch | commit | at |
