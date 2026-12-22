@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "tag": "uiart",
+  "branch": "gusta-session-start-uiart-993c33b8",
+  "host": "hq-dev1-pve2-vm2",
+  "report": "spec/reports/261222-uiart.md",
+  "priorityTask": null,
+  "recovery": null,
+  "stalled": {},
+  "specRepairs": {},
+  "specRejected": {},
+  "gateRepair": null,
+  "scope": [
+    "T476"
+  ],
+  "requiredVerificationTiers": true
+}
