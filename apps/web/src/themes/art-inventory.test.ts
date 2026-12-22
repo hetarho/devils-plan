@@ -1,5 +1,15 @@
+/// <reference types="node" />
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { SPOT_LAYER_SCENES } from '@archive/engine';
 import { describe, expect, it } from 'vitest';
-import { imageSize, validateArtInventory, type ArtEntry, type ArtUse } from './art-inventory';
+import {
+  atlasFrames,
+  imageSize,
+  kitNames,
+  validateArtInventory,
+  type ArtEntry,
+  type ArtUse,
+} from './art-inventory';
 
 describe('imageSize', () => {
   it('reads PNG dimensions', () => {
@@ -40,6 +50,20 @@ describe('imageSize', () => {
   it('reads JPEG dimensions after another segment', () => {
     const b = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xc0, 0, 7, 8, 0, 200, 1, 64]);
     expect(imageSize(b)).toEqual({ width: 320, height: 200 });
+  });
+
+  it('reads the largest picture of an icon file and the box of an SVG', () => {
+    const ico = Buffer.alloc(38);
+    ico.writeUInt16LE(1, 2);
+    ico.writeUInt16LE(2, 4);
+    ico.set([16, 16], 6);
+    ico.set([48, 48], 22);
+    expect(imageSize(ico)).toEqual({ width: 48, height: 48 });
+    const boxed = '<?xml version="1.0"?><svg viewBox="0 0 32 20"></svg>';
+    expect(imageSize(Buffer.from(boxed))).toEqual({ width: 32, height: 20 });
+    const sized = '<svg width="24px" height="12"></svg>';
+    expect(imageSize(Buffer.from(sized))).toEqual({ width: 24, height: 12 });
+    expect(() => imageSize(Buffer.from('<svg></svg>'))).toThrow();
   });
 
   it('rejects unknown and truncated headers', () => {
@@ -97,6 +121,114 @@ describe('inventory validation', () => {
     use.task = 'T447';
     expect(check([e])).toEqual({ errors: [], fixes: 1 });
     use.task = 'T446';
+    use.suggestion = '0123abcd';
     expect(check([e]).errors.join()).toContain('fix needs a task');
+    delete use.task;
+    expect(check([e])).toEqual({ errors: [], fixes: 1 });
+    delete use.suggestion;
+    expect(check([e]).errors.join()).toContain('fix needs a task');
+  });
+
+  it('fails a source larger than the file, but not the pixels of a vector', () => {
+    const { e, use } = sample();
+    use.source.width = 121;
+    expect(check([e]).errors.join()).toContain('source exceeds file');
+    e.file = 'picture.svg';
+    use.source = { width: 1, height: 1 };
+    expect(check([e], new Map([['picture.svg', { width: 1, height: 1 }]])).errors).toEqual([]);
+  });
+
+  it('fails a duplicate entry, an incomplete use and an entry with no use or reason', () => {
+    const { e, use } = sample();
+    expect(check([e, e]).errors).toContain('picture.png: duplicate entry');
+    for (const key of ['source', 'largest', 'smallest', 'informative', 'growing', 'verdict']) {
+      const broken: ArtUse = { ...use, [key]: undefined };
+      expect(check([{ ...e, uses: [broken] }]).errors.join()).toContain('incomplete use');
+    }
+    expect(check([{ ...e, uses: [] }]).errors.join()).toContain('no use and no reason');
+    expect(check([{ ...e, uses: [], unused: ['drawn nowhere'] }]).errors).toEqual([]);
+  });
+
+  it('accounts for every atlas frame as drawn or unused', () => {
+    const { e, use } = sample();
+    const frames = atlasFrames({ cell: 120, frames: ['coin', 'spare'] });
+    const atlases = new Map([['picture.png', frames]]);
+    const run = () => validateArtInventory([e], files, new Set(), atlases).errors.join();
+    use.frame = 'coin';
+    expect(run()).toContain('unlisted frame spare:1');
+    e.unused = ['spare:1'];
+    expect(run()).toBe('');
+    e.unused = ['spare:1', 'coin'];
+    expect(run()).toContain('frame coin is drawn and unused');
+    e.unused = ['spare:1', 'gone'];
+    expect(run()).toContain('unknown unused frame gone');
+    e.unused = ['spare:1'];
+    use.frame = 'gone';
+    expect(run()).toContain('atlas use names no known frame');
+    delete use.frame;
+    expect(run()).toContain('atlas use names no known frame');
+    use.frame = 'coin';
+    expect(check([e]).errors.join()).toContain('without an atlas manifest');
+    frames.set('coin', { width: 119, height: 120 });
+    expect(run()).toContain('source exceeds file');
+    expect(() => atlasFrames({ cell: 8, frames: ['a', 'a'] })).toThrow();
+    expect(() => atlasFrames({ frames: ['a'] })).toThrow();
+  });
+
+  it('takes a kit only from a manifest entry with its built file', () => {
+    const built = new Map([['assets/ui/card.webp', { width: 96, height: 96 }]]);
+    expect(kitNames({ card: {}, slip: {} }, built)).toEqual({
+      kits: new Set(['card']),
+      errors: ['kit slip: missing file assets/ui/slip.webp'],
+    });
+    expect(() => kitNames([], built)).toThrow();
+    expect(() => kitNames({ card: 1 }, built)).toThrow();
+  });
+});
+
+describe('the committed inventory', () => {
+  const root = new URL('../../public/', import.meta.url);
+  const read = (url: URL) => JSON.parse(readFileSync(url, 'utf8')) as unknown;
+  const paths = readdirSync(root, { recursive: true, encoding: 'utf8' });
+  const images = paths.filter((path) => /\.(png|jpe?g|webp|gif|avif|svg|ico|bmp)$/i.test(path));
+
+  it('lists every public image and atlas frame and holds the art limits', () => {
+    const files = new Map(
+      images.map((path) => [path, imageSize(readFileSync(new URL(path, root)))] as const),
+    );
+    const atlases = new Map<string, Map<string, { width: number; height: number }>>();
+    // Atlases cut in equal cells name their frames in a manifest beside the picture.
+    for (const path of paths.filter((p) => p.endsWith('.json'))) {
+      const manifest = read(new URL(path, root));
+      if (!(typeof manifest === 'object' && manifest && 'frames' in manifest)) continue;
+      const base = path.slice(0, -'.json'.length);
+      const [image, ...others] = images.filter((p) => p.replace(/\.[^.]+$/, '') === base);
+      if (!image || others.length) throw new Error(`${path}: needs exactly one picture`);
+      atlases.set(image, atlasFrames(manifest));
+    }
+    // A layered Spot the Difference scene names its boxes in the engine's scene data.
+    for (const scene of SPOT_LAYER_SCENES) {
+      const box = ([, , width, height]: readonly number[]) => ({
+        width: width ?? 0,
+        height: height ?? 0,
+      });
+      atlases.set(
+        scene.image.slice(1),
+        new Map([
+          ['background', box(scene.background)],
+          ...scene.things.flatMap((thing) =>
+            thing.states.map(
+              (state, i) => [`${thing.thing}:${String(i + 1)}`, box(state.frame)] as const,
+            ),
+          ),
+        ]),
+      );
+    }
+    const manifest = new URL('assets/ui/ui-kits.json', root);
+    const { kits, errors: kitErrors } = kitNames(existsSync(manifest) ? read(manifest) : {}, files);
+    const inventory = read(new URL('../../art/inventory.json', import.meta.url)) as ArtEntry[];
+    const { errors, fixes } = validateArtInventory(inventory, files, kits, atlases);
+    process.stdout.write(`art inventory: ${String(fixes)} uses marked fix\n`);
+    expect([...kitErrors, ...errors]).toEqual([]);
   });
 });
