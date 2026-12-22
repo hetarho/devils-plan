@@ -269,6 +269,7 @@
 | T445 | uiart | gusta-session-start-uiart-993c33b8 | 87103d689dab | 2026-12-22T01:01Z |
 
 ## log
+- 261222 Split T458 audit into T458 and sequential T463–T466; T459 follows T466.
 - 261222 T445 done
 - 261222 gusta-create-task DESIGN r21 ARCH r18 → T445–T457
 - 261222 gusta-update-ssot DESIGN ARCH start
@@ -288,4 +289,3 @@
 - 261216 gusta-create-task GAMES r56 T436 repeat the offline everyday hint check. No rollout.
 - 261216 gusta-create-task GAMES start
 - 261216 ideation word-expansion converted
-- 261216 GAMES r56 prioritizes ten familiar hints for new Hidden Word candidates, same deal and scores
