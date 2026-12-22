@@ -13524,27 +13524,6 @@
       },
       {
         "frame": "piece-token",
-        "location": "match-art.ts use-piece -> .match-prop-piece-token in the Hidden Word dock; 30px times prop scale, 20.4px at the tightest density; visible object 364x372 of the 512px cell; fix: object 21.3px at the largest, under 24px, object 14.5px at the smallest, under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 30,
-          "height": 30
-        },
-        "smallest": {
-          "width": 20.4,
-          "height": 20.4
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T447"
-      },
-      {
-        "frame": "piece-token",
         "location": "branch-choice-art.ts -> .match-inset-pledge in the vote button (match.css); 18px; visible object 364x372 of the 512px cell; fix: object 12.8px at the largest, under 24px, object 12.8px at the smallest, under 20px",
         "kind": "whole",
         "source": {
@@ -17405,48 +17384,6 @@
         "verdict": "ok"
       },
       {
-        "frame": "open-envelope",
-        "location": "word-compass.css .match-prop-word-envelope > .match-picture: the envelope behind my word and the last answer, 32x32 at every width; visible object 439x434; fix: a detailed render at 32px, not a picture made for that size (DESIGN-20)",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 32,
-          "height": 32
-        },
-        "smallest": {
-          "width": 32,
-          "height": 32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T447"
-      },
-      {
-        "frame": "open-envelope",
-        "location": "word-compass.css .match-entry[data-role=first-answer] .match-entry-word::before: the envelope beside my first answer, 32x32; fix: a detailed render at 32px, not a picture made for that size (DESIGN-20)",
-        "kind": "whole",
-        "source": {
-          "width": 512,
-          "height": 512
-        },
-        "largest": {
-          "width": 32,
-          "height": 32
-        },
-        "smallest": {
-          "width": 32,
-          "height": 32
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T447"
-      },
-      {
         "frame": "word-slip",
         "location": "match.css .match-prop-word-slip > .match-picture: a word button of my envelope, width min(100%, 136px) of its grid cell, about 136px at 1440px and 80px at 320px (estimate); visible object 445x189; fix: a slip that grows with its cell is one whole picture, not drawn from pieces (DESIGN-19)",
         "kind": "whole",
@@ -18062,7 +17999,8 @@
         "growing": false,
         "verdict": "ok"
       }
-    ]
+    ],
+    "unused": ["open-envelope"]
   },
   {
     "file": "assets/matches/roulette-atlas.webp",
@@ -19024,454 +18962,480 @@
   {
     "file": "assets/matches/word-atlas.webp",
     "unused": [
-      "hint-card",
-      "hint-card-hot",
-      "answer-slip",
-      "answer-slip-correct",
-      "word-seat-plate",
-      "word-seat-plate-lit",
-      "hint-counter",
-      "result-banner",
+      "spare:6",
+      "spare:7",
+      "spare:8",
+      "spare:9",
+      "spare:10",
+      "spare:11",
+      "spare:12",
       "spare:13",
       "spare:14",
       "spare:15"
     ],
     "uses": [
       {
-        "frame": "stage-tab",
-        "location": "word-compass.css .match-prop-stage-tab > .match-picture: the stage over its hints and answers, the object stretched to the cell, about 52x40 at 1440px and 44x19 at 320px (estimate); fix: a tab stretched as one picture (DESIGN-19)",
+        "location": "word-compass.css: setting seat quill; visible bounds at 50% alpha",
         "kind": "whole",
         "source": {
-          "width": 438,
-          "height": 219
+          "width": 383,
+          "height": 426
         },
         "largest": {
-          "width": 52,
-          "height": 40
-        },
-        "smallest": {
-          "width": 44,
-          "height": 19
-        },
-        "informative": false,
-        "growing": true,
-        "verdict": "fix",
-        "task": "T447"
-      },
-      {
-        "frame": "setter-quill",
-        "location": "word-compass.css .match-prop-word-seat-setting::after: the seat setting now, 16x16; fix: under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 391,
-          "height": 438
-        },
-        "largest": {
-          "width": 16,
-          "height": 16
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T447"
-      },
-      {
-        "frame": "done-stamp",
-        "location": "word-compass.css .match-prop-word-seat-done::after: a seat that has set, 16x16; fix: under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 434,
-          "height": 438
-        },
-        "largest": {
-          "width": 16,
-          "height": 16
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T447"
-      },
-      {
-        "frame": "threshold-ring",
-        "location": "word-compass.css .match-prop-threshold-ring > .match-picture: before the threshold, 16x16; fix: under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 425,
-          "height": 438
-        },
-        "largest": {
-          "width": 16,
-          "height": 16
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T447"
-      },
-      {
-        "frame": "stake-token",
-        "location": "word-compass.css .match-prop-stake-token > .match-picture: before each stake, 16x16; fix: under 20px",
-        "kind": "whole",
-        "source": {
-          "width": 425,
-          "height": 437
-        },
-        "largest": {
-          "width": 16,
-          "height": 16
-        },
-        "smallest": {
-          "width": 16,
-          "height": 16
-        },
-        "informative": true,
-        "growing": false,
-        "verdict": "fix",
-        "task": "T447"
-      }
-    ]
-  },
-  {
-    "file": "assets/matches/word/answer-slip-correct.webp",
-    "uses": [
-      {
-        "location": "word-compass.css .match-prop-answer-slip-correct > .match-picture: a right answer with its wax seal, border-image slice 34/112 at 5px/17px, about 660x40 at 1440px and 104x30 at 320px (estimate); fix: corners 5px, under 12px, and one cut instead of a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 442,
-          "height": 184
-        },
-        "largest": {
-          "width": 660,
-          "height": 40
-        },
-        "smallest": {
-          "width": 104,
-          "height": 30
-        },
-        "informative": true,
-        "growing": true,
-        "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T447"
-      }
-    ]
-  },
-  {
-    "file": "assets/matches/word/answer-slip.webp",
-    "uses": [
-      {
-        "location": "word-compass.css .match-prop-answer-slip > .match-picture: an answer, border-image slice 34 at 5px, about 660x40 at 1440px and 104x30 at 320px (estimate); fix: corners 5px, under 12px, and one cut instead of a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 442,
-          "height": 188
-        },
-        "largest": {
-          "width": 660,
-          "height": 40
-        },
-        "smallest": {
-          "width": 104,
-          "height": 30
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T447"
-      },
-      {
-        "location": "word-compass.css .match-prop-word-envelope::before: my word and the last answer, 34 fill at 5px, about 180x28 at 1440px and 70x23 at 320px (estimate); fix: corners 5px and one cut instead of a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 442,
-          "height": 188
-        },
-        "largest": {
-          "width": 180,
+          "width": 25,
           "height": 28
         },
         "smallest": {
-          "width": 70,
+          "width": 20,
           "height": 23
         },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T447"
+        "informative": true,
+        "growing": false,
+        "frame": "setter-quill",
+        "verdict": "ok"
       },
       {
-        "location": "word-compass.css .match-entry-word::after: my first answer beside the field, 34 fill at 5px, about 200x30 at 1440px and 70x30 at 320px (estimate); fix: corners 5px and one cut instead of a kit",
-        "kind": "sliced",
+        "location": "word-compass.css: done seat stamp; visible bounds at 50% alpha",
+        "kind": "whole",
         "source": {
-          "width": 442,
-          "height": 188
+          "width": 390,
+          "height": 397
         },
         "largest": {
-          "width": 200,
-          "height": 30
+          "width": 25,
+          "height": 26
         },
         "smallest": {
-          "width": 70,
-          "height": 30
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T447"
-      }
-    ]
-  },
-  {
-    "file": "assets/matches/word/hint-card-hot.webp",
-    "uses": [
-      {
-        "location": "word-compass.css .match-prop-hint-card-hot > .match-picture: a hint at the threshold with its bow, border-image widths 12/21/4/5px, about 720x40 at 1440px and 92x19 at 320px (estimate); fix: corners 4px, under 12px, the bow scales with the side width, and one cut instead of a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 442,
-          "height": 234
-        },
-        "largest": {
-          "width": 720,
-          "height": 40
-        },
-        "smallest": {
-          "width": 92,
-          "height": 19
+          "width": 21,
+          "height": 21
         },
         "informative": true,
-        "growing": true,
-        "corner": {
-          "size": 4,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T447"
-      }
-    ]
-  },
-  {
-    "file": "assets/matches/word/hint-card.webp",
-    "uses": [
+        "growing": false,
+        "frame": "done-stamp",
+        "verdict": "ok"
+      },
       {
-        "location": "word-compass.css .match-prop-hint-card > .match-picture: a hint, border-image slice 30 at 5px, about 720x40 at 1440px and 92x19 at 320px (estimate); fix: corners 5px, under 12px, and one cut instead of a kit",
-        "kind": "sliced",
+        "location": "word-compass.css: threshold ring in the gauge; visible bounds at 50% alpha",
+        "kind": "whole",
         "source": {
-          "width": 440,
-          "height": 214
+          "width": 398,
+          "height": 405
         },
         "largest": {
-          "width": 720,
-          "height": 40
+          "width": 26,
+          "height": 26
         },
         "smallest": {
-          "width": 92,
-          "height": 19
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T447"
-      }
-    ]
-  },
-  {
-    "file": "assets/matches/word/hint-counter.webp",
-    "uses": [
-      {
-        "location": "word-compass.css .match-prop-hint-counter > .match-picture: the hint count with its crest, border-image widths 16/8/7px, about 60x40 at 1440px and 48x38 at 320px (estimate); fix: corners 7px, under 12px, and one cut instead of a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 440,
-          "height": 294
-        },
-        "largest": {
-          "width": 60,
-          "height": 40
-        },
-        "smallest": {
-          "width": 48,
-          "height": 38
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 7,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T447"
-      }
-    ]
-  },
-  {
-    "file": "assets/matches/word/result-banner.webp",
-    "uses": [
-      {
-        "location": "word-compass.css .match-prop-result-banner > .match-picture: the outcome of a reveal, border-image widths 5/34/13px, about 660x48 at 1440px and 280x40 at 320px (estimate); fix: corners 5px, under 12px, and one cut instead of a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 442,
-          "height": 156
-        },
-        "largest": {
-          "width": 660,
-          "height": 48
-        },
-        "smallest": {
-          "width": 280,
-          "height": 40
-        },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 5,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T447"
-      }
-    ]
-  },
-  {
-    "file": "assets/matches/word/seat-plate-lit.webp",
-    "uses": [
-      {
-        "location": "word-compass.css .match-prop-word-seat-setting > .match-picture: the seat setting now, border-image widths 8/17px, about 330x48 at 1440px and 94x44 at 320px (estimate); fix: corners 8px, under 12px, and one cut instead of a kit",
-        "kind": "sliced",
-        "source": {
-          "width": 442,
-          "height": 198
-        },
-        "largest": {
-          "width": 330,
-          "height": 48
-        },
-        "smallest": {
-          "width": 94,
-          "height": 44
+          "width": 21,
+          "height": 22
         },
         "informative": true,
-        "growing": true,
-        "corner": {
-          "size": 8,
-          "surface": "panel"
-        },
-        "verdict": "fix",
-        "task": "T447"
-      }
-    ]
-  },
-  {
-    "file": "assets/matches/word/seat-plate.webp",
-    "uses": [
+        "growing": false,
+        "frame": "threshold-ring",
+        "verdict": "ok"
+      },
       {
-        "location": "word-compass.css .match-prop-word-seat and -done > .match-picture: a seat, border-image widths 8/17px, about 330x48 at 1440px and 94x44 at 320px (estimate); fix: corners 8px, under 12px, and one cut instead of a kit",
-        "kind": "sliced",
+        "location": "word-compass.css: each score at stake in the gauge; visible bounds at 50% alpha",
+        "kind": "whole",
         "source": {
-          "width": 440,
-          "height": 198
+          "width": 392,
+          "height": 401
         },
         "largest": {
-          "width": 330,
-          "height": 48
+          "width": 26,
+          "height": 26
         },
         "smallest": {
-          "width": 94,
-          "height": 44
+          "width": 21,
+          "height": 21
         },
-        "informative": false,
-        "growing": true,
-        "corner": {
-          "size": 8,
-          "surface": "panel"
+        "informative": true,
+        "growing": false,
+        "frame": "stake-token",
+        "verdict": "ok"
+      },
+      {
+        "location": "word-compass.css: open envelope for my word, the last answer and my first answer; visible bounds at 50% alpha",
+        "kind": "whole",
+        "source": {
+          "width": 412,
+          "height": 387
         },
-        "verdict": "fix",
-        "task": "T447"
+        "largest": {
+          "width": 27,
+          "height": 25
+        },
+        "smallest": {
+          "width": 27,
+          "height": 25
+        },
+        "informative": true,
+        "growing": false,
+        "frame": "open-envelope",
+        "verdict": "ok"
+      },
+      {
+        "location": "word-compass.css: piece token in the guess dock; visible bounds at 50% alpha",
+        "kind": "whole",
+        "source": {
+          "width": 412,
+          "height": 440
+        },
+        "largest": {
+          "width": 27,
+          "height": 29
+        },
+        "smallest": {
+          "width": 22,
+          "height": 24
+        },
+        "informative": true,
+        "growing": false,
+        "frame": "piece-token",
+        "verdict": "ok"
       }
     ]
   },
   {
     "file": "assets/ui/brass-counter.webp",
-    "uses": [],
-    "unused": ["Built for the Hidden Word migration in T447."]
+    "uses": [
+      {
+        "location": "word-compass.css: stage tab in hints or answers; box bounds from 320–1440px layout rules",
+        "kind": "sliced",
+        "source": {
+          "width": 243,
+          "height": 112
+        },
+        "largest": {
+          "width": 58,
+          "height": 29
+        },
+        "smallest": {
+          "width": 46,
+          "height": 29
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "brass-counter",
+        "corner": {
+          "size": 14,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      },
+      {
+        "location": "word-compass.css: window for the hint count; box bounds from 320–1440px layout rules",
+        "kind": "sliced",
+        "source": {
+          "width": 243,
+          "height": 112
+        },
+        "largest": {
+          "width": 64,
+          "height": 41
+        },
+        "smallest": {
+          "width": 58,
+          "height": 41
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "brass-counter",
+        "corner": {
+          "size": 14,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
   },
   {
     "file": "assets/ui/orn-brass-rivet.webp",
-    "uses": [],
-    "unused": ["Built for the Hidden Word migration in T447."]
+    "uses": [
+      {
+        "location": "word-compass.css: two rivets in each seat plate",
+        "kind": "whole",
+        "source": {
+          "width": 48,
+          "height": 48
+        },
+        "largest": {
+          "width": 16,
+          "height": 16
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
   },
   {
     "file": "assets/ui/orn-crest.webp",
-    "uses": [],
-    "unused": ["Built for the Hidden Word migration in T447."]
+    "uses": [
+      {
+        "location": "word-compass.css: crest above the hint count",
+        "kind": "whole",
+        "source": {
+          "width": 96,
+          "height": 54
+        },
+        "largest": {
+          "width": 32,
+          "height": 18
+        },
+        "smallest": {
+          "width": 32,
+          "height": 18
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
   },
   {
     "file": "assets/ui/orn-green-bow.webp",
-    "uses": [],
-    "unused": ["Built for the Hidden Word migration in T447."]
+    "uses": [
+      {
+        "location": "word-compass.css: bow at the right edge of a hot hint card",
+        "kind": "whole",
+        "source": {
+          "width": 84,
+          "height": 78
+        },
+        "largest": {
+          "width": 28,
+          "height": 26
+        },
+        "smallest": {
+          "width": 28,
+          "height": 26
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
   },
   {
     "file": "assets/ui/orn-wax-seal.webp",
-    "uses": [],
-    "unused": ["Built for the Hidden Word migration in T447."]
+    "uses": [
+      {
+        "location": "word-compass.css: seal at the right edge of a correct answer",
+        "kind": "whole",
+        "source": {
+          "width": 72,
+          "height": 72
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 24,
+          "height": 24
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
   },
   {
     "file": "assets/ui/paper-card.webp",
-    "uses": [],
-    "unused": ["Built for the Hidden Word migration in T447."]
+    "uses": [
+      {
+        "location": "word-compass.css: hint card, plain or hot; box bounds from 320–1440px layout rules",
+        "kind": "sliced",
+        "source": {
+          "width": 221,
+          "height": 100
+        },
+        "largest": {
+          "width": 1080,
+          "height": 41
+        },
+        "smallest": {
+          "width": 60,
+          "height": 29
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "paper-card",
+        "corner": {
+          "size": 14,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
   },
   {
     "file": "assets/ui/paper-slip.webp",
-    "uses": [],
-    "unused": ["Built for the Hidden Word migration in T447."]
+    "uses": [
+      {
+        "location": "word-compass.css: answer slip, plain or correct; box bounds from 320–1440px layout rules",
+        "kind": "sliced",
+        "source": {
+          "width": 246,
+          "height": 102
+        },
+        "largest": {
+          "width": 1080,
+          "height": 67
+        },
+        "smallest": {
+          "width": 53,
+          "height": 49
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "paper-slip",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      },
+      {
+        "location": "word-compass.css: slip under my word or the last answer; box bounds from 320–1440px layout rules",
+        "kind": "sliced",
+        "source": {
+          "width": 246,
+          "height": 102
+        },
+        "largest": {
+          "width": 1062,
+          "height": 28
+        },
+        "smallest": {
+          "width": 43,
+          "height": 27
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "paper-slip",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      },
+      {
+        "location": "word-compass.css: slip under my first answer; box bounds from 320–1440px layout rules",
+        "kind": "sliced",
+        "source": {
+          "width": 246,
+          "height": 102
+        },
+        "largest": {
+          "width": 224,
+          "height": 27
+        },
+        "smallest": {
+          "width": 43,
+          "height": 27
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "paper-slip",
+        "corner": {
+          "size": 12,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
   },
   {
     "file": "assets/ui/ribbon.webp",
-    "uses": [],
-    "unused": ["Built for the Hidden Word migration in T447."]
+    "uses": [
+      {
+        "location": "word-compass.css: result banner; box bounds from 320–1440px layout rules",
+        "kind": "sliced",
+        "source": {
+          "width": 367,
+          "height": 240
+        },
+        "largest": {
+          "width": 1080,
+          "height": 80
+        },
+        "smallest": {
+          "width": 264,
+          "height": 80
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "ribbon",
+        "corner": {
+          "size": 34,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
   },
   {
     "file": "assets/ui/walnut-plate.webp",
-    "uses": [],
-    "unused": ["Built for the Hidden Word migration in T447."]
+    "uses": [
+      {
+        "location": "word-compass.css: plain and done seat plates; box bounds from 320–1440px layout rules",
+        "kind": "sliced",
+        "source": {
+          "width": 261,
+          "height": 124
+        },
+        "largest": {
+          "width": 360,
+          "height": 52
+        },
+        "smallest": {
+          "width": 81,
+          "height": 52
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "walnut-plate",
+        "corner": {
+          "size": 16,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
   },
   {
     "file": "assets/ui/walnut-plate-lit.webp",
-    "uses": [],
-    "unused": ["Built for the Hidden Word migration in T447."]
+    "uses": [
+      {
+        "location": "word-compass.css: seat plate for the current presenter; box bounds from 320–1440px layout rules",
+        "kind": "sliced",
+        "source": {
+          "width": 261,
+          "height": 124
+        },
+        "largest": {
+          "width": 360,
+          "height": 52
+        },
+        "smallest": {
+          "width": 81,
+          "height": 52
+        },
+        "informative": false,
+        "growing": true,
+        "kit": "walnut-plate-lit",
+        "corner": {
+          "size": 16,
+          "surface": "panel"
+        },
+        "verdict": "ok"
+      }
+    ]
   }
 ]
