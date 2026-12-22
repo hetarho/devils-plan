@@ -1,6 +1,7 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { themes } from '../themes/catalog.ts';
 
 // What a drag shows outside Card Janggi (T520), read from the sheets: which rules there are and which of them win.
 
@@ -29,6 +30,7 @@ const ruleFor = (target: string) => {
   return rule;
 };
 const source = () => ruleFor('.match-drag-source');
+const ghost = () => ruleFor('.match-drag-ghost');
 const over = () => ruleFor('.match-drop.match-drop-ready.match-drop-over');
 
 /** Specificity of a selector with no list in it; `:not(x)` counts as x. Compared as one number, ids first. */
@@ -59,12 +61,44 @@ describe('drag cues', () => {
     expect(opacity).toBeLessThan(1);
   });
 
-  it('outlines the place under the piece in a token colour, inside its own box', () => {
+  it('outlines the place under the piece in a token colour, partly outside its edge', () => {
     const { declarations } = over();
     const [, width] =
       /^(\d+)px solid var\(--focus\)$/.exec(declarations.get('outline') ?? '') ?? [];
-    expect(Number(width)).toBeGreaterThan(0);
-    expect(declarations.get('outline-offset')).toBe(`-${String(width)}px`);
+    // A piece of the same size centred on the place covers its inside, so some of the outline must lie beyond the
+    // edge; no more than 2px of it, the narrowest gap between places.
+    const outside = Number(width) + parseFloat(declarations.get('outline-offset') ?? '');
+    expect(outside).toBe(2);
+    expect(Number(width)).toBeGreaterThan(outside);
+  });
+
+  it('shows the outline and its ring through a pale piece held over the place, in every theme', () => {
+    const opacity = Number(ghost().declarations.get('opacity'));
+    expect(opacity).toBeGreaterThanOrEqual(0.38);
+    const token = (name: string, css: string) =>
+      new RegExp(`${name}: (#[0-9a-f]{6});`).exec(css)?.[1] ?? '';
+    const focus = token('--focus', read('../styles/design-system.css'));
+    const ring = /var\(--workspace-canvas, (#[0-9a-f]{6})\)/.exec(
+      over().declarations.get('box-shadow') ?? '',
+    )?.[1];
+    const ivory = '#eadaba';
+    expect(read('./styles/board-art.css')).toContain(`background: ${ivory};`);
+    const channels = (hex: string) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+    /** Relative luminance of a colour seen through the ivory piece. */
+    const seen = (hex: string) => {
+      const tile = channels(ivory);
+      const [r = 0, g = 0, b = 0] = channels(hex).map((value, index) => {
+        const mixed = (value * (1 - opacity) + (tile[index] ?? 0) * opacity) / 255;
+        return mixed <= 0.04045 ? mixed / 12.92 : ((mixed + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    for (const theme of themes) {
+      const tokens: Partial<Record<string, string>> = theme.workspace?.tokens ?? {};
+      const light = seen(tokens['--workspace-accent'] ?? focus);
+      const dark = seen(tokens['--workspace-canvas'] ?? ring ?? '');
+      expect((light + 0.05) / (dark + 0.05), theme.id).toBeGreaterThan(3);
+    }
   });
 
   it('wins over the ready and hover looks in either load order', () => {
@@ -102,11 +136,16 @@ describe('drag cues', () => {
   });
 
   it('leaves Card Janggi and the slot frames to match.css', () => {
-    expect(rules).toHaveLength(2);
-    for (const { selector } of rules)
+    expect(rules).toHaveLength(3);
+    for (const { selector } of [source(), over()])
       expect(selector).toMatch(
         /^(?:#game )?\.match-panel\.match-holding:not\(\[data-match-layout="janggi"\]\) [^\s,]+$/,
       );
+    // The dragged piece hangs on `body`; the same guard decides whether it thins.
+    expect(ghost().selector).toBe(
+      'body:has(#game .match-panel.match-holding:not([data-match-layout="janggi"]) .match-drop-over) > .match-drag-ghost',
+    );
+    expect(view).toContain('document.body.append(ghost)');
     // The view puts both the layout and `match-holding` on the panel, so the guard reads the right element.
     expect(view).toContain('panel.dataset.matchLayout = token(view.layout)');
     expect(view).toContain("panel.classList.toggle('match-holding'");
