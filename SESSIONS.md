@@ -290,6 +290,7 @@
 - 261222 decided T478: 히든 워드 좌석을 좁은 화면에서 어떻게 담나 → 이름과 승점을 한 줄, 내 자리와 상태 표시를 아래 줄에 두고(높이 58px 고정) 리벳은 8px로 나무 테 위에 옮김. 173px보다 좁은 자리는 깃펜과 도장 그림 없이 글자로만 상태를 알림(DESIGN-20 허용). 다섯 자리 이상은 휴대폰에서 두 개씩 세 줄 (alt: 그림 칸을 늘 두고 세 줄로 쌓아 자리마다 약 18px 높임 | 리벳 제거)
 - 261222 decided T479: 봉투 번호를 어디에 쓸까 → 밀랍 인장 위 숫자를 숨기고 봉투 아래 이름표 N번 봉투에서 읽는다, 완료기준의 인장 위에 글자 금지에 맞춤 (alt: 인장 원 안에 14px 이상 숫자 유지)
 - 261222 decided T479: 좁은 화면 추리 입력에서 피스 버튼 자리 → 덧 431px 미만이면 피스 버튼이 입력 위 한 줄을 쓰고 입력란은 온전한 폭을 갖는다, 그만큼 폰에서 덧이 약 50px 높아짐 (alt: 한 줄 유지, 입력란 약 50px)
+- 261222 decided T480: DESIGN-7 T480: what gives way when the 14px status line does not fit a phone → the filler title (경기 현황) leaves the line, 게임 정보 is always there and reads 정보 up to 400px, and the line may stand on two kept rows for a score or roulette (alt: a shorter clock like 1:30 | the score only in the sheet)
 
 ## unlanded
 | id | tag | branch | commit | at |
