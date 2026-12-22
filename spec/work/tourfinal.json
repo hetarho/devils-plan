@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T12:49:56.490Z",
+  "sourceCommit": "16e8e45fca334d5dd822ed033206b5c1aa2fe76b",
+  "group": {
+    "id": "tourfinal",
+    "branch": "yammy/dsnhb5h4/5",
+    "status": "active",
+    "createdAt": "2026-12-22T12:46:09.237Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T527"
+    ],
+    "runner": {
+      "id": "d425a64d-826c-467f-80e4-1350fc56ccbc",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T12:46:12.560Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "group": "tourfinal",
+      "taskId": "T527",
+      "tasks": [
+        "T527"
+      ],
+      "lane": null,
+      "owner": "d425a64d-826c-467f-80e4-1350fc56ccbc/worker-1",
+      "contributors": [
+        "d425a64d-826c-467f-80e4-1350fc56ccbc/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T12:46:12.861Z",
+      "startCommit": "16e8e45fca334d5dd822ed033206b5c1aa2fe76b",
+      "verifiedCommit": "006bcbcceee29fe73eda18c2f9ee6b5aa275541d",
+      "submittedBase": "16e8e45fca334d5dd822ed033206b5c1aa2fe76b",
+      "submissionId": "48a92aef-b38a-48b5-852c-23c8486a8755",
+      "submittedAt": "2026-12-22T12:49:11.452Z",
+      "risk": null,
+      "dispatch": {
+        "id": "9ea64d61-d28c-472e-a19e-be310071c4a2",
+        "runner": "d425a64d-826c-467f-80e4-1350fc56ccbc",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T12:49:23.473Z",
+        "finishedAt": "2026-12-22T12:49:45.241Z",
+        "error": null,
+        "summary": "T527 approved at commit 006bcbc. The viewer’s final-standing row has a distinct static mark, and rows receive the required capped stagger. Worker evidence shows typecheck and all 365 web tests passed. Visual appearance remains unobserved; the coordinator host owns the final gate."
+      },
+      "review": {
+        "id": "f457aba2-1e9c-4cf6-bb4d-f98761bd2d9c",
+        "owner": "d425a64d-826c-467f-80e4-1350fc56ccbc/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T527 approved at commit 006bcbc. The viewer’s final-standing row has a distinct static mark, and rows receive the required capped stagger. Worker evidence shows typecheck and all 365 web tests passed. Visual appearance remains unobserved; the coordinator host owns the final gate.",
+        "findings": [],
+        "commit": "006bcbcceee29fe73eda18c2f9ee6b5aa275541d",
+        "baseCommit": "16e8e45fca334d5dd822ed033206b5c1aa2fe76b",
+        "submissionId": "48a92aef-b38a-48b5-852c-23c8486a8755",
+        "createdAt": "2026-12-22T12:49:12.033Z",
+        "finishedAt": "2026-12-22T12:49:45.185Z"
+      },
+      "steps": [
+        {
+          "taskId": "T527",
+          "commit": "006bcbcceee29fe73eda18c2f9ee6b5aa275541d",
+          "at": "2026-12-22T12:49:11.418Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T12:49:06.296Z",
+              "finishedAt": "2026-12-22T12:49:11.295Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T12:49:06.296Z",
+          "finishedAt": "2026-12-22T12:49:11.295Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 1185,
+      "at": "2026-12-22T12:46:09.308Z",
+      "type": "group",
+      "group": "tourfinal",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "tourfinal",
+        "branch": "yammy/dsnhb5h4/5",
+        "status": "preparing",
+        "createdAt": "2026-12-22T12:46:09.237Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T527"
+        ]
+      }
+    },
+    {
+      "sequence": 1186,
+      "at": "2026-12-22T12:46:09.419Z",
+      "type": "group",
+      "group": "tourfinal",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 1187,
+      "at": "2026-12-22T12:46:12.599Z",
+      "type": "group",
+      "group": "tourfinal",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "d425a64d-826c-467f-80e4-1350fc56ccbc",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:46:12.560Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 1188,
+      "at": "2026-12-22T12:46:12.861Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+        "group": "tourfinal",
+        "taskId": "T527",
+        "tasks": [
+          "T527"
+        ],
+        "lane": null,
+        "owner": "d425a64d-826c-467f-80e4-1350fc56ccbc/worker-1",
+        "contributors": [
+          "d425a64d-826c-467f-80e4-1350fc56ccbc/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T12:46:12.861Z",
+        "startCommit": "16e8e45fca334d5dd822ed033206b5c1aa2fe76b"
+      }
+    },
+    {
+      "sequence": 1189,
+      "at": "2026-12-22T12:46:25.768Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1190,
+      "at": "2026-12-22T12:46:31.721Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5817448e-2720-4db3-ab61-6fb62f2c334c",
+          "runner": "d425a64d-826c-467f-80e4-1350fc56ccbc",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:46:31.721Z"
+        }
+      }
+    },
+    {
+      "sequence": 1191,
+      "at": "2026-12-22T12:46:31.814Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5817448e-2720-4db3-ab61-6fb62f2c334c",
+          "runner": "d425a64d-826c-467f-80e4-1350fc56ccbc",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T12:46:31.721Z"
+        }
+      }
+    },
+    {
+      "sequence": 1192,
+      "at": "2026-12-22T12:49:05.841Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1193,
+      "at": "2026-12-22T12:49:06.079Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1194,
+      "at": "2026-12-22T12:49:06.181Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1195,
+      "at": "2026-12-22T12:49:11.452Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "006bcbcceee29fe73eda18c2f9ee6b5aa275541d",
+        "submittedBase": "16e8e45fca334d5dd822ed033206b5c1aa2fe76b",
+        "submissionId": "48a92aef-b38a-48b5-852c-23c8486a8755",
+        "submittedAt": "2026-12-22T12:49:11.452Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T527",
+            "commit": "006bcbcceee29fe73eda18c2f9ee6b5aa275541d",
+            "at": "2026-12-22T12:49:11.418Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:49:06.296Z",
+                "finishedAt": "2026-12-22T12:49:11.295Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:49:06.296Z",
+            "finishedAt": "2026-12-22T12:49:11.295Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1196,
+      "at": "2026-12-22T12:49:11.508Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "5817448e-2720-4db3-ab61-6fb62f2c334c",
+          "runner": "d425a64d-826c-467f-80e4-1350fc56ccbc",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:46:31.721Z",
+          "finishedAt": "2026-12-22T12:49:11.508Z",
+          "error": null,
+          "summary": "T527을 구현했고 완료기준 5개를 모두 체크했습니다. 커밋은 하지 않았습니다.\n\n**바뀐 것**\n- 토너먼트 우승 화면의 순위 목록에서 내 행에 `data-self`가 붙고, 행들은 라운드 순위와 같은 간격(최대 10단계 × 70 ms)으로 차례로 올라옵니다.\n- 새 `tour-final.css`가 내 행에 왼쪽 6 px 실선 막대와 옅게 채운 배경을 그립니다. DESIGN-16의 \"내 자리는 가는 선 이상으로 표시한다\"를 따랐고, 모양이 있어 색에만 기대지 않습니다.\n- 내가 우승자인 행에서도 우승자 테두리는 남습니다.\n\n**검사**\n- typecheck, eslint, prettier, web Vitest(30개 파일, 365개 테스트, 새 테스트 4개 포함)가 모두 통과했습니다.\n- `vibe check --tier task`는 돌리지 못했습니다. `vibe`가 PATH에 없고 설치된 CLI가 `--tier`를 거부해, 위 명령을 직접 실행했습니다. `observe add`도 지원하지 않아 이 문제는 관찰 기록에 남기지 못했습니다.\n- `pnpm test`는 최종 관문에 남겼습니다.\n\n**알아 둘 점**\n- 화면은 보지 않았습니다. 세 테마에서의 표시, 우승자가 나인 행, 칩 뒤 대비, 행이 올라오는 순서는 눈으로 확인해야 합니다.\n- 동작 줄이기 설정에서는 움직임은 없지만 지연은 남아, 행이 700 ms 안에 하나씩 나타납니다. 기존 라운드 순위도 같습니다."
+        }
+      }
+    },
+    {
+      "sequence": 1197,
+      "at": "2026-12-22T12:49:12.033Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "f457aba2-1e9c-4cf6-bb4d-f98761bd2d9c",
+          "owner": "d425a64d-826c-467f-80e4-1350fc56ccbc/reviewer-1",
+          "status": "reviewing",
+          "commit": "006bcbcceee29fe73eda18c2f9ee6b5aa275541d",
+          "baseCommit": "16e8e45fca334d5dd822ed033206b5c1aa2fe76b",
+          "submissionId": "48a92aef-b38a-48b5-852c-23c8486a8755",
+          "createdAt": "2026-12-22T12:49:12.033Z"
+        }
+      }
+    },
+    {
+      "sequence": 1198,
+      "at": "2026-12-22T12:49:23.473Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "9ea64d61-d28c-472e-a19e-be310071c4a2",
+          "runner": "d425a64d-826c-467f-80e4-1350fc56ccbc",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:49:23.473Z"
+        }
+      }
+    },
+    {
+      "sequence": 1199,
+      "at": "2026-12-22T12:49:23.537Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "9ea64d61-d28c-472e-a19e-be310071c4a2",
+          "runner": "d425a64d-826c-467f-80e4-1350fc56ccbc",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:49:23.473Z"
+        }
+      }
+    },
+    {
+      "sequence": 1200,
+      "at": "2026-12-22T12:49:45.185Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "f457aba2-1e9c-4cf6-bb4d-f98761bd2d9c",
+          "owner": "d425a64d-826c-467f-80e4-1350fc56ccbc/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T527 approved at commit 006bcbc. The viewer’s final-standing row has a distinct static mark, and rows receive the required capped stagger. Worker evidence shows typecheck and all 365 web tests passed. Visual appearance remains unobserved; the coordinator host owns the final gate.",
+          "findings": [],
+          "commit": "006bcbcceee29fe73eda18c2f9ee6b5aa275541d",
+          "baseCommit": "16e8e45fca334d5dd822ed033206b5c1aa2fe76b",
+          "submissionId": "48a92aef-b38a-48b5-852c-23c8486a8755",
+          "createdAt": "2026-12-22T12:49:12.033Z",
+          "finishedAt": "2026-12-22T12:49:45.185Z"
+        }
+      }
+    },
+    {
+      "sequence": 1201,
+      "at": "2026-12-22T12:49:45.241Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "9ea64d61-d28c-472e-a19e-be310071c4a2",
+          "runner": "d425a64d-826c-467f-80e4-1350fc56ccbc",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:49:23.473Z",
+          "finishedAt": "2026-12-22T12:49:45.241Z",
+          "error": null,
+          "summary": "T527 approved at commit 006bcbc. The viewer’s final-standing row has a distinct static mark, and rows receive the required capped stagger. Worker evidence shows typecheck and all 365 web tests passed. Visual appearance remains unobserved; the coordinator host owns the final gate."
+        }
+      }
+    },
+    {
+      "sequence": 1202,
+      "at": "2026-12-22T12:49:45.368Z",
+      "type": "attempt",
+      "group": "tourfinal",
+      "attemptId": "39062ae5-7501-4ce9-b0bb-63b9200b7735",
+      "taskId": "T527",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

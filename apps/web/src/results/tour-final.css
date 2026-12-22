@@ -1,0 +1,19 @@
+/* The viewer's own row in the final standings (DESIGN-16: more than a thin line): a solid bar on the leading edge
+   and a filled row. It is a layer of its own, one pixel inside the edge, so the champion's ring stays on the row
+   that is both. */
+.tour-standings li[data-self] {
+  position: relative;
+  isolation: isolate;
+}
+.tour-standings li[data-self]::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    var(--ink-amber) 6px,
+    color-mix(in srgb, var(--ink-amber) 18%, transparent) 6px
+  );
+  pointer-events: none;
+}
