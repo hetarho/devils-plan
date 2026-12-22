@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T12:27:05.700Z",
-  "sourceCommit": "6b3fafa564cb76bace427ac85e7a15e51b931b54",
+  "snapshotAt": "2026-12-22T12:27:36.879Z",
+  "sourceCommit": "a6fdc790e1de028c2034a6b72c73d44865206708",
   "group": {
     "id": "emblem",
     "branch": "yammy/dsnart5h/6",
@@ -18,7 +18,7 @@
       "T526"
     ],
     "lastRun": {
-      "id": "aefcde09-3a04-42ec-a8f9-fcda1a4477b3",
+      "id": "a9f1f3fc-cf4d-4d0e-9d72-1e2772d57b14",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,8 +39,8 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-22T12:26:37.502Z",
-      "stoppedAt": "2026-12-22T12:26:39.785Z",
+      "startedAt": "2026-12-22T12:27:13.741Z",
+      "stoppedAt": "2026-12-22T12:27:15.945Z",
       "dispatched": 0,
       "outcome": "needs-attention",
       "failures": [],
@@ -171,6 +171,83 @@
           ],
           "startedAt": "2026-12-22T12:26:37.502Z",
           "stoppedAt": "2026-12-22T12:26:39.785Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 1069,
+      "at": "2026-12-22T12:27:13.840Z",
+      "type": "group",
+      "group": "emblem",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "a9f1f3fc-cf4d-4d0e-9d72-1e2772d57b14",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:27:13.741Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 1070,
+      "at": "2026-12-22T12:27:15.945Z",
+      "type": "group",
+      "group": "emblem",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "a9f1f3fc-cf4d-4d0e-9d72-1e2772d57b14",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:27:13.741Z",
+          "stoppedAt": "2026-12-22T12:27:15.945Z",
           "dispatched": 0,
           "outcome": "needs-attention",
           "failures": [],
