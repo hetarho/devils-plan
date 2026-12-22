@@ -271,12 +271,19 @@ describe('the cascade of the sheets', () => {
       }
     });
 
-    it('dims a disabled mode card at full opacity', () => {
+    it('shows a disabled mode card as the other disabled buttons of the theme', () => {
       const card: Box = { tag: 'button', classes: ['frame', 'mode-card'] };
+      const button: Box = { tag: 'button', classes: ['frame', 'secondary'] };
+      // The sheets write .3 and 0.3 for the same number.
+      const look = (path: Box[]) =>
+        ['opacity', 'filter'].map((property) =>
+          paintOf(path, property)?.replace(/(?<!\d)\./g, '0.'),
+        );
+      const expected =
+        theme === 'default' ? ['1', 'saturate(0.3) brightness(0.72)'] : ['0.54', undefined];
+      expect(look(shown(theme, [button], 'disabled'))).toEqual(expected);
       for (const states of [['disabled'], ['disabled', 'hover']]) {
-        const path = shown(theme, [card], ...states);
-        expect(paintOf(path, 'opacity')).toBe('1');
-        expect(paintOf(path, 'filter')).toBe('saturate(0.3) brightness(0.72)');
+        expect(look(shown(theme, [card], ...states))).toEqual(expected);
       }
     });
   });
@@ -328,7 +335,7 @@ describe('states of the small shared controls', () => {
     expect(read('design-system.css')).toMatch(
       /select\):disabled \{\s*opacity: 1;\s*filter: saturate\(\.3\) brightness\(\.72\);/,
     );
-    expect(rule('.mode-card:disabled').declarations).toEqual(
+    expect(rule(':root:not([data-image-free]) .mode-card:disabled').declarations).toEqual(
       new Map([
         ['opacity', '1'],
         ['filter', 'saturate(0.3) brightness(0.72)'],

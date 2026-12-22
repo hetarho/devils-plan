@@ -98,9 +98,9 @@
   filter: brightness(1.25);
 }
 
-/* Outranks the plain button:disabled fade in every theme, with the values design-system.css gives a disabled .primary
-   and the fields. */
-.mode-card:disabled {
+/* Outranks the plain button:disabled fade where design-system.css does so for .primary and the fields, with its values.
+   Image-free themes keep that fade on every disabled button, this card included. */
+:root:not([data-image-free]) .mode-card:disabled {
   opacity: 1;
   filter: saturate(0.3) brightness(0.72);
 }
