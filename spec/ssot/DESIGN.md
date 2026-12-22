@@ -1,11 +1,11 @@
 # DESIGN Textured game UI
-> r20 | Shared tokens, decorative assets, and game presentation
+> r21 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
   - Upstream font is provided by [Hypertype](https://github.com/hyper-type/hahmlet) under [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/hahmlet/OFL.txt). Include the license with the font.
 - DESIGN-2 [o] Use a dark charcoal textile or paper texture for large surfaces, with legible ivory content and warm light on the borders. Use semantic colors for focus, status, and feedback.
-- DESIGN-3 [o] Reuse one lightweight decorative frame texture, drawn with nine-slice CSS border-image. Reuse spacing, typography and surface tokens across the ID screen, room list, settings, lobby, and game.
+- DESIGN-3 [o] Reuse one small set of shared sliced frames: panel, primary button, secondary button and field. Reuse spacing, typography and surface tokens across the ID screen, room list, settings, lobby, and game. →!DESIGN-19
   - The frame corners retain their geometry across widths. CSS controls spacing and layout. Surface and frame images provide most of the visual texture.
 - DESIGN-4 [o] Present the cube assembly as a lit 3D object with softly beveled blocks, readable seams, and a contact shadow. Keep automatic rotation even and preserve the exact puzzle count and visibility. →! PLAY-1
   - The lighter cube faces and readable seams stay distinct against the darker game background. A browser without WebGL can still show the same rotating assembly.
@@ -106,7 +106,23 @@
   - Drawing a route or a wall step by step is not filling places and keeps its own undo.
   - Image-free themes keep the same places, gestures and ×. →!DESIGN-14
 
+- DESIGN-19 [o] A surface that grows with its content or its place, such as a button, panel, field, nameplate, plaque, slip, tray or banner, is drawn from pieces: corners, edges and a middle. One whole picture is never stretched over it. →=DESIGN-3 →=ARCH-15
+  - Corners keep a fixed size and shape. Only the edges and the middle stretch or repeat: a textured edge or middle repeats, a plain one may stretch.
+  - A corner or edge of the same shape may be mirrored or rotated and used again, where the light on it still comes from above.
+  - A detail that must not stretch, such as a rivet, a wax seal, a bow, a crest or a ribbon tail, is a corner, an end cap or a separate picture of fixed size. It never lies in an edge or middle that stretches.
+  - A corner shows its own shape at the size it is drawn: at least 12 CSS px on a panel, nameplate or plaque and at least 8 CSS px on a button, field or cell. A smaller surface gets a frame drawn for that size, not a shrunken large one.
+  - Lit, dim and pressed states of one surface share the same slices and corner size, so a change of state moves nothing.
+  - An object that keeps its proportions, such as a coin, a pawn, a card face or a cover, stays one whole picture and scales evenly in both directions.
+- DESIGN-20 [o] No picture looks blurred or too small to recognise. →~DESIGN-7 →~DESIGN-11
+  - A picture has at least 2 image pixels per CSS px at the largest size the site draws it, and at least 3 where it is drawn at 64 CSS px or less and in every sliced piece ← phones are 3× screens. The part actually shown counts, not the file or its empty margin.
+  - More pixels come from a new drawing or a larger original. Enlarging a small picture does not count.
+  - A picture that tells the player something is at least 24 CSS px on its shorter side, and at least 20 at the tightest faces. Where even that does not fit, a flat sign drawn for the small size, or the words alone, takes its place.
+  - A picture drawn at 32 CSS px or less has a simple silhouette made for that size, not a detailed scene or object shrunk down.
+  - Larger marks and corners take their room from spacing and empty margin. The board keeps its size, words stay whole and clear of the rims, and press areas do not shrink. →!DESIGN-7 →!DESIGN-9 →!DESIGN-16
+  - This covers every picture of the site: shared controls, every game, the picker, the results and the effects. Work starts with Hidden Word.
+
 ## chg
+- r21 261222 DESIGN-19+ growing surfaces drawn from corners, edges and a middle, details at a fixed size. DESIGN-20+ image pixels per CSS px, smallest picture sizes and pictures made for small sizes. DESIGN-3✎ one frame texture → shared sliced frames for panel, primary button, secondary button and field.
 - r20 261213 DESIGN-18✎ the × at least 44 px wherever it stands → next to its element, down to 32 px on a dense grid, and never over another control.
 - r19 261213 DESIGN-18+ independent places in every game: drag in, between and out, × on the element, no take-back of the last one and no removal button or bin. DESIGN-5✎ the royal's 王 set as text over a pawn picture → carved into a generated picture of its own, text only in image-free themes.
 - r18 261212 DESIGN-16✎ Wall Go look limited to legend games and excluded from season 3 → Wall Go 2 materials across all illustrated game tables and objects, preserving gameplay cues. DESIGN-6✎ unconstrained card material → illustrated stock and backs in Secret Code and Memory Poker, retaining stamps and suits.

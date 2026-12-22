@@ -1,5 +1,5 @@
 # ARCH Game platform
-> r17 | Runtime, serving, game source review, and verification
+> r18 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -86,7 +86,16 @@
   - without `OPENROUTER_API_KEY` the server starts and serves every room; each decision reports a missing key
   - tests and CI use a fake decision client or an injected `fetch` and never call a real OpenRouter API
 
+- ARCH-15 [o] Pictures of the web app are listed, built and checked from files in the repository →~DESIGN-19 →~DESIGN-20
+  - `apps/web/art/inventory.json` lists every image under apps/web/public with each place it is drawn: the frame, its shown pixels, the largest and smallest CSS size, whether it is whole, sliced, texture or scene, and a verdict of `ok` or `fix`. A change that adds, removes or resizes a picture updates it.
+  - Sliced frames, called kits, are built by `apps/web/art/build_ui_kits.py` from committed corner, edge, middle and ornament pictures. It writes one lossless or high-quality WebP per kit, the manifest `apps/web/public/assets/ui/ui-kits.json` and the CSS variables that draw each kit with `border-image`.
+  - The build is an offline Python tool using Pillow. The site, tests and CI never run it; its outputs are committed ← no new dependency for the app
+  - New art is drawn with Codex image generation, with no lettering inside it →=DESIGN-11. Raster art ships as WebP with transparency; a flat sign may be SVG.
+  - A web unit test reads the image files, the inventory and the kit manifest and fails on an unlisted image, a missing file, too few pixels, a too small corner or a sliced surface without a kit. Entries marked `fix` are reported and do not fail it, until the last one is gone.
+  - Every image stays behind `--theme-asset-image`, so an image-free theme requests none →!DESIGN-14
+
 ## chg
+- r18 261222 ARCH-15+ picture inventory, offline kit build with manifest and CSS variables, Codex-drawn art and the unit test over them.
 - r17 261215 ARCH-3✎ ARCH-11✎ Playwright on Chromium and WebKit in CI on every push to `main` until launch, new specs checked for discovery at the task stage → no automated browser E2E before production, a minimal set in CI only from production; existing specs stay unrun and no new spec is written.
 - r16 261213 ARCH-14✎ OpenRouter only from apps/server → also from hand-run research scripts in word-similarity/pilot, with an environment key and a spending cap.
 - r15 261213 ARCH-6✎ four workspace packages → also word-similarity, an offline Python library with no dependency on the game, called by the Hidden Word build in apps/server/word-data.
