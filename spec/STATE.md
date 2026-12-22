@@ -18,8 +18,8 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ADMIN | 7 | 7 | - | 0 |
-| ARCH | 17 | 17 | - | 0 |
-| DESIGN | 20 | 20 | - | 0 |
+| ARCH | 18 | 18 | - | 0 |
+| DESIGN | 21 | 21 | - | 0 |
 | GAMES | 57 | 57 | - | 0 |
 | PLAY | 18 | 18 | - | 1 |
 
@@ -59,6 +59,19 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
+| T445 | Inventory every picture of the site and test it | DESIGN ARCH | - | todo | - |
+| T446 | Build sliced kits and draw the Hidden Word set | DESIGN ARCH | T445 | todo | - |
+| T447 | Hidden Word on sliced kits with readable marks | DESIGN ARCH GAMES | T446 | todo | - |
+| T448 | Shared buttons, panels, fields and cards on sliced frames | DESIGN ARCH | T446 T447 | todo | - |
+| T449 | HIT, STAY seats and marks on sliced kits | DESIGN ARCH | T446 T448 | todo | - |
+| T450 | Piggy Bank and Mystery Exchange on sliced kits | DESIGN ARCH | T446 T448 | todo | - |
+| T451 | Auction Bingo on sliced kits with larger marks | DESIGN ARCH | T446 T448 | todo | - |
+| T452 | Gem Black Market on sliced kits with larger marks | DESIGN ARCH | T446 T448 | todo | - |
+| T453 | Gradation and Russian Roulette on sliced kits | DESIGN ARCH | T446 T448 | todo | - |
+| T454 | Heavy 13, Point Gomoku, Wall Go and garden pictures | DESIGN ARCH | T446 T448 | todo | - |
+| T455 | Cards and boards of the legend games at full resolution | DESIGN ARCH GAMES | T446 T448 | todo | - |
+| T456 | Puzzle tiles, vault and shared props at full resolution | DESIGN ARCH | T446 T448 | todo | - |
+| T457 | Legend covers and the last check that no picture is left to fix | DESIGN ARCH GAMES | T447 T448 T449 T450 T451 T452 T453 T454 T455 T456 | todo | - |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -73,6 +86,7 @@
 
 ## next
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
+- gusta-implement-task T445
 - gusta-implement-task T405
 - inspect work board for remaining tasks
 - review/cohesion-261211 F14 and F15 wait for the owner
