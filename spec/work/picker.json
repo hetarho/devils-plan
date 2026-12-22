@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T11:08:27.855Z",
+  "sourceCommit": "ab6c8107660daf790fec29c98f6951735d1cfbbf",
+  "group": {
+    "id": "picker",
+    "branch": "yammy/dsnux5h1/6",
+    "status": "active",
+    "createdAt": "2026-12-22T11:02:47.733Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T515"
+    ],
+    "runner": {
+      "id": "363db03f-30fc-4683-b176-b5f1945bb72d",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T11:02:54.159Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "group": "picker",
+      "taskId": "T515",
+      "tasks": [
+        "T515"
+      ],
+      "lane": null,
+      "owner": "363db03f-30fc-4683-b176-b5f1945bb72d/worker-1",
+      "contributors": [
+        "363db03f-30fc-4683-b176-b5f1945bb72d/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T11:02:54.672Z",
+      "startCommit": "ab6c8107660daf790fec29c98f6951735d1cfbbf",
+      "verifiedCommit": "a00a40b5bb2fcf169c6957d933d4d4e4b345d761",
+      "submittedBase": "ab6c8107660daf790fec29c98f6951735d1cfbbf",
+      "submissionId": "ff242906-6e90-4f67-9794-92c534a7034f",
+      "submittedAt": "2026-12-22T11:06:36.663Z",
+      "risk": null,
+      "dispatch": {
+        "id": "1b1ab4cc-8019-4b9e-9fb7-6e4b31a35d30",
+        "runner": "363db03f-30fc-4683-b176-b5f1945bb72d",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T11:06:52.341Z",
+        "finishedAt": "2026-12-22T11:08:07.835Z",
+        "error": null,
+        "summary": "T515의 커밋 a00a40b5를 승인합니다. 단계 전환, 카드 등장, 초점 처리와 모션 설정을 코드에서 확인했습니다. 작업자의 타입 검사와 웹 테스트 319개가 통과했습니다. 화면 관찰은 수행하지 않았으며 최종 검사는 조정 호스트에 남아 있습니다."
+      },
+      "review": {
+        "id": "9175fee6-bc23-4bdc-8e29-b5b046cf5982",
+        "owner": "363db03f-30fc-4683-b176-b5f1945bb72d/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T515의 커밋 a00a40b5를 승인합니다. 단계 전환, 카드 등장, 초점 처리와 모션 설정을 코드에서 확인했습니다. 작업자의 타입 검사와 웹 테스트 319개가 통과했습니다. 화면 관찰은 수행하지 않았으며 최종 검사는 조정 호스트에 남아 있습니다.",
+        "findings": [],
+        "commit": "a00a40b5bb2fcf169c6957d933d4d4e4b345d761",
+        "baseCommit": "ab6c8107660daf790fec29c98f6951735d1cfbbf",
+        "submissionId": "ff242906-6e90-4f67-9794-92c534a7034f",
+        "createdAt": "2026-12-22T11:06:37.564Z",
+        "finishedAt": "2026-12-22T11:08:07.792Z"
+      },
+      "steps": [
+        {
+          "taskId": "T515",
+          "commit": "a00a40b5bb2fcf169c6957d933d4d4e4b345d761",
+          "at": "2026-12-22T11:06:36.637Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T11:06:20.603Z",
+              "finishedAt": "2026-12-22T11:06:36.212Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T11:06:20.603Z",
+          "finishedAt": "2026-12-22T11:06:36.212Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 535,
+      "at": "2026-12-22T11:02:47.857Z",
+      "type": "group",
+      "group": "picker",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "picker",
+        "branch": "yammy/dsnux5h1/6",
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:02:47.733Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T515"
+        ]
+      }
+    },
+    {
+      "sequence": 536,
+      "at": "2026-12-22T11:02:48.038Z",
+      "type": "group",
+      "group": "picker",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 537,
+      "at": "2026-12-22T11:02:54.177Z",
+      "type": "group",
+      "group": "picker",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "363db03f-30fc-4683-b176-b5f1945bb72d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:02:54.159Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 538,
+      "at": "2026-12-22T11:02:54.672Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "ae693efa-d519-4700-9e74-1a1752c1c360",
+        "group": "picker",
+        "taskId": "T515",
+        "tasks": [
+          "T515"
+        ],
+        "lane": null,
+        "owner": "363db03f-30fc-4683-b176-b5f1945bb72d/worker-1",
+        "contributors": [
+          "363db03f-30fc-4683-b176-b5f1945bb72d/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:02:54.672Z",
+        "startCommit": "ab6c8107660daf790fec29c98f6951735d1cfbbf"
+      }
+    },
+    {
+      "sequence": 539,
+      "at": "2026-12-22T11:03:16.344Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 540,
+      "at": "2026-12-22T11:03:23.088Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "4c154cd4-e726-4f00-8e02-10f75a7563c2",
+          "runner": "363db03f-30fc-4683-b176-b5f1945bb72d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:03:23.088Z"
+        }
+      }
+    },
+    {
+      "sequence": 541,
+      "at": "2026-12-22T11:03:23.134Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "4c154cd4-e726-4f00-8e02-10f75a7563c2",
+          "runner": "363db03f-30fc-4683-b176-b5f1945bb72d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T11:03:23.088Z"
+        }
+      }
+    },
+    {
+      "sequence": 563,
+      "at": "2026-12-22T11:06:19.008Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 564,
+      "at": "2026-12-22T11:06:19.988Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 565,
+      "at": "2026-12-22T11:06:20.145Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 566,
+      "at": "2026-12-22T11:06:36.663Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "a00a40b5bb2fcf169c6957d933d4d4e4b345d761",
+        "submittedBase": "ab6c8107660daf790fec29c98f6951735d1cfbbf",
+        "submissionId": "ff242906-6e90-4f67-9794-92c534a7034f",
+        "submittedAt": "2026-12-22T11:06:36.663Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T515",
+            "commit": "a00a40b5bb2fcf169c6957d933d4d4e4b345d761",
+            "at": "2026-12-22T11:06:36.637Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T11:06:20.603Z",
+                "finishedAt": "2026-12-22T11:06:36.212Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T11:06:20.603Z",
+            "finishedAt": "2026-12-22T11:06:36.212Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 567,
+      "at": "2026-12-22T11:06:36.702Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "4c154cd4-e726-4f00-8e02-10f75a7563c2",
+          "runner": "363db03f-30fc-4683-b176-b5f1945bb72d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:03:23.088Z",
+          "finishedAt": "2026-12-22T11:06:36.702Z",
+          "error": null,
+          "summary": "게임 고르기의 세 단계(묶음, 게임, 설정)에 각각 고정 key를 달아, 단계가 바뀔 때마다 화면이 새로 자리 잡습니다. 카드는 새 시트 `apps/web/src/screens/picker-motion.css`에 따라 0.05초 간격으로 떠오르고, 카드가 몇 장이든 가장 늦은 카드의 지연은 0.25초입니다. 조용한 테마에서는 카드가 움직이지 않고, 움직임 줄이기 설정에서는 지연이 없습니다.\n\n초점은 코드를 읽어 확인했습니다. 지금처럼 새 단계의 제목으로 가고, 그 제목이 해당 단계의 화면 안에 있다는 점은 테스트로 고정했습니다.\n\n검증: `vibe check --tier task`로 돌린 타입 검사와 web 테스트(28개 파일, 319개)가 통과했습니다. 바뀐 web 파일의 Prettier와 ESLint도 오류가 없고, spec lint에도 T515 관련 지적은 없습니다.\n\n한계: 브라우저를 띄우지 않아 실제 움직임의 느낌, 초점이 실제로 옮겨지는지, 카드의 hover·선택·불가 모습은 화면에서 보지 못했습니다. 자동 클릭은 카드가 멈출 때까지 최대 0.6초를 기다려야 합니다(지금은 화면 전환 0.42초). 전체 `pnpm test`는 돌리지 않았고 최종 관문에 맡깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 568,
+      "at": "2026-12-22T11:06:37.564Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9175fee6-bc23-4bdc-8e29-b5b046cf5982",
+          "owner": "363db03f-30fc-4683-b176-b5f1945bb72d/reviewer-1",
+          "status": "reviewing",
+          "commit": "a00a40b5bb2fcf169c6957d933d4d4e4b345d761",
+          "baseCommit": "ab6c8107660daf790fec29c98f6951735d1cfbbf",
+          "submissionId": "ff242906-6e90-4f67-9794-92c534a7034f",
+          "createdAt": "2026-12-22T11:06:37.564Z"
+        }
+      }
+    },
+    {
+      "sequence": 569,
+      "at": "2026-12-22T11:06:52.341Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "1b1ab4cc-8019-4b9e-9fb7-6e4b31a35d30",
+          "runner": "363db03f-30fc-4683-b176-b5f1945bb72d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:06:52.341Z"
+        }
+      }
+    },
+    {
+      "sequence": 570,
+      "at": "2026-12-22T11:06:52.483Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "1b1ab4cc-8019-4b9e-9fb7-6e4b31a35d30",
+          "runner": "363db03f-30fc-4683-b176-b5f1945bb72d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T11:06:52.341Z"
+        }
+      }
+    },
+    {
+      "sequence": 571,
+      "at": "2026-12-22T11:08:07.792Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9175fee6-bc23-4bdc-8e29-b5b046cf5982",
+          "owner": "363db03f-30fc-4683-b176-b5f1945bb72d/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T515의 커밋 a00a40b5를 승인합니다. 단계 전환, 카드 등장, 초점 처리와 모션 설정을 코드에서 확인했습니다. 작업자의 타입 검사와 웹 테스트 319개가 통과했습니다. 화면 관찰은 수행하지 않았으며 최종 검사는 조정 호스트에 남아 있습니다.",
+          "findings": [],
+          "commit": "a00a40b5bb2fcf169c6957d933d4d4e4b345d761",
+          "baseCommit": "ab6c8107660daf790fec29c98f6951735d1cfbbf",
+          "submissionId": "ff242906-6e90-4f67-9794-92c534a7034f",
+          "createdAt": "2026-12-22T11:06:37.564Z",
+          "finishedAt": "2026-12-22T11:08:07.792Z"
+        }
+      }
+    },
+    {
+      "sequence": 572,
+      "at": "2026-12-22T11:08:07.835Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "1b1ab4cc-8019-4b9e-9fb7-6e4b31a35d30",
+          "runner": "363db03f-30fc-4683-b176-b5f1945bb72d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:06:52.341Z",
+          "finishedAt": "2026-12-22T11:08:07.835Z",
+          "error": null,
+          "summary": "T515의 커밋 a00a40b5를 승인합니다. 단계 전환, 카드 등장, 초점 처리와 모션 설정을 코드에서 확인했습니다. 작업자의 타입 검사와 웹 테스트 319개가 통과했습니다. 화면 관찰은 수행하지 않았으며 최종 검사는 조정 호스트에 남아 있습니다."
+        }
+      }
+    },
+    {
+      "sequence": 573,
+      "at": "2026-12-22T11:08:08.007Z",
+      "type": "attempt",
+      "group": "picker",
+      "attemptId": "ae693efa-d519-4700-9e74-1a1752c1c360",
+      "taskId": "T515",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
