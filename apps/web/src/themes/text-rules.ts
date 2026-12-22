@@ -73,6 +73,9 @@ const CARD_SLOTS =
   ':where(:root[data-theme]:not([data-image-free])) :is(.match-janggi-empty, .match-janggi-used, .match-code-empty):not(.match-drop-over)';
 const BOARD_ART = 'match/styles/board-art.css';
 const BANK_TABLE = "[data-match-style='bank-table']";
+const MARKET = "#game .match-panel[data-match-layout='market']";
+const STOCK = `${MARKET} [data-match-style='market'] .match-cell`;
+const LEDGER = `${MARKET} .match-prop-rule-ledger > .match-picture`;
 const HIT_TRAY = "[data-match-style='hit-gauge'] :is(.match-prop-pot-tray, .match-prop-deck-empty)";
 
 /** The boxes of the site. A screen that is repaired adds its boxes here. */
@@ -335,6 +338,35 @@ export const TEXT_RULES: TextRules = {
         ".match-panel[data-match-layout='hit']:is([data-density='1'], [data-density='2']) .match-seat-plate",
       ],
     },
+    // Mystery Exchange: the stock tiles, the seal on the price line and the ledger page.
+    {
+      draws: [
+        `${STOCK}.match-prop`,
+        ...['up', 'down', 'sealed'].map((state) => `${STOCK}.match-prop-stock-plaque-${state}`),
+      ],
+      kits: ['market-stock', 'market-stock-up', 'market-stock-down', 'market-stock-sealed'],
+      padding: ["[data-match-style='market'] .match-cell"],
+    },
+    {
+      draws: [`${MARKET} .match-prop-stock-plaque-sealed > .match-picture::after`],
+      // The tile's own padding clears the rim.
+      kits: [],
+      padding: [`${STOCK}.match-prop-stock-plaque-sealed > .match-token-detail`],
+      ornaments: [{ name: 'market-seal', side: 'right' }],
+    },
+    ...[
+      `${MARKET} [data-match-style='market-rule'] .match-cell[data-role='rule'].match-prop`,
+      // On a phone the page holds the whole strip.
+      `${MARKET}:not([data-arrange='side']) .match-table [data-match-style='market-rule']`,
+    ].map((page): KitBox => ({
+      draws: [
+        `${MARKET} [data-match-style='market-rule'] .match-prop-rule-ledger > .match-picture`,
+        `${LEDGER}::after`,
+      ],
+      kits: ['market-ledger'],
+      padding: [page],
+      ornaments: [{ name: 'market-ledger-curl', side: 'right' }],
+    })),
   ],
   wordless: [
     {

@@ -14348,7 +14348,7 @@
     "file": "assets/matches/market-bell.svg",
     "uses": [
       {
-        "location": "match.css desk market-bell, flat sign",
+        "location": "match.css desk market-bell, flat sign; narrow docks show the words alone",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -14359,8 +14359,8 @@
           "height": 24
         },
         "smallest": {
-          "width": 15,
-          "height": 15
+          "width": 24,
+          "height": 24
         },
         "informative": false,
         "growing": false,
@@ -14373,7 +14373,7 @@
     "file": "assets/matches/market-buy-stamp.svg",
     "uses": [
       {
-        "location": "match.css desk buy-stamp, flat sign",
+        "location": "match.css desk buy-stamp, flat sign; narrow docks show the words alone",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -14384,8 +14384,8 @@
           "height": 24
         },
         "smallest": {
-          "width": 15,
-          "height": 15
+          "width": 24,
+          "height": 24
         },
         "informative": false,
         "growing": false,
@@ -14423,7 +14423,7 @@
     "file": "assets/matches/market-certificate.svg",
     "uses": [
       {
-        "location": "match.css holding badge, flat sign",
+        "location": "match.css holding badge, flat sign, tables of 556px and up",
         "kind": "whole",
         "source": {
           "width": 14,
@@ -14448,7 +14448,7 @@
     "file": "assets/matches/market-down.svg",
     "uses": [
       {
-        "location": "match.css fall after price, 1000px and up, flat sign",
+        "location": "match.css fall after price, tables of 556px and up, flat sign",
         "kind": "whole",
         "source": {
           "width": 18,
@@ -14473,7 +14473,7 @@
     "file": "assets/matches/market-lock.svg",
     "uses": [
       {
-        "location": "match.css rule facts, omitted in short portrait mode, flat sign",
+        "location": "match.css rule facts, omitted on phones, flat sign",
         "kind": "whole",
         "source": {
           "width": 12,
@@ -14498,7 +14498,7 @@
     "file": "assets/matches/market-piece-token.svg",
     "uses": [
       {
-        "location": "match.css desk piece-token, flat sign",
+        "location": "match.css desk piece-token, flat sign; narrow docks show the words alone",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -14509,8 +14509,8 @@
           "height": 24
         },
         "smallest": {
-          "width": 15,
-          "height": 15
+          "width": 24,
+          "height": 24
         },
         "informative": false,
         "growing": false,
@@ -14523,7 +14523,7 @@
     "file": "assets/matches/market-prize.svg",
     "uses": [
       {
-        "location": "match.css rule reward line, omitted in short portrait mode, flat sign",
+        "location": "match.css rule reward line, omitted on phones, flat sign",
         "kind": "whole",
         "source": {
           "width": 14,
@@ -14548,7 +14548,7 @@
     "file": "assets/matches/market-secret-seal.svg",
     "uses": [
       {
-        "location": "match.css desk secret-seal, flat sign",
+        "location": "match.css desk secret-seal, flat sign; narrow docks show the words alone",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -14559,8 +14559,8 @@
           "height": 24
         },
         "smallest": {
-          "width": 15,
-          "height": 15
+          "width": 24,
+          "height": 24
         },
         "informative": false,
         "growing": false,
@@ -14573,7 +14573,7 @@
     "file": "assets/matches/market-sell-stamp.svg",
     "uses": [
       {
-        "location": "match.css desk sell-stamp, flat sign",
+        "location": "match.css desk sell-stamp, flat sign; narrow docks show the words alone",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -14584,8 +14584,8 @@
           "height": 24
         },
         "smallest": {
-          "width": 15,
-          "height": 15
+          "width": 24,
+          "height": 24
         },
         "informative": false,
         "growing": false,
@@ -14598,7 +14598,7 @@
     "file": "assets/matches/market-up.svg",
     "uses": [
       {
-        "location": "match.css rise after price, 1000px and up, flat sign",
+        "location": "match.css rise after price, tables of 556px and up, flat sign",
         "kind": "whole",
         "source": {
           "width": 18,
@@ -17027,7 +17027,7 @@
     "file": "assets/ui/market-ledger.webp",
     "uses": [
       {
-        "location": "match.css market-rule page and short-screen strip, audit boxes 288×40 to 690×75 CSS px, fixed corner",
+        "location": "match.css market-rule page and phone strip, audit boxes 288×40 to 690×75 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -17057,7 +17057,7 @@
     "file": "assets/ui/market-stock-down.webp",
     "uses": [
       {
-        "location": "match.css market stock tile (fall), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "location": "match.css market stock tile (fall), audit boxes 132×64 to 260×72 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -17087,7 +17087,7 @@
     "file": "assets/ui/market-stock-sealed.webp",
     "uses": [
       {
-        "location": "match.css market stock tile (sealed), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "location": "match.css market stock tile (sealed), audit boxes 132×64 to 260×72 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -17117,7 +17117,7 @@
     "file": "assets/ui/market-stock-up.webp",
     "uses": [
       {
-        "location": "match.css market stock tile (rise), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "location": "match.css market stock tile (rise), audit boxes 132×64 to 260×72 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -17147,7 +17147,7 @@
     "file": "assets/ui/market-stock.webp",
     "uses": [
       {
-        "location": "match.css market stock tile (plain), audit boxes 120×50 to 175×62 CSS px, fixed corner",
+        "location": "match.css market stock tile (plain), audit boxes 132×64 to 260×72 CSS px, fixed corner",
         "kind": "sliced",
         "source": {
           "width": 36,
