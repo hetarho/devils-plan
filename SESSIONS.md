@@ -251,6 +251,7 @@
 - 261222 suggest T458: External PWA icons and share card have fixed intrinsic sizes (192×192, 512×512, 1200×630), insufficient for DESIGN-20 at those sizes; T447–T457 do not name external icons or share cards. Assign a follow-up and clarify external-rendering pixel targets.
 - 261222 decided T458: Split the shared art audit by external icons, flags, covers, tabletop and remaining shared assets into sequential units; alternatives: retain one audit or split by image count. Asset groups keep shared use measurements together and fit the unit limit.
 - 261222 suggest T458: favicon.ico (32 px declared, 16/32/48 px embedded) and apple-touch-icon.png (180 px) also need an external icon resolution target and follow-up; T447–T457 do not cover them.
+- 261222 suggest T463: Flag Memory의 320px 국기 93개는 관찰 240px 타일에서 DESIGN-20 해상도에 미달하고 좁은 선택 격자에서는 일부 식별 크기도 부족하다. T447–T457 범위에서 국기는 제외되므로 벡터 원본으로 교체하고 작은 격자 크기와 판독성을 해결하는 후속 태스크가 필요하다.
 
 ## unlanded
 | id | tag | branch | commit | at |
