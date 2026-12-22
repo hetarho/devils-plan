@@ -59,9 +59,12 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T445 | Build the art inventory validation core | DESIGN ARCH | - | doing@261222.uiart | - |
-| T458 | Audit shared pictures, covers and flags | DESIGN ARCH | T445 | todo | - |
-| T459 | Audit game pictures from auction through gems | DESIGN ARCH | T458 | todo | - |
+| T458 | Audit external icons and share card | DESIGN ARCH | T445 | todo | - |
+| T463 | Audit flag pictures | DESIGN ARCH | T458 | todo | - |
+| T464 | Audit catalogue covers | DESIGN ARCH | T463 | todo | - |
+| T465 | Audit tabletop pictures and frames | DESIGN ARCH | T464 | todo | - |
+| T466 | Audit remaining shared pictures and frames | DESIGN ARCH | T465 | todo | - |
+| T459 | Audit game pictures from auction through gems | DESIGN ARCH | T466 | todo | - |
 | T460 | Audit game pictures from gradation through market | DESIGN ARCH | T459 | todo | - |
 | T461 | Audit remaining game pictures and Hidden Word | DESIGN ARCH | T460 | todo | - |
 | T462 | Enforce the complete art inventory | DESIGN ARCH | T461 | todo | - |
@@ -90,8 +93,8 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
+- gusta-implement-task T458
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
-- gusta-implement-task T445
 - gusta-implement-task T405
 - inspect work board for remaining tasks
 - review/cohesion-261211 F14 and F15 wait for the owner
