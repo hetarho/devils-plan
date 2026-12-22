@@ -1,0 +1,106 @@
+/* Hover, pressed and disabled looks of the small shared controls (T516). This sheet only paints: it sets no size,
+   space, font or border width. It loads after effects.css, so an equal selector here wins, and before the theme
+   sheets, so a workspace theme still sets its own colours on top. */
+:root {
+  --state-ease: 0.15s;
+  --state-tint: color-mix(in srgb, currentColor 12%, transparent);
+}
+/* The terminal draws its controls on black (DESIGN-15): a hover there is a line, never a tint. */
+:root[data-workspace-monochrome] {
+  --state-tint: var(--workspace-canvas);
+}
+
+/* :where() weighs nothing: any control that already has a transition keeps it. */
+:where(input:not([type='checkbox'], [type='radio']), select, button.frame) {
+  transition: filter var(--state-ease);
+}
+:where(.sheet-close, .level-more, .game-warning button, .muted-button) {
+  transition:
+    filter var(--state-ease),
+    color var(--state-ease),
+    background-color var(--state-ease),
+    border-color var(--state-ease),
+    box-shadow var(--state-ease);
+}
+/* Outranks the shadow-only transition of effects.css and repeats its shadow ease. */
+.game-choice {
+  transition:
+    filter var(--state-ease),
+    box-shadow 0.2s;
+}
+
+@media (hover: hover) {
+  .sheet-close:hover:enabled {
+    border-color: var(--ink-amber);
+    background-color: var(--state-tint);
+    color: var(--ink);
+  }
+  .level-more:hover:enabled {
+    border-color: var(--ink-amber);
+    color: var(--ink);
+    filter: brightness(1.15);
+  }
+  .game-warning button:hover:enabled {
+    background-color: var(--state-tint);
+    filter: brightness(1.15);
+  }
+  /* The shadow widens the tint past the text: this button has no inline padding. */
+  .muted-button:hover:enabled {
+    background-color: var(--state-tint);
+    box-shadow: 0 0 0 4px var(--state-tint);
+    color: var(--ink);
+  }
+  /* Outranks the hover colour of design-system.css, which also reaches a disabled button. */
+  .muted-button:hover:disabled {
+    color: var(--ink-amber);
+  }
+  /* In the workspace themes the #game rules repaint this pill and outweigh the hover above, so it is named with
+     enough weight to answer there. */
+  :root[data-workspace-theme] #game .muted-button.info-toggle:hover:enabled {
+    border-color: var(--ink-muted);
+    background-color: var(--state-tint);
+  }
+  /* The terminal's line. The dismiss button has a border as bright as its text and .muted-button has none, so both
+     get it as a ring. workspace.css takes the lift, the glow and the brightness from a mode card, and its hover
+     surface is black here too, so the card gets the border monochrome.css gives a hovered .game-choice. */
+  :root[data-workspace-monochrome] :is(.game-warning button, .muted-button):hover:enabled {
+    box-shadow: 0 0 0 1px var(--ink-muted);
+  }
+  :root[data-workspace-monochrome] .mode-card:hover:enabled {
+    border-color: var(--ink-muted);
+  }
+}
+
+/* The next three put a resting value back over a hover rule of another sheet. The rules of monochrome.css and
+   modes.css apply without a hover query, so these do too: a mouse beside a touch screen meets them. */
+/* monochrome.css lights the border of a disabled close button as well. */
+:root[data-workspace-monochrome] .sheet-close:hover:disabled {
+  border-color: var(--workspace-border);
+}
+/* play.css lights a disabled pill as well; these are the resting colours it gives it. */
+#game .info-toggle:hover:disabled {
+  border-color: #dabd8560;
+  color: #ead6ae;
+}
+/* modes.css shortens the running float under the pointer, which makes it jump. This is its resting duration: the
+   lift of the card is the hover answer. */
+.mode-card:hover .sprite {
+  animation-duration: 3.6s;
+}
+
+/* Darker, not lighter: the text of these controls is already close to white. */
+:is(.sheet-close, .level-more, .game-warning button, .muted-button):active:enabled {
+  filter: brightness(0.8);
+}
+/* The image-free press of .primary and .secondary (effects.css), for the other framed controls. */
+:root[data-image-free]
+  :is(input:not([type='checkbox'], [type='radio']), select, .game-choice):active:enabled {
+  filter: brightness(1.25);
+}
+
+/* Outranks the plain button:disabled fade where design-system.css does so for .primary and the fields, with its values.
+   Image-free themes keep that fade on every disabled button, this card included. */
+:root:not([data-image-free]) .mode-card:disabled {
+  opacity: 1;
+  filter: saturate(0.3) brightness(0.72);
+}
