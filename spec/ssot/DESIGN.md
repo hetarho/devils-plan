@@ -1,5 +1,5 @@
 # DESIGN Textured game UI
-> r21 | Shared tokens, decorative assets, and game presentation
+> r22 | Shared tokens, decorative assets, and game presentation
 
 ## decisions
 - DESIGN-1 [o] Use a locally hosted 650-weight WOFF2 instance of the Hahmlet Korean serif for headings, the wordmark and prominent results. Use a Korean-capable system UI sans for descriptive copy, input controls and metadata.
@@ -22,9 +22,9 @@
   - The screen holds the table and my move: what everyone looks at and what I can press now. The table scales to the room it gets. My move is docked beside it on a wide stage and under it on a tall one.
   - Everything else is put away and opened on request: rules, standings, records, and boards or cards that are only there to consult. They open in a sheet, from the bottom edge on a narrow screen and over the table on a wide one. An open sheet is the only thing that scrolls.
   - A fact that a decision on the table rests on belongs to the table: a limit, a running total, a cost, the values in play, whose turn it is and the order, and the outcome of a round. It is shown where the move is made, at a size that reads at a glance. It is never put away, left inside a caption or shown only in the sheet.
-  - Fit is measured, not assumed. When the table and my move do not fit, the screen first tightens its spacing and card faces, tries my move beside the table and under it, then puts away what I cannot act on, least needed first, and leaves a named chip to open it; several put-away pieces share one chip. What I can act on is never put away. A table drawn as one picture is scaled down as a whole instead, no further than it stays readable.
+  - Fit is measured, not assumed. When the table and my move do not fit, the screen first tightens its spacing and card faces, tries my move beside the table and under it, then puts away what I cannot act on, least needed first, and leaves a named chip to open it; several put-away pieces share one chip. What I can act on is never put away. A table drawn as one picture is scaled down as a whole instead, and its words keep their smallest size while it shrinks. →!DESIGN-21
   - Only when my own move still does not fit, as on a phone held sideways, does the table scroll, as one piece.
-  - Nothing is drawn below a legible size. Board squares stay large enough to press, names stay on one line, and no control is covered or cut off.
+  - Nothing is drawn below a legible size. →!DESIGN-21 Board squares stay large enough to press, names stay on one line, and no control is covered or cut off.
   - A wide window keeps the status panel beside the table with the round, the clock and the standings; what does not fit there opens in the sheet. Any narrower window shows the status as one line with the way into the game information, and brings the final result out in the sheet once when the game ends.
   - The status line keeps one height while a game is played. The turn clock keeps its room while it is not shown, so my turn does not take room from the table.
   - A game without a table keeps its question and answer in the status panel, beside the board or under it. The panel shows what fits of the players and results, the outcome first; the rest opens in the sheet.
@@ -120,8 +120,29 @@
   - A picture drawn at 32 CSS px or less has a simple silhouette made for that size, not a detailed scene or object shrunk down.
   - Larger marks and corners take their room from spacing and empty margin. The board keeps its size, words stay whole and clear of the rims, and press areas do not shrink. →!DESIGN-7 →!DESIGN-9 →!DESIGN-16
   - This covers every picture of the site: shared controls, every game, the picker, the results and the effects. Work starts with Hidden Word.
+- DESIGN-21 [o] Every word and number is large enough to read on a phone at a glance, on every screen and at every window width from 320 px. →!DESIGN-7 →=ARCH-16
+  | step | size on screen | used for |
+  |---|---|---|
+  | body | 16 px or more | questions, instructions, names, scores and other values, words on buttons and in fields |
+  | note | 14 px or more | captions, second lines, and short labels: the stage or round, the mark of my own seat, a seat's state, a badge, a unit, the clock |
+  | tight | 12 px or more | captions and second lines at the tightest faces, and a mark inside a cell of a dense board |
+  - At the tightest faces body text may go down to 14 px. A stage or round label and the mark of my own seat never go below 14 px. Nothing goes below 12 px.
+  - The size is the one seen after any scaling. A table that is zoomed down draws its words larger by the same factor, so they stay at or above their step.
+  - Every size comes from the shared steps. A screen sets no size of its own below them, and a size that follows its box or its parent has a step as its lower limit.
+  - Room for larger words comes from spacing, picture sizes, a wrapped line, another arrangement and the sheet, in that order. Words never shrink below their step to make a screen fit.
+  - A mark with no room for 12 px is not written: a flat sign takes its place, or the fact is shown where it has room. →!DESIGN-20
+  - Every theme keeps these sizes. →~DESIGN-14
+- DESIGN-22 [o] Words stay inside their own frame and clear of its ornaments. The layout of every screen follows the size of the pieces its frames are built from. →!DESIGN-19 →=ARCH-16
+  - The room for words starts inside the rim of the frame on all four sides. A box is at least its rims plus its lines of text, so a small label gets a taller box or a frame drawn for that size, not words over the rim.
+  - A ribbon tail, seal, rivet, bow, crest, mark or badge has a place of its own beside, above or below the words: a kept column or row, or the padding of its side. It is never laid over the area words can reach, whatever their length.
+  - When words are longer than the box: the box grows first, then the line wraps between words, then only a player's name may end in an ellipsis. A stage or round label, the mark of my own seat, a value and a button's words are always whole.
+  - A box with a fixed place in play is sized for its longest words from the start, so nothing moves when they change. →~DESIGN-9 →~DESIGN-16
+  - Neighbouring boxes, frames and ornaments do not overlap each other. A word set over an object it names, such as a card face, stays inside that object's plain area.
+  - Image-free themes keep the same room for words, without the ornaments. →!DESIGN-14
+  - This covers every screen: the shell, sheets, entry, rooms, lobby, results and every game. Work starts with Hidden Word.
 
 ## chg
+- r22 261222 DESIGN-21+ text steps of 16, 14 and 12 px measured after scaling, for every screen. DESIGN-22+ words inside the rim and clear of ornaments, and what gives way when they are long. DESIGN-7✎ a scaled table no further than it stays readable → its words keep their smallest size while it shrinks.
 - r21 261222 DESIGN-19+ growing surfaces drawn from corners, edges and a middle, details at a fixed size. DESIGN-20+ image pixels per CSS px, smallest picture sizes and pictures made for small sizes. DESIGN-3✎ one frame texture → shared sliced frames for panel, primary button, secondary button and field.
 - r20 261213 DESIGN-18✎ the × at least 44 px wherever it stands → next to its element, down to 32 px on a dense grid, and never over another control.
 - r19 261213 DESIGN-18+ independent places in every game: drag in, between and out, × on the element, no take-back of the last one and no removal button or bin. DESIGN-5✎ the royal's 王 set as text over a pawn picture → carved into a generated picture of its own, text only in image-free themes.

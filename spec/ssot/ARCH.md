@@ -1,5 +1,5 @@
 # ARCH Game platform
-> r18 | Runtime, serving, game source review, and verification
+> r19 | Runtime, serving, game source review, and verification
 
 ## decisions
 - ARCH-1 [x] The legacy buildless site (server.mjs, public/, games/) ← replaced by the workspace (→~ARCH-6) and removed
@@ -94,7 +94,15 @@
   - A web unit test reads the image files, the inventory and the kit manifest and fails on an unlisted image, a missing file, too few pixels, a too small corner or a sliced surface without a kit. Entries marked `fix` are reported and do not fail it, until the last one is gone.
   - Every image stays behind `--theme-asset-image`, so an image-free theme requests none →!DESIGN-14
 
+- ARCH-16 [o] Text sizes and the room for words are shared CSS variables, checked from files in the repository →~DESIGN-21 →~DESIGN-22
+  - `apps/web/src/styles/design-system.css` defines the steps `--type-tight`, `--type-note` and `--type-body` and the larger ones above them. A `font-size` or `font` uses a step, or a `max()` or `clamp()` whose lower limit is a step. `em`, `%` and container units stand only inside such a limit ← a size taken from the parent multiplies down unseen
+  - A table that is zoomed exposes its factor as `--stage-zoom`, and its steps are divided by it.
+  - Each kit declares in its `kit.json` the inset at which words may start on each side, measured from its art. `build_ui_kits.py` writes it to `ui-kits.json` and to the variables `--inset-<kit>-top`, `-right`, `-bottom` and `-left`. A box drawn with a kit takes its padding from them, plus the size variables of the ornaments it carries. →=ARCH-15
+  - A web unit test reads the CSS and fails on a text size below its limit, a kit box whose padding is smaller than its insets and ornaments, and a fixed height smaller than its lines of text. It computes from declared values and starts no browser ← ARCH-3 allows no browser test before production
+  - Existing violations are listed one by one in `apps/web/art/text-debt.json`. A new one fails the test, a repaired one must leave the list, and the list ends empty and is removed.
+
 ## chg
+- r19 261222 ARCH-16+ shared text steps and kit insets as CSS variables, with a unit test over the CSS and a shrinking list of existing violations.
 - r18 261222 ARCH-15+ picture inventory, offline kit build with manifest and CSS variables, Codex-drawn art and the unit test over them.
 - r17 261215 ARCH-3✎ ARCH-11✎ Playwright on Chromium and WebKit in CI on every push to `main` until launch, new specs checked for discovery at the task stage → no automated browser E2E before production, a minimal set in CI only from production; existing specs stay unrun and no new spec is written.
 - r16 261213 ARCH-14✎ OpenRouter only from apps/server → also from hand-run research scripts in word-similarity/pilot, with an environment key and a spending cap.
