@@ -1,0 +1,11 @@
+.entry-mark {
+  display: block;
+  width: clamp(72px, 12vh, 128px);
+  height: auto;
+}
+
+@media (height < 560px) {
+  .entry-mark {
+    display: none;
+  }
+}

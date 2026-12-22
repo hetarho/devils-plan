@@ -3,7 +3,9 @@ import { useState } from 'react';
 import type { Session } from '../net/session.ts';
 import { useApp } from '../store.ts';
 import type { AppStore } from '../store.ts';
+import { ThemeImage } from '../themes/ThemeImage.tsx';
 import { useScreenEntry } from './useScreenEntry.ts';
+import './entry.css';
 
 const NAME_MAX = 16;
 const INVALID_NAME = '아이디를 1~16자로 입력해 주세요.';
@@ -20,6 +22,13 @@ export function Entry({ store, session }: { store: AppStore; session: Session })
   return (
     <section className="screen compact" aria-labelledby="identity-heading">
       <div className="frame panel form-panel">
+        <ThemeImage
+          className="entry-mark"
+          src="/assets/design/entry-mark.webp"
+          alt=""
+          width={512}
+          height={512}
+        />
         <h1 id="identity-heading" tabIndex={-1}>
           아이디 설정
         </h1>

@@ -8892,6 +8892,31 @@
     ]
   },
   {
+    "file": "assets/design/entry-mark.webp",
+    "uses": [
+      {
+        "location": "Entry.tsx ThemeImage .entry-mark above the ID heading in illustrated themes",
+        "kind": "whole",
+        "source": {
+          "width": 446,
+          "height": 441
+        },
+        "largest": {
+          "width": 128,
+          "height": 128
+        },
+        "smallest": {
+          "width": 72,
+          "height": 72
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok",
+        "task": "T510"
+      }
+    ]
+  },
+  {
     "file": "assets/fx/fx-atlas.webp",
     "unused": [],
     "uses": [
