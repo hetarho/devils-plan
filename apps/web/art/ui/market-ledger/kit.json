@@ -4,9 +4,6 @@
   "edge": "stretch",
   "surface": "panel",
   "ornaments": {
-    "market-ledger-curl": [
-      9,
-      9
-    ]
+    "market-ledger-curl": [9, 9]
   }
 }

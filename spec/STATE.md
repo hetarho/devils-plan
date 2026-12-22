@@ -59,7 +59,7 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T476 | Fix final gate failure | ARCH | - | todo |
+| T476 | Fix final gate failure | ARCH | - | doing@261222.uiart |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

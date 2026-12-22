@@ -5,9 +5,6 @@
   "surface": "panel",
   "family": "market-stock",
   "ornaments": {
-    "market-seal": [
-      10,
-      10
-    ]
+    "market-seal": [10, 10]
   }
 }
