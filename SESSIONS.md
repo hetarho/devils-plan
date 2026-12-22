@@ -243,6 +243,7 @@
 - 261216 suggest ARCH-3 T205: The batch gate (pnpm test) failed twice on 261216 (09:19 and 17:54) only on the wall-clock guard at packages/engine/src/games/loop-fence/fence-puzzle.test.ts:232 (10x10 deal p95 under 1000 ms): 1072 ms, then 1146 ms with the load average near 8 while another session was building; 890-975 ms in the five passing runs of the day, 165 ms alone (T205). A failed gate cannot be rechecked without a change, so each failure costs an abandon and a second full run. Candidate task: take the timing out of the parallel suite (measure it alone or assert on node counts) and keep the puzzle assertions.
 - 261216 decided T443: 새 판의 약한 추가 힌트(좌동→우동, 가정의학과→치과 등)를 점수 규칙 위반으로 볼까? → 위반으로 보지 않고 switch 판정: 같은 출처·가중치·곡선의 느슨한 연상이고 컴퓨터는 말하지 않으며 쌍별 보정은 GAMES-30이 금지 (alt: stop — 추가어가 95에서 추측을 열지 못하게 하거나 사전 표제어 기준을 좁힌 뒤 재구축, /gusta sketch 몫)
 - 261222 decided DESIGN-19: 늘어나는 UI를 어떻게 조각으로 그릴지 → 조각 원본을 빌드 도구로 9-slice 한 장(키트)으로 합쳐 CSS border-image로 그리고, 무늬 있는 변은 반복·민무늬는 늘림, 리벳·리본·인장은 고정 크기 장식으로 분리. 모서리 최소 패널 12px, 버튼·칸 8px (alt: 조각 8개를 요소로 배치 | 모든 변 늘림). 빛이 위에서 오는 조각만 회전 재사용
+- 261222 decided DESIGN-20: 해상도와 최소 크기 기준 → 최대 표시 크기의 2배, 64px 이하와 조각은 3배, 뜻이 있는 그림은 24px(가장 좁을 때 20px) 이상이고 안 되면 작은 크기용 평면 기호 (alt: 전부 2배 | 전부 3배). 단순 확대는 해상도로 치지 않음
 
 ## unlanded
 | id | tag | branch | commit | at |
