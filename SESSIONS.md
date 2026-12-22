@@ -268,6 +268,7 @@
 - 261222 suggest T238: T462의 그림 검사가 모든 공개 그림과 레이어 장면 프레임을 inventory와 대조한다. T238 touches에 apps/web/art가 없어 새 장면·표지를 넣거나 옛 그림을 지우면 pnpm test가 실패하고 고칠 수 없다. T238 touches에 apps/web/art를 더하고 inventory 갱신을 완료기준에 넣기
 - 261222 suggest T446: T462의 검사는 ui-kits.json을 키트 이름을 키로 하는 객체(값은 객체)로 읽고 키트마다 assets/ui/<name>.webp가 있어야 한다. 키트 그림도 inventory에 올려야 한다(아직 안 쓰면 uses를 비우고 unused에 이유). 다른 형식을 쓰려면 art-inventory.ts의 kitNames를 고친다(T446 touches에는 없음)
 - 261222 decided T448: 공용 외곽선을 어떻게 키울지 → 기존 5·8·12px 배치용 테두리는 그대로 두고 그림만 패널·카드 12px, 버튼·필드 8px로 그린다. 대안인 테두리 두께 확대는 320px의 버튼과 조밀한 게임판의 공간을 줄인다. 이미 있는 로비 좌석·게임 상단 소형 버튼의 높이 예외도 유지한다.
+- 261222 decided T449: Keep the empty pot and deck on one walnut tray kit and use the existing whole pictures for chip heaps and plaques. Tight seat faces use flat signs and cards, and the 24px illustrated card is enabled only when the seat has room. This preserves the strip and fan dimensions without cropping the small pictures.
 
 ## unlanded
 | id | tag | branch | commit | at |
