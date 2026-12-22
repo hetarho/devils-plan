@@ -4,6 +4,7 @@ import { createMatchView } from './match-view.ts';
 import type { CubeBoard, MatchViewHandle, OnPlay } from './match-view.ts';
 import type { View } from './match-model.ts';
 import { SheetSlot } from './NodeSlot.tsx';
+import './styles/match-drag.css';
 
 export interface MatchTableProps {
   gameId: string;
