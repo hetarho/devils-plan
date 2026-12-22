@@ -274,6 +274,7 @@
 | T463 | uiart | gusta-session-start-uiart-993c33b8 | ddf82c3916cd | 2026-12-22T01:06Z |
 
 ## log
+- 261222 T464 split into season 3, T467 legend and bundle, T468 final cover reconciliation; T465 follows T468.
 - 261222 T463 done
 - 261222 T458 done
 - 261222 Split T458 audit into T458 and sequential T463–T466; T459 follows T466.
@@ -293,4 +294,3 @@
 - 261216 gusta-update-ssot GAMES r57: GAMES-22✎ GAMES-29✎ GAMES-30✎ GAMES-31✎ (2,112 answers, dictionary headword hints, spaced forms)
 - 261216 gusta-update-ssot GAMES start
 - 261216 sketch word-expansion complete, 657 pass general count, 585 pass everyday count, 100 reviewed with 1000 examples, GAMES r56 T436
-- 261216 gusta-create-task GAMES r56 T436 repeat the offline everyday hint check. No rollout.
