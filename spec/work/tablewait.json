@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T12:19:58.348Z",
+  "sourceCommit": "85efb9a623b94566a9317129ce69668cc53a0fd7",
+  "group": {
+    "id": "tablewait",
+    "branch": "yammy/dsnart5h/5",
+    "status": "active",
+    "createdAt": "2026-12-22T12:15:10.769Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T524"
+    ],
+    "runner": {
+      "id": "fd221da0-b011-4d81-a330-8097f0a1bb6d",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T12:15:17.487Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "group": "tablewait",
+      "taskId": "T524",
+      "tasks": [
+        "T524"
+      ],
+      "lane": null,
+      "owner": "fd221da0-b011-4d81-a330-8097f0a1bb6d/worker-1",
+      "contributors": [
+        "fd221da0-b011-4d81-a330-8097f0a1bb6d/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T12:15:18.114Z",
+      "startCommit": "85efb9a623b94566a9317129ce69668cc53a0fd7",
+      "verifiedCommit": "6fd74f6d68f4fc9095c1193aa2b20496d4dff0d8",
+      "submittedBase": "85efb9a623b94566a9317129ce69668cc53a0fd7",
+      "submissionId": "fe85c8b1-5302-4aba-8ddd-9d78794ae8dc",
+      "submittedAt": "2026-12-22T12:18:58.927Z",
+      "risk": null,
+      "dispatch": {
+        "id": "cfabf898-a8c3-4ca9-aefb-837ff4fe0681",
+        "runner": "fd221da0-b011-4d81-a330-8097f0a1bb6d",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-22T12:19:19.163Z",
+        "finishedAt": "2026-12-22T12:19:35.487Z",
+        "error": null,
+        "summary": "T524의 커밋 6fd74f6d에서 게임 판 대기 문구가 플레이어를 위한 문장으로 바뀌었고, 표시 조건과 상태 요소는 유지됩니다. 기존 문구 검색과 제출된 타입 검사·웹 테스트 근거를 확인했습니다. 화면 확인은 수행되지 않았으며 최종 검수는 코디네이터 호스트에 남겨 둡니다."
+      },
+      "review": {
+        "id": "f8963809-ba3c-42dc-b2c7-bd5119336caa",
+        "owner": "fd221da0-b011-4d81-a330-8097f0a1bb6d/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T524의 커밋 6fd74f6d에서 게임 판 대기 문구가 플레이어를 위한 문장으로 바뀌었고, 표시 조건과 상태 요소는 유지됩니다. 기존 문구 검색과 제출된 타입 검사·웹 테스트 근거를 확인했습니다. 화면 확인은 수행되지 않았으며 최종 검수는 코디네이터 호스트에 남겨 둡니다.",
+        "findings": [],
+        "commit": "6fd74f6d68f4fc9095c1193aa2b20496d4dff0d8",
+        "baseCommit": "85efb9a623b94566a9317129ce69668cc53a0fd7",
+        "submissionId": "fe85c8b1-5302-4aba-8ddd-9d78794ae8dc",
+        "createdAt": "2026-12-22T12:19:00.305Z",
+        "finishedAt": "2026-12-22T12:19:35.417Z"
+      },
+      "steps": [
+        {
+          "taskId": "T524",
+          "commit": "6fd74f6d68f4fc9095c1193aa2b20496d4dff0d8",
+          "at": "2026-12-22T12:18:58.770Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T12:18:43.283Z",
+              "finishedAt": "2026-12-22T12:18:58.215Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T12:18:43.283Z",
+          "finishedAt": "2026-12-22T12:18:58.215Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 979,
+      "at": "2026-12-22T12:15:10.973Z",
+      "type": "group",
+      "group": "tablewait",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "tablewait",
+        "branch": "yammy/dsnart5h/5",
+        "status": "preparing",
+        "createdAt": "2026-12-22T12:15:10.769Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T524"
+        ]
+      }
+    },
+    {
+      "sequence": 980,
+      "at": "2026-12-22T12:15:11.292Z",
+      "type": "group",
+      "group": "tablewait",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 981,
+      "at": "2026-12-22T12:15:17.549Z",
+      "type": "group",
+      "group": "tablewait",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "fd221da0-b011-4d81-a330-8097f0a1bb6d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:15:17.487Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 982,
+      "at": "2026-12-22T12:15:18.114Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+        "group": "tablewait",
+        "taskId": "T524",
+        "tasks": [
+          "T524"
+        ],
+        "lane": null,
+        "owner": "fd221da0-b011-4d81-a330-8097f0a1bb6d/worker-1",
+        "contributors": [
+          "fd221da0-b011-4d81-a330-8097f0a1bb6d/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T12:15:18.114Z",
+        "startCommit": "85efb9a623b94566a9317129ce69668cc53a0fd7"
+      }
+    },
+    {
+      "sequence": 983,
+      "at": "2026-12-22T12:15:44.101Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 984,
+      "at": "2026-12-22T12:15:51.652Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "6b6ad3b0-5a8b-44f4-b27a-749795c277f3",
+          "runner": "fd221da0-b011-4d81-a330-8097f0a1bb6d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:15:51.651Z"
+        }
+      }
+    },
+    {
+      "sequence": 985,
+      "at": "2026-12-22T12:15:51.806Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "6b6ad3b0-5a8b-44f4-b27a-749795c277f3",
+          "runner": "fd221da0-b011-4d81-a330-8097f0a1bb6d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T12:15:51.651Z"
+        }
+      }
+    },
+    {
+      "sequence": 1011,
+      "at": "2026-12-22T12:18:41.523Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1012,
+      "at": "2026-12-22T12:18:42.561Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1013,
+      "at": "2026-12-22T12:18:42.768Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1020,
+      "at": "2026-12-22T12:18:58.927Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "6fd74f6d68f4fc9095c1193aa2b20496d4dff0d8",
+        "submittedBase": "85efb9a623b94566a9317129ce69668cc53a0fd7",
+        "submissionId": "fe85c8b1-5302-4aba-8ddd-9d78794ae8dc",
+        "submittedAt": "2026-12-22T12:18:58.927Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T524",
+            "commit": "6fd74f6d68f4fc9095c1193aa2b20496d4dff0d8",
+            "at": "2026-12-22T12:18:58.770Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:18:43.283Z",
+                "finishedAt": "2026-12-22T12:18:58.215Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:18:43.283Z",
+            "finishedAt": "2026-12-22T12:18:58.215Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1021,
+      "at": "2026-12-22T12:18:59.061Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "6b6ad3b0-5a8b-44f4-b27a-749795c277f3",
+          "runner": "fd221da0-b011-4d81-a330-8097f0a1bb6d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:15:51.651Z",
+          "finishedAt": "2026-12-22T12:18:59.061Z",
+          "error": null,
+          "summary": "T524 구현을 마쳤습니다. PlayRoom.tsx에서 게임 판 자리에 보이는 문장을 \"게임 판을 준비하고 있어요.\"로 바꾸고 문서 주석을 맞췄습니다. 요소, class, role, 표시 조건은 그대로입니다. 새 테스트 `apps/web/src/play/table-wait.test.ts`는 변경 전에 실패하는 것을 확인했습니다. typecheck, web 테스트(316개), `apps/web/src/play`의 eslint·prettier가 통과했습니다. 커밋과 제출은 호스트에 맡깁니다.\n\n확인하지 않은 것: 브라우저를 띄우지 않아 폰 화면에서의 위치와 줄바꿈은 보지 않았고, `pnpm test` 전체는 최종 관문에 맡깁니다.\n\n참고: 게임 화면 코드를 불러오는 동안에는 이 문장이 나오지 않고 판 자리가 비어 있습니다. 표시 조건을 그대로 두라는 완료기준에 따라 고치지 않았습니다. 그때도 문장을 보이려면 별도 태스크가 필요합니다."
+        }
+      }
+    },
+    {
+      "sequence": 1022,
+      "at": "2026-12-22T12:19:00.305Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "f8963809-ba3c-42dc-b2c7-bd5119336caa",
+          "owner": "fd221da0-b011-4d81-a330-8097f0a1bb6d/reviewer-1",
+          "status": "reviewing",
+          "commit": "6fd74f6d68f4fc9095c1193aa2b20496d4dff0d8",
+          "baseCommit": "85efb9a623b94566a9317129ce69668cc53a0fd7",
+          "submissionId": "fe85c8b1-5302-4aba-8ddd-9d78794ae8dc",
+          "createdAt": "2026-12-22T12:19:00.305Z"
+        }
+      }
+    },
+    {
+      "sequence": 1025,
+      "at": "2026-12-22T12:19:19.163Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "cfabf898-a8c3-4ca9-aefb-837ff4fe0681",
+          "runner": "fd221da0-b011-4d81-a330-8097f0a1bb6d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:19:19.163Z"
+        }
+      }
+    },
+    {
+      "sequence": 1026,
+      "at": "2026-12-22T12:19:19.297Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "cfabf898-a8c3-4ca9-aefb-837ff4fe0681",
+          "runner": "fd221da0-b011-4d81-a330-8097f0a1bb6d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T12:19:19.163Z"
+        }
+      }
+    },
+    {
+      "sequence": 1027,
+      "at": "2026-12-22T12:19:35.418Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "f8963809-ba3c-42dc-b2c7-bd5119336caa",
+          "owner": "fd221da0-b011-4d81-a330-8097f0a1bb6d/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T524의 커밋 6fd74f6d에서 게임 판 대기 문구가 플레이어를 위한 문장으로 바뀌었고, 표시 조건과 상태 요소는 유지됩니다. 기존 문구 검색과 제출된 타입 검사·웹 테스트 근거를 확인했습니다. 화면 확인은 수행되지 않았으며 최종 검수는 코디네이터 호스트에 남겨 둡니다.",
+          "findings": [],
+          "commit": "6fd74f6d68f4fc9095c1193aa2b20496d4dff0d8",
+          "baseCommit": "85efb9a623b94566a9317129ce69668cc53a0fd7",
+          "submissionId": "fe85c8b1-5302-4aba-8ddd-9d78794ae8dc",
+          "createdAt": "2026-12-22T12:19:00.305Z",
+          "finishedAt": "2026-12-22T12:19:35.417Z"
+        }
+      }
+    },
+    {
+      "sequence": 1028,
+      "at": "2026-12-22T12:19:35.487Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "cfabf898-a8c3-4ca9-aefb-837ff4fe0681",
+          "runner": "fd221da0-b011-4d81-a330-8097f0a1bb6d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:19:19.163Z",
+          "finishedAt": "2026-12-22T12:19:35.487Z",
+          "error": null,
+          "summary": "T524의 커밋 6fd74f6d에서 게임 판 대기 문구가 플레이어를 위한 문장으로 바뀌었고, 표시 조건과 상태 요소는 유지됩니다. 기존 문구 검색과 제출된 타입 검사·웹 테스트 근거를 확인했습니다. 화면 확인은 수행되지 않았으며 최종 검수는 코디네이터 호스트에 남겨 둡니다."
+        }
+      }
+    },
+    {
+      "sequence": 1029,
+      "at": "2026-12-22T12:19:35.652Z",
+      "type": "attempt",
+      "group": "tablewait",
+      "attemptId": "bb39c64b-6f5e-48af-8e54-45311ea7cbf8",
+      "taskId": "T524",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
