@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T09:29:50.063Z",
-  "sourceCommit": "46c5fbb61b37d52a3d9ddfe506fdfd3124002b27",
+  "snapshotAt": "2026-12-22T09:30:21.149Z",
+  "sourceCommit": "e6d5f76c7e8b470dd6c9c6eedc775970537e158b",
   "group": {
     "id": "sheetmotion",
     "branch": "yammy/dsnux5h1/3",
@@ -18,7 +18,7 @@
       "T505"
     ],
     "lastRun": {
-      "id": "dee52a2c-c983-4e83-beb1-62118f2d4d2d",
+      "id": "1c49f747-9c37-41ec-aece-aa1e5dc5fb8d",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,30 +39,13 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-22T09:10:34.752Z",
-      "stoppedAt": "2026-12-22T09:29:38.711Z",
-      "dispatched": 3,
+      "startedAt": "2026-12-22T09:30:07.328Z",
+      "stoppedAt": "2026-12-22T09:30:07.761Z",
+      "dispatched": 0,
       "outcome": "needs-attention",
-      "failures": [
-        {
-          "attempt": "22bacc3b-7328-48b6-810a-d474dc665f37",
-          "error": "worker retry limit"
-        }
-      ],
+      "failures": [],
       "autopilot": true,
-      "decisionWaitMs": 900000,
-      "decisionWait": {
-        "startedAt": "2026-12-22T09:17:19.132Z",
-        "deadlineAt": "2026-12-22T09:32:18.807Z",
-        "attempts": [
-          {
-            "attempt": "22bacc3b-7328-48b6-810a-d474dc665f37",
-            "taskId": "T505",
-            "question": "닫히는 동안 시트 내용을 유지하려면 TSX를 고쳐야 하는데, T505는 TSX 변경을 금지합니다. 수정 범위를 어떻게 할까요?",
-            "requestedAt": "2026-12-22T09:17:18.907Z"
-          }
-        ]
-      }
+      "decisionWaitMs": 900000
     }
   },
   "summary": {
@@ -812,6 +795,83 @@
               }
             ]
           }
+        }
+      }
+    },
+    {
+      "sequence": 205,
+      "at": "2026-12-22T09:30:07.336Z",
+      "type": "group",
+      "group": "sheetmotion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "1c49f747-9c37-41ec-aece-aa1e5dc5fb8d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:30:07.328Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 206,
+      "at": "2026-12-22T09:30:07.761Z",
+      "type": "group",
+      "group": "sheetmotion",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "1c49f747-9c37-41ec-aece-aa1e5dc5fb8d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:30:07.328Z",
+          "stoppedAt": "2026-12-22T09:30:07.761Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
         }
       }
     }
