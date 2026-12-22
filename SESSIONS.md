@@ -1,11 +1,6 @@
 # SESSIONS
 > Running sessions, their claims, the inbox and the log. Written by the gusta CLI on its own branch; never merged into a code branch.
 
-## active
-| tag | host | mode | since | at | doing | branch | commit | session |
-|---|---|---|---|---|---|---|---|---|
-| uiart | hq-dev1-pve2-vm2 | autopilot | 2026-12-22T04:57Z | 2026-12-22T04:58Z | - | gusta-session-start-uiart-993c33b8 | eaaf6cde0051 | d1a1fd4d16b05f92e7887800 |
-
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
 - 261205 suggest review/picture-props-261205: F8 and F10 were not started: Gradation cups and cubes, Equation Tower blocks, God's Trial tiles and Equation Code lamps need one more atlas (about 45 minutes with review); the garden tree and manholes already have frames 11-13 in boards-atlas and need what game.feature holds per manhole checked first (about 30 minutes)
