@@ -60,7 +60,7 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T482 | Results, tournament and announcements | ARCH DESIGN | T480 | todo | - |
-| T489 | 하나와 스물: seats, cards and the equation dock | ARCH DESIGN | T483 | todo | - |
+| T489 | 하나와 스물: seats, cards and the equation dock | ARCH DESIGN | T483 | doing@261222.uiux | - |
 | T490 | 외로운 숫자 and 버티는 손 | ARCH DESIGN | T483 | todo | - |
 | T491 | Wall Go seats, turn line, dock and result | ARCH DESIGN | T480 | todo | - |
 | T492 | Auction Bingo and words in a scaled table | ARCH DESIGN | T480 | todo | - |

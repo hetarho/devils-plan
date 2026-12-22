@@ -93,11 +93,18 @@ function hiLoChips(label: string, count: number, frame: HiLoFrame = 'chip') {
 /** Whose turn it is and what the table waits for. It reads beside the phase heading and keeps its place when empty. */
 export function hiLoTurn(model: HiLoTable, phase: string): (HTMLElement | string)[] {
   const actor = model.actor === null ? undefined : model.seats[model.actor];
+  // Each part keeps together: a narrow heading row sets a second one on a line of its own.
+  const part = (kind: string, name: string | undefined, text: string) => {
+    const node = element('span', undefined, kind);
+    if (name) node.append(element('strong', name, 'hi-lo-name'));
+    node.append(element('span', text));
+    return node;
+  };
   if (actor)
     return [
-      element('strong', actor.name, 'hi-lo-name'),
-      element(
-        'span',
+      part(
+        'hi-lo-actor',
+        actor.name,
         phase === 'discard' ? '버릴 카드 선택' : '베팅 차례 · ' + String(model.bet) + '칩',
       ),
     ];
@@ -105,28 +112,18 @@ export function hiLoTurn(model: HiLoTable, phase: string): (HTMLElement | string
   if (phase !== 'reveal' || !model.last) return [];
   // The result names every seat that took chips, then where a pot no seat won goes.
   const parts: HTMLElement[] = [];
-  const add = (...nodes: HTMLElement[]) => {
-    if (parts.length) parts.push(element('span', '·'));
-    parts.push(...nodes);
-  };
   for (const result of model.last.seats) {
     const seat = result.award ? model.seats.find(({ id }) => id === result.id) : undefined;
     if (!seat) continue;
-    add(
-      element('strong', seat.name, 'hi-lo-name'),
-      element('span', (result.marker ? HI_LO_MARKERS[result.marker] + ' ' : '') + '승'),
-    );
+    const side = result.marker ? HI_LO_MARKERS[result.marker] + ' ' : '';
+    parts.push(part('hi-lo-result', seat.name, side + '승'));
   }
   const leftover = hiLoLeftover(
     model.last,
     (id) => model.seats.find((seat) => seat.id === id)?.name,
   );
-  if (leftover)
-    add(
-      ...(leftover.name ? [element('strong', leftover.name, 'hi-lo-name')] : []),
-      element('span', leftover.text),
-    );
-  else if (!parts.length) add(element('span', '승자 없음'));
+  if (leftover) parts.push(part('hi-lo-leftover', leftover.name, leftover.text));
+  else if (!parts.length) parts.push(part('hi-lo-leftover', undefined, '승자 없음'));
   return parts;
 }
 
@@ -174,22 +171,29 @@ export function hiLoBoard(
             : phase === 'bet' && seat.put > 0
               ? '베팅 ' + String(seat.put) + '칩'
               : '';
-    if (note) summary.append(element('span', note, 'hi-lo-seat-note'));
     const cards = element('div', undefined, 'hi-lo-seat-cards');
     if (seat.hidden || seat.hasHidden) cards.append(hiLoCard(seat.hidden));
-    cards.append(...seat.open.map(hiLoCard), ...seat.ops.map(hiLoCard));
-    spot.append(summary, cards);
+    // Up to four numbers share the card row; up to six operators stand in the foot beside the bet.
+    const shown = [...seat.open, ...seat.ops];
+    cards.append(...shown.filter(({ kind }) => kind === 'number').map(hiLoCard));
+    const ops = element('div', undefined, 'hi-lo-seat-ops');
+    ops.append(...shown.filter(({ kind }) => kind !== 'number').map(hiLoCard));
+    const foot = element('div', undefined, 'hi-lo-seat-foot');
+    spot.append(summary, cards, foot);
 
     const revealed = model.last?.seats.find(({ id }) => seat.id === id);
+    const marker = revealed?.marker ? HI_LO_MARKERS[revealed.marker] : '';
+    const outcome = revealed?.award
+      ? '+' + String(revealed.award) + '칩'
+      : revealed?.outcome === 'timeout'
+        ? '미제출'
+        : '';
+    const award = [marker, outcome].filter(Boolean).join(' · ');
+    // The foot has one line of words: the result takes the place of the seat's state.
+    if (award) foot.append(element('p', award, 'hi-lo-award'));
+    else if (note) foot.append(element('span', note, 'hi-lo-seat-note'));
+    foot.append(ops);
     if (revealed) {
-      const marker = revealed.marker ? HI_LO_MARKERS[revealed.marker] : '';
-      const outcome = revealed.award
-        ? '+' + String(revealed.award) + '칩'
-        : revealed.outcome === 'timeout'
-          ? '미제출'
-          : '';
-      if (marker || outcome)
-        spot.append(element('p', [marker, outcome].filter(Boolean).join(' · '), 'hi-lo-award'));
       spot.toggleAttribute('data-winner', revealed.award > 0);
       // The equations take the place of the cards they are made of, so a seat keeps its size at the reveal.
       if (revealed.equations.length) {
@@ -197,18 +201,21 @@ export function hiLoBoard(
         for (const equation of revealed.equations) {
           const value = Number(equation.value.toPrecision(5));
           const side = revealed.marker === 'swing' ? HI_LO_MARKERS[equation.side] + ' ' : '';
-          // Set close so the value at the end stays inside a narrow seat.
-          const line = element(
-            'p',
-            side + equation.text.replace(/\s+/g, '') + ' = ' + String(value),
-            'hi-lo-equation',
+          const line = element('p', undefined, 'hi-lo-equation');
+          // Set close, with a break allowed between cards but not after a root.
+          const text = equation.text.replace(/√\s+/g, '√').replace(/\s+/g, '\u200b');
+          line.append(
+            side,
+            element('span', text + ' =\u00a0', 'hi-lo-equation-text'),
+            element('span', String(value), 'hi-lo-equation-value'),
           );
           line.title = side + equation.text + ' = ' + String(value);
           equations.append(line);
         }
+        equations.toggleAttribute('data-two', revealed.equations.length > 1);
         spot.dataset.revealed = '';
         spot.append(equations);
-        // A narrow seat cuts a long equation short: pressing the seat shows every one whole.
+        // A narrow seat keeps only the values of a 스윙: pressing the seat shows every equation whole.
         const show = () => {
           const whole = element('div', undefined, 'hi-lo-whole');
           for (const line of equations.children)
@@ -335,14 +342,16 @@ export function hiLoBuilder(
       face.setAttribute('aria-hidden', 'true');
       faces.append(face);
     }
-    if (!placed.length) faces.textContent = '카드를 순서대로 누르세요';
+    if (!placed.length) faces.textContent = '카드를 차례로 누르세요';
     back.setAttribute(
       'aria-label',
       placed.length
         ? '카드 순서 ' + names.join(', ') + ' · 마지막 카드 되돌리기'
         : '카드 순서 비어 있음',
     );
-    back.append(faces, element('span', progress(draft.side), 'hi-lo-count'));
+    // The two sides of a 스윙 count on their own tabs.
+    const count = draft.marker === 'swing' ? '' : progress(draft.side);
+    back.append(faces, element('span', count, 'hi-lo-count'));
     line.append(back);
 
     const available = element('div', undefined, 'hi-lo-hand');

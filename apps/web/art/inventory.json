@@ -13142,7 +13142,7 @@
     "file": "assets/matches/hi-lo-atlas.webp",
     "uses": [
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat or the equation row. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "gold",
         "kind": "whole",
         "source": {
@@ -13154,8 +13154,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13163,7 +13163,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat or the equation row. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "silver",
         "kind": "whole",
         "source": {
@@ -13175,8 +13175,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13184,7 +13184,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat or the equation row. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "bronze",
         "kind": "whole",
         "source": {
@@ -13196,8 +13196,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13205,7 +13205,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat or the equation row. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "black",
         "kind": "whole",
         "source": {
@@ -13217,8 +13217,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13226,7 +13226,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat foot, the equation row or the discard. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "root",
         "kind": "whole",
         "source": {
@@ -13238,8 +13238,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13247,7 +13247,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat foot, the equation row or the discard. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "multiply",
         "kind": "whole",
         "source": {
@@ -13259,8 +13259,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13268,7 +13268,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat foot, the equation row or the discard. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "plus",
         "kind": "whole",
         "source": {
@@ -13280,8 +13280,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13289,7 +13289,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat foot, the equation row or the discard. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "minus",
         "kind": "whole",
         "source": {
@@ -13301,8 +13301,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13310,7 +13310,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat foot, the equation row or the discard. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "divide",
         "kind": "whole",
         "source": {
@@ -13322,8 +13322,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,
@@ -13331,7 +13331,7 @@
         "task": "T455"
       },
       {
-        "location": ".hi-lo-card .hi-lo-art: whole face in the seat, equation or discard. Widths under 20px use a CSS sign.",
+        "location": ".hi-lo-card .hi-lo-art: whole face in the seat or the equation row. Rows under 258px show the value or sign alone, with no picture.",
         "frame": "back",
         "kind": "whole",
         "source": {
@@ -13343,8 +13343,8 @@
           "height": 55
         },
         "smallest": {
-          "width": 20,
-          "height": 25
+          "width": 24,
+          "height": 30
         },
         "informative": true,
         "growing": false,

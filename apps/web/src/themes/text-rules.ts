@@ -367,6 +367,13 @@ export const TEXT_RULES: TextRules = {
       padding: [page],
       ornaments: [{ name: 'market-ledger-curl', side: 'right' }],
     })),
+    {
+      draws: ['high', 'low', 'swing'].map(
+        (marker) => `.hi-lo-marker[data-match-key='hi-lo-${marker}']`,
+      ),
+      kits: ['hi-lo-high', 'hi-lo-low', 'hi-lo-swing'],
+      padding: ['.hi-lo-marker'],
+    },
   ],
   wordless: [
     {

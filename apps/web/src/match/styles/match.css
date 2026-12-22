@@ -2109,9 +2109,13 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   --hi-lo-text: #f1e7d5;
   --hi-lo-accent: #ffd482;
   --hi-lo-touch-height: 44px;
-  --hi-lo-card-width: 24px;
-  --hi-lo-card-height: 30px;
-  --hi-lo-card-text: 15px;
+  /* A card holds its tier over its value: 12px and 16px or more. */
+  --hi-lo-card-width: 28px;
+  --hi-lo-card-height: 36px;
+  --hi-lo-card-text: 18px;
+  --hi-lo-seat-text: var(--type-body);
+  --hi-lo-name-row: 20px;
+  --hi-lo-foot-row: 18px;
   --hi-lo-gap: 6px;
   /* My move at its tallest: the marker row, the equation row and my cards in one row. */
   --hi-lo-dock: calc(var(--hi-lo-touch-height) * 3 + var(--hi-lo-gap) * 2);
@@ -2156,7 +2160,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border: 1px solid var(--hi-lo-edge);
   border-radius: 7px;
   background: var(--hi-lo-surface);
-  font-size: clamp(12px, 1.6vw, 16px);
+  font-size: var(--type-body);
+  line-height: 20px;
   font-weight: 700;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -2179,20 +2184,24 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 :root:not([data-image-free]) .hi-lo-facts > .hi-lo-chips:first-child::before {
   box-shadow: inset 0 -3px #523622;
 }
+/* The turn or the result has two lines beside the heading, inside the height of the rules button. */
 .hi-lo-step {
   grid-area: 1 / 2;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 0 12px;
   min-width: 0;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--type-note);
   line-height: 18px;
   font-weight: 700;
-  white-space: nowrap;
 }
+.hi-lo-step > span { display: flex; flex-wrap: wrap; gap: 0 5px; min-width: 0; max-width: 100%; word-break: keep-all; }
+.hi-lo-step .hi-lo-name { max-width: 100%; }
+.hi-lo-step .hi-lo-result { flex-wrap: nowrap; }
+.hi-lo-result > span { flex: none; }
 .hi-lo-step[hidden] { display: none; }
-.hi-lo-step > span { flex: none; }
 .hi-lo-seats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2200,12 +2209,19 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 }
 @container (min-width: 480px) {
   .hi-lo-seats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: 500px) {
   .hi-lo-facts { grid-template-columns: repeat(4, auto); justify-content: space-between; }
 }
-/* A seat is three fixed rows: its name and chips, its cards, and one line for its bet or its result. */
+/* Two seats to a row have no room for the coin beside a name; the count names its unit. */
+@container (max-width: 479px) {
+  :root:not([data-image-free]) .hi-lo-seat .hi-lo-chips::before { display: none; }
+}
+/* A seat is three fixed rows: its name and chips, its hidden and number cards, and its bet or result beside its
+   operators. */
 .hi-lo-seat {
   display: grid;
-  grid-template: "name chips" auto "cards cards" var(--hi-lo-card-height) "note note" 15px / minmax(0, 1fr) auto;
+  grid-template: "name chips" var(--hi-lo-name-row) "cards cards" var(--hi-lo-card-height) "foot foot" auto / minmax(0, 1fr) auto;
   align-content: start;
   gap: 2px 6px;
   min-width: 0;
@@ -2225,47 +2241,55 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   box-shadow: inset 0 0 0 2px var(--hi-lo-accent);
   background: color-mix(in srgb, var(--hi-lo-accent) 16%, var(--hi-lo-surface));
 }
+.hi-lo-seat[data-winner] .hi-lo-award { padding-inline: 4px; border-radius: 4px; background: var(--hi-lo-accent); color: #271c12; }
 .hi-lo-seat-summary { display: contents; }
 .hi-lo-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hi-lo-seat-summary .hi-lo-name { grid-area: name; font-size: 13px; line-height: 17px; }
-.hi-lo-seat-summary .hi-lo-chips { grid-area: chips; font-size: 13px; line-height: 17px; font-variant-numeric: tabular-nums; }
-.hi-lo-seat-note, .hi-lo-award {
-  grid-area: note;
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12px;
-  line-height: 15px;
-}
-/* Every card of the seat stays on one row. In a narrow seat the operator cards give way first: every seat holds the
-   same ones, and the numbers are what is read. */
+.hi-lo-seat-summary :is(.hi-lo-name, .hi-lo-chips) { font-size: var(--hi-lo-seat-text); line-height: var(--hi-lo-name-row); }
+.hi-lo-seat-summary .hi-lo-name { grid-area: name; }
+.hi-lo-seat-summary .hi-lo-chips { grid-area: chips; font-variant-numeric: tabular-nums; }
 .hi-lo-seat-cards { grid-area: cards; display: flex; gap: 2px; min-width: 0; }
-.hi-lo-seat-cards .hi-lo-card:not([data-kind="number"], [data-kind="back"]) { flex-shrink: 2; min-width: 11px; }
-.hi-lo-seat[data-revealed] .hi-lo-seat-cards { display: none; }
+/* The foot keeps its height while it is empty. A wide seat shows the operators as cards, a narrow one as signs. */
+.hi-lo-seat-foot {
+  grid-area: foot;
+  container: hi-lo-row / inline-size;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.hi-lo-seat-foot::before { content: ""; height: var(--hi-lo-foot-row); }
+.hi-lo-seat-note, .hi-lo-award {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+  font-size: var(--type-note);
+  line-height: var(--hi-lo-foot-row);
+}
+.hi-lo-seat-ops { display: flex; gap: 1px; margin-inline-start: auto; }
+.hi-lo-seat[data-revealed] :is(.hi-lo-seat-cards, .hi-lo-seat-ops) { display: none; }
 .hi-lo-equations { grid-area: cards; display: grid; align-content: center; min-width: 0; }
+/* A long equation goes on between its cards; its value stays whole. */
 .hi-lo-equation {
   min-width: 0;
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 13px;
+  font-size: var(--type-note);
   line-height: 15px;
   font-variant-numeric: tabular-nums;
 }
+.hi-lo-equation-value { white-space: nowrap; }
+/* The two equations of a 스윙 keep their side and value on the seat; pressing it shows them whole. */
+.hi-lo-equations[data-two] .hi-lo-equation-text { display: none; }
 .hi-lo-award { color: var(--hi-lo-accent); font-weight: 700; }
 .hi-lo-seat[role="button"] { cursor: pointer; }
 .hi-lo-seat[role="button"]:focus-visible { outline: 2px solid var(--hi-lo-accent); outline-offset: 1px; }
 .hi-lo-whole { display: grid; gap: 6px; }
-.hi-lo-whole .hi-lo-equation { overflow: visible; white-space: normal; font-size: 16px; line-height: 1.5; }
+.hi-lo-whole .hi-lo-equation { font-size: var(--type-body); line-height: 1.5; }
 
 .hi-lo-card {
   position: relative;
   display: inline-grid;
   place-items: center;
-  /* The value and the tier are sized from the card, so both stay inside one that had to narrow. */
+  align-content: center;
+  /* The drawing is sized from the card, so it stays inside one that had to narrow. */
   container-type: inline-size;
   width: var(--hi-lo-card-width);
   height: var(--hi-lo-card-height);
@@ -2287,45 +2311,28 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   isolation: isolate;
   overflow: clip;
 }
-.hi-lo-card[data-face="gold"] { --hi-lo-rim: #ae812e; }
-.hi-lo-card[data-face="bronze"] { --hi-lo-rim: #9f6140; }
-.hi-lo-card[data-face="black"] { --hi-lo-rim: #504942; }
-.hi-lo-card[data-face="root"] { --hi-lo-rim: #4b7489; }
-.hi-lo-card[data-face="multiply"] { --hi-lo-rim: #ae6257; }
-.hi-lo-card[data-face="plus"] { --hi-lo-rim: #72503a; }
-.hi-lo-card[data-face="divide"] { --hi-lo-rim: #567665; }
-.hi-lo-face { z-index: 0; font-size: min(var(--hi-lo-card-text), 105cqw); }
-.hi-lo-card[data-value="10"] .hi-lo-face { font-size: min(var(--hi-lo-card-text), 72cqw); }
-.hi-lo-card[data-kind="number"] .hi-lo-face { padding-top: min(var(--hi-lo-card-text) * .5, 34cqw); }
-.hi-lo-tier {
-  position: absolute;
-  inset: 7% 0 auto;
-  text-align: center;
-  font-size: min(var(--hi-lo-card-text) * .62, 42cqw);
-  letter-spacing: 0;
-  opacity: .86;
+/* The tier stands over the value; neither is ever cut to the width of the card. */
+.hi-lo-face { z-index: 0; font-size: var(--hi-lo-card-text); }
+.hi-lo-card[data-kind="number"] .hi-lo-face { line-height: .85; }
+.hi-lo-tier { order: -1; font-size: var(--type-tight); line-height: 1; letter-spacing: 0; }
+/* Where cards of 24px do not fit side by side, a row shows its values and signs alone. */
+.hi-lo-seat-ops, .hi-lo-order-cards { --hi-lo-card-width: 24px; --hi-lo-card-height: 30px; --hi-lo-card-text: 16px; }
+@container hi-lo-row (min-width: 258px) {
+  .hi-lo-seat-foot::before { height: 30px; }
+  .hi-lo-seat-ops { gap: 3px; }
 }
-
-:root:not([data-image-free]) .hi-lo-tier {
-  /* A narrowed portrait may be shorter than the card box. Follow its top edge. */
-  inset-block-start: max(7%, calc((100% - 125cqw) / 2 + 2px));
-}
-@container (width < 20px) {
-  :root:not([data-image-free]) .hi-lo-card > .hi-lo-art { display: none; }
-  :root:not([data-image-free]) .hi-lo-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 3px;
-    box-shadow: inset 0 0 0 1px var(--hi-lo-rim, #9c9385);
-    background: #e6d2ac;
+@container hi-lo-row (max-width: 257.98px) {
+  #game :is(.hi-lo-seat-ops, .hi-lo-order-cards) .hi-lo-card {
+    container-type: normal;
+    flex: none;
+    width: auto;
+    height: auto;
+    border: 0;
+    color: inherit;
   }
-  :root:not([data-image-free]) .hi-lo-card[data-face="back"]::before {
-    background: #332a25;
-    box-shadow: inset 0 0 0 1px #ba8c47;
-  }
-  :root:not([data-image-free]) .hi-lo-tier { inset-block-start: 7%; }
+  #game :is(.hi-lo-seat-ops, .hi-lo-order-cards) :is(.hi-lo-art, .hi-lo-tier) { display: none; }
+  #game :is(.hi-lo-seat-ops, .hi-lo-order-cards) .hi-lo-face { font-size: var(--type-note); line-height: 16px; }
+  #game [data-density="2"] .hi-lo-seat-ops .hi-lo-face { font-size: var(--type-tight); }
 }
 
 /* My move: the marker and 식 제출, the equation so far, then my cards. Every control keeps the press size. */
@@ -2341,10 +2348,14 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   place-items: center;
   min-width: 0;
   min-height: var(--hi-lo-touch-height);
+  /* The three marker kits share one rim. */
+  padding: var(--inset-hi-lo-high-top) var(--inset-hi-lo-high-right) var(--inset-hi-lo-high-bottom) var(--inset-hi-lo-high-left);
   background: var(--hi-lo-surface);
   border: 1px solid var(--hi-lo-edge);
   border-radius: 5px;
   color: #291a0d;
+  font-size: var(--type-body);
+  line-height: 1.2;
   font-weight: 800;
 }
 /* The plate is drawn inside its button: art that hangs over the edge would count as the panel running over. */
@@ -2360,23 +2371,23 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border-width: 0;
   border-image: var(--hi-lo-marker-kit);
 }
-.hi-lo-commands .primary { min-height: var(--hi-lo-touch-height); padding: 2px 8px; font-size: 13px; white-space: nowrap; }
+.hi-lo-commands .primary { min-height: var(--hi-lo-touch-height); padding: 2px 4px; font-size: var(--type-body); white-space: nowrap; }
 .hi-lo-line { display: flex; gap: 4px; min-width: 0; height: var(--hi-lo-touch-height); }
 .hi-lo-side, .hi-lo-order {
   border: 1px solid var(--hi-lo-edge);
   border-radius: 5px;
   background: var(--hi-lo-surface);
   color: inherit;
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--type-note);
+  line-height: 16px;
 }
 .hi-lo-side {
   flex: none;
   display: grid;
   align-content: center;
   justify-items: center;
-  min-width: 52px;
-  padding: 0 6px;
+  min-width: 56px;
+  padding: 0 4px;
   white-space: nowrap;
 }
 .hi-lo-order {
@@ -2385,27 +2396,29 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 0 8px;
+  padding: 0 6px;
   border-style: dashed;
   background: none;
   text-align: start;
 }
 .hi-lo-order[aria-disabled="true"] { cursor: default; }
 .hi-lo-order-cards {
+  container: hi-lo-row / inline-size;
   flex: 1 1 0;
   min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 2px;
-  /* Keep the original space between the cards and the order counter. */
-  padding-inline: 4px;
-  white-space: nowrap;
+  gap: 0 2px;
+  word-break: keep-all;
   opacity: .78;
 }
 .hi-lo-order-cards:has(.hi-lo-card) { opacity: 1; }
-.hi-lo-order-cards .hi-lo-card, .hi-lo-seat-cards .hi-lo-card { flex: 0 1 var(--hi-lo-card-width); width: auto; min-width: 0; }
+.hi-lo-seat-cards .hi-lo-card { flex: 0 1 var(--hi-lo-card-width); width: auto; min-width: 0; }
 .hi-lo-count { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .82; }
-.hi-lo-order:not([aria-disabled="true"]) .hi-lo-count::after { content: " ⌫"; }
+/* The sign keeps its place, so the row does not move with the first card. */
+.hi-lo-order .hi-lo-count::after { content: " ⌫"; }
+.hi-lo-order[aria-disabled="true"] .hi-lo-count::after { visibility: hidden; }
 .hi-lo-hand {
   display: grid;
   grid-template-columns: repeat(var(--hi-lo-hand), minmax(0, 1fr));
@@ -2427,7 +2440,8 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border-radius: 5px;
   background: var(--hi-lo-surface);
 }
-.hi-lo-card-button .hi-lo-card { --hi-lo-card-width: 30px; --hi-lo-card-height: 36px; --hi-lo-card-text: 18px; }
+/* The card stands left of the middle, so its tier and value are clear of the place mark. */
+.hi-lo-card-button .hi-lo-card { --hi-lo-card-width: 30px; --hi-lo-card-height: 36px; --hi-lo-card-text: 18px; translate: -3px 0; }
 .hi-lo-card-button[aria-pressed="true"] .hi-lo-card { opacity: .34; }
 .hi-lo-place {
   position: absolute;
@@ -2437,7 +2451,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border-radius: 9px;
   background: var(--hi-lo-accent);
   color: #271c12;
-  font-size: 12px;
+  font-size: var(--type-tight);
   font-weight: 800;
   line-height: 17px;
   text-align: center;
@@ -2450,43 +2464,48 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   min-width: var(--hi-lo-touch-height);
   min-height: var(--hi-lo-touch-height);
   padding: 4px 9px;
-  font-size: 13px;
+  font-size: var(--type-body);
 }
 #game [data-match-layout="hi-lo"] [data-match-style="hi-lo-discard"] .match-control { flex-direction: row; gap: 5px; }
 #game [data-match-layout="hi-lo"] [data-match-style="hi-lo-discard"] .hi-lo-card { flex: none; }
 
-/* Tighter faces never touch the press size: only cards, type and spacing give way. */
-#game .match-panel[data-match-layout="hi-lo"][data-density="1"] { --hi-lo-card-height: 28px; }
+/* Tighter faces never touch the press size: only cards, spacing and, at the tightest, one step of type give way. */
+#game .match-panel[data-match-layout="hi-lo"][data-density="1"] { --hi-lo-card-width: 26px; --hi-lo-card-height: 32px; --hi-lo-card-text: 16px; padding: 6px; }
 #game .match-panel[data-match-layout="hi-lo"][data-density="2"] {
-  --hi-lo-card-width: 22px;
-  --hi-lo-card-height: 26px;
-  --hi-lo-card-text: 14px;
+  --hi-lo-card-width: 24px;
+  --hi-lo-card-height: 30px;
+  --hi-lo-card-text: 16px;
+  --hi-lo-seat-text: var(--type-note);
+  --hi-lo-name-row: 17px;
+  --hi-lo-foot-row: 16px;
   --hi-lo-gap: 4px;
   padding: 4px 6px;
   gap: 4px;
 }
 [data-match-layout="hi-lo"][data-density="2"] .hi-lo-seats { gap: 4px; }
-[data-match-layout="hi-lo"][data-density="2"] .hi-lo-seat { grid-template-rows: auto var(--hi-lo-card-height) 13px; padding: 2px 4px; gap: 1px 6px; }
-[data-match-layout="hi-lo"][data-density="2"] .hi-lo-seat-summary :is(.hi-lo-name, .hi-lo-chips) { font-size: 12px; line-height: 16px; }
-[data-match-layout="hi-lo"][data-density="2"] :is(.hi-lo-seat-note, .hi-lo-award) { font-size: 11px; line-height: 13px; }
-[data-match-layout="hi-lo"][data-density="2"] .hi-lo-equation { font-size: 12px; line-height: 13px; }
-[data-match-layout="hi-lo"][data-density="2"] .hi-lo-facts { padding: 2px 6px; }
-[data-match-layout="hi-lo"][data-density="2"] .hi-lo-facts { font-size: 12px; line-height: 17px; }
+[data-match-layout="hi-lo"][data-density="2"] .hi-lo-seat { padding: 2px 4px; row-gap: 1px; }
+[data-match-layout="hi-lo"][data-density="2"] .hi-lo-facts { padding: 2px 6px; font-size: var(--type-note); line-height: 17px; }
 :root:not([data-image-free]) [data-match-layout="hi-lo"][data-density="2"] .hi-lo-chips::before { width: 14px; }
+@container (min-width: 480px) {
+  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-equations:not([data-two]) .hi-lo-equation { font-size: var(--type-body); line-height: 18px; }
+}
 /* A roomy stage gets larger cards: the table scales to the room it gets. */
 @media (min-width: 1000px) and (min-height: 700px) {
   #game .match-panel[data-match-layout="hi-lo"][data-density="0"] {
     --hi-lo-card-width: 44px;
     --hi-lo-card-height: 58px;
-    --hi-lo-card-text: 27px;
+    --hi-lo-card-text: 28px;
   }
   [data-match-layout="hi-lo"][data-density="0"] .hi-lo-seat { padding: 7px 9px; gap: 4px 8px; }
-  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-seat-summary :is(.hi-lo-name, .hi-lo-chips) { font-size: 16px; line-height: 21px; }
-  [data-match-layout="hi-lo"][data-density="0"] :is(.hi-lo-seat-note, .hi-lo-award) { font-size: 14px; line-height: 18px; }
-  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-seat { grid-template-rows: auto var(--hi-lo-card-height) 18px; }
-  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-equation { font-size: 18px; line-height: 24px; }
   [data-match-layout="hi-lo"][data-density="0"] .hi-lo-seat-cards { gap: 3px; }
-  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-step { font-size: 15px; }
+  [data-match-layout="hi-lo"][data-density="0"] .hi-lo-step { font-size: var(--type-body); line-height: 20px; }
+  @container (min-width: 820px) {
+    [data-match-layout="hi-lo"][data-density="0"] .hi-lo-equations[data-two] .hi-lo-equation-text { display: inline; }
+  }
+}
+/* When even the tightest faces run over on an upright phone, the seats scroll and my move stays at the foot. */
+@media (min-height: 521px) {
+  #game .match-panel[data-match-layout="hi-lo"][data-overflow="scroll"] .match-dock { position: sticky; z-index: 2; bottom: 0; background-color: var(--hi-lo-surface); }
 }
 /* A phone held sideways: the heading stays above the table, which keeps three seats to a row, and my move takes
    the whole column beside it with my cards in two rows. */
@@ -2513,6 +2532,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 :root[data-image-free] .hi-lo-card[data-face="back"]::before { content: "◇"; }
 :root[data-image-free] .hi-lo-art { display: none; }
 :root[data-image-free] .hi-lo-marker { color: var(--hi-lo-text); }
+:root[data-image-free] .hi-lo-seat[data-winner] .hi-lo-award { color: var(--hi-lo-surface); }
 :root[data-image-free] .hi-lo-place { background: var(--hi-lo-text); color: var(--hi-lo-surface); }
 
 /* 외로운 숫자. The public scores and used cards stay in fixed seat rows; private cards stay in the dock. */
