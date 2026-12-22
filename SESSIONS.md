@@ -287,6 +287,7 @@
 - 261222 decided T477: 작업 순서 → 공용 단계·검사 T477, 히든워드 T478 T479, 공통 화면 T480–T482, 공유 매치 화면과 게임 T483–T490, 자체 화면 게임 T491–T499, 마지막 전체 확인 T500. 그림 생성이 없어 모두 claude 배정. 결정함 e2224a3f 가운데 셸 시계는 T480, 7.4px 상세 글자는 T483이 맡는다 (alt: 공통 화면 먼저 | 게임마다 한 태스크)
 - 261222 suggest DESIGN-22 ARCH-16: Kit insets measure the plain rim, as T477 asks, so they do not cover furniture baked into a corner: the studs of gradation-plaque, gradation-plate, gradation-queue, gradation-ribbon, gem-catalogue and roulette-plate, the leather corners of auc-price-tag and auc-ticket, and the brackets of panel, field, button and inductee-card. Words in a box padded to the bare inset can touch them and the text test does not see it. The tasks that repair those boxes should pad the sides past the corner piece, or the kits should declare it.
 - 261222 decided T477 ARCH-16: How the text test judges what it cannot know → a literal size of 16 px or more passes and anything smaller must name a step, because the role of a text is not in the CSS; a kit surface with no padding rule is a violation until a later task describes it in TEXT_RULES or names it wordless (alt: reject every literal size | skip surfaces it cannot resolve)
+- 261222 decided T478: 히든 워드 좌석을 좁은 화면에서 어떻게 담나 → 이름과 승점을 한 줄, 내 자리와 상태 표시를 아래 줄에 두고(높이 58px 고정) 리벳은 8px로 나무 테 위에 옮김. 173px보다 좁은 자리는 깃펜과 도장 그림 없이 글자로만 상태를 알림(DESIGN-20 허용). 다섯 자리 이상은 휴대폰에서 두 개씩 세 줄 (alt: 그림 칸을 늘 두고 세 줄로 쌓아 자리마다 약 18px 높임 | 리벳 제거)
 
 ## unlanded
 | id | tag | branch | commit | at |
