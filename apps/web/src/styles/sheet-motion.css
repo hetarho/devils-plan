@@ -1,0 +1,26 @@
+/* The sheet leaves the way it came, and the dim over the table fades with it. Base UI marks both elements with
+   data-starting-style and data-ending-style, and unmounts them when the sheet's own animation ends, so the
+   backdrop must not take longer than the sheet. */
+.sheet-backdrop[data-ending-style] {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-backdrop {
+    transition: opacity 0.2s ease-out;
+  }
+  .sheet-backdrop[data-starting-style],
+  .sheet-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+  /* Motion leaves opacity and transform in the style attribute, which only an animation outranks. With no
+     first frame it starts from wherever the rise had come to. */
+  .sheet[data-ending-style] {
+    animation: sheet-leave 0.2s ease-in forwards;
+  }
+}
+@keyframes sheet-leave {
+  to {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
