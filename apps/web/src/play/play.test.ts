@@ -1,3 +1,5 @@
+/// <reference types="node" />
+import { readFileSync } from 'node:fs';
 import type { RoomView } from '@archive/contracts';
 import { describe, expect, it } from 'vitest';
 import {
@@ -233,5 +235,123 @@ describe('private warning', () => {
     expect(shownWarning(store.getState(), true)).toBeNull();
     store.getState().reconnected();
     expect(shownWarning(store.getState(), true)?.connection).toBe(true);
+  });
+});
+
+// The urgent clock's sheet (T504). Vitest hands out no stylesheet text, so the sheets are read from disk.
+describe('urgent clock styles', () => {
+  interface Rule {
+    media: string;
+    selector: string;
+    declarations: Map<string, string>;
+  }
+  const sheet = (path: string) =>
+    readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const squash = (text: string) => text.replace(/\s+/g, ' ').trim();
+
+  /** Every innermost block of a sheet with the at-rule around it. */
+  function rules(css: string): Rule[] {
+    const found: Rule[] = [];
+    const open: string[] = [];
+    let text = '';
+    for (const char of css) {
+      if (char === '{') {
+        open.push(squash(text));
+        text = '';
+      } else if (char === '}') {
+        const selector = open.pop() ?? '';
+        const declarations = new Map(
+          text
+            .split(';')
+            .filter((line) => line.includes(':'))
+            .map((line) => {
+              const colon = line.indexOf(':');
+              return [squash(line.slice(0, colon)), squash(line.slice(colon + 1))] as const;
+            }),
+        );
+        if (declarations.size) found.push({ media: open.join(' '), selector, declarations });
+        text = '';
+      } else if (char === ';' && !open.length) text = '';
+      else text += char;
+    }
+    return found;
+  }
+  /** Ids, then classes, attributes and pseudo-classes; the selectors compared here use no function or element. */
+  const specificity = (selector: string): [number, number] => {
+    expect(selector).not.toMatch(/[(,]/);
+    return [
+      selector.match(/#[\w-]+/g)?.length ?? 0,
+      selector.match(/\.[\w-]+|\[[^\]]+\]|:[\w-]+/g)?.length ?? 0,
+    ];
+  };
+  const outranks = (a: string, b: string) => {
+    const [x, y] = [specificity(a), specificity(b)];
+    return x[0] === y[0] ? x[1] > y[1] : x[0] > y[0];
+  };
+  const pick = (list: Rule[], test: (rule: Rule) => boolean): Rule => {
+    const [match, ...others] = list.filter(test);
+    if (!match || others.length) throw new Error('expected exactly one matching rule');
+    return match;
+  };
+
+  const css = sheet('./styles/clock.css');
+  const clock = rules(css);
+  const calm = pick(rules(sheet('./styles/play.css')), ({ selector }) =>
+    selector.endsWith('#answer-clock[data-public-turn]'),
+  );
+  const base = pick(clock, ({ selector }) => selector === '#answer-clock[data-urgent]');
+  const narrow = pick(clock, ({ media }) => media.startsWith('@media'));
+  const mono = pick(clock, ({ selector }) => selector.includes('[data-workspace-monochrome]'));
+
+  it('is the last sheet of the play shell', () => {
+    const imports = [...sheet('./PlayShell.tsx').matchAll(/^import '(.+\.css)';$/gm)];
+    expect(imports.at(-1)?.[1]).toBe('./styles/clock.css');
+  });
+
+  it('turns the one-line status urgent over its calm tone', () => {
+    expect(narrow.selector).toMatch(/#answer-clock\[data-public-turn\]\[data-urgent\]$/);
+    expect(narrow.media).toBe(calm.media);
+    expect(outranks(narrow.selector, calm.selector)).toBe(true);
+    expect(narrow.declarations.get('color')).toBe('#ffb4a8');
+    expect(narrow.declarations.get('border-inline-start-color')).toBe('#ff6a55');
+    expect(narrow.declarations.get('background')).toMatch(/^#ff6a55/);
+  });
+
+  it('keeps a steady ring at every width, with motion reduced and in a quiet theme', () => {
+    expect(base.media).toBe('');
+    expect(base.declarations.get('outline')).toBe('2px solid #ff6a55');
+    for (const { declarations } of [narrow, mono]) {
+      expect(declarations.has('outline')).toBe(false);
+      expect(declarations.has('animation')).toBe(false);
+    }
+    // The pulse moves only the glow, so the ring does not depend on it.
+    const pulse = pick(clock, ({ media }) => media === '@keyframes clock-urgent');
+    expect([...pulse.declarations.keys()]).toEqual(['text-shadow']);
+    // The themes and the reduced-motion block stop the animation and leave the ring alone.
+    const quiet = pick(rules(sheet('../themes/workspace.css')), ({ selector }) =>
+      selector.includes('.observation-clock[data-urgent]'),
+    );
+    expect([...quiet.declarations]).toEqual([['animation', 'none']]);
+    const reduced = rules(sheet('../styles/effects.css')).filter(({ media }) =>
+      media.includes('prefers-reduced-motion: reduce'),
+    );
+    expect(reduced.length).toBeGreaterThan(0);
+    for (const { declarations } of reduced)
+      expect([...declarations.keys()].join()).not.toMatch(/outline|box-shadow/);
+  });
+
+  it('inverts the clock in a monochrome theme', () => {
+    expect(outranks(mono.selector, narrow.selector)).toBe(true);
+    expect(mono.declarations.get('background')).toBe('var(--workspace-ink)');
+    expect(mono.declarations.get('color')).toBe('var(--workspace-canvas)');
+    expect(mono.declarations.get('outline-color')).toBe('var(--workspace-ink)');
+  });
+
+  it('declares nothing that changes the clock box', () => {
+    const allowed =
+      /^(color|background(-color)?|border(-[a-z-]+)?-color|box-shadow|outline(-[a-z]+)?|text-shadow|animation(-[a-z-]+)?)$/;
+    for (const { declarations } of clock)
+      for (const property of declarations.keys()) expect(property).toMatch(allowed);
+    expect(css).not.toContain('url(');
   });
 });
