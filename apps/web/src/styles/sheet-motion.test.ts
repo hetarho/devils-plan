@@ -2,17 +2,103 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { animate, animationControls, motionValue } from 'motion/react';
-import { cloneElement, createElement, Fragment } from 'react';
+import { act, cloneElement, createElement, Fragment } from 'react';
 import type { ReactElement, ReactNode } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Sheet, SHEET_RISE, sheetContent, startRise, stopRise } from '../ui/Sheet.tsx';
+
+// The least of a document that React and Motion need to mount a sheet, and a clock that moves by hand. It is
+// hoisted because both look for a window as they load.
+const page = vi.hoisted(() => {
+  class FakeNode {
+    childNodes: FakeNode[] = [];
+    parentNode: FakeNode | null = null;
+    attributes = new Map<string, string>();
+    style: Record<string, string> = {};
+    namespaceURI = 'http://www.w3.org/1999/xhtml';
+    text = '';
+    constructor(
+      readonly nodeType: number,
+      readonly nodeName: string,
+    ) {}
+    get tagName() {
+      return this.nodeName;
+    }
+    get ownerDocument() {
+      return doc;
+    }
+    get textContent(): string {
+      return this.text + this.childNodes.map((node) => node.textContent).join('');
+    }
+    set textContent(text: string) {
+      this.childNodes = [];
+      this.text = text;
+    }
+    set nodeValue(text: string) {
+      this.text = text;
+    }
+    insertBefore(node: FakeNode, before: FakeNode | null) {
+      node.parentNode?.removeChild(node);
+      node.parentNode = this;
+      const at = before ? this.childNodes.indexOf(before) : this.childNodes.length;
+      this.childNodes.splice(at, 0, node);
+      return node;
+    }
+    appendChild(node: FakeNode) {
+      return this.insertBefore(node, null);
+    }
+    removeChild(node: FakeNode) {
+      this.childNodes = this.childNodes.filter((child) => child !== node);
+      node.parentNode = null;
+      return node;
+    }
+    setAttribute(name: string, value: string) {
+      this.attributes.set(name, value);
+    }
+    removeAttribute(name: string) {
+      this.attributes.delete(name);
+    }
+    addEventListener = () => undefined;
+    removeEventListener = () => undefined;
+    find(className: string): FakeNode | undefined {
+      if (this.attributes.get('class') === className) return this;
+      for (const node of this.childNodes) {
+        const found = node.find(className);
+        if (found) return found;
+      }
+      return undefined;
+    }
+  }
+  const doc: FakeNode = Object.assign(new FakeNode(9, '#document'), {
+    createElement: (name: string) => new FakeNode(1, name.toUpperCase()),
+    createTextNode: (text: string) => Object.assign(new FakeNode(3, '#text'), { text }),
+    activeElement: null,
+  });
+  const clock = { now: 1000, frames: [] as ((time: number) => void)[] };
+  const globals = {
+    window: globalThis,
+    document: doc,
+    Element: FakeNode,
+    HTMLElement: FakeNode,
+    HTMLIFrameElement: class extends FakeNode {},
+    IS_REACT_ACT_ENVIRONMENT: true,
+    matchMedia: () => ({ matches: false, addEventListener: () => undefined }),
+    getComputedStyle: (node: FakeNode) => node.style,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    requestAnimationFrame: (frame: (time: number) => void) => clock.frames.push(frame),
+  };
+  for (const [name, value] of Object.entries(globals)) vi.stubGlobal(name, value);
+  return { clock, body: () => new FakeNode(1, 'DIV') };
+});
 
 // Portals do not render to a string, so the dialog is reduced to the elements it wraps.
 vi.mock('@base-ui/react/dialog', () => {
   const Pass = ({ children }: { children?: ReactNode }) => createElement(Fragment, null, children);
-  const Popup = ({ render, children }: { render: ReactElement; children: ReactNode }) =>
-    cloneElement(render, {}, children);
+  const Popup = ({ render, ...props }: { render: ReactElement; children: ReactNode }) =>
+    cloneElement(render, props);
   return {
     Dialog: { Root: Pass, Portal: Pass, Backdrop: Pass, Popup, Title: Pass, Close: Pass },
   };
@@ -181,5 +267,92 @@ describe('the leaving sheet', () => {
       [rest, { duration: SHEET_RISE.seconds, ease: 'easeOut' }],
       [rest, { duration: 0 }],
     ]);
+  });
+});
+
+describe('a mounted sheet that closes', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  /** Mounts one sheet; `show` renders that same sheet again and `pass` lets time go by in frames. */
+  function mount() {
+    const { clock, body } = page;
+    vi.spyOn(performance, 'now').mockImplementation(() => clock.now);
+    const container = body();
+    const root = createRoot(container as unknown as Element);
+    const part = (className: string) => {
+      const found = container.find(className);
+      if (!found) throw new Error(`no .${className}`);
+      return found;
+    };
+    return {
+      part,
+      show: (open: boolean, title: string, children: ReactNode) =>
+        act(async () => {
+          root.render(
+            createElement(Sheet, { open, onOpenChange: () => undefined, title, children }),
+          );
+          await Promise.resolve();
+        }),
+      pass: (milliseconds: number) =>
+        act(async () => {
+          for (const end = clock.now + milliseconds; clock.now < end;) {
+            clock.now += 10;
+            for (const frame of clock.frames.splice(0)) frame(clock.now);
+            await Promise.resolve();
+          }
+        }),
+      unmount: () =>
+        act(async () => {
+          root.unmount();
+          await Promise.resolve();
+        }),
+      look: () => ({ ...part('sheet').style }),
+    };
+  }
+
+  it('keeps what it showed, inert, when its caller closes it and clears it', async () => {
+    const sheet = mount();
+    // Callers mount the sheet closed and empty, so what it keeps must be stored as it opens.
+    await sheet.show(false, '', null);
+    await sheet.show(true, '규칙', '본문');
+    expect(sheet.part('sheet-frame').attributes.has('inert')).toBe(false);
+
+    await sheet.show(false, '', null);
+    expect(sheet.part('sheet-head').textContent).toContain('규칙');
+    expect(sheet.part('sheet-body').textContent).toBe('본문');
+    expect(sheet.part('sheet-frame').attributes.has('inert')).toBe(true);
+
+    await sheet.show(true, '기록', '다음');
+    expect(sheet.part('sheet-head').textContent).toContain('기록');
+    expect(sheet.part('sheet-body').textContent).toBe('다음');
+    expect(sheet.part('sheet-frame').attributes.has('inert')).toBe(false);
+    await sheet.unmount();
+  });
+
+  it('stops its own rise where it was', async () => {
+    const sheet = mount();
+    await sheet.show(true, '규칙', '본문');
+    await sheet.pass(80);
+    const midway = Number(sheet.look().opacity);
+    expect(midway).toBeGreaterThan(0);
+    expect(midway).toBeLessThan(1);
+
+    await sheet.show(false, '', null);
+    const closed = sheet.look();
+    expect(Number(closed.opacity)).toBeCloseTo(midway, 1);
+    expect(closed.transform).toMatch(/^translateY\(/);
+    await sheet.pass(400);
+    expect(sheet.look()).toEqual(closed);
+    await sheet.unmount();
+  });
+
+  it('finishes the rise when nothing closes it', async () => {
+    const sheet = mount();
+    await sheet.show(true, '규칙', '본문');
+    await sheet.pass(400);
+    expect(sheet.look()).toMatchObject({ opacity: 1, transform: 'none' });
+    await sheet.unmount();
   });
 });
