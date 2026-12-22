@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T11:27:04.016Z",
-  "sourceCommit": "52ead978cf292e2fa50662339fbb655eb432f798",
+  "snapshotAt": "2026-12-22T11:29:06.144Z",
+  "sourceCommit": "270c326b74b8ffb30ca5dd0851043a0e16723131",
   "group": {
     "id": "emptyrooms",
     "branch": "yammy/dsnux5h1/8",
@@ -18,7 +18,7 @@
       "T518"
     ],
     "lastRun": {
-      "id": "bf332786-0acd-4e67-8d39-e72c91f480ef",
+      "id": "740431be-4470-4185-9934-2aa7c66fa022",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,8 +39,8 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-22T11:26:51.652Z",
-      "stoppedAt": "2026-12-22T11:26:52.167Z",
+      "startedAt": "2026-12-22T11:28:53.328Z",
+      "stoppedAt": "2026-12-22T11:28:53.945Z",
       "dispatched": 0,
       "outcome": "needs-attention",
       "failures": [],
@@ -402,6 +402,83 @@
           ],
           "startedAt": "2026-12-22T11:26:51.652Z",
           "stoppedAt": "2026-12-22T11:26:52.167Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 685,
+      "at": "2026-12-22T11:28:53.351Z",
+      "type": "group",
+      "group": "emptyrooms",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "740431be-4470-4185-9934-2aa7c66fa022",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:28:53.328Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 686,
+      "at": "2026-12-22T11:28:53.946Z",
+      "type": "group",
+      "group": "emptyrooms",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "740431be-4470-4185-9934-2aa7c66fa022",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:28:53.328Z",
+          "stoppedAt": "2026-12-22T11:28:53.945Z",
           "dispatched": 0,
           "outcome": "needs-attention",
           "failures": [],
