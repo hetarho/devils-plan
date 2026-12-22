@@ -3,6 +3,7 @@ import engine, { type TowerState } from '../../src/games/equation-tower.ts';
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
+import { SLOW_TIMEOUT } from '../timing.ts';
 import { asRecorded, defined, goldenRecords, recordName, roundTripping } from './replay.ts';
 
 const records = goldenRecords('equation-tower');
@@ -34,6 +35,7 @@ describe('equation-tower golden records', () => {
     (_name, record) => {
       expectGolden(asRecorded(engine), record);
     },
+    SLOW_TIMEOUT,
   );
 
   it.each(records.map((record) => [recordName(record), record] as const))(
@@ -41,6 +43,7 @@ describe('equation-tower golden records', () => {
     (_name, record) => {
       expectGolden(roundTripping(asRecorded(engine)), record);
     },
+    SLOW_TIMEOUT,
   );
 
   it('does not reproduce a record from another seed', () => {

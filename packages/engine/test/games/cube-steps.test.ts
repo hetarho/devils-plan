@@ -3,6 +3,7 @@ import { BOT_LEVEL_IDS, CUBE_PACE_BASE, cubePaceScale, planBotAnswers } from '..
 import engine, { cubePuzzle } from '../../src/games/cube-count.ts';
 import { DIFFICULTIES, GAME_LEVEL_IDS } from '../../src/levels.ts';
 import { challenge, numberInput } from '../../src/toolkit.ts';
+import { SLOW_TIMEOUT } from '../timing.ts';
 
 const SEEDS = 200;
 // Consecutive small seeds start the generator's source near zero, so spread them over the range.
@@ -57,27 +58,31 @@ describe('cube count steps', () => {
     expect(cubePaceScale(310)).toBe(10);
   });
 
-  it.each(BOT_LEVEL_IDS)('a %s bot takes longer on bigger assemblies', (botDifficulty) => {
-    const mean = (level: (typeof GAME_LEVEL_IDS)[number]): number => {
-      let total = 0;
-      for (let seed = 1; seed <= SEEDS; seed += 1) {
-        const { board, answer } = cubePuzzle(seedOf(seed), level);
-        const puzzle = challenge('?', numberInput(1, Math.max(99, ROWS[level].max)), answer);
-        const [first] = planBotAnswers(
-          [{ id: 'bot', bot: true, botDifficulty }],
-          { ...puzzle, view: { ...puzzle.view, board } },
-          'normal',
-          seedOf(seed),
-          0,
-        );
-        total += first?.at ?? 0;
-      }
-      return total / SEEDS;
-    };
-    const [one, three, five] = [mean('1'), mean('3'), mean('5')];
-    expect(three).toBeGreaterThan(one);
-    expect(five).toBeGreaterThan(three);
-  });
+  it.each(BOT_LEVEL_IDS)(
+    'a %s bot takes longer on bigger assemblies',
+    (botDifficulty) => {
+      const mean = (level: (typeof GAME_LEVEL_IDS)[number]): number => {
+        let total = 0;
+        for (let seed = 1; seed <= SEEDS; seed += 1) {
+          const { board, answer } = cubePuzzle(seedOf(seed), level);
+          const puzzle = challenge('?', numberInput(1, Math.max(99, ROWS[level].max)), answer);
+          const [first] = planBotAnswers(
+            [{ id: 'bot', bot: true, botDifficulty }],
+            { ...puzzle, view: { ...puzzle.view, board } },
+            'normal',
+            seedOf(seed),
+            0,
+          );
+          total += first?.at ?? 0;
+        }
+        return total / SEEDS;
+      };
+      const [one, three, five] = [mean('1'), mean('3'), mean('5')];
+      expect(three).toBeGreaterThan(one);
+      expect(five).toBeGreaterThan(three);
+    },
+    SLOW_TIMEOUT,
+  );
 
   it('clamps a bot guess to the step maximum', () => {
     const answer = ROWS['5'].max;

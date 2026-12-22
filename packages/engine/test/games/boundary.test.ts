@@ -12,6 +12,7 @@ import { searchRoots, type SearchRoot } from '../../src/games/boundary/search.ts
 import { UNAVAILABLE } from '../../src/games/shared/match.ts';
 import { isRejection, type SeatInfo } from '../../src/types.ts';
 import { expectGolden } from '../golden.ts';
+import { SLOW_TIMEOUT } from '../timing.ts';
 import {
   asRecorded,
   defined,
@@ -207,29 +208,33 @@ describe('boundary AI seats', () => {
     }
   });
 
-  it('plays only legal expert turns through whole two- and three-seat games', () => {
-    for (const [seed, count] of [
-      [11, 2],
-      [12, 3],
-    ] as const) {
-      const table = Array.from({ length: count }, (_, index) => ({
-        name: `e${String(index)}`,
-        bot: true,
-        botDifficulty: 'expert' as const,
-      }));
-      let state = engine.create({}, seed, table, 0).state;
-      for (let guard = 0; guard < 600 && state.phase !== 'finished'; guard += 1) {
-        if (state.phase === 'move') {
-          const mover = Number(defined(state.seats[state.index]).id.slice(1));
-          const [move, wall] = builtInActions(state);
-          state = accepted(accepted(state, mover, defined(move)), mover, defined(wall));
-        } else state = engine.advance(state, state.dueAt ?? 0).state;
+  it(
+    'plays only legal expert turns through whole two- and three-seat games',
+    () => {
+      for (const [seed, count] of [
+        [11, 2],
+        [12, 3],
+      ] as const) {
+        const table = Array.from({ length: count }, (_, index) => ({
+          name: `e${String(index)}`,
+          bot: true,
+          botDifficulty: 'expert' as const,
+        }));
+        let state = engine.create({}, seed, table, 0).state;
+        for (let guard = 0; guard < 600 && state.phase !== 'finished'; guard += 1) {
+          if (state.phase === 'move') {
+            const mover = Number(defined(state.seats[state.index]).id.slice(1));
+            const [move, wall] = builtInActions(state);
+            state = accepted(accepted(state, mover, defined(move)), mover, defined(wall));
+          } else state = engine.advance(state, state.dueAt ?? 0).state;
+        }
+        expect(state.phase).toBe('finished');
+        expect(engine.result(state)?.scores).toHaveLength(count);
       }
-      expect(state.phase).toBe('finished');
-      expect(engine.result(state)?.scores).toHaveLength(count);
-    }
-    // Two whole matches of `expert` tree searches (60,000 evaluations, about 40 ms a move): about 8 s alone.
-  }, 30_000);
+      // Two whole matches of `expert` tree searches (60,000 evaluations, about 40 ms a move): about 8 s alone.
+    },
+    SLOW_TIMEOUT,
+  );
 
   const experts = (seed: number, count = 2): State => {
     const table = Array.from({ length: count }, (_, index) => ({
