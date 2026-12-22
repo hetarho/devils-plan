@@ -6100,15 +6100,53 @@
         "verdict": "ok"
       },
       {
-        "location": "Picker.tsx GameCover fallback on legend image error, .inductee-choice > .choice-cover; centered cover crop at widest 437.5×150px (1440); 270×108px at 320; row grows with caption/grid alignment",
+        "location": "Picker.tsx GameCover fallback on legend image error, GameChoice .inductee-choice > .choice-cover of hi-lo and lone-number; centered object-fit cover; two columns (viewport over 540px). At 1440px 437.5px wide with a 150-187.2px picture row (T470's bound; the fallback has height 0 and min-height 100%, so it does not change the card). Source is the crop at 437.5x187.2. Smallest is the 541px window (231.5px wide, row at least 108px)",
         "kind": "whole",
         "source": {
           "width": 1280,
-          "height": 438.86
+          "height": 547.69
         },
         "largest": {
           "width": 437.5,
-          "height": 150
+          "height": 187.2
+        },
+        "smallest": {
+          "width": 231.5,
+          "height": 108
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameCover fallback on legend image error, GameChoice .inductee-choice > .choice-cover of hold-bid and boundary-classic (also when its engine cover boundary.webp fails); centered object-fit cover; two columns (viewport over 540px). At 1440px 437.5px wide with a 150-168.6px picture row (T472's bound). Source is the crop at 437.5x168.6. Smallest is the 541px window (231.5px wide, row at least 108px)",
+        "kind": "whole",
+        "source": {
+          "width": 1280,
+          "height": 493.28
+        },
+        "largest": {
+          "width": 437.5,
+          "height": 168.6
+        },
+        "smallest": {
+          "width": 231.5,
+          "height": 108
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameCover fallback on legend image error, GameChoice .inductee-choice > .choice-cover of all four inductees; centered object-fit cover; one column (viewport 540px or less), where the picture row is exactly 108px. Widest at 540px, 490px (wider than at 1440px); 270px at 320px. Source is the crop at 490x108",
+        "kind": "whole",
+        "source": {
+          "width": 1280,
+          "height": 282.12
+        },
+        "largest": {
+          "width": 490,
+          "height": 108
         },
         "smallest": {
           "width": 270,
@@ -6119,7 +6157,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Picker.tsx GameCover fallback on legend image error, .picker-game .game-art; square crop, clamp 88–150px; 88px at 320 and 150px at 1440",
+        "location": "Picker.tsx GameCover fallback on legend image error, .picker-game .game-art of all four inductees (setup step); square crop, clamp(88px,20vw,150px); 88px at 320 and 150px at 1440; short landscape forces 88px",
         "kind": "whole",
         "source": {
           "width": 720,
