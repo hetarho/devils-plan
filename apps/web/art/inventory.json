@@ -4163,6 +4163,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4183,6 +4221,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4211,6 +4287,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4231,6 +4345,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4259,6 +4411,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4279,6 +4469,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4307,6 +4535,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4327,6 +4593,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4355,6 +4659,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4375,6 +4717,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4403,6 +4783,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4427,6 +4845,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4447,6 +4903,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4523,6 +5017,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4571,6 +5103,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4591,6 +5161,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4619,6 +5227,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4639,6 +5285,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4667,6 +5351,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4687,6 +5409,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4715,6 +5475,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4735,6 +5533,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4763,6 +5599,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4783,6 +5657,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
@@ -4811,6 +5723,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 448,
+          "height": 448
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4835,6 +5785,44 @@
         "informative": false,
         "growing": false,
         "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 768,
+          "height": 768
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
       }
     ]
   },
@@ -4855,6 +5843,44 @@
         "smallest": {
           "width": 88,
           "height": 88
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Picker.tsx GameChoice .game-art; square object-fit cover, hover scale 1.06; CSS 145px cap (153.7px on hover); at 320px grid content 111px, at 1440px 145px",
+        "kind": "whole",
+        "source": {
+          "width": 700,
+          "height": 700
+        },
+        "largest": {
+          "width": 153.7,
+          "height": 153.7
+        },
+        "smallest": {
+          "width": 111,
+          "height": 111
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "location": "Tournament.tsx Stage .tour-stage .game-art; square object-fit cover; 110–190px desktop grid, at 1440px 190px, at 320px 150px",
+        "kind": "whole",
+        "source": {
+          "width": 700,
+          "height": 700
+        },
+        "largest": {
+          "width": 190,
+          "height": 190
+        },
+        "smallest": {
+          "width": 110,
+          "height": 110
         },
         "informative": false,
         "growing": false,
