@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| uiux | hq-dev1-pve2-vm2 | autopilot | 2026-12-22T06:07Z | 2026-12-22T08:21Z | T493 | gusta-session-start-uiux-5347360f | a40a90406bc8 | f40b67c2b1df72479451ab9d |
+| uiux | hq-dev1-pve2-vm2 | autopilot | 2026-12-22T06:07Z | 2026-12-22T08:32Z | - | gusta-session-start-uiux-5347360f | bc32529d4731 | f40b67c2b1df72479451ab9d |
 
 ## inbox
 - 261204 parked PLAY-7: 토너먼트에 상금 집계가 없어 상금의 징표(양자택일·미스터리 거래소·비밀금고·신의 시험)가 결과 문구로만 남는다. 방송처럼 상금을 쌓아 보여 줄지는 주인이 정한다. 지금은 신의 시험에서 징표를 골라도 피스 10개를 준다.
@@ -335,8 +335,10 @@
 | T490 | uiux | gusta-session-start-uiux-5347360f | d450ec580f9e | 2026-12-22T07:59Z |
 | T491 | uiux | gusta-session-start-uiux-5347360f | 6f62ed0f41e6 | 2026-12-22T08:09Z |
 | T492 | uiux | gusta-session-start-uiux-5347360f | ca635d6edad7 | 2026-12-22T08:21Z |
+| T493 | uiux | gusta-session-start-uiux-5347360f | bc32529d4731 | 2026-12-22T08:32Z |
 
 ## log
+- 261222 T493 done
 - 261222 T492 done
 - 261222 T491 done
 - 261222 T490 done
@@ -356,4 +358,3 @@
 - 261222 gusta-update-ssot DESIGN start
 - 261222 T476 done
 - 261222 T457 done
-- 261222 T450 done
