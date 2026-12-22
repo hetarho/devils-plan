@@ -258,6 +258,7 @@
 - 261222 decided T470: How to make the inductee audit fit a unit? → Split two covers, two covers, then fallback and coverage reconciliation; serialize bundle audit after all three (alt: repeat the whole audit | split measurements from inventory). This retains every use and fixing obligation.
 - 261222 decided T470: DESIGN-20: which task fixes the hi-lo and lone-number inductee covers? → T457, whose acceptance names them (this corrects suggestion 9da882f6, T467: no task covers them). Their widest card is 490px at a 540px window, not 437.5px at 1440px, so new originals need at least 980px width (alt: leave task empty and keep the suggestion). T471 should check the same one-column width for bundle covers
 - 261222 suggest T456: T456 touches miss two sources of tabletop fixes found in T465: SymmetricGame.tsx stretches cut-grain unevenly over each piece (objectBoundingBox pattern), and games/vault/vault-art.ts draws puzzle-atlas neutral and the vault-atlas frames; add them if the stretch or frames change
+- 261222 suggest T466 DESIGN-20: No T447-T457 task owns Spot the Difference art (T457 leaves it to T238, which does not name DESIGN-20): spot/layers/camping.webp has 49 fix uses in the inventory, 0.91 image px per CSS px at the 1440px width bound and 24 of 48 thing states under 20px on a 320px screen. Add the DESIGN-20 limits to T238 or give the fix its own task.
 
 ## unlanded
 | id | tag | branch | commit | at |
