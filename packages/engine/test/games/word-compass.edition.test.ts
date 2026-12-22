@@ -613,5 +613,6 @@ describe('the current edition', () => {
     }
     expect(given.size).toBeGreaterThan(3);
     expect([...given].filter((word) => word.includes('버스'))).toEqual([]);
-  });
+    // 400 dealt games take about 4.5 s alone, so the 5 s default times out in the full suite.
+  }, 30_000);
 });
