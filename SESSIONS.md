@@ -275,6 +275,7 @@
 - 261222 suggest T454: ARCH-15 잔디 포맷 후속: Garden의 garden.css·garden-3d.ts와 tabletop.css가 함께 쓰는 turf.png를 WebP로 옮기는 태스크에 두 Garden 파일을 포함한다. T454는 기존 URL에 새 타일을 연결했다.
 - 261222 decided T456: T456: keep the existing 55px vault rows and 16–20px button marks by using matched flat silhouettes in compact cells and the generated vault objects in wide cells (alt: enlarge the rows and targets; this would change board fit). The separately stretched Symmetric grain remains in audit suggestion da7e8ca9.
 - 261222 decided T450: 좁은 좌석·조작부에 표식을 어떻게 넣을지 → 문구와 기존 칸 높이를 지키며 작은 평면 기호를 사용 (대안은 표식을 24px로 키우거나 문구만 사용).
+- 261222 decided T457: 국기 표시 크기 → 관찰 화면에서 그림 너비를 160 CSS px로 제한하고 기존 타일 크기와 320px 원본을 유지한다 (alt: 232px 유지 후 벡터 원본 도입). 160px에서는 원본이 표시 너비의 2배다.
 
 ## unlanded
 | id | tag | branch | commit | at |
