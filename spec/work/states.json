@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T11:22:43.181Z",
-  "sourceCommit": "74b0416f7ed918e355b9d27d98c2bcfc902683c0",
+  "snapshotAt": "2026-12-22T11:23:08.164Z",
+  "sourceCommit": "6137c870022ccd4cd50a029bc9be908a31ab4875",
   "group": {
     "id": "states",
     "branch": "yammy/dsnui5h3/4",
@@ -18,7 +18,7 @@
       "T516"
     ],
     "lastRun": {
-      "id": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+      "id": "5ae2e521-7a08-4c23-a9b1-c4fa51db9d71",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -39,30 +39,13 @@
           "version": null
         }
       ],
-      "startedAt": "2026-12-22T11:05:41.541Z",
-      "stoppedAt": "2026-12-22T11:21:00.377Z",
-      "dispatched": 5,
+      "startedAt": "2026-12-22T11:22:51.509Z",
+      "stoppedAt": "2026-12-22T11:22:53.020Z",
+      "dispatched": 0,
       "outcome": "needs-attention",
-      "failures": [
-        {
-          "attempt": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
-          "error": "worker retry limit"
-        }
-      ],
+      "failures": [],
       "autopilot": true,
-      "decisionWaitMs": 900000,
-      "decisionWait": {
-        "startedAt": "2026-12-22T11:20:14.221Z",
-        "deadlineAt": "2026-12-22T11:35:12.805Z",
-        "attempts": [
-          {
-            "attempt": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
-            "taskId": "T516",
-            "question": "터미널과 에디터 테마에서 비활성 모드 카드를 어떻게 보일까요? 완료기준은 '다른 비활성 컨트롤처럼'과 '완전히 불투명하고 채도와 밝기를 낮춤'을 함께 요구하는데, 이 두 테마의 다른 비활성 버튼은 불투명도 0.54로 흐려져 둘 다 지킬 수 없습니다.",
-            "requestedAt": "2026-12-22T11:20:13.218Z"
-          }
-        ]
-      }
+      "decisionWaitMs": 900000
     }
   },
   "summary": {
@@ -1237,6 +1220,83 @@
               }
             ]
           }
+        }
+      }
+    },
+    {
+      "sequence": 661,
+      "at": "2026-12-22T11:22:51.546Z",
+      "type": "group",
+      "group": "states",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "5ae2e521-7a08-4c23-a9b1-c4fa51db9d71",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:22:51.509Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 662,
+      "at": "2026-12-22T11:22:53.021Z",
+      "type": "group",
+      "group": "states",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "5ae2e521-7a08-4c23-a9b1-c4fa51db9d71",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:22:51.509Z",
+          "stoppedAt": "2026-12-22T11:22:53.020Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
         }
       }
     }
