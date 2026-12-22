@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T12:27:05.700Z",
+  "sourceCommit": "6b3fafa564cb76bace427ac85e7a15e51b931b54",
+  "group": {
+    "id": "emblem",
+    "branch": "yammy/dsnart5h/6",
+    "status": "active",
+    "createdAt": "2026-12-22T12:26:31.711Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T526"
+    ],
+    "lastRun": {
+      "id": "aefcde09-3a04-42ec-a8f9-fcda1a4477b3",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T12:26:37.502Z",
+      "stoppedAt": "2026-12-22T12:26:39.785Z",
+      "dispatched": 0,
+      "outcome": "needs-attention",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 0,
+    "remaining": 1,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 1
+  },
+  "tasks": [
+    {
+      "id": "T526",
+      "title": "The lobby carries the emblem of the room's mode",
+      "dep": [],
+      "status": "todo"
+    }
+  ],
+  "attempts": [],
+  "history": [
+    {
+      "sequence": 1065,
+      "at": "2026-12-22T12:26:31.864Z",
+      "type": "group",
+      "group": "emblem",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "emblem",
+        "branch": "yammy/dsnart5h/6",
+        "status": "preparing",
+        "createdAt": "2026-12-22T12:26:31.711Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T526"
+        ]
+      }
+    },
+    {
+      "sequence": 1066,
+      "at": "2026-12-22T12:26:32.160Z",
+      "type": "group",
+      "group": "emblem",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 1067,
+      "at": "2026-12-22T12:26:37.552Z",
+      "type": "group",
+      "group": "emblem",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "aefcde09-3a04-42ec-a8f9-fcda1a4477b3",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:26:37.502Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 1068,
+      "at": "2026-12-22T12:26:39.786Z",
+      "type": "group",
+      "group": "emblem",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "aefcde09-3a04-42ec-a8f9-fcda1a4477b3",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:26:37.502Z",
+          "stoppedAt": "2026-12-22T12:26:39.785Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
