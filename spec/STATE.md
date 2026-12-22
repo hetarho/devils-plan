@@ -60,7 +60,6 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T482 | Results, tournament and announcements | ARCH DESIGN | T480 | todo | - |
-| T496 | Shelf game: seats, scale and weights | ARCH DESIGN | T480 | doing@261222.uiux | - |
 | T497 | Gradation plates, plaque, cups and dock | ARCH DESIGN | T492 | todo | - |
 | T498 | Russian Roulette nameplates, tools and hub | ARCH DESIGN | T480 | todo | - |
 | T499 | Picture and shape puzzles: spot, symmetry, cubes, observation and flags | ARCH DESIGN | T480 | todo | - |
@@ -78,7 +77,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
-- gusta-implement-task T496
+- gusta-implement-task T497
 - gusta-implement-task T482
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405
