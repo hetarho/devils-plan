@@ -255,6 +255,7 @@
 - 261222 decided T464: 두 차례 시간 초과된 표지 감사는 어떻게 나눌까? 시즌 3 기존 측정 검증(T464), 레전드·번들 측정(T467), 남은 사용·미사용 전수 대조(T468)를 직렬로 선택한다. 대안: 한 태스크 유지 또는 파일만 분할. 이유: 사용처별 측정과 마지막 전수 대조를 한 단위씩 끝내고 누락을 막는다.
 - 261222 suggest T467 DESIGN-20: Legend inductee covers hi-lo, lone-number, hold-bid and boundary reach 437.5 CSS px width but have only 720, 768, 768 and 448 source px. Add larger originals or constrain card art width; T447–T457 do not cover picker covers.
 - 261222 decided T467: Split the audit into legend frame, inductee covers, then bundle covers; T468 waits for all three. Alternative: split by individual cover; these groups keep each unit bounded while retaining renderer context.
+- 261222 parked T467: Planning commit 8d1542bd could not be plan-pushed: origin/main conflicts in STATE, T467 and T468; plan-sync returned action none. Resolve planning branch conflict before implementing; preserved at origin/gusta-plan-817ac81dac16.
 
 ## unlanded
 | id | tag | branch | commit | at |
