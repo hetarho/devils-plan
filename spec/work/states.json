@@ -1,0 +1,1304 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T11:23:08.164Z",
+  "sourceCommit": "6137c870022ccd4cd50a029bc9be908a31ab4875",
+  "group": {
+    "id": "states",
+    "branch": "yammy/dsnui5h3/4",
+    "status": "active",
+    "createdAt": "2026-12-22T11:05:36.132Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T516"
+    ],
+    "lastRun": {
+      "id": "5ae2e521-7a08-4c23-a9b1-c4fa51db9d71",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T11:22:51.509Z",
+      "stoppedAt": "2026-12-22T11:22:53.020Z",
+      "dispatched": 0,
+      "outcome": "needs-attention",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 0,
+    "remaining": 1,
+    "running": 0,
+    "review": 0,
+    "blocked": 1,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T516",
+      "title": "Small shared controls answer hover and press the way the main buttons do",
+      "dep": [],
+      "status": "blocked"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "group": "states",
+      "taskId": "T516",
+      "tasks": [
+        "T516"
+      ],
+      "lane": null,
+      "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/worker-1",
+      "contributors": [
+        "b834dde7-54b6-46b2-a2a1-cdface08332f/worker-1"
+      ],
+      "status": "blocked",
+      "reason": "worker retry limit; inspect review findings",
+      "createdAt": "2026-12-22T11:05:41.968Z",
+      "startCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+      "submittedBase": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+      "submissionId": "5670d55d-bcfe-4cc0-9b3c-6cb3b9bf0b8c",
+      "submittedAt": "2026-12-22T11:15:55.502Z",
+      "risk": null,
+      "dispatch": {
+        "id": "abbd28d6-41ce-49e4-a993-d963875ca64d",
+        "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+        "role": "worker",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-22T11:19:00.445Z",
+        "finishedAt": "2026-12-22T11:20:13.272Z",
+        "error": null,
+        "summary": "지적 세 건 중 두 건은 고쳤습니다. 비활성 모드 카드(지적 3)는 완료기준 문구가 서로 충돌해 조정자 결정이 필요하므로 blocked로 돌려드립니다. 편집은 작업 공간에 그대로 있습니다.\n\n**고친 것** (`states.css`)\n1. **터미널의 검은 바탕**: 게임 정보 버튼은 hover해도 배경이 검정으로 유지되고 테두리만 밝아집니다. 경고 닫기 버튼과 `.muted-button`에도 회색 배경이 깔리고 있어, 터미널에서는 1px 선으로 바꿨습니다.\n2. **터미널의 모드 카드 hover**: 활성 카드에 마우스를 올리면 테두리가 밝아집니다. 같은 테마의 `.game-choice`가 이미 쓰는 표시라 따로 결정을 기다리지 않고 적용했습니다. 다른 표시를 원하면 알려 주세요.\n\n**남은 것**\n- 터미널과 에디터에서 비활성 모드 카드를 어떻게 보일지입니다. 지금 코드는 괄호 안 문구대로 세 테마 모두 불투명도 1에 필터를 씁니다. 해당 완료기준은 체크를 풀어 두었습니다.\n\n**검증**\n- `vibe check --tier task`에서 typecheck와 web 테스트 352개가 통과했습니다. `styles` 폴더의 eslint와 prettier도 통과했습니다.\n- 추가한 테스트는 터미널 hover의 검은 배경과 테마별 모드 카드 hover를 캐스케이드로 계산해 확인합니다.\n\n**한계**\n- 실제 화면은 보지 않았습니다. hover와 눌림의 세기는 화면에서 확인해야 합니다.\n- unit 단계 전체 검사, `pnpm test`, 빌드는 돌리지 않았고 최종 관문에 넘깁니다."
+      },
+      "reviewHistory": [
+        {
+          "id": "6a4d6f74-a487-4712-a2bc-bb6c39d07d8f",
+          "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T516 커밋 0fbe4373의 타입 검사와 웹 테스트 323건 통과 증거를 확인했습니다. 다만 테마별 상태와 터치 입력 경계가 수용 기준을 충족하지 못합니다. 최종 게이트는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:46 (T516)",
+              "message": "터미널 테마에서 게임 화면의 `.muted-button.info-toggle`을 가리켜도 표시가 바뀌지 않습니다. `monochrome.css`의 `#game` 규칙이 새 hover의 배경, 색상, 그림자와 기존 hover 테두리보다 우선하기 때문입니다. 테마를 유지하면서 해당 버튼에도 보이는 hover를 제공하고 실제 캐스케이드를 검증하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:30 (T516)",
+              "message": "터미널 테마에서 비활성 `.sheet-close`를 가리키면 `monochrome.css`의 기존 hover 규칙이 테두리를 밝게 바꿉니다. 새 규칙의 `:enabled` 조건만으로는 비활성 컨트롤에 hover가 적용되지 않아야 한다는 수용 기준을 충족하지 못합니다. 비활성 상태에서는 기본 테두리를 유지하도록 수정하고 테마 캐스케이드를 검증하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:57 (T516)",
+              "message": "기본 입력이 터치여서 `(hover: hover)`가 거짓인 기기에서 보조 마우스로 모드 카드를 가리키면, 기존 `modes.css` 규칙이 스프라이트의 주기를 3.6초에서 1.2초로 바꿉니다. 새 복원 규칙이 해당 미디어 조건 안에만 있기 때문입니다. hover 가능 여부와 관계없이 기존 속도 변경을 무효화하고 두 미디어 조건을 검증하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:74 (T516)",
+              "message": "터미널과 에디터에서 방 생성 중 비활성 `.mode-card`는 기존의 opacity 0.54를 유지하며 채도 감소와 밝기 감소가 적용되지 않습니다. 수용 기준은 테마 예외 없이 완전한 불투명도와 두 필터를 요구하지만, 이 테마의 다른 비활성 버튼도 0.54를 사용합니다. 코디네이터에게 이 계약의 충돌을 인계해 예외 여부를 결정받고, 승인된 기준에 맞춰 수정과 검증을 완료하세요."
+            }
+          ],
+          "commit": "0fbe4373e5025adbcdf63324f1d24126d4d9456d",
+          "baseCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+          "submissionId": "10f0910f-a781-46b3-ad15-c65e84458ab9",
+          "createdAt": "2026-12-22T11:10:13.926Z",
+          "finishedAt": "2026-12-22T11:13:01.097Z",
+          "invalidatedAt": "2026-12-22T11:13:01.237Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "727ed430-8882-49da-a41b-0f811527e325",
+          "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T516 커밋 b5d5cfaf의 작업자 증거에서 타입 검사와 웹 테스트 344건 통과를 확인했습니다. 다만 터미널 테마의 hover 동작과 비활성 상태 기준에 해결할 문제가 있습니다. 최종 게이트는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:57 (T516)",
+              "message": "터미널 테마에서 게임 정보 버튼을 가리키면 이 규칙이 monochrome.css의 검정 배경을 덮어 회색으로 바꿉니다. 이는 제어를 검정 바탕에 그리는 DESIGN-15와 기존 테마 설정을 유지하라는 T516 조건에 어긋납니다. 터미널에서는 배경을 검정으로 유지하면서 테두리 등으로 hover를 표시하고 캐스케이드를 검증하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:76 (T516)",
+              "message": "터미널 테마에서 활성 모드 카드에 마우스를 올려도 카드가 표시로 응답하지 않습니다. workspace.css가 카드의 이동·밝기·그림자를 없애고, 터미널 hover 배경도 기본 검정과 같으며, 스프라이트는 숨겨져 있습니다. T516은 카드 자체가 hover에 응답한다고 전제합니다. 조용한 테마를 유지하면서 어떤 표시를 사용할지 코디네이터와 확인하고, 해당 테마의 카드 hover도 검증하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:92 (T516)",
+              "message": "터미널과 에디터에서 비활성 모드 카드는 이제 불투명도 1과 필터를 사용하지만, 다른 비활성 버튼은 불투명도 0.54를 사용합니다. T516의 '다른 비활성 컨트롤처럼'이라는 조건과 괄호 안의 전체 불투명도 요구가 이 테마들에서 충돌합니다. 이전 리뷰가 요청한 코디네이터 결정의 근거가 아직 없으므로, 적용할 기준을 결정받고 그 기준에 맞춰 수정과 검증을 완료하세요."
+            }
+          ],
+          "commit": "b5d5cfaf86d22a9000825b648414232dba7dfa87",
+          "baseCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+          "submissionId": "5670d55d-bcfe-4cc0-9b3c-6cb3b9bf0b8c",
+          "createdAt": "2026-12-22T11:15:56.678Z",
+          "finishedAt": "2026-12-22T11:18:59.718Z",
+          "invalidatedAt": "2026-12-22T11:18:59.889Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T516",
+          "commit": "b5d5cfaf86d22a9000825b648414232dba7dfa87",
+          "at": "2026-12-22T11:15:55.479Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T11:15:39.045Z",
+              "finishedAt": "2026-12-22T11:15:54.918Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T11:15:39.045Z",
+          "finishedAt": "2026-12-22T11:15:54.918Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 556,
+      "at": "2026-12-22T11:05:36.271Z",
+      "type": "group",
+      "group": "states",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "states",
+        "branch": "yammy/dsnui5h3/4",
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:05:36.132Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T516"
+        ]
+      }
+    },
+    {
+      "sequence": 557,
+      "at": "2026-12-22T11:05:36.407Z",
+      "type": "group",
+      "group": "states",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 558,
+      "at": "2026-12-22T11:05:41.564Z",
+      "type": "group",
+      "group": "states",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:05:41.541Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 559,
+      "at": "2026-12-22T11:05:41.968Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+        "group": "states",
+        "taskId": "T516",
+        "tasks": [
+          "T516"
+        ],
+        "lane": null,
+        "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/worker-1",
+        "contributors": [
+          "b834dde7-54b6-46b2-a2a1-cdface08332f/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T11:05:41.968Z",
+        "startCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa"
+      }
+    },
+    {
+      "sequence": 560,
+      "at": "2026-12-22T11:06:01.058Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 561,
+      "at": "2026-12-22T11:06:08.332Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "c6c320c2-924d-40bc-8585-1cdbafbb1194",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:06:08.332Z"
+        }
+      }
+    },
+    {
+      "sequence": 562,
+      "at": "2026-12-22T11:06:08.435Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "c6c320c2-924d-40bc-8585-1cdbafbb1194",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T11:06:08.332Z"
+        }
+      }
+    },
+    {
+      "sequence": 574,
+      "at": "2026-12-22T11:09:58.511Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 575,
+      "at": "2026-12-22T11:09:59.444Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 576,
+      "at": "2026-12-22T11:09:59.603Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 577,
+      "at": "2026-12-22T11:10:13.123Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "0fbe4373e5025adbcdf63324f1d24126d4d9456d",
+        "submittedBase": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+        "submissionId": "10f0910f-a781-46b3-ad15-c65e84458ab9",
+        "submittedAt": "2026-12-22T11:10:13.123Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T516",
+            "commit": "0fbe4373e5025adbcdf63324f1d24126d4d9456d",
+            "at": "2026-12-22T11:10:13.082Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T11:10:00.048Z",
+                "finishedAt": "2026-12-22T11:10:12.648Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T11:10:00.048Z",
+            "finishedAt": "2026-12-22T11:10:12.648Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 578,
+      "at": "2026-12-22T11:10:13.165Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "c6c320c2-924d-40bc-8585-1cdbafbb1194",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:06:08.332Z",
+          "finishedAt": "2026-12-22T11:10:13.164Z",
+          "error": null,
+          "summary": "T516 구현을 마쳤습니다. 화면은 띄워 보지 않았고 파일 검사로만 확인했습니다.\n\n**바뀐 것** (새 시트 `apps/web/src/styles/states.css`, `index.css`에서 `effects.css` 바로 다음 줄에 import)\n- 시트 닫기, `.level-more`, 경고 닫기 버튼, `.muted-button`에 hover와 눌림 표시가 생겼습니다. 비활성 상태에는 적용되지 않습니다.\n- 입력칸, 선택 상자, `button.frame`, 게임 카드의 밝기 변화가 공용 변수 `--state-ease`(0.15초)로 부드럽게 이어집니다. 게임 카드의 그림자 전환은 그대로입니다.\n- 이미지 없는 테마에서 입력칸, 선택 상자, 게임 카드에도 `.primary`와 같은 눌림 표시가 생겼습니다.\n- 비활성 모드 카드는 다른 비활성 컨트롤처럼 불투명한 채 채도와 밝기만 낮아집니다. 모드 카드에 hover해도 그림의 애니메이션 속도가 바뀌지 않습니다.\n\n**검사**: typecheck, web 프로젝트 테스트(28개 파일, 323개 테스트), `styles` 폴더의 eslint와 prettier가 모두 통과했습니다. `vibe check --tier task`가 통과한 뒤 새 테스트 파일의 eslint 오류 1건을 고쳤고, typecheck와 web 테스트는 직접 다시 돌려 통과를 확인했습니다. 새 테스트는 `states.test.ts`에 있습니다.\n\n**한계**\n- hover 색의 세기, `.muted-button` 둘레 4px 색 번짐, 그림이 더는 튀지 않는지는 실제 화면에서 봐야 합니다.\n- 터미널 테마는 바탕이 검은색이라 입력칸과 게임 카드의 눌림이 테두리와 흐린 글자에서만 보입니다.\n- 이미지 없는 테마의 비활성 모드 카드는 그 테마의 다른 비활성 컨트롤처럼 기존 0.54 투명도를 유지합니다.\n- 이미지 없는 테마의 입력칸에는 hover 표시가 없습니다. 완료기준에 없는 항목이라 넣지 않았습니다.\n- unit 단계 전체 검사, `pnpm test`, 빌드는 돌리지 않았고 최종 관문에 넘깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 579,
+      "at": "2026-12-22T11:10:13.926Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "6a4d6f74-a487-4712-a2bc-bb6c39d07d8f",
+          "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/reviewer-1",
+          "status": "reviewing",
+          "commit": "0fbe4373e5025adbcdf63324f1d24126d4d9456d",
+          "baseCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+          "submissionId": "10f0910f-a781-46b3-ad15-c65e84458ab9",
+          "createdAt": "2026-12-22T11:10:13.926Z"
+        }
+      }
+    },
+    {
+      "sequence": 580,
+      "at": "2026-12-22T11:10:28.430Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "353f8a65-6907-4a0d-9b80-8d91d9dd599d",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:10:28.430Z"
+        }
+      }
+    },
+    {
+      "sequence": 581,
+      "at": "2026-12-22T11:10:28.545Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "353f8a65-6907-4a0d-9b80-8d91d9dd599d",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T11:10:28.430Z"
+        }
+      }
+    },
+    {
+      "sequence": 597,
+      "at": "2026-12-22T11:13:01.097Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T516 커밋 0fbe4373의 타입 검사와 웹 테스트 323건 통과 증거를 확인했습니다. 다만 테마별 상태와 터치 입력 경계가 수용 기준을 충족하지 못합니다. 최종 게이트는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "6a4d6f74-a487-4712-a2bc-bb6c39d07d8f",
+          "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T516 커밋 0fbe4373의 타입 검사와 웹 테스트 323건 통과 증거를 확인했습니다. 다만 테마별 상태와 터치 입력 경계가 수용 기준을 충족하지 못합니다. 최종 게이트는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:46 (T516)",
+              "message": "터미널 테마에서 게임 화면의 `.muted-button.info-toggle`을 가리켜도 표시가 바뀌지 않습니다. `monochrome.css`의 `#game` 규칙이 새 hover의 배경, 색상, 그림자와 기존 hover 테두리보다 우선하기 때문입니다. 테마를 유지하면서 해당 버튼에도 보이는 hover를 제공하고 실제 캐스케이드를 검증하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:30 (T516)",
+              "message": "터미널 테마에서 비활성 `.sheet-close`를 가리키면 `monochrome.css`의 기존 hover 규칙이 테두리를 밝게 바꿉니다. 새 규칙의 `:enabled` 조건만으로는 비활성 컨트롤에 hover가 적용되지 않아야 한다는 수용 기준을 충족하지 못합니다. 비활성 상태에서는 기본 테두리를 유지하도록 수정하고 테마 캐스케이드를 검증하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:57 (T516)",
+              "message": "기본 입력이 터치여서 `(hover: hover)`가 거짓인 기기에서 보조 마우스로 모드 카드를 가리키면, 기존 `modes.css` 규칙이 스프라이트의 주기를 3.6초에서 1.2초로 바꿉니다. 새 복원 규칙이 해당 미디어 조건 안에만 있기 때문입니다. hover 가능 여부와 관계없이 기존 속도 변경을 무효화하고 두 미디어 조건을 검증하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:74 (T516)",
+              "message": "터미널과 에디터에서 방 생성 중 비활성 `.mode-card`는 기존의 opacity 0.54를 유지하며 채도 감소와 밝기 감소가 적용되지 않습니다. 수용 기준은 테마 예외 없이 완전한 불투명도와 두 필터를 요구하지만, 이 테마의 다른 비활성 버튼도 0.54를 사용합니다. 코디네이터에게 이 계약의 충돌을 인계해 예외 여부를 결정받고, 승인된 기준에 맞춰 수정과 검증을 완료하세요."
+            }
+          ],
+          "commit": "0fbe4373e5025adbcdf63324f1d24126d4d9456d",
+          "baseCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+          "submissionId": "10f0910f-a781-46b3-ad15-c65e84458ab9",
+          "createdAt": "2026-12-22T11:10:13.926Z",
+          "finishedAt": "2026-12-22T11:13:01.097Z"
+        }
+      }
+    },
+    {
+      "sequence": 598,
+      "at": "2026-12-22T11:13:01.136Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "353f8a65-6907-4a0d-9b80-8d91d9dd599d",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:10:28.430Z",
+          "finishedAt": "2026-12-22T11:13:01.136Z",
+          "error": null,
+          "summary": "T516 커밋 0fbe4373의 타입 검사와 웹 테스트 323건 통과 증거를 확인했습니다. 다만 테마별 상태와 터치 입력 경계가 수용 기준을 충족하지 못합니다. 최종 게이트는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 599,
+      "at": "2026-12-22T11:13:01.237Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "6a4d6f74-a487-4712-a2bc-bb6c39d07d8f",
+            "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T516 커밋 0fbe4373의 타입 검사와 웹 테스트 323건 통과 증거를 확인했습니다. 다만 테마별 상태와 터치 입력 경계가 수용 기준을 충족하지 못합니다. 최종 게이트는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:46 (T516)",
+                "message": "터미널 테마에서 게임 화면의 `.muted-button.info-toggle`을 가리켜도 표시가 바뀌지 않습니다. `monochrome.css`의 `#game` 규칙이 새 hover의 배경, 색상, 그림자와 기존 hover 테두리보다 우선하기 때문입니다. 테마를 유지하면서 해당 버튼에도 보이는 hover를 제공하고 실제 캐스케이드를 검증하세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:30 (T516)",
+                "message": "터미널 테마에서 비활성 `.sheet-close`를 가리키면 `monochrome.css`의 기존 hover 규칙이 테두리를 밝게 바꿉니다. 새 규칙의 `:enabled` 조건만으로는 비활성 컨트롤에 hover가 적용되지 않아야 한다는 수용 기준을 충족하지 못합니다. 비활성 상태에서는 기본 테두리를 유지하도록 수정하고 테마 캐스케이드를 검증하세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:57 (T516)",
+                "message": "기본 입력이 터치여서 `(hover: hover)`가 거짓인 기기에서 보조 마우스로 모드 카드를 가리키면, 기존 `modes.css` 규칙이 스프라이트의 주기를 3.6초에서 1.2초로 바꿉니다. 새 복원 규칙이 해당 미디어 조건 안에만 있기 때문입니다. hover 가능 여부와 관계없이 기존 속도 변경을 무효화하고 두 미디어 조건을 검증하세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:74 (T516)",
+                "message": "터미널과 에디터에서 방 생성 중 비활성 `.mode-card`는 기존의 opacity 0.54를 유지하며 채도 감소와 밝기 감소가 적용되지 않습니다. 수용 기준은 테마 예외 없이 완전한 불투명도와 두 필터를 요구하지만, 이 테마의 다른 비활성 버튼도 0.54를 사용합니다. 코디네이터에게 이 계약의 충돌을 인계해 예외 여부를 결정받고, 승인된 기준에 맞춰 수정과 검증을 완료하세요."
+              }
+            ],
+            "commit": "0fbe4373e5025adbcdf63324f1d24126d4d9456d",
+            "baseCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+            "submissionId": "10f0910f-a781-46b3-ad15-c65e84458ab9",
+            "createdAt": "2026-12-22T11:10:13.926Z",
+            "finishedAt": "2026-12-22T11:13:01.097Z",
+            "invalidatedAt": "2026-12-22T11:13:01.237Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 600,
+      "at": "2026-12-22T11:13:01.677Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "4902a7ac-01ea-4533-8473-20136476bc2f",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:13:01.677Z"
+        }
+      }
+    },
+    {
+      "sequence": 601,
+      "at": "2026-12-22T11:13:01.849Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "4902a7ac-01ea-4533-8473-20136476bc2f",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T11:13:01.677Z"
+        }
+      }
+    },
+    {
+      "sequence": 608,
+      "at": "2026-12-22T11:15:37.527Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 609,
+      "at": "2026-12-22T11:15:38.339Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 610,
+      "at": "2026-12-22T11:15:38.546Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 611,
+      "at": "2026-12-22T11:15:55.508Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "5670d55d-bcfe-4cc0-9b3c-6cb3b9bf0b8c",
+        "submittedAt": "2026-12-22T11:15:55.502Z",
+        "steps": [
+          {
+            "taskId": "T516",
+            "commit": "b5d5cfaf86d22a9000825b648414232dba7dfa87",
+            "at": "2026-12-22T11:15:55.479Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T11:15:39.045Z",
+                "finishedAt": "2026-12-22T11:15:54.918Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T11:15:39.045Z",
+            "finishedAt": "2026-12-22T11:15:54.918Z"
+          }
+        ],
+        "verifiedCommit": "b5d5cfaf86d22a9000825b648414232dba7dfa87"
+      }
+    },
+    {
+      "sequence": 612,
+      "at": "2026-12-22T11:15:55.654Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "4902a7ac-01ea-4533-8473-20136476bc2f",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:13:01.677Z",
+          "finishedAt": "2026-12-22T11:15:55.654Z",
+          "error": null,
+          "summary": "수정 요청 네 건을 모두 반영했습니다. 화면은 띄워 보지 않았고 파일 검사로만 확인했습니다.\n\n**조정자 확인 필요: 비활성 모드 카드(지적 4)**\n- 테마 예외는 승인된 적이 없어 완료기준 문구대로 고쳤습니다. 이제 세 테마 모두 불투명한 채 채도와 밝기만 낮아집니다.\n- 그래서 터미널과 에디터에서는 0.54 투명도를 쓰는 다른 비활성 버튼과 모양이 다릅니다. 이 테마들을 예외로 두려면 완료기준을 바꿔야 합니다.\n\n**나머지 수정** (`states.css`)\n1. 게임 화면의 `.info-toggle`이 터미널과 에디터에서도 hover에 반응합니다. 테두리가 밝아지고 옅은 배경색이 깔립니다.\n2. 터미널에서 비활성 `.sheet-close`를 가리켜도 기본 테두리가 유지됩니다. 비활성 `.info-toggle`도 `play.css`의 hover 때문에 같은 문제가 있어 함께 고쳤습니다.\n3. 모드 카드 그림의 움직임은 기기의 hover 지원 여부와 관계없이 3.6초를 유지합니다.\n\n**검증**\n- `states.test.ts`가 관련 시트들의 선택자 우선순위와 로드 순서를 계산해 세 테마의 최종 값을 확인합니다. 수정 전 시트로 돌리면 9건이 실패해, 지적된 결함을 잡아냅니다.\n- `vibe check --tier task`에서 typecheck와 web 테스트 344개가 통과했습니다. `styles` 폴더의 eslint와 prettier도 통과했습니다.\n\n**한계**\n- hover 색과 눌림의 세기, `.muted-button` 둘레 4px 색 번짐, 그림이 더는 튀지 않는지는 실제 화면에서 봐야 합니다.\n- 터미널에서는 입력칸과 게임 카드의 눌림이 테두리와 흐린 글자에서만 보입니다.\n- 이미지 없는 테마의 입력칸에는 hover 표시가 없습니다. 완료기준에 없는 항목입니다.\n- unit 단계 전체 검사, `pnpm test`, 빌드는 돌리지 않았고 최종 관문에 넘깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 613,
+      "at": "2026-12-22T11:15:56.678Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "727ed430-8882-49da-a41b-0f811527e325",
+          "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/reviewer-1",
+          "status": "reviewing",
+          "commit": "b5d5cfaf86d22a9000825b648414232dba7dfa87",
+          "baseCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+          "submissionId": "5670d55d-bcfe-4cc0-9b3c-6cb3b9bf0b8c",
+          "createdAt": "2026-12-22T11:15:56.678Z"
+        }
+      }
+    },
+    {
+      "sequence": 615,
+      "at": "2026-12-22T11:16:13.753Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "54d07157-b0e0-4de6-9f21-145c8c9c3827",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:16:13.753Z"
+        }
+      }
+    },
+    {
+      "sequence": 616,
+      "at": "2026-12-22T11:16:13.823Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "54d07157-b0e0-4de6-9f21-145c8c9c3827",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T11:16:13.753Z"
+        }
+      }
+    },
+    {
+      "sequence": 632,
+      "at": "2026-12-22T11:18:59.718Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T516 커밋 b5d5cfaf의 작업자 증거에서 타입 검사와 웹 테스트 344건 통과를 확인했습니다. 다만 터미널 테마의 hover 동작과 비활성 상태 기준에 해결할 문제가 있습니다. 최종 게이트는 코디네이터 호스트에 남깁니다.",
+        "review": {
+          "id": "727ed430-8882-49da-a41b-0f811527e325",
+          "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T516 커밋 b5d5cfaf의 작업자 증거에서 타입 검사와 웹 테스트 344건 통과를 확인했습니다. 다만 터미널 테마의 hover 동작과 비활성 상태 기준에 해결할 문제가 있습니다. 최종 게이트는 코디네이터 호스트에 남깁니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:57 (T516)",
+              "message": "터미널 테마에서 게임 정보 버튼을 가리키면 이 규칙이 monochrome.css의 검정 배경을 덮어 회색으로 바꿉니다. 이는 제어를 검정 바탕에 그리는 DESIGN-15와 기존 테마 설정을 유지하라는 T516 조건에 어긋납니다. 터미널에서는 배경을 검정으로 유지하면서 테두리 등으로 hover를 표시하고 캐스케이드를 검증하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:76 (T516)",
+              "message": "터미널 테마에서 활성 모드 카드에 마우스를 올려도 카드가 표시로 응답하지 않습니다. workspace.css가 카드의 이동·밝기·그림자를 없애고, 터미널 hover 배경도 기본 검정과 같으며, 스프라이트는 숨겨져 있습니다. T516은 카드 자체가 hover에 응답한다고 전제합니다. 조용한 테마를 유지하면서 어떤 표시를 사용할지 코디네이터와 확인하고, 해당 테마의 카드 hover도 검증하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/styles/states.css:92 (T516)",
+              "message": "터미널과 에디터에서 비활성 모드 카드는 이제 불투명도 1과 필터를 사용하지만, 다른 비활성 버튼은 불투명도 0.54를 사용합니다. T516의 '다른 비활성 컨트롤처럼'이라는 조건과 괄호 안의 전체 불투명도 요구가 이 테마들에서 충돌합니다. 이전 리뷰가 요청한 코디네이터 결정의 근거가 아직 없으므로, 적용할 기준을 결정받고 그 기준에 맞춰 수정과 검증을 완료하세요."
+            }
+          ],
+          "commit": "b5d5cfaf86d22a9000825b648414232dba7dfa87",
+          "baseCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+          "submissionId": "5670d55d-bcfe-4cc0-9b3c-6cb3b9bf0b8c",
+          "createdAt": "2026-12-22T11:15:56.678Z",
+          "finishedAt": "2026-12-22T11:18:59.718Z"
+        }
+      }
+    },
+    {
+      "sequence": 633,
+      "at": "2026-12-22T11:18:59.785Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "54d07157-b0e0-4de6-9f21-145c8c9c3827",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:16:13.753Z",
+          "finishedAt": "2026-12-22T11:18:59.785Z",
+          "error": null,
+          "summary": "T516 커밋 b5d5cfaf의 작업자 증거에서 타입 검사와 웹 테스트 344건 통과를 확인했습니다. 다만 터미널 테마의 hover 동작과 비활성 상태 기준에 해결할 문제가 있습니다. 최종 게이트는 코디네이터 호스트에 남깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 634,
+      "at": "2026-12-22T11:18:59.889Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "6a4d6f74-a487-4712-a2bc-bb6c39d07d8f",
+            "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T516 커밋 0fbe4373의 타입 검사와 웹 테스트 323건 통과 증거를 확인했습니다. 다만 테마별 상태와 터치 입력 경계가 수용 기준을 충족하지 못합니다. 최종 게이트는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:46 (T516)",
+                "message": "터미널 테마에서 게임 화면의 `.muted-button.info-toggle`을 가리켜도 표시가 바뀌지 않습니다. `monochrome.css`의 `#game` 규칙이 새 hover의 배경, 색상, 그림자와 기존 hover 테두리보다 우선하기 때문입니다. 테마를 유지하면서 해당 버튼에도 보이는 hover를 제공하고 실제 캐스케이드를 검증하세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:30 (T516)",
+                "message": "터미널 테마에서 비활성 `.sheet-close`를 가리키면 `monochrome.css`의 기존 hover 규칙이 테두리를 밝게 바꿉니다. 새 규칙의 `:enabled` 조건만으로는 비활성 컨트롤에 hover가 적용되지 않아야 한다는 수용 기준을 충족하지 못합니다. 비활성 상태에서는 기본 테두리를 유지하도록 수정하고 테마 캐스케이드를 검증하세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:57 (T516)",
+                "message": "기본 입력이 터치여서 `(hover: hover)`가 거짓인 기기에서 보조 마우스로 모드 카드를 가리키면, 기존 `modes.css` 규칙이 스프라이트의 주기를 3.6초에서 1.2초로 바꿉니다. 새 복원 규칙이 해당 미디어 조건 안에만 있기 때문입니다. hover 가능 여부와 관계없이 기존 속도 변경을 무효화하고 두 미디어 조건을 검증하세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:74 (T516)",
+                "message": "터미널과 에디터에서 방 생성 중 비활성 `.mode-card`는 기존의 opacity 0.54를 유지하며 채도 감소와 밝기 감소가 적용되지 않습니다. 수용 기준은 테마 예외 없이 완전한 불투명도와 두 필터를 요구하지만, 이 테마의 다른 비활성 버튼도 0.54를 사용합니다. 코디네이터에게 이 계약의 충돌을 인계해 예외 여부를 결정받고, 승인된 기준에 맞춰 수정과 검증을 완료하세요."
+              }
+            ],
+            "commit": "0fbe4373e5025adbcdf63324f1d24126d4d9456d",
+            "baseCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+            "submissionId": "10f0910f-a781-46b3-ad15-c65e84458ab9",
+            "createdAt": "2026-12-22T11:10:13.926Z",
+            "finishedAt": "2026-12-22T11:13:01.097Z",
+            "invalidatedAt": "2026-12-22T11:13:01.237Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "727ed430-8882-49da-a41b-0f811527e325",
+            "owner": "b834dde7-54b6-46b2-a2a1-cdface08332f/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T516 커밋 b5d5cfaf의 작업자 증거에서 타입 검사와 웹 테스트 344건 통과를 확인했습니다. 다만 터미널 테마의 hover 동작과 비활성 상태 기준에 해결할 문제가 있습니다. 최종 게이트는 코디네이터 호스트에 남깁니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:57 (T516)",
+                "message": "터미널 테마에서 게임 정보 버튼을 가리키면 이 규칙이 monochrome.css의 검정 배경을 덮어 회색으로 바꿉니다. 이는 제어를 검정 바탕에 그리는 DESIGN-15와 기존 테마 설정을 유지하라는 T516 조건에 어긋납니다. 터미널에서는 배경을 검정으로 유지하면서 테두리 등으로 hover를 표시하고 캐스케이드를 검증하세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:76 (T516)",
+                "message": "터미널 테마에서 활성 모드 카드에 마우스를 올려도 카드가 표시로 응답하지 않습니다. workspace.css가 카드의 이동·밝기·그림자를 없애고, 터미널 hover 배경도 기본 검정과 같으며, 스프라이트는 숨겨져 있습니다. T516은 카드 자체가 hover에 응답한다고 전제합니다. 조용한 테마를 유지하면서 어떤 표시를 사용할지 코디네이터와 확인하고, 해당 테마의 카드 hover도 검증하세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/styles/states.css:92 (T516)",
+                "message": "터미널과 에디터에서 비활성 모드 카드는 이제 불투명도 1과 필터를 사용하지만, 다른 비활성 버튼은 불투명도 0.54를 사용합니다. T516의 '다른 비활성 컨트롤처럼'이라는 조건과 괄호 안의 전체 불투명도 요구가 이 테마들에서 충돌합니다. 이전 리뷰가 요청한 코디네이터 결정의 근거가 아직 없으므로, 적용할 기준을 결정받고 그 기준에 맞춰 수정과 검증을 완료하세요."
+              }
+            ],
+            "commit": "b5d5cfaf86d22a9000825b648414232dba7dfa87",
+            "baseCommit": "e01156eb9bd11c136972714c2aad6062c35e52fa",
+            "submissionId": "5670d55d-bcfe-4cc0-9b3c-6cb3b9bf0b8c",
+            "createdAt": "2026-12-22T11:15:56.678Z",
+            "finishedAt": "2026-12-22T11:18:59.718Z",
+            "invalidatedAt": "2026-12-22T11:18:59.889Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 635,
+      "at": "2026-12-22T11:19:00.445Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "abbd28d6-41ce-49e4-a993-d963875ca64d",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-22T11:19:00.445Z"
+        }
+      }
+    },
+    {
+      "sequence": 636,
+      "at": "2026-12-22T11:19:00.564Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "abbd28d6-41ce-49e4-a993-d963875ca64d",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-22T11:19:00.445Z"
+        }
+      }
+    },
+    {
+      "sequence": 649,
+      "at": "2026-12-22T11:20:13.218Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "decision: 터미널과 에디터 테마에서 비활성 모드 카드를 어떻게 보일까요? 완료기준은 '다른 비활성 컨트롤처럼'과 '완전히 불투명하고 채도와 밝기를 낮춤'을 함께 요구하는데, 이 두 테마의 다른 비활성 버튼은 불투명도 0.54로 흐려져 둘 다 지킬 수 없습니다."
+      }
+    },
+    {
+      "sequence": 650,
+      "at": "2026-12-22T11:20:13.272Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "abbd28d6-41ce-49e4-a993-d963875ca64d",
+          "runner": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-22T11:19:00.445Z",
+          "finishedAt": "2026-12-22T11:20:13.272Z",
+          "error": null,
+          "summary": "지적 세 건 중 두 건은 고쳤습니다. 비활성 모드 카드(지적 3)는 완료기준 문구가 서로 충돌해 조정자 결정이 필요하므로 blocked로 돌려드립니다. 편집은 작업 공간에 그대로 있습니다.\n\n**고친 것** (`states.css`)\n1. **터미널의 검은 바탕**: 게임 정보 버튼은 hover해도 배경이 검정으로 유지되고 테두리만 밝아집니다. 경고 닫기 버튼과 `.muted-button`에도 회색 배경이 깔리고 있어, 터미널에서는 1px 선으로 바꿨습니다.\n2. **터미널의 모드 카드 hover**: 활성 카드에 마우스를 올리면 테두리가 밝아집니다. 같은 테마의 `.game-choice`가 이미 쓰는 표시라 따로 결정을 기다리지 않고 적용했습니다. 다른 표시를 원하면 알려 주세요.\n\n**남은 것**\n- 터미널과 에디터에서 비활성 모드 카드를 어떻게 보일지입니다. 지금 코드는 괄호 안 문구대로 세 테마 모두 불투명도 1에 필터를 씁니다. 해당 완료기준은 체크를 풀어 두었습니다.\n\n**검증**\n- `vibe check --tier task`에서 typecheck와 web 테스트 352개가 통과했습니다. `styles` 폴더의 eslint와 prettier도 통과했습니다.\n- 추가한 테스트는 터미널 hover의 검은 배경과 테마별 모드 카드 hover를 캐스케이드로 계산해 확인합니다.\n\n**한계**\n- 실제 화면은 보지 않았습니다. hover와 눌림의 세기는 화면에서 확인해야 합니다.\n- unit 단계 전체 검사, `pnpm test`, 빌드는 돌리지 않았고 최종 관문에 넘깁니다."
+        }
+      }
+    },
+    {
+      "sequence": 651,
+      "at": "2026-12-22T11:20:14.240Z",
+      "type": "group",
+      "group": "states",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:05:41.541Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-22T11:20:14.221Z",
+            "deadlineAt": "2026-12-22T11:35:12.805Z",
+            "attempts": [
+              {
+                "attempt": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+                "taskId": "T516",
+                "question": "터미널과 에디터 테마에서 비활성 모드 카드를 어떻게 보일까요? 완료기준은 '다른 비활성 컨트롤처럼'과 '완전히 불투명하고 채도와 밝기를 낮춤'을 함께 요구하는데, 이 두 테마의 다른 비활성 버튼은 불투명도 0.54로 흐려져 둘 다 지킬 수 없습니다.",
+                "requestedAt": "2026-12-22T11:20:13.218Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 654,
+      "at": "2026-12-22T11:20:58.247Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 655,
+      "at": "2026-12-22T11:20:59.641Z",
+      "type": "attempt",
+      "group": "states",
+      "attemptId": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+      "taskId": "T516",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "worker retry limit; inspect review findings"
+      }
+    },
+    {
+      "sequence": 656,
+      "at": "2026-12-22T11:21:00.378Z",
+      "type": "group",
+      "group": "states",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "b834dde7-54b6-46b2-a2a1-cdface08332f",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:05:41.541Z",
+          "stoppedAt": "2026-12-22T11:21:00.377Z",
+          "dispatched": 5,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+              "error": "worker retry limit"
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-22T11:20:14.221Z",
+            "deadlineAt": "2026-12-22T11:35:12.805Z",
+            "attempts": [
+              {
+                "attempt": "49338f8d-bca9-4d0e-b8ee-3f157edd1471",
+                "taskId": "T516",
+                "question": "터미널과 에디터 테마에서 비활성 모드 카드를 어떻게 보일까요? 완료기준은 '다른 비활성 컨트롤처럼'과 '완전히 불투명하고 채도와 밝기를 낮춤'을 함께 요구하는데, 이 두 테마의 다른 비활성 버튼은 불투명도 0.54로 흐려져 둘 다 지킬 수 없습니다.",
+                "requestedAt": "2026-12-22T11:20:13.218Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 661,
+      "at": "2026-12-22T11:22:51.546Z",
+      "type": "group",
+      "group": "states",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "5ae2e521-7a08-4c23-a9b1-c4fa51db9d71",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:22:51.509Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 662,
+      "at": "2026-12-22T11:22:53.021Z",
+      "type": "group",
+      "group": "states",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "5ae2e521-7a08-4c23-a9b1-c4fa51db9d71",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T11:22:51.509Z",
+          "stoppedAt": "2026-12-22T11:22:53.020Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
