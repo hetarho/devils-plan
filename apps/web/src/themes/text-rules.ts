@@ -381,6 +381,50 @@ export const TEXT_RULES: TextRules = {
       padding: ['.wall-tray', '#game .wall-tray'],
       offset: { top: -2, right: -2, bottom: -2, left: -2 },
     },
+    // Auction Bingo: the seats, the name tags and the exchange. A narrow stage leaves the ornaments out.
+    {
+      draws: ['.auc-seat', '.auc-seat[data-self]'],
+      kits: ['auc-seat', 'auc-seat-lit'],
+      padding: ['.auc-seat', '#game .auc .auc-seat'],
+    },
+    {
+      draws: ['.auc-ticket', '.auc-ticket::before'],
+      kits: ['auc-ticket'],
+      padding: ['.auc-ticket'],
+      ornaments: [{ name: 'auc-eyelet', side: 'left' }],
+    },
+    {
+      draws: ['.auc-ticket'],
+      kits: ['auc-ticket'],
+      padding: ['.auc-ticket', '.auc-box[data-crowd] .auc-ticket'],
+    },
+    {
+      draws: [
+        '.auc-plaque',
+        ...[1, 2, 3].map((place) => `.auc-exchange-ornaments i:nth-child(${String(place)})`),
+      ],
+      kits: ['auc-exchange'],
+      padding: ['.auc-plaque'],
+      ornaments: ['auc-piece', 'auc-arrow', 'auc-exchange-coin'].map((name) => ({
+        name,
+        side: 'left' as const,
+      })),
+    },
+    {
+      draws: ['.auc-plaque'],
+      kits: ['auc-exchange'],
+      padding: ['.auc-plaque', '#game .auc .auc-actions > .auc-plaque'],
+    },
+    {
+      draws: ['.auc-tray-bed'],
+      kits: ['auc-tray'],
+      padding: ['.auc-tray-bed', '#game .auc .auc-tray-bed'],
+    },
+    {
+      draws: ['.auc-last', '#game .auc .auc-box .auc-last'],
+      kits: ['auc-price-tag', 'auc-ticket'],
+      padding: ['.auc-last', '#game .auc .auc-box .auc-last'],
+    },
     // 버티는 손: the clock face.
     {
       draws: ['.hold-bid-clock::before'],
@@ -435,7 +479,10 @@ export const TEXT_RULES: TextRules = {
 };
 
 /** The tables that `useStageFit` and the Gradation table zoom down to fit the stage. */
-const ZOOMED_TABLE = /\.(?:auc|gem|grad)(?![\w])/;
+const ZOOMED_TABLE = /\.(auc|gem|grad)(?![\w])/;
+
+/** A step of a zoomed box, divided so that it keeps its size on screen. */
+const UNZOOMED_STEP = /^calc\(([\d.]+)px \/ var\(--stage-zoom, 1\)\)$/;
 
 // Reading CSS
 
@@ -786,9 +833,16 @@ function cascade(rules: Rule[], at: string): Declaration[] {
   return [...all.filter((item) => !item.important), ...all.filter((item) => item.important)];
 }
 
-const inTable = (selector: string) =>
+/** The zoomed table a selector is part of. */
+const tableOf = (selector: string) =>
   // The condition of a :has() names another element.
-  ZOOMED_TABLE.test(selector.replace(/:has\((?:[^()]|\([^()]*\))*\)/g, ''));
+  ZOOMED_TABLE.exec(selector.replace(/:has\((?:[^()]|\([^()]*\))*\)/g, ''))?.[1];
+
+/** The zoomed tables a rule names, as `#variant-board:has(.auc)` does. */
+const tablesIn = (rule: Rule) =>
+  rule.selectors.flatMap((selector) =>
+    [...selector.matchAll(new RegExp(ZOOMED_TABLE, 'g'))].map(([, name = '']) => name),
+  );
 
 /** The shared steps, read from the sheet that defines them. */
 export function textSteps(designSystem: Sheet): Map<string, number> {
@@ -841,6 +895,18 @@ export function checkSheets(
     }
   }
 
+  // The tables whose box divides every step by the zoom: a step keeps its size in them.
+  const divides = (rule: Rule, name: string) =>
+    rule.declarations.some(
+      ({ property, value }) =>
+        property === name && Number(UNZOOMED_STEP.exec(value)?.[1]) === steps.get(name),
+    );
+  const unzoomedTables = new Set(
+    rules
+      .filter((rule) => [...steps.keys()].every((name) => divides(rule, name)))
+      .flatMap(tablesIn),
+  );
+
   // Sizes
   for (const rule of rules) {
     for (const declaration of rule.declarations) {
@@ -848,9 +914,11 @@ export function checkSheets(
       if (!text || KEPT.test(text.size)) continue;
       const { low, step, unzoomed } = values.length(text.size);
       for (const selector of rule.selectors) {
+        const table = tableOf(selector);
+        const kept = unzoomed || (step && unzoomedTables.has(table ?? ''));
         if (!step && low < body) {
           if (!excepted(unread, rule, selector)) report(rule, selector, 'size', text.value);
-        } else if (inTable(selector) && !unzoomed && (step || low * MIN_ZOOM < body)) {
+        } else if (table && !kept && (step || low * MIN_ZOOM < body)) {
           report(rule, selector, 'zoom', text.value);
         }
       }
@@ -988,10 +1056,11 @@ export function checkSheets(
   for (const item of [...wordless, ...unread]) {
     if (!used.has(item)) stale.push(`unused exception ${item.file} ${item.selector}`);
   }
-  // A step has one value, wherever it is read.
+  // A step has one value, wherever it is read. A zoomed table divides it by the zoom.
   for (const rule of rules) {
     for (const { property, value } of rule.declarations) {
       if (!property.startsWith('--type-') || value === `${String(steps.get(property))}px`) continue;
+      if (tablesIn(rule).length && divides(rule, property)) continue;
       for (const selector of rule.selectors)
         report(rule, selector, 'size', `${property}: ${value}`);
     }

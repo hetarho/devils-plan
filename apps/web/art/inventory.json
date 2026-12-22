@@ -10861,7 +10861,7 @@
     "file": "assets/ui/auc-seat.webp",
     "uses": [
       {
-        "location": "tables.css .auc-seat; 70×41 to 245×74 audit boxes across the wrapped and compact seat grid; fixed corner, scaled with the stage",
+        "location": "tables.css .auc-seat; 69×27 to 245×74 audit boxes across the wrapped and compact seat grid; fixed corner, scaled with the stage",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -10891,7 +10891,7 @@
     "file": "assets/ui/auc-seat-lit.webp",
     "uses": [
       {
-        "location": "tables.css .auc-seat[data-self]; same 70×41 to 245×74 audit boxes as the plain plate; fixed corner, scaled with the stage",
+        "location": "tables.css .auc-seat[data-self]; same 69×27 to 245×74 audit boxes as the plain plate; fixed corner, scaled with the stage",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -10921,7 +10921,7 @@
     "file": "assets/ui/auc-ticket.webp",
     "uses": [
       {
-        "location": "tables.css .auc-ticket; 17–21px rows, 20–195px audit widths; fixed corner, scaled with the stage",
+        "location": "tables.css .auc-ticket; 22–26px rows, 47–195px audit widths, no paper in a crowded lot of a compact stage; also the last price .auc-last on compact stages and beside the board under 760px, from 80×42; fixed corner, scaled with the stage",
         "kind": "sliced",
         "source": {
           "width": 24,
@@ -10976,7 +10976,7 @@
     "file": "assets/ui/auc-price-tag.webp",
     "uses": [
       {
-        "location": "tables.css .auc-last; narrow 83×38 and wide 168×60 audit boxes; fixed corner, scaled with the stage",
+        "location": "tables.css .auc-last on stages of 560px or more, 98×44 to 168×60 audit boxes (compact stages draw auc-ticket); fixed corner, scaled with the stage",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -11006,7 +11006,7 @@
     "file": "assets/ui/auc-exchange.webp",
     "uses": [
       {
-        "location": "tables.css .auc-plaque; 94×46 to 297×64 audit boxes; fixed corner, scaled with the stage",
+        "location": "tables.css .auc-plaque; 114×46 to 297×64 audit boxes; fixed corner, scaled with the stage",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -11036,7 +11036,7 @@
     "file": "assets/ui/orn-auc-arrow.webp",
     "uses": [
       {
-        "location": "tables.css .auc-exchange-ornaments; ornament auc-arrow, fixed box 8×8 CSS px",
+        "location": "tables.css .auc-exchange-ornaments (stacked stages of 560px or more, beside the board from 760px); ornament auc-arrow, fixed box 8×8 CSS px",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -11061,7 +11061,7 @@
     "file": "assets/ui/orn-auc-exchange-coin.webp",
     "uses": [
       {
-        "location": "tables.css .auc-exchange-ornaments; ornament auc-exchange-coin, fixed box 8×8 CSS px",
+        "location": "tables.css .auc-exchange-ornaments (stacked stages of 560px or more, beside the board from 760px); ornament auc-exchange-coin, fixed box 8×8 CSS px",
         "kind": "whole",
         "source": {
           "width": 24,
@@ -11086,7 +11086,7 @@
     "file": "assets/ui/orn-auc-piece.webp",
     "uses": [
       {
-        "location": "tables.css .auc-exchange-ornaments; ornament auc-piece, fixed box 8×8 CSS px",
+        "location": "tables.css .auc-exchange-ornaments (stacked stages of 560px or more, beside the board from 760px); ornament auc-piece, fixed box 8×8 CSS px",
         "kind": "whole",
         "source": {
           "width": 24,

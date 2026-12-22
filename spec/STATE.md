@@ -60,7 +60,7 @@
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
 | T482 | Results, tournament and announcements | ARCH DESIGN | T480 | todo | - |
-| T492 | Auction Bingo and words in a scaled table | ARCH DESIGN | T480 | todo | - |
+| T492 | Auction Bingo and words in a scaled table | ARCH DESIGN | T480 | doing@261222.uiux | - |
 | T493 | Gem Exchange: cards, seats, track and notes | ARCH DESIGN | T492 | todo | - |
 | T494 | Point Gomoku board marks, seats and stakes | ARCH DESIGN | T480 | todo | - |
 | T495 | Garden choices, order line and tiles | ARCH DESIGN | T480 | todo | - |

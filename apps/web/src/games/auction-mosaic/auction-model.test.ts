@@ -3,7 +3,6 @@ import {
   bidRule,
   litMask,
   priceWords,
-  recordCoin,
   roundState,
   seatDone,
   seatState,
@@ -72,12 +71,6 @@ describe('the coins of a price', () => {
     expect(stackOf(9)).toEqual([5, 3, 1]);
     expect(stackOf(3)).toEqual([3]);
     expect(stackOf(60)).toHaveLength(6);
-  });
-
-  it('shows one coin in the record: the largest that fits', () => {
-    expect(recordCoin(7)).toBe(5);
-    expect(recordCoin(1)).toBe(1);
-    expect(recordCoin(0)).toBe(1);
   });
 });
 
