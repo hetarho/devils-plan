@@ -59,7 +59,6 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T449 | HIT, STAY seats and marks on sliced kits | DESIGN ARCH | T446 T448 | doing@261222.uiart | - |
 | T450 | Piggy Bank and Mystery Exchange on sliced kits | DESIGN ARCH | T446 T448 | todo | - |
 | T451 | Auction Bingo on sliced kits with larger marks | DESIGN ARCH | T446 T448 | todo | - |
 | T452 | Gem Black Market on sliced kits with larger marks | DESIGN ARCH | T446 T448 | todo | - |
@@ -81,7 +80,8 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
-- gusta-implement-task T449 T450
+- gusta-implement-task T451
+- gusta-implement-task T450
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405
 - inspect work board for remaining tasks
