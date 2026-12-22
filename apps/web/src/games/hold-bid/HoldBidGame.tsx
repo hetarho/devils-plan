@@ -13,6 +13,7 @@ import {
 } from './hold-bid-model.ts';
 import type { HoldBidView } from './hold-bid-model.ts';
 import './hold-bid.css';
+import './hold-bid-seats.css';
 
 const stages = {
   gather: '버튼을 누르세요',
@@ -183,8 +184,15 @@ export function HoldBidGame({
           </div>
           <HoldButton game={game} onPlay={onPlay} send={send} />
           <ul className="hold-bid-seats" aria-label="승리 표식">
-            {table.seats.map((seat) => (
-              <li className="hold-bid-seat" key={seat.id}>
+            {table.seats.map((seat, index) => (
+              <li
+                className="hold-bid-seat"
+                key={seat.id}
+                data-me={index === table.me?.index ? '' : undefined}
+                data-winner={
+                  table.stage === 'result' && seat.id === table.last?.winner ? '' : undefined
+                }
+              >
                 <b title={seat.name}>{seat.name}</b>
                 <span
                   className="hold-bid-markers"

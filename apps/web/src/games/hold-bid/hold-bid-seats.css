@@ -1,0 +1,28 @@
+/* The marks of the seat strip: my own seat and the seat that took the auction on show. They paint inside and around
+   the seat and never change its size. The bar is a background and the ring a shadow, so one seat can show both. */
+.hold-bid-seat[data-me] {
+  border-color: var(--ink-amber);
+  background: linear-gradient(
+      90deg,
+      var(--ink-amber) 6px,
+      color-mix(in srgb, var(--ink-amber) 24%, #15110e) 6px
+    )
+    border-box;
+}
+
+.hold-bid-seat[data-winner] {
+  border-color: var(--ink-amber);
+  box-shadow:
+    0 0 0 2px var(--ink-amber),
+    0 0 12px 4px color-mix(in srgb, var(--ink-amber) 60%, transparent);
+}
+
+/* hold-bid.css paints every image-free seat with the raised ground, so the own seat lights that one. */
+:root[data-image-free] .hold-bid-seat[data-me] {
+  background: linear-gradient(
+      90deg,
+      var(--ink-amber) 6px,
+      color-mix(in srgb, var(--ink-amber) 18%, var(--workspace-raised)) 6px
+    )
+    border-box;
+}
