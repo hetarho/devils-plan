@@ -1,0 +1,39 @@
+/* Page notices drawn as a plate. The rim and the bar are inset shadows, so the box keeps the room style.css gives it.
+   The colours are those of the in-game warning (.game-warning in style.css). */
+.notice {
+  --notice-rim: #c4897d;
+  background: #301f1d;
+  box-shadow:
+    inset 4px 0 0 var(--notice-rim),
+    inset 0 0 0 1px var(--notice-rim);
+}
+
+/* Waiting is not a failure: amber and no shake. effects.css loads later and shakes `.notice:not([hidden])`, so this
+   selector has to outweigh that one. */
+.notice[data-tone='wait']:not([hidden]) {
+  --notice-rim: #9d8259;
+  color: var(--ink-amber);
+  background: #292318;
+  animation: none;
+}
+
+/* The bar breathes while the room reconnects, except in quiet themes and under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-quiet-theme]) .notice[data-tone='wait']:not([hidden]) {
+    animation: notice-wait 1.2s ease-in-out infinite alternate;
+  }
+}
+@keyframes notice-wait {
+  to {
+    box-shadow:
+      inset 4px 0 0 var(--ink-amber),
+      inset 0 0 0 1px var(--notice-rim);
+  }
+}
+
+/* Workspace themes are flat and may have a single ink, so the rim and the bar follow the text colour. This stays after
+   the wait tone, whose selector weighs the same. */
+:root[data-workspace-theme] .notice {
+  --notice-rim: currentColor;
+  background: var(--surface-panel);
+}
