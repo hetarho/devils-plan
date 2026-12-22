@@ -514,7 +514,14 @@ export function WallGame({
         )}
       </p>
       <div
-        className={`wall-roster ${rosterFlow(view)}${tags.length > 3 ? ' wall-four' : ''}`.trim()}
+        className={[
+          'wall-roster',
+          rosterFlow(view),
+          tags.length > 3 ? 'wall-four' : '',
+          tags.some((seat) => aiLabels?.has(seat.id)) ? 'wall-ai' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
       >
         {tags.map((seat) => (
           <span
@@ -525,7 +532,7 @@ export function WallGame({
               {seat.place === undefined ? '' : String(seat.place + 1)}
             </i>
             <b>{seat.name}</b>
-            <em>{seat.tag}</em>
+            <em className={aiLabels?.has(seat.id) ? 'wall-label' : undefined}>{seat.tag}</em>
             <small className={seat.breaking ? 'wall-breaker' : ''}>{seat.note}</small>
           </span>
         ))}

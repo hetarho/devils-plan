@@ -228,12 +228,6 @@
   },
   {
     "file": "play/styles/play.css",
-    "selector": "#game .wall-turn",
-    "kind": "size",
-    "value": "clamp(15px, 4.7cqw, 19px)"
-  },
-  {
-    "file": "play/styles/play.css",
     "selector": "#game .roulette-token",
     "kind": "size",
     "value": "clamp(14px, 5.4cqw, 26px)"
@@ -564,13 +558,6 @@
     "kind": "size",
     "value": "12px",
     "at": "@container stage (max-width: 559px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .wall-turn",
-    "kind": "size",
-    "value": "15px",
-    "at": "@media (max-height: 520px) @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4)"
   },
   {
     "file": "play/styles/tables.css",
@@ -1284,60 +1271,6 @@
   },
   {
     "file": "play/styles/tabletop.css",
-    "selector": ".wall-roster",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".wall-seat i",
-    "kind": "size",
-    "value": "800 12px/1 var(--font-display)"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".wall-score i",
-    "kind": "size",
-    "value": "800 12px/1 var(--font-display)"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ":is(.wall-pass-on, .wall-pass-back) .wall-then::after",
-    "kind": "size",
-    "value": "900 13px/13px var(--font-text)"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".wall-seat em",
-    "kind": "size",
-    "value": "11px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".wall-seat small",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".wall-tray",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".wall-note",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".wall-rules",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/tabletop.css",
     "selector": ".heavy-block-stack .heavy-rock",
     "kind": "size",
     "value": "clamp(12px, calc(var(--pile) * .14), 18px)"
@@ -1818,18 +1751,6 @@
     "selector": ".gem-pin[data-stale] .gem-pin-tag",
     "kind": "padding",
     "value": "gem-memo-stale: not described"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".wall-edge::before",
-    "kind": "padding",
-    "value": "wall-rail: not described"
-  },
-  {
-    "file": "play/styles/tabletop.css",
-    "selector": ".wall-tray",
-    "kind": "padding",
-    "value": "board-tray: 21px 0 0 0"
   },
   {
     "file": "play/styles/tabletop.css",

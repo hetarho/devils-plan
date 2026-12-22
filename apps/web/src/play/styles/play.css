@@ -266,21 +266,25 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game #variant-board { grid-template-columns: minmax(0, 1fr); }
 #game #variant-board:has(.board-fit), #game #variant-board:has(.garden-table) { height: 100%; grid-template-rows: minmax(0, 1fr); }
 #game .wall-table {
-  height: 100%; display: grid; gap: 8px 16px; padding: clamp(10px, 1.5vw, 20px);
+  height: 100%; display: grid; gap: 4px 16px; padding: 6px clamp(10px, 1.5vw, 20px);
   grid-template: "msg" auto "seats" auto "board" minmax(200px, 1fr) "tray" auto / minmax(0, 1fr);
 }
 #game .wall-table > .gomoku-message { grid-area: msg; margin: 0; }
 #game .wall-roster { grid-area: seats; margin: 0; }
-#game .wall-tray { grid-area: tray; min-height: 0; margin: 0; padding: 0; align-content: start; }
+#game .wall-tray { grid-area: tray; min-height: 0; margin: 0; padding: 2px; align-content: start; }
 /* Wall Go keeps its board at one size and place: the rows around the board do not change with the turn or the phase.
-   The tray under the board keeps the height of its tallest state: four lines of prompt, a prompt over the pawn-kind
-   buttons, or three result rows. */
-#game .wall-turn { font-size: clamp(15px, 4.7cqw, 19px); line-height: 1.3; }
-#game .wall-tray { min-height: 84px; gap: 4px 8px; line-height: 20px; }
+   The tray under the board keeps the height of its tallest state: a passed turn's note, two lines of prompt and a
+   row of buttons, three lines of prompt over the pawn-kind buttons, or four result rows. */
+#game .wall-turn { font-size: clamp(var(--type-body), 4.7cqw, 19px); line-height: 1.25; }
+#game .wall-tray { min-height: 108px; gap: 2px 4px; line-height: 20px; }
 #game .wall-tray .wall-kind { min-height: 34px; padding-block: 2px; }
 #game .wall-score { min-height: 24px; }
+/* The tightest faces: the prompts of a phone take the smaller step. */
+@container stage (max-width: 439px) {
+  #game .wall-tray { font-size: var(--type-note); line-height: 18px; }
+}
 .board-fit { grid-area: board; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
-#game .board-fit .wall-frame { width: calc(min(100cqw, 100cqh) - 22px); margin: 0; }
+#game .board-fit .wall-frame { width: calc(min(100cqw, 100cqh) - 14px); margin: 0; }
 #game .board-fit .gomoku-grid { width: calc(min(100cqw, 100cqh) - var(--gomoku-edge)); margin: 0; }
 
 /* Point Gomoku keeps its board at one size and place for the whole game, the way Wall Go does: the tray under the board
@@ -384,8 +388,12 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .gomoku-note { font-size: 14px; line-height: 18px; }
   #game .gomoku-note-more { display: inline; }
   #game .wall-tray { min-height: 0; }
-  /* Beside the board the tray has the height to spare, so a result row or the note of a passed turn may take a second line. */
-  #game .wall-score { flex-wrap: wrap; row-gap: 0; }
+  /* Beside the board the seats have the height for a row each, so a name has the width of the column. */
+  #game .wall-roster > .wall-seat { grid-column: 1 / -1; grid-template: "mark name who note" auto / auto minmax(0, max-content) auto minmax(max-content, 1fr); }
+  #game .wall-roster > .wall-seat small { min-height: 0; text-align: end; }
+  #game .wall-roster.wall-ai > .wall-seat { grid-template: "mark name who note" auto "label label label label" auto / auto minmax(0, max-content) auto minmax(max-content, 1fr); }
+  #game :is(.wall-pass-on, .wall-pass-back) .wall-then::after { top: auto; right: auto; bottom: -9px; left: -7px; translate: 0; rotate: 90deg; }
+  /* Beside the board the tray has the height to spare, so the note of a passed turn may take a second line. */
   #game .wall-tray .wall-skip { white-space: normal; }
   #game .wall-score-top { display: inline; }
 
@@ -784,13 +792,20 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   /* Every pixel of height goes to the table: the title and the rules move over the dock. */
   @container stage (min-width: 460px) and (min-aspect-ratio: 5 / 4) {
     #game .wall-table { grid-template-areas: "board msg" "board seats" "board tray"; grid-template-rows: auto auto minmax(0, 1fr); }
+    #game .wall-tray, #game .wall-score { font-size: var(--type-note); line-height: 18px; }
+    /* Four seats on a phone held sideways: two columns of two-line tags take two rows of height, so the prompt and both
+       buttons under them stay inside the frame. */
+    #game .wall-roster.wall-four:not(.wall-ai) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #game .wall-roster.wall-four:not(.wall-ai) > .wall-seat { grid-column: auto; grid-template: "mark name who" auto "note note note" auto / auto minmax(0, 1fr) auto; }
+    #game .wall-roster.wall-four:not(.wall-ai) > .wall-seat small { min-height: 16px; text-align: start; }
+    #game .wall-roster.wall-four:not(.wall-ai) .wall-then::after { top: calc(50% + 1.5px); right: -11px; bottom: auto; left: auto; translate: 0 -50%; rotate: none; }
     /* Sideways the board column is as wide as the board is tall. A board that would fall below its least points makes the
        table taller than the stage, and the stage scrolls the table as one piece; the tray beside it stays whole in view. */
     #game .gomoku-table {
       gap: 3px 16px; padding: 4px 10px; min-height: max(100cqh, var(--gomoku-board) + 8px);
       grid-template: "board msg" auto "board last" auto "board seats" auto "board tray" minmax(0, 1fr) / max(var(--gomoku-board), 100cqh - 8px) minmax(0, 1fr);
     }
-    #game .wall-turn { font-size: 15px; }
+    #game .wall-turn { font-size: var(--type-body); }
     #game #variant-board:has(.roulette-table) { gap: 4px; padding: 6px 10px; }
     #game .roulette-table { padding: 2px 0; }
     #game .roulette-ring { width: min(100%, calc(100cqh - 40px)); }

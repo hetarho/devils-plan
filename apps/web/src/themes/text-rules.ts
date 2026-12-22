@@ -374,6 +374,13 @@ export const TEXT_RULES: TextRules = {
       kits: ['hi-lo-high', 'hi-lo-low', 'hi-lo-swing'],
       padding: ['.hi-lo-marker'],
     },
+    // Wall Go: the dock under or beside the board. Its rim is drawn 2px outside the box.
+    {
+      draws: ['.wall-tray'],
+      kits: ['board-tray'],
+      padding: ['.wall-tray', '#game .wall-tray'],
+      offset: { top: -2, right: -2, bottom: -2, left: -2 },
+    },
     // 버티는 손: the clock face.
     {
       draws: ['.hold-bid-clock::before'],
@@ -382,6 +389,11 @@ export const TEXT_RULES: TextRules = {
     },
   ],
   wordless: [
+    {
+      file: 'play/styles/tabletop.css',
+      selector: '.wall-edge::before',
+      reason: 'The rail of a wall, between two squares.',
+    },
     {
       file: 'match/styles/match.css',
       selector: `${HIT_TRAY} > .match-picture`,
