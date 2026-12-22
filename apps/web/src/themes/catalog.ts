@@ -78,6 +78,11 @@ export const themes: readonly Theme[] = [
   },
 ];
 
+/** The colour of the page under the browser's bar. index.html carries the default theme's. */
+export function barColor(theme: Theme): string {
+  return theme.workspace?.tokens['--workspace-canvas'] ?? '#12100e';
+}
+
 export function findTheme(id: string | null): Theme {
   return themes.find((theme) => theme.id === id) ?? defaultTheme;
 }

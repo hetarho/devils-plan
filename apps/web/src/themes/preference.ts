@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { setQuietPresentation } from '../ui/effects.ts';
-import { defaultTheme, findTheme } from './catalog.ts';
+import { barColor, defaultTheme, findTheme } from './catalog.ts';
 import type { Theme } from './catalog.ts';
 
 const STORAGE_KEY = 'brain-games-theme';
@@ -34,6 +34,10 @@ export function saveTheme(theme: Theme): void {
   }
 }
 
+export function writeBarColor(doc: Pick<Document, 'querySelector'>, theme: Theme): void {
+  doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', barColor(theme));
+}
+
 /** Apply to the document so popup sheets and announcements outside the React root inherit the theme. */
 export function applyTheme(theme: Theme): void {
   const root = document.documentElement;
@@ -49,6 +53,7 @@ export function applyTheme(theme: Theme): void {
   root.toggleAttribute('data-workspace-monochrome', theme.workspace?.monochrome === true);
   root.toggleAttribute('data-quiet-theme', theme.quiet === true);
   document.title = theme.title;
+  writeBarColor(document, theme);
   setQuietPresentation(theme.quiet === true, theme.imageAssets);
   if (theme !== activeTheme) {
     activeTheme = theme;
