@@ -54,10 +54,11 @@ const signPaths: Partial<Record<string, string>> = {
 const sealedSign = 'M3 6h18v12H3z M3 6l9 7 9-7';
 
 function RouletteSign({ tool, className }: { tool: string | undefined; className: string }) {
+  const path = tool !== undefined && Object.hasOwn(signPaths, tool) ? signPaths[tool] : undefined;
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d={(tool && Object.hasOwn(signPaths, tool) && signPaths[tool]) || sealedSign}
+        d={path ?? sealedSign}
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
