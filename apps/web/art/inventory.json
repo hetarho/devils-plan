@@ -8892,6 +8892,31 @@
     ]
   },
   {
+    "file": "assets/design/rooms-empty.webp",
+    "uses": [
+      {
+        "location": "Rooms.tsx .rooms-empty-picture: illustration above the empty room list message",
+        "kind": "whole",
+        "source": {
+          "width": 322,
+          "height": 334
+        },
+        "largest": {
+          "width": 112,
+          "height": 112
+        },
+        "smallest": {
+          "width": 72,
+          "height": 72
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok",
+        "task": "T518"
+      }
+    ]
+  },
+  {
     "file": "assets/fx/fx-atlas.webp",
     "unused": [],
     "uses": [

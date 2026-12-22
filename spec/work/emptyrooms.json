@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T12:17:24.253Z",
-  "sourceCommit": "8c815092ccb7cf9131dca7aceb5ae8e462eb62a4",
+  "snapshotAt": "2026-12-22T12:23:05.195Z",
+  "sourceCommit": "8efd73abafa8d2662b1c6d438bb73fc935e0cca0",
   "group": {
     "id": "emptyrooms",
     "branch": "yammy/dsnux5h1/8",
@@ -17,6 +17,32 @@
     "taskScope": [
       "T518"
     ],
+    "runner": {
+      "id": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T12:17:49.297Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "826acdb2-ff2a-4567-b469-b08d39d2346b",
       "adapter": "builtin",
@@ -56,21 +82,14 @@
   },
   "summary": {
     "total": 1,
-    "completed": 0,
-    "remaining": 1,
+    "completed": 1,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T518",
-      "title": "An empty room list shows a small picture with its line",
-      "dep": [],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
@@ -80,27 +99,73 @@
         "T518"
       ],
       "lane": null,
-      "owner": "826acdb2-ff2a-4567-b469-b08d39d2346b/worker-1",
+      "owner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d/worker-1",
       "contributors": [
-        "826acdb2-ff2a-4567-b469-b08d39d2346b/worker-1"
+        "826acdb2-ff2a-4567-b469-b08d39d2346b/worker-1",
+        "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d/worker-1"
       ],
-      "status": "blocked",
-      "reason": "T518: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-22T12:13:06.227Z",
       "startCommit": "8c815092ccb7cf9131dca7aceb5ae8e462eb62a4",
+      "verifiedCommit": "967349b8be39339f2083b7e0169177c80a767b61",
+      "submittedBase": "8efd73abafa8d2662b1c6d438bb73fc935e0cca0",
+      "submissionId": "d6f0c048-6c7b-4075-9260-a80925287e76",
+      "submittedAt": "2026-12-22T12:18:53.654Z",
+      "risk": null,
       "dispatch": {
-        "id": "3e279d81-fb28-44f6-9767-e9fefa781520",
-        "runner": "826acdb2-ff2a-4567-b469-b08d39d2346b",
-        "role": "worker",
+        "id": "74cebdfe-d4f9-4508-83f1-a5ae48b4ece3",
+        "runner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "codex",
-        "model": "gpt-6.2-sol",
+        "provider": "claude",
+        "model": "sonnet",
         "status": "finished",
-        "startedAt": "2026-12-22T12:13:25.844Z",
-        "finishedAt": "2026-12-22T12:17:00.035Z",
-        "error": "T518: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
-        "summary": "T518을 구현했습니다. 그림을 사용하는 테마에서만 빈 방 목록의 안내 문구 위에 `apps/web/public/assets/design/rooms-empty.webp`가 표시됩니다. 384×384 투명 WebP는 37,558바이트이며, 밝고 어두운 배경에서 96px로 확인했습니다. `vibe check --tier task`에서 타입 검사와 대상 단위 테스트 20개가 통과했습니다. 웹 전체 테스트, 빌드, 통합 검수는 공동 최종 관문에 인계했고 브라우저 검사는 실행하지 않았습니다. 생성 프롬프트와 검증 결과는 T518 결과에 기록했습니다."
-      }
+        "startedAt": "2026-12-22T12:19:14.941Z",
+        "finishedAt": "2026-12-22T12:22:41.494Z",
+        "error": null,
+        "summary": "Approved: T518, commit 967349b8 against base 8efd73ab. In the default theme, an empty room list now shows a small picture of a table above its line. The loading and retrying states, and the terminal and editor themes, stay text only.\n\nChecked:\n- Picture: 384×384 RGBA WebP, 37,558 bytes, subject 83.9% × 87.0%, transparent corners and no pale edge fringe. It shows the table, brass bell and three stools, with no lettering.\n- Code: only the empty state changes. The texts and `role=\"status\"` stay, and the new sheet styles only the picture, at 72–112 px.\n- Inventory: one inserted entry that matches the CSS sizes and has enough pixels.\n- Tests: the board records typecheck and 315 web tests passing on this commit.\n- Format and lint: I ran Prettier and ESLint on the changed files in the worker's clean worktree at the same commit, and both pass.\n- Overlap: I found no newer changes to the related files on the group branch or `main`.\n\nNot verified: the on-screen look and theme switching in a browser (the owner compares these at selection). The build and `pnpm test` are left to the host's final gate."
+      },
+      "review": {
+        "id": "cc148d60-31e9-4db2-b772-3865f9cb3986",
+        "owner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Approved: T518, commit 967349b8 against base 8efd73ab. In the default theme, an empty room list now shows a small picture of a table above its line. The loading and retrying states, and the terminal and editor themes, stay text only.\n\nChecked:\n- Picture: 384×384 RGBA WebP, 37,558 bytes, subject 83.9% × 87.0%, transparent corners and no pale edge fringe. It shows the table, brass bell and three stools, with no lettering.\n- Code: only the empty state changes. The texts and `role=\"status\"` stay, and the new sheet styles only the picture, at 72–112 px.\n- Inventory: one inserted entry that matches the CSS sizes and has enough pixels.\n- Tests: the board records typecheck and 315 web tests passing on this commit.\n- Format and lint: I ran Prettier and ESLint on the changed files in the worker's clean worktree at the same commit, and both pass.\n- Overlap: I found no newer changes to the related files on the group branch or `main`.\n\nNot verified: the on-screen look and theme switching in a browser (the owner compares these at selection). The build and `pnpm test` are left to the host's final gate.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "apps/web/src/screens/rooms-empty.test.ts:12-28 (T518)",
+            "message": "Optional. The test matches the whole list JSX block and three source lines of ThemeImage.tsx as strings. A harmless change, such as renaming `illustrated` or editing other list markup, would fail it. If the file is touched again, assert only what the acceptance names: ThemeImage, the src, empty alt, width and height, and placement in the empty-list branch only."
+          }
+        ],
+        "commit": "967349b8be39339f2083b7e0169177c80a767b61",
+        "baseCommit": "8efd73abafa8d2662b1c6d438bb73fc935e0cca0",
+        "submissionId": "d6f0c048-6c7b-4075-9260-a80925287e76",
+        "createdAt": "2026-12-22T12:18:54.923Z",
+        "finishedAt": "2026-12-22T12:22:41.328Z"
+      },
+      "steps": [
+        {
+          "taskId": "T518",
+          "commit": "967349b8be39339f2083b7e0169177c80a767b61",
+          "at": "2026-12-22T12:18:53.588Z",
+          "verification": [
+            {
+              "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+              "startedAt": "2026-12-22T12:18:39.977Z",
+              "finishedAt": "2026-12-22T12:18:53.123Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T12:18:39.977Z",
+          "finishedAt": "2026-12-22T12:18:53.123Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -2280,6 +2345,356 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 1003,
+      "at": "2026-12-22T12:17:42.604Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1004,
+      "at": "2026-12-22T12:17:49.356Z",
+      "type": "group",
+      "group": "emptyrooms",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T12:17:49.297Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 1005,
+      "at": "2026-12-22T12:17:49.539Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d/worker-1",
+        "contributors": [
+          "826acdb2-ff2a-4567-b469-b08d39d2346b/worker-1",
+          "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 1006,
+      "at": "2026-12-22T12:17:56.525Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "8cc1cc1f-27a5-43bc-b6c1-cf361b1276ed",
+          "runner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:17:56.525Z"
+        }
+      }
+    },
+    {
+      "sequence": 1007,
+      "at": "2026-12-22T12:17:56.695Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "8cc1cc1f-27a5-43bc-b6c1-cf361b1276ed",
+          "runner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T12:17:56.525Z"
+        }
+      }
+    },
+    {
+      "sequence": 1008,
+      "at": "2026-12-22T12:18:38.366Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1009,
+      "at": "2026-12-22T12:18:39.285Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1010,
+      "at": "2026-12-22T12:18:39.475Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1014,
+      "at": "2026-12-22T12:18:53.654Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "967349b8be39339f2083b7e0169177c80a767b61",
+        "submittedBase": "8efd73abafa8d2662b1c6d438bb73fc935e0cca0",
+        "submissionId": "d6f0c048-6c7b-4075-9260-a80925287e76",
+        "submittedAt": "2026-12-22T12:18:53.654Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T518",
+            "commit": "967349b8be39339f2083b7e0169177c80a767b61",
+            "at": "2026-12-22T12:18:53.588Z",
+            "verification": [
+              {
+                "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+                "startedAt": "2026-12-22T12:18:39.977Z",
+                "finishedAt": "2026-12-22T12:18:53.123Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T12:18:39.977Z",
+            "finishedAt": "2026-12-22T12:18:53.123Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1015,
+      "at": "2026-12-22T12:18:53.739Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "8cc1cc1f-27a5-43bc-b6c1-cf361b1276ed",
+          "runner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:17:56.525Z",
+          "finishedAt": "2026-12-22T12:18:53.739Z",
+          "error": null,
+          "summary": "T518의 타입 검사와 웹 프로젝트 전체 테스트가 통과했습니다. 28개 파일의 테스트 315개가 통과했으며, 마지막 완료 기준에 체크하고 검증 SHA `e4126772c4de7b5f3787bc441462b250455cbf43`를 기록했습니다. 변경은 T518 문서 한 파일에만 적용했습니다. 커밋과 제출은 호스트에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 1016,
+      "at": "2026-12-22T12:18:54.923Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "cc148d60-31e9-4db2-b772-3865f9cb3986",
+          "owner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d/reviewer-1",
+          "status": "reviewing",
+          "commit": "967349b8be39339f2083b7e0169177c80a767b61",
+          "baseCommit": "8efd73abafa8d2662b1c6d438bb73fc935e0cca0",
+          "submissionId": "d6f0c048-6c7b-4075-9260-a80925287e76",
+          "createdAt": "2026-12-22T12:18:54.923Z"
+        }
+      }
+    },
+    {
+      "sequence": 1023,
+      "at": "2026-12-22T12:19:14.941Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "74cebdfe-d4f9-4508-83f1-a5ae48b4ece3",
+          "runner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T12:19:14.941Z"
+        }
+      }
+    },
+    {
+      "sequence": 1024,
+      "at": "2026-12-22T12:19:15.095Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "74cebdfe-d4f9-4508-83f1-a5ae48b4ece3",
+          "runner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T12:19:14.941Z"
+        }
+      }
+    },
+    {
+      "sequence": 1044,
+      "at": "2026-12-22T12:22:41.328Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "cc148d60-31e9-4db2-b772-3865f9cb3986",
+          "owner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Approved: T518, commit 967349b8 against base 8efd73ab. In the default theme, an empty room list now shows a small picture of a table above its line. The loading and retrying states, and the terminal and editor themes, stay text only.\n\nChecked:\n- Picture: 384×384 RGBA WebP, 37,558 bytes, subject 83.9% × 87.0%, transparent corners and no pale edge fringe. It shows the table, brass bell and three stools, with no lettering.\n- Code: only the empty state changes. The texts and `role=\"status\"` stay, and the new sheet styles only the picture, at 72–112 px.\n- Inventory: one inserted entry that matches the CSS sizes and has enough pixels.\n- Tests: the board records typecheck and 315 web tests passing on this commit.\n- Format and lint: I ran Prettier and ESLint on the changed files in the worker's clean worktree at the same commit, and both pass.\n- Overlap: I found no newer changes to the related files on the group branch or `main`.\n\nNot verified: the on-screen look and theme switching in a browser (the owner compares these at selection). The build and `pnpm test` are left to the host's final gate.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "apps/web/src/screens/rooms-empty.test.ts:12-28 (T518)",
+              "message": "Optional. The test matches the whole list JSX block and three source lines of ThemeImage.tsx as strings. A harmless change, such as renaming `illustrated` or editing other list markup, would fail it. If the file is touched again, assert only what the acceptance names: ThemeImage, the src, empty alt, width and height, and placement in the empty-list branch only."
+            }
+          ],
+          "commit": "967349b8be39339f2083b7e0169177c80a767b61",
+          "baseCommit": "8efd73abafa8d2662b1c6d438bb73fc935e0cca0",
+          "submissionId": "d6f0c048-6c7b-4075-9260-a80925287e76",
+          "createdAt": "2026-12-22T12:18:54.923Z",
+          "finishedAt": "2026-12-22T12:22:41.328Z"
+        }
+      }
+    },
+    {
+      "sequence": 1045,
+      "at": "2026-12-22T12:22:41.494Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "74cebdfe-d4f9-4508-83f1-a5ae48b4ece3",
+          "runner": "a3cc0415-a6ba-4ce4-94b4-e42321f2d91d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T12:19:14.941Z",
+          "finishedAt": "2026-12-22T12:22:41.494Z",
+          "error": null,
+          "summary": "Approved: T518, commit 967349b8 against base 8efd73ab. In the default theme, an empty room list now shows a small picture of a table above its line. The loading and retrying states, and the terminal and editor themes, stay text only.\n\nChecked:\n- Picture: 384×384 RGBA WebP, 37,558 bytes, subject 83.9% × 87.0%, transparent corners and no pale edge fringe. It shows the table, brass bell and three stools, with no lettering.\n- Code: only the empty state changes. The texts and `role=\"status\"` stay, and the new sheet styles only the picture, at 72–112 px.\n- Inventory: one inserted entry that matches the CSS sizes and has enough pixels.\n- Tests: the board records typecheck and 315 web tests passing on this commit.\n- Format and lint: I ran Prettier and ESLint on the changed files in the worker's clean worktree at the same commit, and both pass.\n- Overlap: I found no newer changes to the related files on the group branch or `main`.\n\nNot verified: the on-screen look and theme switching in a browser (the owner compares these at selection). The build and `pnpm test` are left to the host's final gate."
+        }
+      }
+    },
+    {
+      "sequence": 1046,
+      "at": "2026-12-22T12:22:41.723Z",
+      "type": "attempt",
+      "group": "emptyrooms",
+      "attemptId": "8b6e7e64-f463-4557-92f8-110f3a6526cf",
+      "taskId": "T518",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
