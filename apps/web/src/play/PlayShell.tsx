@@ -172,7 +172,7 @@ export function PlayShell(props: PlayShellProps) {
         returnFocus={() => heading.current}
       />
       <button type="button" className="muted-button" data-leave onClick={onLeave}>
-        ← 방 나가기
+        ← <span className="shell-long">방 </span>나가기
       </button>
       <header className="screen-heading">
         <div>
@@ -208,7 +208,11 @@ export function PlayShell(props: PlayShellProps) {
           <div className="round-row">
             <span id="round-label">{status.round}</span>
             <span className="round-meta">
-              <span id="score-label" hidden={!status.score}>
+              <span
+                id="score-label"
+                hidden={!status.score}
+                data-series={status.series ? '' : undefined}
+              >
                 {status.score}
               </span>
             </span>
@@ -230,7 +234,7 @@ export function PlayShell(props: PlayShellProps) {
               setOpen(true);
             }}
           >
-            게임 정보
+            <span className="shell-long">게임 </span>정보
           </button>
           <div id="play-info" ref={info} className={`play-info${clipped ? ' is-clipped' : ''}`}>
             <Information

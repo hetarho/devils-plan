@@ -44,18 +44,21 @@
 }
 .sheet-head h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--type-value);
   color: #f1dba9;
+  word-break: keep-all;
 }
 .sheet-close {
-  min-height: 32px;
-  padding: 2px 14px;
+  flex: none;
+  min-height: var(--target-size);
+  padding: 2px 16px;
   border: 1px solid #dabd8560;
   border-radius: 999px;
   background: #0004;
   color: #ead6ae;
-  font-size: 13px;
+  font-size: var(--type-body);
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 .sheet-body {
@@ -67,6 +70,12 @@
   display: grid;
   align-content: start;
   gap: 10px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* The rules read in full here. */
+.sheet-body .match-help {
+  font-size: var(--type-body);
 }
 @media (min-width: 761px) {
   .sheet {

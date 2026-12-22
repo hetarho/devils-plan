@@ -34,7 +34,7 @@
   border-width: 1px;
   border-image: none;
   border-color: currentColor;
-  font-size: 14px;
+  font-size: var(--type-body);
   color: var(--ink-muted);
 }
 
@@ -81,7 +81,7 @@
   border-inline: var(--workspace-tab-border) solid var(--workspace-border);
   border-block-start: var(--workspace-tab-border) solid var(--ink-amber);
   background: var(--workspace-panel);
-  font-size: 15px;
+  font-size: var(--type-body);
   white-space: nowrap;
 }
 
@@ -96,7 +96,7 @@
 }
 
 :root[data-workspace-theme] .screen.compact h1 {
-  font-size: clamp(20px, 3vw, 26px);
+  font-size: clamp(var(--type-value), 3vw, 26px);
 }
 
 :root[data-workspace-theme] .workspace-mark {
@@ -211,7 +211,7 @@
 
 :root[data-workspace-theme] .fx-banner strong {
   color: var(--ink);
-  font-size: clamp(16px, 3vw, 24px);
+  font-size: clamp(var(--type-body), 3vw, 24px);
   text-shadow: none;
 }
 
@@ -228,6 +228,23 @@
     flex-wrap: wrap;
     justify-content: end;
     padding-block: var(--space-1);
+  }
+
+  /* The switch shows its sign so the theme and the sound share one row at 320px; its words stay for screen readers. */
+  .topbar .sound-toggle-icon {
+    display: inline;
+  }
+
+  .topbar .sound-toggle-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  :root[data-workspace-theme] .wordmark {
+    padding-inline: min(var(--workspace-tab-padding), var(--space-2));
   }
 }
 

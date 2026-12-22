@@ -72,7 +72,10 @@ h1:focus { outline: none; }
   --frame-slice: max(12px, var(--frame-width, var(--frame-medium)));
   border-image: var(--kit-panel);
   border-image-width: var(--frame-slice);
+  /* A frame that sets no room of its own still starts its words inside the rim. */
+  padding: var(--inset-panel-top) var(--inset-panel-right) var(--inset-panel-bottom) var(--inset-panel-left);
 }
+:where(button).frame { padding-inline: var(--space-2); }
 .panel {
   --frame-width: var(--frame-medium);
   background-color: #201b19;
@@ -85,11 +88,17 @@ h1:focus { outline: none; }
 .primary, .secondary, .muted-button {
   min-height: var(--target-size);
   padding: 5px var(--space-3);
-  font-size: 13px;
+  font-size: var(--type-body);
   font-weight: 720;
+  /* One line stays at the target size. A long label breaks between its words and the button grows. */
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 .primary, .secondary {
   --frame-width: var(--frame-small);
+  /* The border and this padding together also clear the 8px corners of the art. */
+  padding-block: calc(var(--inset-button-primary-top) + var(--space-1)) calc(var(--inset-button-primary-bottom) + var(--space-1));
   background-color: #38291e;
   background-size: auto, 330px;
 }
@@ -133,9 +142,9 @@ h1:focus { outline: none; }
 @media (hover: hover) { .muted-button:hover { color: var(--ink); } }
 .full { width: 100%; }
 
-.subtle { color: var(--ink-muted); font-size: 14px; line-height: 1.65; }
+.subtle { color: var(--ink-muted); font-size: var(--type-note); line-height: 1.65; }
 .intro { margin-top: var(--space-2); }
-label, legend { color: var(--ink); font-size: 13px; font-weight: 680; }
+label, legend { color: var(--ink); font-size: var(--type-note); font-weight: 680; }
 input:not([type="checkbox"], [type="radio"]), select {
   min-height: var(--target-size);
   width: 100%;
@@ -146,6 +155,6 @@ input:not([type="checkbox"], [type="radio"]), select {
   background-size: auto, 350px;
   color: var(--ink);
   padding: var(--space-2) var(--space-3);
-  font-size: 16px;
+  font-size: var(--type-body);
 }
 input::placeholder { color: var(--ink-soft); }

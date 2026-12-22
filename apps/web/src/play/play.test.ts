@@ -112,6 +112,15 @@ describe('status', () => {
     }
   });
 
+  it('keeps the longer place of a series score until the game is over (DESIGN-7)', () => {
+    const view = sampleView();
+    const games = [...view.settings.games, ...view.settings.games];
+    const series = { ...view, settings: { ...view.settings, games } } as RoomView;
+    expect(statusModel(series)).toMatchObject({ series: true });
+    expect(statusModel(series).score).toMatch(/^현재 \d+점 · 합계 \d+점$/);
+    expect(statusModel({ ...series, stage: 'finished' }).series).toBe(false);
+  });
+
   it('names a legend game by its entry and shows its own progress (GAMES-23)', () => {
     const base = sampleView();
     const legend = (gameId: string, entry: string, table?: object) =>

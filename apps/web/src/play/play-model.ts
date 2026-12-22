@@ -95,6 +95,8 @@ export interface StatusModel {
   round: string;
   question: string;
   score: string;
+  /** The score names this game's points and the total of the series, so its place is longer. */
+  series: boolean;
   finished: boolean;
   spectator: boolean;
   /** The room's cumulative score, put in the game information when the table shows the match score. */
@@ -163,10 +165,13 @@ function questionLabel(view: RoomView, finished: boolean): string {
   return view.puzzle?.prompt ?? '';
 }
 
+const inSeries = (view: RoomView, finished: boolean): boolean =>
+  !finished && view.settings.games.length > 1;
+
 function scoreLabel(view: RoomView, finished: boolean): string {
   const me = playerOf(view);
   if (!view.playing || !me) return '';
-  if (!finished && view.settings.games.length > 1) {
+  if (inSeries(view, finished)) {
     return `현재 ${String(me.gameScores[view.gameIndex] ?? 0)}점 · 합계 ${String(me.totalScore)}점`;
   }
   return `${String(me.flagHits ?? me.totalScore)}점`;
@@ -191,6 +196,7 @@ export function statusModel(view: RoomView, tableShowsScore = false): StatusMode
     round: roundLabel(view, finished),
     question: questionLabel(view, finished),
     score: tableShowsScore ? '' : scoreLabel(view, finished),
+    series: inSeries(view, finished),
     finished,
     spectator: !view.playing,
     roomScore: tableShowsScore && me ? `${String(me.totalScore)}점` : '',

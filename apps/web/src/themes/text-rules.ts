@@ -69,6 +69,16 @@ const GAUGE = "[data-match-style='word-gauge']";
 export const TEXT_RULES: TextRules = {
   boxes: [
     {
+      draws: [':where(:root:not([data-image-free])) .primary'],
+      kits: ['button-primary'],
+      padding: ['.primary'],
+    },
+    {
+      draws: [':where(:root:not([data-image-free])) .secondary'],
+      kits: ['button-secondary'],
+      padding: ['.secondary'],
+    },
+    {
       draws: ['.match-prop-hint-card'],
       kits: ['paper-card'],
       padding: [`${WORD_CELL}:is(.match-prop-hint-card, .match-prop-hint-card-hot)`],

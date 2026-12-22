@@ -3,8 +3,8 @@
 body:has(#game:not([hidden])) { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
 body:has(#game:not([hidden])) .topbar { flex: none; }
 body:has(#game:not([hidden])) .topbar-inner { min-height: 44px; width: min(1560px, calc(100% - 28px)); }
-body:has(#game:not([hidden])) .wordmark { font-size: 17px; }
-body:has(#game:not([hidden])) .topbar .secondary { min-height: 30px; padding-block: 2px; font-size: 12px; }
+body:has(#game:not([hidden])) .wordmark { font-size: var(--type-body); }
+body:has(#game:not([hidden])) .topbar .secondary { min-height: 30px; padding-block: 3px; }
 body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width: min(1560px, calc(100% - 28px)); }
 
 #game:not([hidden]) {
@@ -12,10 +12,15 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px 14px; align-items: center;
 }
 #game > [data-leave] { grid-area: 1 / 1; margin: 0; white-space: nowrap; }
+/* The first word of a shell button. Where the row is short it is only spoken, and the rest of the label stands alone. */
+#game .shell-long { white-space: pre; }
 #game > .screen-heading { grid-area: 1 / 2; margin: 0; min-width: 0; }
 #game > .screen-heading > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-width: 0; }
-#game h1 { font-size: clamp(19px, 2.1vw, 26px); line-height: 1.25; }
-#game .game-origin, #game #game-settings, #game .spectator-badge { margin: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+#game h1 { font-size: clamp(var(--type-value), 2.1vw, 26px); line-height: 1.25; word-break: keep-all; }
+#game .game-origin, #game #game-settings, #game .spectator-badge { margin: 0; font-size: var(--type-note); line-height: 1.4; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
+#game .spectator-badge { white-space: nowrap; }
+#game > .game-warning p { word-break: keep-all; overflow-wrap: anywhere; }
+#game > .game-warning button { min-block-size: var(--target-size); min-inline-size: var(--target-size); white-space: nowrap; }
 
 #game > .game-layout {
   grid-area: 2 / 1 / 3 / -1; height: 100%; min-height: 0; align-items: stretch;
@@ -32,39 +37,38 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 
 /* The status panel: round, clock and score first, then what a table parks here to be consulted. */
 #game .answer-panel { position: relative; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 12px 14px 14px; }
-#game .answer-panel h2 { font-size: clamp(17px, 1.7vw, 22px); }
-#game .round-row { flex-wrap: wrap; gap: 2px 10px; }
+#game .answer-panel h2 { font-size: clamp(var(--type-body), 1.7vw, 22px); word-break: keep-all; }
+#game .round-row { flex-wrap: wrap; gap: 2px 10px; font-size: var(--type-note); }
+/* The clock keeps its line while it is not shown, so its coming and going moves neither the table nor the board. */
+#game .game-layout:not(.finished-layout) > .answer-panel > #answer-clock[hidden] { display: block !important; visibility: hidden; min-block-size: 1lh; }
 #game .round-row > *, #game .round-meta > * { white-space: nowrap; }
 #game .info-toggle { display: none; }
 .play-info, .table-info { display: grid; gap: 10px; min-width: 0; }
 #game .play-info { margin-top: 12px; }
 .play-info > :is(.players, .reveal-box, .winner, .room-score) { margin: 0; }
+.play-info > .players li { font-size: var(--type-body); }
 /* The outcome, then the final standings, come before the records in the markup itself, so the reading and focus order
    is the order on screen and the first rank stays in view when the records run long. */
 .table-info:not(:has(.match-info > *)) { display: none; }
-#game .play-info:not(:has(.match-info > *, :is(.players, .reveal-box, .winner, .game-level, .room-score):not([hidden]))) { display: none; }
-/* The applied level's values: folded until asked for, so opening the panel never moves the table. */
+#game .play-info:not(:has(.match-info > *, :is(.players, .reveal-box, .winner, .room-score):not([hidden]))) { display: none; }
 /* The room's cumulative score, named by its scope so it is never read as the match score on the table. */
-.room-score { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; font-size: 13px; font-weight: 750; color: #ead6ae; }
+.room-score { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; font-size: var(--type-note); font-weight: 750; color: #ead6ae; }
 .room-score[hidden] { display: none; }
-.room-score > b { font-size: 17px; color: #fff1d0; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.game-level { margin: 0; padding: 8px 10px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; font-size: 13px; }
-.game-level > summary { cursor: pointer; font-size: 13px; font-weight: 750; color: #ead6ae; }
-.game-level .level-sheet { margin-top: 6px; }
+.room-score > b { font-size: var(--type-value); color: #fff1d0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .match-info { display: grid; gap: 8px; min-width: 0; color: #e6dcc6; }
 .match-info:empty { display: none; }
 .match-info .match-surface { padding: 8px; }
-.match-info .match-grid { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
-.match-info .match-cell { font-size: 12px; min-height: 30px; }
+.match-info .match-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
+.match-info .match-cell { font-size: var(--type-body); min-height: 30px; }
 /* A board of squares kept as a record stays a board, only smaller. */
 .match-info :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) { width: min(100%, 240px); justify-self: center; }
 .match-info :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) .match-grid { grid-template-columns: repeat(var(--match-columns), minmax(0, 1fr)); gap: 2px; }
-.match-info :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) .match-cell { min-height: 0; font-size: 10px; }
+.match-info :is([data-match-style="mosaic"], [data-match-style="chess"], [data-match-style="fence"], [data-match-style="scene"]) .match-cell { min-height: 0; font-size: var(--type-tight); }
 .match-info [data-match-style="fence"] { --fence-rail: 2px; }
-.match-info > h3 { margin: 4px 0 0; font-size: 13px; color: #ead6ae; }
-.match-info > .match-results { padding: 8px 10px 8px 26px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; font-size: 13px; line-height: 1.6; }
+.match-info > h3 { margin: 4px 0 0; font-size: var(--type-body); color: #ead6ae; }
+.match-info > .match-results { padding: 8px 10px 8px 26px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; font-size: var(--type-body); line-height: 1.5; }
 .match-info > details { margin: 0; padding: 8px 10px; border: 1px solid #dabd8530; border-radius: 7px; background: #0003; }
-.match-info > details > summary { cursor: pointer; font-size: 13px; font-weight: 750; color: #ead6ae; }
+.match-info > details > summary { cursor: pointer; font-size: var(--type-body); font-weight: 750; color: #ead6ae; }
 .match-info .roulette-seats { grid-template-columns: minmax(0, 1fr); }
 .match-info .roulette-seats li { grid-row: auto; grid-column: auto; }
 .match-info .auc-record-head { padding: 4px 2px; }
@@ -77,40 +81,43 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .table-layout > .board-panel { grid-area: stage; }
   #game .table-layout > .answer-panel { grid-area: status; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 6px 12px 7px; overflow: visible; }
   #game .table-layout > .answer-panel > * { flex: 1 1 100%; margin: 0; order: 6; }
-  #game .table-layout > .answer-panel > .round-row { flex: 1 1 auto; order: 1; font-size: 12px; }
-  #game .table-layout > .answer-panel > #question { flex: 0 1 auto; order: 2; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #game .table-layout > .answer-panel > #answer-clock { flex: 0 0 auto; order: 3; font-size: 12px; min-width: 4.8em; text-align: end; }
-  #game .table-layout > .answer-panel:has(> #answer-clock[data-public-turn]) > .round-row {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  #game .table-layout > .answer-panel > #answer-clock[data-public-turn] {
+  #game .table-layout > .answer-panel > .round-row { display: contents; }
+  /* Every item has the width of its longest words from the start (digits and spaces .6em, Hangul 1em), so whether the
+     line breaks follows from the window and the game alone, and the panel keeps one height while a game is played.
+     Clock "59분 59초 남음", round "10라운드 / 10", roulette "10라운드 · 30번째 턴", score "123점",
+     series "현재 123점 · 합계 1234점". */
+  #game .table-layout > .answer-panel > #answer-clock {
+    flex: none;
     order: -1;
-    inline-size: 7.8em;
+    min-inline-size: calc(7.7em + 8px);
     padding-inline: 6px;
-    border-inline-start: 2px solid var(--ink-amber);
-    background: #fff0c218;
-    color: #ffe9ab;
-    font-size: 14px;
+    border-inline-start: 2px solid transparent;
+    font-size: var(--type-note);
     font-variant-numeric: tabular-nums;
-    text-align: start;
     white-space: nowrap;
   }
-  /* The status line keeps one height when a table phase has no visible clock. */
-  #game .table-layout > .answer-panel > #answer-clock[hidden][data-idle] { display: block !important; visibility: hidden; }
-  #game .table-layout > .answer-panel > .info-toggle { flex: 0 0 auto; order: 4; }
-  /* The auction's lots keep their place when "게임 정보" appears after the first round: the line has its height already. */
-  #game .table-layout:has(.auc > .auc-floor) > .answer-panel > .round-row { min-height: 28px; }
-  #game .table-layout > .answer-panel > :is(#question-help, .progress, .play-info),
-  #game .garden-layout:not(.finished-layout) > .answer-panel > #question { display: none; }
-  #game .table-layout > .answer-panel:has(.match-info > *, .play-info > :is(.players, .reveal-box, .winner, .game-level, .room-score):not([hidden])) > .info-toggle,
-  #game .table-layout > .answer-panel > .info-toggle[aria-expanded="true"] { display: inline-flex; }
+  #game .table-layout > .answer-panel > #answer-clock[data-public-turn] {
+    border-color: var(--ink-amber);
+    background: #fff0c218;
+    color: #ffe9ab;
+  }
+  #game .table-layout > .answer-panel #round-label { flex: 1 0 7.2em; order: 1; }
+  #game .table-layout:has(.roulette-table) > .answer-panel #round-label { flex-basis: 10.8em; }
+  #game .table-layout > .answer-panel .round-meta { flex: none; order: 2; justify-content: end; min-inline-size: 2.8em; max-inline-size: 100%; }
+  #game .table-layout > .answer-panel .round-meta:has(> [data-series]) { min-inline-size: min(100%, 13.2em); }
+  #game .table-layout > .answer-panel .round-meta:has(> #score-label[hidden]) { display: none; }
+  /* Only the narrow status column beside a fence board is too slim for the series on one line. */
+  #game .table-layout > .answer-panel #score-label { white-space: normal; word-break: keep-all; }
+  /* The way into the game information is always there, so it never arrives in the middle of a game. */
+  #game .table-layout > .answer-panel > .info-toggle { display: inline-flex; flex: none; order: 4; margin-inline-start: auto; }
+  /* The question of a table is the game's own title or stands on the table. */
+  #game .table-layout > .answer-panel > :is(#question, #question-help, .progress, .play-info) { display: none; }
   #game .table-layout #round-actions:has(> :not([hidden])) { display: flex; gap: 8px; margin-top: 2px; }
   #game .table-layout #round-actions > * { flex: 1 1 0; min-height: 36px; padding-block: 3px; }
   #game .table-layout #round-actions > .replay-choice:not([hidden]) { flex: 2 1 0; gap: 0 6px; }
-  #game .table-layout .replay-choice label { display: flex; flex-direction: column; font-size: 11px; }
+  #game .table-layout .replay-choice label { display: flex; flex-direction: column; font-size: var(--type-note); }
   /* The values take exactly the caption's line, so the row and the table keep their size. */
-  #game .table-layout .replay-choice > .level-summary { font-size: 11px; line-height: 17px; }
+  #game .table-layout .replay-choice > .level-summary { font-size: var(--type-note); line-height: 20px; }
   #game .table-layout .replay-choice :is(select, button) { min-height: 44px; margin-top: 0; padding-block: 3px; }
   #game .table-layout #game-pieces:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 10px; }
   #game .table-layout #game-pieces > * { margin: 0; }
@@ -118,8 +125,9 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 /* A small phone: the status line closes up so the round, my pieces, the clock and the way into the game information
    stay on one row. */
 @media (max-width: 400px) {
-  #game .table-layout > .answer-panel { gap: 2px 6px; padding-inline: 10px; }
-  #game .table-layout .round-row, #game .table-layout .round-meta { gap: 2px 6px; }
+  /* The panel's 8px border and 4px clear the 12px corner of its frame. */
+  #game .table-layout > .answer-panel { gap: 2px 6px; padding-inline: 4px; }
+  #game .table-layout .info-toggle .shell-long { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 /* A wide window keeps the status panel beside the table. It shows what fits; the rest opens in the sheet. */
 @media (min-width: 1180px) and (min-height: 600px) {
@@ -132,8 +140,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .table-layout > .answer-panel > .info-toggle[aria-expanded="true"] { display: inline-flex; align-self: start; margin-top: 8px; }
 }
 #game .info-toggle, .match-help-toggle, .match-chip {
-  align-items: center; min-height: 28px; padding: 1px 10px; border: 1px solid #dabd8560; border-radius: 999px; background: #0004;
-  color: #ead6ae; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  align-items: center; min-height: 28px; padding: 1px 10px; border: 1px solid #dabd8560; border-radius: 14px; background: #0004;
+  color: #ead6ae; font-size: var(--type-note); font-weight: 700; white-space: nowrap; cursor: pointer;
 }
 @media (hover: hover) { :is(#game .info-toggle, .match-help-toggle, .match-chip):hover { border-color: #f1d08f; color: #fff1cf; } }
 
@@ -148,9 +156,9 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .match-panel:has(.match-table[hidden]) { grid-template: "head" auto "dock" minmax(0, 1fr) / minmax(0, 1fr); }
 .match-head { grid-area: head; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; align-items: center; }
 #game .match-action-heading { grid-column: 1; margin: 0; font-size: clamp(16px, 1.8vw, 21px); }
-/* The chips never take the heading's room: they keep to their side and cut a long name short. */
+/* The chips never take the heading's room: they keep to their side, and a long name goes on between its words. */
 .match-chips { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; justify-content: end; gap: 4px 6px; max-width: min(46cqw, 320px); min-width: 0; }
-.match-chip { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; line-height: 24px; }
+.match-chip { display: inline-block; max-width: 100%; padding-block: 3px; line-height: 20px; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .match-shelf { display: grid; gap: 12px; }
 .match-chips:empty { display: none; }
 .match-chip::before { content: "▤"; margin-right: 5px; font-weight: 400; opacity: .8; }
@@ -528,12 +536,20 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   body:has(#game:not([hidden])) main.shell { width: calc(100% - 16px); }
   #game:not([hidden]) { padding: 6px 0 8px; gap: 6px 10px; }
   #game > .screen-heading { padding-right: 82px; min-height: 30px; align-items: center; }
-  /* Neither the title nor a legend game's origin line is cut: where they do not fit side by side, the origin goes
-     whole under the title. The row keeps its height either way. */
+  /* Neither the title nor the origin line is cut: where they do not fit side by side, the origin goes whole under the
+     title. Two lines are 43px, inside the height of the way out. */
   #game > .screen-heading > div { align-items: baseline; align-content: center; }
   #game h1 { flex: none; max-width: 100%; }
-  #game .game-origin { flex: none; overflow: visible; line-height: 15px; }
+  #game .game-origin { flex: none; line-height: 18px; }
+  #game > [data-leave] .shell-long { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
   #game #game-settings { display: none; }
+}
+/* A phone has no room for the longest origin line (18.6em) between the way out and the site controls, so the heading
+   takes the whole row: the title stands between them and the origin has a line of its own under all three. */
+@media (max-width: 459px) {
+  #game > [data-leave] { z-index: 1; align-self: start; }
+  #game > .screen-heading { grid-column: 1 / -1; padding-right: 0; }
+  #game h1 { flex: 1 0 100%; display: grid; min-height: 44px; padding-inline: 82px; align-content: center; }
 }
 
 /* A narrow stage stacks the table over the dock, where each group of buttons is one labelled row. */
@@ -567,8 +583,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
    beside its button. */
 @media (max-width: 760px), (max-height: 520px) {
   #game .game-layout:not(.table-layout, .finished-layout) .answer-panel { padding: 8px 10px 9px; }
-  #game .game-layout:not(.table-layout, .finished-layout) .answer-panel h2 { margin: 6px 0 0; font-size: 16px; }
-  #game .game-layout:not(.table-layout, .finished-layout) #question-help { margin: 2px 0 0; font-size: 12px; }
+  #game .game-layout:not(.table-layout, .finished-layout) .answer-panel h2 { margin: 6px 0 0; font-size: var(--type-body); }
+  #game .game-layout:not(.table-layout, .finished-layout) #question-help { margin: 2px 0 0; font-size: var(--type-note); }
   #game .game-layout:not(.table-layout, .finished-layout) .progress { margin-block: 4px; }
   #game .game-layout:not(.table-layout) #answer-form { margin-top: 8px; }
   #game .game-layout:not(.table-layout) #answer-form:has(#answer-controls input[type="number"]) { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }

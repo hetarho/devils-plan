@@ -1107,123 +1107,6 @@
   },
   {
     "file": "play/styles/play.css",
-    "selector": "body:has(#game:not([hidden])) .topbar .secondary",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .game-origin",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game #game-settings",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .spectator-badge",
-    "kind": "size",
-    "value": "12px"
-  },
-  { "file": "play/styles/play.css", "selector": ".room-score", "kind": "size", "value": "13px" },
-  { "file": "play/styles/play.css", "selector": ".game-level", "kind": "size", "value": "13px" },
-  {
-    "file": "play/styles/play.css",
-    "selector": ".game-level > summary",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": ".match-info .match-cell",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": ".match-info :is([data-match-style='mosaic'], [data-match-style='chess'], [data-match-style='fence'], [data-match-style='scene']) .match-cell",
-    "kind": "size",
-    "value": "10px"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": ".match-info > h3",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": ".match-info > .match-results",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": ".match-info > details > summary",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .table-layout > .answer-panel > .round-row",
-    "kind": "size",
-    "value": "12px",
-    "at": "@media (max-width: 1179px), (max-height: 599px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .table-layout > .answer-panel > #question",
-    "kind": "size",
-    "value": "14px",
-    "at": "@media (max-width: 1179px), (max-height: 599px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .table-layout > .answer-panel > #answer-clock",
-    "kind": "size",
-    "value": "12px",
-    "at": "@media (max-width: 1179px), (max-height: 599px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .table-layout > .answer-panel > #answer-clock[data-public-turn]",
-    "kind": "size",
-    "value": "14px",
-    "at": "@media (max-width: 1179px), (max-height: 599px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .table-layout .replay-choice label",
-    "kind": "size",
-    "value": "11px",
-    "at": "@media (max-width: 1179px), (max-height: 599px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .table-layout .replay-choice > .level-summary",
-    "kind": "size",
-    "value": "11px",
-    "at": "@media (max-width: 1179px), (max-height: 599px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .info-toggle",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": ".match-help-toggle",
-    "kind": "size",
-    "value": "12px"
-  },
-  { "file": "play/styles/play.css", "selector": ".match-chip", "kind": "size", "value": "12px" },
-  {
-    "file": "play/styles/play.css",
     "selector": "#game .match-panel:is([data-density='1'], [data-density='2']) .match-caption",
     "kind": "size",
     "value": "12px"
@@ -1398,13 +1281,6 @@
     "kind": "size",
     "value": "12px",
     "at": "@container stage (max-width: 559px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .game-layout:not(.table-layout, .finished-layout) #question-help",
-    "kind": "size",
-    "value": "12px",
-    "at": "@media (max-width: 760px), (max-height: 520px)"
   },
   {
     "file": "play/styles/play.css",
@@ -2375,17 +2251,6 @@
     "value": "12px",
     "at": "@container stage (max-height: 600px)"
   },
-  { "file": "styles/design-system.css", "selector": ".primary", "kind": "size", "value": "13px" },
-  { "file": "styles/design-system.css", "selector": ".secondary", "kind": "size", "value": "13px" },
-  {
-    "file": "styles/design-system.css",
-    "selector": ".muted-button",
-    "kind": "size",
-    "value": "13px"
-  },
-  { "file": "styles/design-system.css", "selector": ".subtle", "kind": "size", "value": "14px" },
-  { "file": "styles/design-system.css", "selector": "label", "kind": "size", "value": "13px" },
-  { "file": "styles/design-system.css", "selector": "legend", "kind": "size", "value": "13px" },
   {
     "file": "styles/effects.css",
     "selector": ".fx-banner span",
@@ -2419,7 +2284,6 @@
     "value": "700 12px/1 var(--font-text)"
   },
   { "file": "styles/modes.css", "selector": ".tour-log ul", "kind": "size", "value": "12.5px" },
-  { "file": "styles/sheet.css", "selector": ".sheet-close", "kind": "size", "value": "13px" },
   { "file": "styles/style.css", "selector": "#name-count", "kind": "size", "value": "12px" },
   { "file": "styles/style.css", "selector": ".order-title", "kind": "size", "value": "13px" },
   { "file": "styles/style.css", "selector": "#game-order", "kind": "size", "value": "14px" },
@@ -2665,18 +2529,6 @@
     "selector": ":root[data-image-free] .gem-card::after",
     "kind": "size",
     "value": "650 clamp(9px, 1.2vmin, 12px) / 1.2 var(--font-text)"
-  },
-  {
-    "file": "themes/workspace.css",
-    "selector": ".topbar .theme-picker select",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "themes/workspace.css",
-    "selector": ":root[data-workspace-theme] .wordmark",
-    "kind": "size",
-    "value": "15px"
   },
   {
     "file": "games/gradation/gradation.css",
@@ -3106,24 +2958,6 @@
     "kind": "padding",
     "value": "panel: 0 3px 0 1px",
     "at": "@container stage (max-height: 600px)"
-  },
-  {
-    "file": "styles/design-system.css",
-    "selector": ".frame",
-    "kind": "padding",
-    "value": "panel: not described"
-  },
-  {
-    "file": "styles/design-system.css",
-    "selector": ":where(:root:not([data-image-free])) .primary",
-    "kind": "padding",
-    "value": "button-primary: not described"
-  },
-  {
-    "file": "styles/design-system.css",
-    "selector": ":where(:root:not([data-image-free])) .secondary",
-    "kind": "padding",
-    "value": "button-secondary: not described"
   },
   {
     "file": "styles/style.css",
