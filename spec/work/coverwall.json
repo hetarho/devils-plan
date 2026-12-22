@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T10:48:05.068Z",
+  "sourceCommit": "79643702a6462e622f65dc30676e9566f55249e5",
+  "group": {
+    "id": "coverwall",
+    "branch": "yammy/dsnart5h/4",
+    "status": "active",
+    "createdAt": "2026-12-22T10:41:05.902Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T511"
+    ],
+    "lastRun": {
+      "id": "369a0f5b-7a44-490b-b882-75bfa7b44cba",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T10:41:11.179Z",
+      "stoppedAt": "2026-12-22T10:47:50.001Z",
+      "dispatched": 1,
+      "outcome": "needs-attention",
+      "failures": [
+        {
+          "attempt": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+          "role": "worker",
+          "error": "T511: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+        }
+      ],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 0,
+    "remaining": 1,
+    "running": 0,
+    "review": 0,
+    "blocked": 1,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T511",
+      "title": "The Wall Go cover lies on the shared charcoal table",
+      "dep": [],
+      "status": "blocked"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "group": "coverwall",
+      "taskId": "T511",
+      "tasks": [
+        "T511"
+      ],
+      "lane": null,
+      "owner": "369a0f5b-7a44-490b-b882-75bfa7b44cba/worker-1",
+      "contributors": [
+        "369a0f5b-7a44-490b-b882-75bfa7b44cba/worker-1"
+      ],
+      "status": "blocked",
+      "reason": "T511: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+      "createdAt": "2026-12-22T10:41:11.672Z",
+      "startCommit": "79643702a6462e622f65dc30676e9566f55249e5",
+      "dispatch": {
+        "id": "bc03ee6f-78be-419e-8222-22fe25007976",
+        "runner": "369a0f5b-7a44-490b-b882-75bfa7b44cba",
+        "role": "worker",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.2-sol",
+        "status": "finished",
+        "startedAt": "2026-12-22T10:41:34.683Z",
+        "finishedAt": "2026-12-22T10:47:49.292Z",
+        "error": "T511: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+        "summary": "Codex 이미지 생성으로 [Wall Go 커버](/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/coverwall-T511-67d93d80/apps/web/public/assets/covers/boundary.webp)를 교체했습니다. 불투명 1440×640 WebP는 230,876바이트이며, 보드는 가운데 정사각형 너비의 88.3%를 차지합니다. 96px 정사각형과 1440×317 가로 띠에서 말 네 개를 확인했습니다. 타입 검사와 ARCH-15 단위 검사 18개가 통과했습니다. 전체 웹 스위트, 빌드, 통합 검사는 공유 최종 관문에 인계했습니다."
+      }
+    }
+  ],
+  "history": [
+    {
+      "sequence": 395,
+      "at": "2026-12-22T10:41:06.029Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "coverwall",
+        "branch": "yammy/dsnart5h/4",
+        "status": "preparing",
+        "createdAt": "2026-12-22T10:41:05.902Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T511"
+        ]
+      }
+    },
+    {
+      "sequence": 396,
+      "at": "2026-12-22T10:41:06.162Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 397,
+      "at": "2026-12-22T10:41:11.205Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "369a0f5b-7a44-490b-b882-75bfa7b44cba",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:41:11.179Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 398,
+      "at": "2026-12-22T10:41:11.672Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+        "group": "coverwall",
+        "taskId": "T511",
+        "tasks": [
+          "T511"
+        ],
+        "lane": null,
+        "owner": "369a0f5b-7a44-490b-b882-75bfa7b44cba/worker-1",
+        "contributors": [
+          "369a0f5b-7a44-490b-b882-75bfa7b44cba/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T10:41:11.672Z",
+        "startCommit": "79643702a6462e622f65dc30676e9566f55249e5"
+      }
+    },
+    {
+      "sequence": 399,
+      "at": "2026-12-22T10:41:29.937Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 400,
+      "at": "2026-12-22T10:41:34.683Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "bc03ee6f-78be-419e-8222-22fe25007976",
+          "runner": "369a0f5b-7a44-490b-b882-75bfa7b44cba",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:41:34.683Z"
+        }
+      }
+    },
+    {
+      "sequence": 401,
+      "at": "2026-12-22T10:41:34.716Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "bc03ee6f-78be-419e-8222-22fe25007976",
+          "runner": "369a0f5b-7a44-490b-b882-75bfa7b44cba",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T10:41:34.683Z"
+        }
+      }
+    },
+    {
+      "sequence": 428,
+      "at": "2026-12-22T10:47:49.050Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 429,
+      "at": "2026-12-22T10:47:49.238Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "committing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T511: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 430,
+      "at": "2026-12-22T10:47:49.292Z",
+      "type": "attempt",
+      "group": "coverwall",
+      "attemptId": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+      "taskId": "T511",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "bc03ee6f-78be-419e-8222-22fe25007976",
+          "runner": "369a0f5b-7a44-490b-b882-75bfa7b44cba",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:41:34.683Z",
+          "finishedAt": "2026-12-22T10:47:49.292Z",
+          "error": "T511: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+          "summary": "Codex 이미지 생성으로 [Wall Go 커버](/home/deep/haeram/.gusta-worktrees/devils-plan-bffa2f08/coverwall-T511-67d93d80/apps/web/public/assets/covers/boundary.webp)를 교체했습니다. 불투명 1440×640 WebP는 230,876바이트이며, 보드는 가운데 정사각형 너비의 88.3%를 차지합니다. 96px 정사각형과 1440×317 가로 띠에서 말 네 개를 확인했습니다. 타입 검사와 ARCH-15 단위 검사 18개가 통과했습니다. 전체 웹 스위트, 빌드, 통합 검사는 공유 최종 관문에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 431,
+      "at": "2026-12-22T10:47:50.002Z",
+      "type": "group",
+      "group": "coverwall",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "369a0f5b-7a44-490b-b882-75bfa7b44cba",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T10:41:11.179Z",
+          "stoppedAt": "2026-12-22T10:47:50.001Z",
+          "dispatched": 1,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "67d93d80-0f38-445d-be83-e9c6c78eea92",
+              "role": "worker",
+              "error": "T511: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
