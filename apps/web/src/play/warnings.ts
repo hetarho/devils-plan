@@ -17,6 +17,8 @@ export interface WarningState {
   refusals: number;
   /** The last refusal of the row, kept through a retry. */
   refused: string;
+  /** The last refusal found no other on show, so the warning comes back into view with it. */
+  returned: boolean;
   /** The lost-connection notice was dismissed and stays away until the connection returns. */
   connectionDismissed: boolean;
 }
@@ -39,11 +41,13 @@ export function createWarningStore(): WarningStore {
     message: '',
     refusals: 0,
     refused: '',
+    returned: false,
     connectionDismissed: false,
     show: (message) => {
       set((state) => ({
         message,
         refused: message,
+        returned: !state.message,
         refusals: state.message || state.refused === message ? state.refusals + 1 : 1,
       }));
     },

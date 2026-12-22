@@ -67,7 +67,11 @@ describe('refusal count', () => {
     expect(shownWarning(store.getState(), false)).toBeNull();
     expect(markup(store)).not.toMatch(/data-re/);
     store.getState().show('다시');
-    expect(markup(store)).toContain('data-refusals="2" data-repeat="even"');
+    // Back from hidden it is a return, which arrives anew; a repeat on the shown warning is not.
+    expect(markup(store)).toContain('data-refusals="2" data-repeat="even" data-returned=""');
+    store.getState().show('다시');
+    expect(markup(store)).toContain('data-refusals="3" data-repeat="odd"');
+    expect(markup(store)).not.toContain('data-returned');
     store.getState().clear();
     expect(repeatCue(store.getState())).toBeUndefined();
     store.getState().show('다른 까닭');
@@ -127,6 +131,17 @@ describe('warning sheet', () => {
     }
     expect(block('@keyframes warning-again-even')).toContain('translate: -6px 0');
     expect(block('@keyframes warning-again-odd')).toBe(block('@keyframes warning-again-even'));
+  });
+
+  it('arrives before the cue when a repeat brings the hidden warning back', () => {
+    const arrival = /^animation: (.+);$/.exec(block(`${LOUD}:not([hidden])`))?.[1] ?? '';
+    const lasts = arrival.split(' ')[1] ?? '';
+    expect(lasts).toMatch(/s$/);
+    for (const cue of ['even', 'odd']) {
+      expect(block(`${LOUD}[data-returned][data-repeat="${cue}"]:not([hidden])`)).toBe(
+        `animation: ${arrival}, warning-again-${cue} .36s ease-out ${lasts};`,
+      );
+    }
   });
 
   it('moves only where motion is welcome, and marks a repeat steadily elsewhere', () => {

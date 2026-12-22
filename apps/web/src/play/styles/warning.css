@@ -1,10 +1,13 @@
 /* The motion of the private warning (PLAY-8); its place and look stay in styles/style.css. The element carries
    data-repeat from the second refusal in a row on. It alternates, and so do the two equal keyframes: only a changed
-   animation name restarts the cue on an element that stays mounted. */
+   animation name restarts the cue on an element that stays mounted. A repeat that
+   brings a hidden warning back has data-returned: it arrives first, then gives the cue. */
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-quiet-theme]) .game-warning:not([hidden]) { animation: warning-arrive .22s ease-out; }
   :root:not([data-quiet-theme]) .game-warning[data-repeat="even"]:not([hidden]) { animation: warning-again-even .36s ease-out; }
   :root:not([data-quiet-theme]) .game-warning[data-repeat="odd"]:not([hidden]) { animation: warning-again-odd .36s ease-out; }
+  :root:not([data-quiet-theme]) .game-warning[data-returned][data-repeat="even"]:not([hidden]) { animation: warning-arrive .22s ease-out, warning-again-even .36s ease-out .22s; }
+  :root:not([data-quiet-theme]) .game-warning[data-returned][data-repeat="odd"]:not([hidden]) { animation: warning-arrive .22s ease-out, warning-again-odd .36s ease-out .22s; }
 }
 
 /* Without motion each repeat switches a steady outline instead. */

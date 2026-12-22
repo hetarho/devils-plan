@@ -18,6 +18,7 @@ export function GameWarning({
 }) {
   const state = useStore(store);
   const warning = shownWarning(state, connectionLost);
+  const repeat = repeatCue(state);
   return (
     <aside
       id="game-warning"
@@ -25,7 +26,8 @@ export function GameWarning({
       hidden={!warning}
       data-connection={warning?.connection ? '' : undefined}
       data-refusals={state.message ? state.refusals : undefined}
-      data-repeat={repeatCue(state)}
+      data-repeat={repeat}
+      data-returned={repeat && state.returned ? '' : undefined}
     >
       <p id="game-warning-text" role="alert">
         {warning?.text ?? ''}
