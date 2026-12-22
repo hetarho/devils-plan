@@ -8133,7 +8133,7 @@
     "file": "assets/ui/hit-tray.webp",
     "uses": [
       {
-        "location": "match.css .match-prop-pot-tray > .match-picture: empty pot; fixed 12px corner shown, in 38px, 42px and 54px square boxes",
+        "location": "match.css .match-prop-pot-tray > .match-picture: empty pot; fixed 12px corner shown, in 36px, 38px, 42px and 54px square boxes",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -8158,7 +8158,7 @@
         "task": "T449"
       },
       {
-        "location": "match.css .match-prop-deck-empty > .match-picture: empty deck; fixed 12px corner shown, in 38px, 42px and 54px square boxes",
+        "location": "match.css .match-prop-deck-empty > .match-picture: empty deck; fixed 12px corner shown, in 36px, 38px, 42px and 54px square boxes",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -13680,7 +13680,7 @@
     "uses": [
       {
         "frame": "limit-plaque",
-        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 66px below, 58px at density 1 and 2; visible object 436x438 of the 512px cell",
+        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 62px below, 56px at density 1 and 2 and on a strip under 290px; visible object 436x438 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13691,8 +13691,8 @@
           "height": 90
         },
         "smallest": {
-          "width": 58,
-          "height": 58
+          "width": 56,
+          "height": 56
         },
         "informative": true,
         "growing": false,
@@ -13700,7 +13700,7 @@
       },
       {
         "frame": "limit-plaque-exact",
-        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 66px below, 58px at density 1 and 2; visible object 444x444 of the 512px cell",
+        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 62px below, 56px at density 1 and 2 and on a strip under 290px; visible object 444x444 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13711,8 +13711,8 @@
           "height": 90
         },
         "smallest": {
-          "width": 58,
-          "height": 58
+          "width": 56,
+          "height": 56
         },
         "informative": true,
         "growing": false,
@@ -13720,7 +13720,7 @@
       },
       {
         "frame": "limit-plaque-over",
-        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 66px below, 58px at density 1 and 2; visible object 442x443 of the 512px cell",
+        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 62px below, 56px at density 1 and 2 and on a strip under 290px; visible object 442x443 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13731,8 +13731,8 @@
           "height": 90
         },
         "smallest": {
-          "width": 58,
-          "height": 58
+          "width": 56,
+          "height": 56
         },
         "informative": true,
         "growing": false,
@@ -13740,7 +13740,7 @@
       },
       {
         "frame": "pot-pile-small",
-        "location": "[data-role=\"pot\"] > .match-picture, under 12 chips: the pot or deck tray on the gauge strip; 54px from 900px, 38px at density 1 and 2; visible object 316x318 of the 512px cell",
+        "location": "[data-role=\"pot\"] > .match-picture, under 12 chips: the pot or deck tray on the gauge strip; 54px from 900px, 42px below, 38px at density 1 and 2, 36px for the pot on a strip under 290px (the deck is words alone there); visible object 316x318 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13751,8 +13751,8 @@
           "height": 54
         },
         "smallest": {
-          "width": 38,
-          "height": 38
+          "width": 36,
+          "height": 36
         },
         "informative": true,
         "growing": false,
@@ -13760,7 +13760,7 @@
       },
       {
         "frame": "pot-pile-large",
-        "location": "[data-role=\"pot\"] > .match-picture, 12 chips or more: the pot or deck tray on the gauge strip; 54px from 900px, 38px at density 1 and 2; visible object 442x373 of the 512px cell",
+        "location": "[data-role=\"pot\"] > .match-picture, 12 chips or more: the pot or deck tray on the gauge strip; 54px from 900px, 42px below, 38px at density 1 and 2, 36px for the pot on a strip under 290px (the deck is words alone there); visible object 442x373 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13771,8 +13771,8 @@
           "height": 54
         },
         "smallest": {
-          "width": 38,
-          "height": 38
+          "width": 36,
+          "height": 36
         },
         "informative": true,
         "growing": false,
@@ -13780,7 +13780,7 @@
       },
       {
         "frame": "stay-plaque",
-        "location": ".match-prop-stay-plaque > .match-picture: my stay button; 100px, 52px at density 1 and 2; visible object 437x276 of the 512px cell",
+        "location": ".match-prop-stay-plaque > .match-picture: my stay button; 100px, 80px under a 480px window, 52px at density 1 and 2; visible object 437x276 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,
@@ -13800,7 +13800,7 @@
       },
       {
         "frame": "stay-plaque-lit",
-        "location": ".match-prop-stay-plaque hover and press frame; 100px, 52px at density 1 and 2; visible object 444x284 of the 512px cell",
+        "location": ".match-prop-stay-plaque hover and press frame; 100px, 80px under a 480px window, 52px at density 1 and 2; visible object 444x284 of the 512px cell",
         "kind": "whole",
         "source": {
           "width": 512,

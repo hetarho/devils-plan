@@ -73,6 +73,7 @@ const CARD_SLOTS =
   ':where(:root[data-theme]:not([data-image-free])) :is(.match-janggi-empty, .match-janggi-used, .match-code-empty):not(.match-drop-over)';
 const BOARD_ART = 'match/styles/board-art.css';
 const BANK_TABLE = "[data-match-style='bank-table']";
+const HIT_TRAY = "[data-match-style='hit-gauge'] :is(.match-prop-pot-tray, .match-prop-deck-empty)";
 
 /** The boxes of the site. A screen that is repaired adds its boxes here. */
 export const TEXT_RULES: TextRules = {
@@ -321,8 +322,26 @@ export const TEXT_RULES: TextRules = {
         "#game .match-panel[data-match-layout='bank'] [data-match-style='bank-coins'] .match-prop.match-prop-coin-tray",
       ],
     },
+    // HIT, STAY: the nameplates.
+    {
+      draws: [
+        '.match-seat-plate',
+        ".match-seat:is([data-seat-state='folded'], [data-seat-state='out'], [data-seat-state='left']) .match-seat-plate",
+        '.match-seat[data-seat-turn] .match-seat-plate',
+      ],
+      kits: ['hit-plate', 'hit-plate-dim', 'hit-plate-lit'],
+      padding: [
+        '.match-seat-plate',
+        ".match-panel[data-match-layout='hit']:is([data-density='1'], [data-density='2']) .match-seat-plate",
+      ],
+    },
   ],
   wordless: [
+    {
+      file: 'match/styles/match.css',
+      selector: `${HIT_TRAY} > .match-picture`,
+      reason: 'The empty pot or deck tray; its words stand beside or under it.',
+    },
     {
       file: BOARD_ART,
       selector: `${ART} [data-match-style='eq-line'] .match-tone-paper`,

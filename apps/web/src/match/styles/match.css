@@ -1345,35 +1345,36 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 }
 
 /* The strip. The limit on its medallion and my sum beside it are the largest numbers on the table. */
-#game .match-panel [data-match-style="hit-gauge"] {
-  padding: 3px 10px 2px; border: 1px solid #c9a25866; border-radius: 10px;
+#game .match-panel [data-match-style="hit-gauge"][data-match-style] {
+  container: hit-gauge / inline-size; padding: 3px 6px 2px; border: 1px solid #c9a25866; border-radius: 10px;
   background: radial-gradient(ellipse at 30% 0, #8a6a3236, transparent 70%), linear-gradient(#141a15e6, #0f1310e6);
   box-shadow: inset 0 1px #f3d79a26, 0 3px 8px #0007;
 }
-[data-match-style="hit-gauge"] .match-grid { display: flex; align-items: center; justify-content: flex-start; gap: 6px; }
+[data-match-style="hit-gauge"] .match-grid { display: flex; align-items: center; justify-content: flex-start; gap: 4px; }
 /* The limit and my sum stand together; the pot takes the middle of what is left and the deck the end. */
 [data-match-style="hit-gauge"] .match-cell[data-role="pot"] { margin-inline: auto; }
 [data-match-style="hit-gauge"] .match-cell {
   flex: 0 1 auto; min-width: 0; min-height: 0; padding: 0; gap: 0; background: none; border: 0; box-shadow: none; overflow: visible;
-  color: #f6ecd6; font-size: 13px; line-height: 1.15;
+  color: #f6ecd6; font-size: var(--type-note); line-height: 1.15;
 }
 [data-match-style="hit-gauge"] .match-cell.match-prop { --prop-scale: 1; }
-[data-match-style="hit-gauge"] .match-token-label { font: 650 17px/1.1 var(--font-display); color: #f8edd4; }
-[data-match-style="hit-gauge"] .match-token-detail { font-size: 12px; line-height: 1.2; color: #ddcfb2; font-weight: 650; }
-.match-cell[data-role="limit"] { --prop-size: 66px; flex: none; width: var(--prop-size); }
+[data-match-style="hit-gauge"] .match-token-label { font: 650 var(--type-body)/1.1 var(--font-display); color: #f8edd4; }
+[data-match-style="hit-gauge"] .match-token-detail { font-size: var(--type-note); line-height: 1.2; color: #ddcfb2; font-weight: 650; }
+.match-cell[data-role="limit"] { --prop-size: 62px; flex: none; width: var(--prop-size); }
 .match-cell[data-role="limit"] > .match-picture { margin: 0; }
 [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-label {
-  font: 650 32px/1 var(--font-display); color: #fff6df; text-shadow: 0 2px 3px #000, 0 0 10px #000c; translate: 0 1px;
+  font: 650 var(--type-heading)/1 var(--font-display); color: #fff6df; text-shadow: 0 2px 3px #000, 0 0 10px #000c; translate: 0 1px;
 }
-/* "제한" sits on a small dark ribbon over the medallion's lower rim. */
+/* "제한" has a small dark ribbon of its own under the medallion: it rises only into the empty edge of the picture. */
 [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-detail {
-  z-index: 1; margin-top: -15px; padding: 1px 7px; border: 1px solid #c9a25899; border-radius: 4px; background: #191512e6;
+  z-index: 1; margin-top: -4px; padding: 0 7px; border: 1px solid #c9a25899; border-radius: 4px; background: #191512e6;
   color: #f3dc9c; letter-spacing: .08em;
 }
-.match-cell[data-role="sum"] { flex: 0 0 auto; padding-inline: 4px 8px; border-inline-end: 1px solid #c9a25840; }
-.match-cell[data-role="sum"]::before { content: "내 합"; font-size: 12px; color: #d8c8a6; font-weight: 650; }
-[data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-label { font: 650 32px/1.05 var(--font-display); color: #fff6df; text-shadow: 0 2px 3px #000; }
-[data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-detail { font-size: 13px; color: #e7dcc4; white-space: nowrap; }
+/* My sum keeps room for its longest line ("17 남음"), so the pot and the deck stay where they are. */
+.match-cell[data-role="sum"] { flex: 0 0 auto; min-width: 59px; padding-inline: 2px 4px; border-inline-end: 1px solid #c9a25840; }
+.match-cell[data-role="sum"]::before { content: "내 합"; font-size: var(--type-note); color: #d8c8a6; font-weight: 650; }
+[data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-label { font: 650 var(--type-title)/1.05 var(--font-display); color: #fff6df; text-shadow: 0 2px 3px #000; }
+[data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-detail { color: #e7dcc4; white-space: nowrap; }
 /* At my limit exactly the medallion lights up; over it, it cracks and the words say how far over. */
 [data-match-style="hit-gauge"] .match-cell[data-role="sum"].match-tone-exact > .match-token-label { color: #ffd76a; }
 [data-match-style="hit-gauge"] .match-cell[data-role="sum"].match-tone-exact > .match-token-detail { color: #ffd76a; }
@@ -1381,28 +1382,41 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 [data-match-style="hit-gauge"] .match-cell[data-role="sum"].match-tone-over > .match-token-detail { color: #ffb19f; }
 .match-cell[data-role="pot"], .match-cell[data-role="deck"] { --prop-size: 42px; --prop-trim: 6px; }
 .match-cell[data-role="deck"] { flex: none; width: 58px; }
-/* The pot lies beside its words: the chips over the base bet and when it rises. */
+/* The pot takes what is left: its chips beside the amount, and under both the base bet and when it rises. */
 [data-match-style="hit-gauge"] .match-cell[data-role="pot"] {
-  flex: 0 1 150px; display: grid; grid-template-columns: var(--prop-size) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 4px; align-items: center; justify-items: start; text-align: start;
+  flex: 1 1 0; max-width: 190px; display: grid; grid-template-columns: var(--prop-size) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 3px; align-items: center; justify-items: start; text-align: start;
 }
 /* The picture column has the pot's own size: the generic `min(100%, …)` width would come to nothing in an auto column. */
-[data-match-style="hit-gauge"] .match-cell[data-role="pot"] > .match-picture { grid-row: 1 / span 2; width: var(--prop-size); }
-.match-cell[data-role="pot"] > .match-token-label { align-self: end; }
-.match-cell[data-role="pot"] > .match-token-detail { align-self: start; font-size: 11px; word-break: keep-all; overflow-wrap: normal; }
+[data-match-style="hit-gauge"] .match-cell[data-role="pot"] > .match-picture { width: var(--prop-size); }
+.match-cell[data-role="pot"] > .match-token-detail { grid-column: 1 / -1; word-break: keep-all; overflow-wrap: normal; }
 .match-cell.match-prop-pot-tray { --prop-trim: 11px; }
 [data-match-style="hit-gauge"] :is(.match-prop-pot-tray, .match-prop-deck-empty) > .match-picture {
   border-width: 0; border-image: var(--kit-hit-tray);
 }
 @media (min-width: 900px) {
+  #game .match-panel [data-match-style="hit-gauge"][data-match-style] { padding-inline: 10px; }
   .match-cell[data-role="limit"] { --prop-size: 90px; }
-  [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-label,
-  [data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-label { font-size: 44px; }
-  [data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-detail { font-size: 15px; }
-  .match-cell[data-role="sum"]::before { font-size: 13px; }
+  [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-label { font-size: var(--type-title); }
+  [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-detail { margin-top: -6px; }
+  .match-cell[data-role="sum"] { min-width: 76px; }
+  [data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-label { font-size: var(--type-result); }
+  [data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-detail { font-size: var(--type-body); }
   .match-cell[data-role="pot"], .match-cell[data-role="deck"] { --prop-size: 54px; --prop-trim: 8px; }
-  [data-match-style="hit-gauge"] .match-cell[data-role="pot"] { flex-basis: 260px; column-gap: 8px; }
-  [data-match-style="hit-gauge"] :is([data-role="pot"], [data-role="deck"]) > .match-token-label { font-size: 21px; }
-  .match-cell[data-role="pot"] > .match-token-detail { font-size: 12px; }
+  [data-match-style="hit-gauge"] .match-cell[data-role="pot"] { max-width: 270px; column-gap: 8px; }
+  [data-match-style="hit-gauge"] .match-cell[data-role="pot"] > .match-picture { grid-row: 1 / span 2; }
+  .match-cell[data-role="pot"] > .match-token-label { align-self: end; }
+  .match-cell[data-role="pot"] > .match-token-detail { grid-column: 2; align-self: start; }
+  [data-match-style="hit-gauge"] :is([data-role="pot"], [data-role="deck"]) > .match-token-label { font-size: var(--type-value); }
+}
+/* A narrow strip (a 320px phone): the medallion and the pot draw a little smaller and the deck is its words alone. Its
+   picture stays in place with no height, so a card I draw still slides in from there. */
+@container hit-gauge (max-width: 289px) {
+  [data-match-style="hit-gauge"] .match-grid { gap: 3px; }
+  #game .match-panel[data-match-layout="hit"] .match-cell[data-role="limit"] { --prop-size: 56px; }
+  #game .match-panel[data-match-layout="hit"] .match-cell[data-role="limit"] > .match-token-detail { margin-top: -3px; }
+  #game .match-panel[data-match-layout="hit"] .match-cell[data-role="pot"] { --prop-size: 36px; --prop-trim: 6px; column-gap: 2px; }
+  #game .match-panel[data-match-layout="hit"] .match-cell[data-role="deck"] { width: 46px; }
+  #game .match-panel[data-match-layout="hit"] [data-match-style="hit-gauge"] [data-role="deck"] > .match-picture { aspect-ratio: auto; height: 0; margin: 0; visibility: hidden; }
 }
 
 /* The seats: two walnut nameplates per row. */
@@ -1412,7 +1426,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-cell.match-seat {
   container: hit-seat / inline-size;
   display: block; min-height: 0; padding: 0; border: 0; border-radius: 8px; background: none; box-shadow: none; overflow: visible;
-  text-align: start; color: #f6ead2; font-size: 14px;
+  text-align: start; color: #f6ead2; font-size: var(--type-note);
 }
 .match-seat-plate {
   position: relative; display: grid; align-content: center; gap: 2px; min-height: 54px; padding: 5px 11px;
@@ -1423,21 +1437,21 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   border-image: var(--kit-hit-plate-dim);
 }
 .match-seat[data-seat-turn] .match-seat-plate { border-image: var(--kit-hit-plate-lit); }
-.match-seat-head { display: flex; align-items: center; gap: 5px; min-width: 0; line-height: 1.2; }
-.match-seat-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: #f8ecd2; text-shadow: 0 1px 2px #000; }
-.match-seat-chips { flex: none; margin-left: auto; padding-left: 4px; white-space: nowrap; font: 650 14px/1 var(--font-display); color: #f3d68f; text-shadow: 0 1px 2px #000; }
+.match-seat-head { display: flex; align-items: center; gap: 5px; min-width: 0; min-height: 22px; line-height: 1.2; }
+.match-seat-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--type-body); color: #f8ecd2; text-shadow: 0 1px 2px #000; }
+.match-seat-chips { flex: none; margin-left: auto; padding-left: 4px; white-space: nowrap; font: 650 var(--type-body)/1 var(--font-display); color: #f3d68f; text-shadow: 0 1px 2px #000; }
 .match-seat-dealer {
-  flex: none; display: grid; place-items: center; width: 21px; height: 21px; font: 650 12px/1 var(--font-display); font-style: normal;
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px; font: 650 var(--type-note)/1 var(--font-display); font-style: normal;
   color: #3a2a17; border-radius: 50%; background-color: #e4c88b;
   background-repeat: no-repeat; background-position: center; background-size: contain;
   filter: drop-shadow(0 1px 1px #000a);
 }
-.match-seat-me { flex: none; padding: 1px 4px; border-radius: 3px; background: #f1e2bd; color: #3a2a17; font-size: 12px; line-height: 1.2; }
+.match-seat-me { flex: none; padding: 1px 4px; border-radius: 3px; background: #f1e2bd; color: #3a2a17; font-size: var(--type-note); line-height: 1.2; }
 .match-seat-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-height: 27px; }
-.match-seat-hand { --card-width: 19px; --card-pad: 2px; display: flex; flex: none; flex-wrap: wrap; row-gap: 3px; max-width: 100%; align-items: end; }
+.match-seat-hand { --card-width: 22px; --card-pad: 2px; display: flex; flex: none; flex-wrap: wrap; row-gap: 3px; max-width: 100%; align-items: end; }
 .match-mini-card {
-  flex: none; display: grid; place-items: start; width: var(--card-width); height: 27px; padding: var(--card-pad) 0 0 var(--card-pad); box-sizing: border-box; letter-spacing: -.04em;
-  font: 650 12px/1 var(--font-display); font-style: normal; color: #2e2116;
+  flex: none; display: grid; place-items: start; width: var(--card-width); height: 30px; padding: var(--card-pad) 0 0 var(--card-pad); box-sizing: border-box; letter-spacing: -.04em;
+  font: 650 var(--type-body)/1 var(--font-display); font-style: normal; color: #2e2116;
   background: #efe1be; border-radius: 3px; outline: 1px solid #805c36; outline-offset: -1px;
   filter: drop-shadow(-1px 1px 1px #0008);
 }
@@ -1455,7 +1469,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-mini-card:not([data-drawn]) + .match-mini-card[data-drawn] { margin-left: 5px; }
 .match-seat-hand[data-fan] > .match-mini-card:not([data-drawn]) + .match-mini-card[data-drawn] { margin-left: 3px; }
 .match-mini-card[data-drawn] { translate: 0 -2px; }
-.match-seat-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.2; color: #eadcc0; text-shadow: 0 1px 2px #000; }
+.match-seat-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-width: 0; min-height: max(19px, var(--seat-mark-size, 18px)); font-size: var(--type-note); font-weight: 700; line-height: 1.2; color: #eadcc0; text-shadow: 0 1px 2px #000; }
 .match-seat-mark { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 :where(:root[data-theme]:not([data-image-free])) :is(.match-seat-stayed, .match-seat-folded)::before {
   content: ""; flex: none; width: var(--seat-mark-size, 18px); aspect-ratio: 1;
@@ -1464,7 +1478,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-seat-stayed { --seat-mark: var(--theme-asset-image, url("/assets/matches/hit/stayed-flat.svg")); }
 .match-seat-folded { --seat-mark: var(--theme-asset-image, url("/assets/matches/hit/folded-flat.svg")); }
 .match-seat-turn { color: #ffe08a; }
-.match-seat-turn::before { content: "▶"; font-size: 10px; }
+.match-seat-turn::before { content: "▶"; font-size: var(--type-tight); }
 .match-seat-bet { color: #f6d2c4; }
 .match-seat-sum { font-family: var(--font-display); color: #fff1cf; }
 .match-seat-place, .match-seat-award { font-family: var(--font-display); color: #ffe08a; }
@@ -1477,12 +1491,11 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 @media (min-width: 900px) {
   [data-match-style="hit-gauge"] .match-grid { gap: 18px; }
   .match-seat-plate { min-height: 72px; padding: 7px 18px 7px 16px; gap: 3px; }
-  .match-seat-name, .match-seat-chips { font-size: 16px; }
-  .match-seat-dealer { width: 24px; height: 24px; font-size: 13px; }
+  .match-seat-head { min-height: 24px; }
+  .match-seat-dealer { width: 24px; height: 24px; }
   .match-seat-row { min-height: 34px; }
-  .match-mini-card { height: 33px; font-size: 15px; }
+  .match-mini-card { height: 33px; }
   .match-seat-hand { --card-width: 23px; --card-pad: 3px; }
-  .match-seat-marks { font-size: 14px; }
   .match-seat-marks { --seat-mark-size: 22px; }
   @container hit-seat (min-width: 160px) {
     :where(:root[data-theme]:not([data-image-free])) [data-match-layout="hit"]:not([data-density="2"]) .match-seat-hand {
@@ -1508,29 +1521,70 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   }
 }
 
+/* A narrow nameplate has three lines that keep their height through a game: the marks of dealer and me with the name,
+   the hand with the chips, and what sets the seat apart. */
+@container hit-seat (max-width: 239px) {
+  .match-seat-plate {
+    grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-rows: minmax(22px, auto) minmax(30px, auto) auto;
+    row-gap: 1px; column-gap: 0; padding-inline: 6px;
+  }
+  .match-seat-head, .match-seat-row { display: contents; }
+  .match-seat-dealer { grid-area: 1 / 1; margin-right: 3px; }
+  .match-seat-me { grid-area: 1 / 2; margin-right: 3px; }
+  .match-seat-name { grid-area: 1 / 3 / 2 / -1; align-self: center; }
+  .match-seat-hand { grid-area: 2 / 1 / 3 / 4; align-self: center; }
+  .match-seat-chips { grid-area: 2 / 4; align-self: center; justify-self: end; margin: 0; padding-left: 3px; }
+  .match-seat-marks { grid-area: 3 / 1 / 4 / -1; column-gap: 6px; }
+}
+/* The lines of a wide window hold its larger dealer mark and cards, whether a seat has them or not. */
+@media (min-width: 900px) {
+  @container hit-seat (max-width: 239px) {
+    .match-seat-plate { grid-template-rows: minmax(24px, auto) minmax(33px, auto) auto; }
+  }
+}
+
 /* My cards: the hidden ones carry a violet ribbon and a shut eye, the open one is plain; the values are large. */
 /* My cards and the reveal place keep their caption beside them, not over them, so the table gives the seats that line. */
-#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); align-items: center; gap: 6px; }
-#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] > .match-caption { margin: 0; font-size: 12px; line-height: 1.3; word-break: keep-all; }
-/* My cards stand in one row that narrows each card to 50px before a sixth one wraps. */
+#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] { container: hit-cards / inline-size; display: grid; grid-template-columns: 3.6em minmax(0, 1fr); align-items: center; gap: 6px; font-size: var(--type-note); }
+#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] > .match-caption { margin: 0; font-size: var(--type-note); line-height: 1.3; word-break: keep-all; }
+/* My cards stand in one row that narrows each card to 46px before a sixth one wraps. */
 [data-match-layout="hit"] [data-match-style="card-board"] .match-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-[data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-cell { flex: 0 1 62px; min-width: 50px; }
+[data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-cell { flex: 0 1 62px; min-width: 46px; }
+/* "비공개" stays on one line under the narrowest card. */
+[data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-cell.match-prop:not(.match-drop) { padding-inline: 0; }
 /* The reveal place is one wide slot whose words run beside the picture's width, not squeezed under it. */
 [data-match-layout="hit"] [data-match-style="card-board"] .match-grid > .match-drop { flex: 1 1 100%; }
 [data-match-layout="hit"] [data-match-style="card-board"] .match-drop { word-break: keep-all; }
-#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] .match-drop > .match-token-label { font-size: 13px; }
+#game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] .match-drop > .match-token-label { font-size: var(--type-body); }
+/* A narrow place gives the caption's column to the five cards; the caption stays as their name. */
+@container hit-cards (max-width: 299px) {
+  #game .match-panel[data-match-layout="hit"] [data-match-style="card-board"][data-match-style] > .match-caption {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  #game .match-panel[data-match-layout="hit"] [data-match-style="card-board"] > .match-grid { grid-column: 1 / -1; }
+}
 [data-match-layout="hit"] [data-match-style="card-board"] .match-prop { --prop-size: 58px; --prop-scale: 1; }
 @media (min-width: 900px) { [data-match-layout="hit"] [data-match-style="card-board"] .match-prop { --prop-size: 76px; } }
 /* The value fills the card face at every size and never runs past it: 22px on a 58px card, 18px or more on the smallest. */
-.match-prop:is(.match-prop-card-face, .match-prop-card-face-private) > .match-token-label { color: #33261a; text-shadow: none; font: 650 clamp(18px, calc(var(--prop-size) * .38), 26px)/1 var(--font-display); }
-[data-match-layout="hit"] [data-match-style="card-board"] .match-prop > .match-token-detail { font-size: 12px; }
+.match-prop:is(.match-prop-card-face, .match-prop-card-face-private) > .match-token-label { color: #33261a; text-shadow: none; font: 650 clamp(var(--type-value), calc(var(--prop-size) * .38), 26px)/1 var(--font-display); }
+[data-match-layout="hit"] [data-match-style="card-board"] .match-prop > .match-token-detail { font-size: var(--type-note); }
 [data-match-layout="hit"] [data-match-style="card-board"] .match-prop-card-face-private > .match-token-detail { color: #d9c4ef; }
 
 /* My move: the deck and the stay plaque side by side, each a drawn object whose label stays under it. */
 .match-prop-stay-plaque { --prop-size: 100px; --prop-trim: 22px; }
 [data-match-layout="hit"] .match-dock .match-control-list { flex-wrap: nowrap; justify-content: space-around; }
 [data-match-layout="hit"] .match-dock .match-control { flex: 1 1 0; min-width: 0; }
-[data-match-layout="hit"] .match-dock .match-token-detail { font-size: 12px; }
+[data-match-layout="hit"] .match-dock .match-token-detail { font-size: var(--type-note); }
+/* On a phone the section's name stays for assistive technology and the objects draw smaller, so each has room for its words. */
+@media (max-width: 479px) {
+  #game .match-panel[data-match-layout="hit"] .match-dock .match-controls > .match-caption {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  [data-match-layout="hit"] .match-dock .match-prop-card-deck { --prop-size: 60px; }
+  [data-match-layout="hit"] .match-dock .match-prop-stay-plaque { --prop-size: 80px; --prop-trim: 18px; }
+  [data-match-layout="hit"] .match-dock .match-prop-chip { --prop-size: 44px; }
+  [data-match-layout="hit"] .match-dock :is(.match-prop-chip-stack, .match-prop-card-back) { --prop-size: 52px; }
+}
 
 /* When even the tightest faces leave the seats taller than their zone, the seats scroll as one piece, never the page:
    the strip and my cards (with the reveal place) stay in view, and my move stays whole beside the table or under it.
@@ -1559,21 +1613,16 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   #game .match-panel[data-match-layout="hit"][data-match-layout] .match-head:not(.match-help-whole) > .match-help:not([hidden]) + .match-help-toggle { grid-row: 1; grid-column: 2; }
 }
 /* Tighter faces at any width, chosen by the height there is. The seats, the strip and my cards are never put away (the
-   view marks them `keep`), so when the comfortable faces do not fit, these do: a lower strip with numerals still 30px,
-   slimmer plates, smaller cards of mine whose values stay 18px or more, and my move as one row of objects with their
-   words beside them and the raise on one line. */
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"][data-match-style] { padding: 2px 8px 1px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="limit"] { --prop-size: 58px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell:is([data-role="limit"], [data-role="sum"]) > .match-token-label { font-size: 30px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="limit"] > .match-token-detail { margin-top: -13px; }
-/* "내 합" stands beside my sum instead of over it. */
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell[data-role="sum"] {
-  display: grid; grid-template-columns: auto auto; column-gap: 5px; align-items: center; justify-items: center;
-}
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="sum"]::before { grid-row: 1 / span 2; width: 2em; line-height: 1.2; text-align: center; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="sum"] > .match-token-detail { grid-column: 2; }
+   view marks them `keep`), so when the comfortable faces do not fit, these do: a lower strip, slimmer plates, smaller cards of mine
+   and my move as one row of objects with their words beside them and the raise on one line. Only the tightest face
+   takes the smaller step of names, values and buttons. */
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"][data-match-style] { padding: 2px 6px 1px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell[data-role="limit"] { --prop-size: 56px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-label { font-size: var(--type-heading); }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell[data-role="limit"] > .match-token-detail { margin-top: -3px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-gauge"] .match-cell[data-role="sum"] > .match-token-label { font-size: var(--type-title); }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-cell:is([data-role="pot"], [data-role="deck"]) { --prop-size: 38px; --prop-trim: 5px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-plate { min-height: 48px; padding: 4px 8px; gap: 1px; }
+.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-plate { min-height: 48px; padding: 5px 6px; gap: 1px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-marks { gap: 2px 4px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="hit-table"] .match-grid { gap: 5px; }
 /* A flat sign carries stay and fold on the tightest illustrated face. */
@@ -1581,9 +1630,9 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 .match-panel[data-match-layout="hit"][data-density="2"] .match-seat-marks { --seat-mark-size: 19px; }
-.match-panel[data-match-layout="hit"][data-density="2"] .match-mini-card { height: 25px; }
-.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-hand { --card-width: 18px; --card-pad: 2px; }
-.match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) :is(.match-seat-name, .match-seat-chips) { font-size: 13px; }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-mini-card { height: 27px; font-size: var(--type-note); }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-hand { --card-width: 20px; --card-pad: 2px; }
+.match-panel[data-match-layout="hit"][data-density="2"] :is(.match-seat-name, .match-seat-chips) { font-size: var(--type-note); }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-seat-row { min-height: 27px; gap: 2px 5px; }
 .match-panel[data-match-layout="hit"][data-density="1"] [data-match-style="card-board"] .match-prop { --prop-size: 52px; }
 .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-prop { --prop-size: 44px; }
@@ -1597,7 +1646,7 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
 .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-prop:not(.match-drop) > .match-token-detail {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-dealer { width: 18px; height: 18px; font-size: 11px; }
+.match-panel[data-match-layout="hit"][data-density="2"] .match-seat-dealer { width: 20px; height: 20px; }
 .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-grid > .match-cell { min-width: 44px; }
 /* My move: the section's name stays for assistive technology; each object stands left of its words. */
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-controls > .match-caption {
@@ -1609,30 +1658,44 @@ button.match-prop:not(:disabled):active > .match-picture { background-position: 
   flex: 1 1 0; min-width: 0; column-gap: 4px; min-height: 48px; padding: 2px 3px; text-align: start; word-break: keep-all; overflow-wrap: normal;
 }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-picture { grid-row: 1 / span 2; margin-block: 0; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-label { align-self: end; font-size: 13px; line-height: 1.15; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-detail { align-self: start; font-size: 11px; line-height: 1.15; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-label { align-self: end; line-height: 1.15; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-detail { align-self: start; line-height: 1.15; }
+#game .match-panel[data-match-layout="hit"][data-density="2"] .match-dock .match-token-detail { font-size: var(--type-tight); }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control.match-prop > .match-token-label:last-child { grid-row: 1 / span 2; align-self: center; }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-prop-stay-plaque { --prop-size: 52px; --prop-trim: 11px; }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry { flex-wrap: nowrap; align-items: center; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry input { box-sizing: border-box; width: 84px; min-width: 0; height: 44px; padding-block: 0; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry label { display: flex; align-items: center; gap: 6px; font-size: var(--type-note); }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry input { box-sizing: border-box; width: 76px; min-width: 0; height: 44px; padding-block: 0; }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry button { min-height: 44px; }
 /* Beside the table (a phone on its side, a short window) my move is two objects to a row, each whole with its words. */
 #game .match-panel[data-match-layout="hit"][data-arrange="side"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 #game .match-panel[data-match-layout="hit"][data-arrange="side"]:is([data-density="1"], [data-density="2"]) .match-dock .match-entry { justify-content: space-between; }
-/* The reveal place is one low row: the empty slot, then its words beside it at 12px or more. */
+/* Three bets on a narrow phone: each object stands over its words, and the line that explains it stays for assistive
+   technology. */
+@media (max-width: 479px) {
+  #game .match-panel[data-match-layout="hit"][data-arrange="stack"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list:has(> :nth-child(3)) > .match-control.match-prop {
+    display: flex; flex-direction: column; justify-content: flex-start; text-align: center;
+  }
+  #game .match-panel[data-match-layout="hit"][data-arrange="stack"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list:has(> :nth-child(3)) > .match-control.match-prop > .match-token-label { align-self: center; }
+  #game .match-panel[data-match-layout="hit"][data-arrange="stack"]:is([data-density="1"], [data-density="2"]) .match-dock .match-control-list:has(> :nth-child(3)) > .match-control.match-prop > .match-token-detail {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+}
+/* The reveal place is one low row: the empty slot, then its words beside it. */
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop {
   display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; justify-items: start;
   column-gap: 8px; min-height: 48px; padding: 2px 8px; text-align: start;
 }
 #game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-picture { grid-row: 1 / span 2; width: 34px; margin-block: 0; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-token-label { align-self: end; font-size: 13px; line-height: 1.2; }
-#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-token-detail { align-self: start; font-size: 12px; line-height: 1.2; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-token-label { align-self: end; line-height: 1.2; }
+#game .match-panel[data-match-layout="hit"]:is([data-density="1"], [data-density="2"]) [data-match-style="card-board"] .match-drop.match-prop > .match-token-detail { align-self: start; line-height: 1.2; }
+#game .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-drop.match-prop > .match-token-label { font-size: var(--type-note); }
+#game .match-panel[data-match-layout="hit"][data-density="2"] [data-match-style="card-board"] .match-drop.match-prop > .match-token-detail { font-size: var(--type-tight); }
 
 /* HIT, STAY cues (public/match-view.js, matchCues["draw-limit"]): the seat that took the pot glows, and a card I draw
    turns over from its back as it slides in from the deck. Still with reduced motion. */
 .match-seat[data-seat-award] .match-seat-plate { filter: drop-shadow(0 0 8px #ffd76acc) drop-shadow(0 3px 4px #000a); }
-.match-seat[data-seat-award] .match-seat-award { padding: 0 4px; border-radius: 3px; background: #2a1e0ccc; font-size: 14px; }
+.match-seat[data-seat-award] .match-seat-award { padding: 0 4px; border-radius: 3px; background: #2a1e0ccc; }
 @media (prefers-reduced-motion: no-preference) {
   .match-seat.hit-win { animation: hit-win 1.3s ease-out; }
   .match-cell.hit-card-turn { animation: hit-card-turn .5s cubic-bezier(.3, .8, .4, 1); }
