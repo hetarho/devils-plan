@@ -4265,7 +4265,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6",
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6; GameCover selects engine cover first (boundary-classic uses boundary.webp)",
         "kind": "whole",
         "source": {
           "width": 448,
@@ -4990,7 +4990,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6",
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6; GameCover selects this legend cover when no engine cover is defined",
         "kind": "whole",
         "source": {
           "width": 720,
@@ -5033,7 +5033,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6",
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6; GameCover selects this legend cover when no engine cover is defined",
         "kind": "whole",
         "source": {
           "width": 768,
@@ -5138,7 +5138,7 @@
         "verdict": "ok"
       },
       {
-        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6",
+        "location": "Picker.tsx GameChoice .inductee-choice > .choice-cover; centered object-fit cover; at 1440px 437.5px wide, picture row at least 150px; content and grid alignment can increase it; largest height below is a width-extreme sample, not a proven upper bound; at 320px 270px wide, row at least 108px. Source height is conservative crop at widest and minimum row; resolution follow-up inbox 9da882f6; GameCover selects this legend cover when no engine cover is defined",
         "kind": "whole",
         "source": {
           "width": 768,
