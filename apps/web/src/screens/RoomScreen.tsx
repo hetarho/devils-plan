@@ -24,7 +24,7 @@ export function RoomScreen({ store, session }: { store: AppStore; session: Sessi
   if (!view) {
     // Only a reload that resumes a seat shows the room screen without a view (PLAY-13).
     return (
-      <p className="notice" role="status">
+      <p className="notice" data-tone="wait" role="status">
         방에 다시 연결하는 중…
       </p>
     );
