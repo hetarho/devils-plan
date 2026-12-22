@@ -269,6 +269,7 @@
 - 261222 suggest T446: T462의 검사는 ui-kits.json을 키트 이름을 키로 하는 객체(값은 객체)로 읽고 키트마다 assets/ui/<name>.webp가 있어야 한다. 키트 그림도 inventory에 올려야 한다(아직 안 쓰면 uses를 비우고 unused에 이유). 다른 형식을 쓰려면 art-inventory.ts의 kitNames를 고친다(T446 touches에는 없음)
 - 261222 decided T448: 공용 외곽선을 어떻게 키울지 → 기존 5·8·12px 배치용 테두리는 그대로 두고 그림만 패널·카드 12px, 버튼·필드 8px로 그린다. 대안인 테두리 두께 확대는 320px의 버튼과 조밀한 게임판의 공간을 줄인다. 이미 있는 로비 좌석·게임 상단 소형 버튼의 높이 예외도 유지한다.
 - 261222 decided T449: Keep the empty pot and deck on one walnut tray kit and use the existing whole pictures for chip heaps and plaques. Tight seat faces use flat signs and cards, and the 24px illustrated card is enabled only when the seat has room. This preserves the strip and fan dimensions without cropping the small pictures.
+- 261222 decided T451: 좁은 경매 칸의 표식 → 0.72배 확대율 하한에서도 원·삼각·별과 상태를 읽을 수 있도록 기존 칸 안에 평면 표식과 실제 동전 숫자를 둔다 (대안: 모든 그림을 같은 비율로 키워 좌석과 빙고판의 자리를 바꿈)
 
 ## unlanded
 | id | tag | branch | commit | at |
