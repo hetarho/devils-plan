@@ -56,6 +56,11 @@ describe('result sheet', () => {
       players: view.players.map((player) => ({ ...player, totalScore: 7, gameScores: [7, 0] })),
     };
     expect(resultModel(tied).winner).toContain('공동 우승');
+    const pair = {
+      ...view,
+      players: view.players.map((player, index) => ({ ...player, totalScore: index < 2 ? 7 : 3 })),
+    };
+    expect(resultModel(pair).rows.map((row) => row.rank)).toEqual([1, 1, 3]);
     expect(resultModel(view).rows[0]?.perGame).toHaveLength(2);
     const single = finished({ settings: { ...view.settings, games: ['cube-count'] } });
     expect(resultModel(single).rows[0]?.perGame).toEqual([]);
