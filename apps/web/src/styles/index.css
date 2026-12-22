@@ -5,6 +5,7 @@
 @import '../../public/assets/design/hahmlet-display.css';
 @import '../../public/assets/ui/ui-kits.css';
 @import './design-system.css';
+@import './browser.css';
 @import './style.css';
 @import './modes.css';
 @import './effects.css';

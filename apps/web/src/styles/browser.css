@@ -1,0 +1,20 @@
+/* The browser's own looks, replaced by the site's: tap box, selection, scrollbars and overscroll. Colours come
+   from the tokens, so every theme follows. */
+:root {
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-color: var(--ink-soft) transparent;
+}
+::selection {
+  background-color: color-mix(in srgb, var(--focus) 35%, transparent);
+  color: var(--ink);
+}
+
+/* Stands in for the tap box. It has no specificity, so a control's own pressed look or filter always wins. */
+:where(button:not(:disabled, [aria-disabled='true']):active, summary:active, a:active) {
+  filter: brightness(0.88);
+}
+
+/* No pull-to-refresh or bounce in the middle of a game. Only the root element's value reaches the viewport. */
+:root:has(#game:not([hidden])) {
+  overscroll-behavior: none;
+}
