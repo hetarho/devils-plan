@@ -59,9 +59,10 @@
 | T411 | Put real coins into the Piggy Bank | ARCH DESIGN | T409 | todo | - |
 | T412 | Movable markers in Memory Poker | ARCH DESIGN | T405 | todo | - |
 | T419 | Keep the × beside its element and off every other control | ARCH DESIGN | T405 | todo | - |
-| T464 | Audit season 3 cover uses | DESIGN ARCH | T463 | doing@261222.uiart | - |
-| T467 | Audit legend and bundle covers | DESIGN ARCH | T464 | todo | - |
-| T468 | Reconcile all cover inventory uses | DESIGN ARCH | T467 | todo | - |
+| T467 | Audit the legend card frame | DESIGN ARCH | T464 | todo | - |
+| T470 | Audit legend inductee covers | DESIGN ARCH | T467 | todo | - |
+| T471 | Audit bundle covers | DESIGN ARCH | T470 | todo | - |
+| T468 | Reconcile all cover inventory uses | DESIGN ARCH | T471 | todo | - |
 | T465 | Audit tabletop pictures and frames | DESIGN ARCH | T468 | todo | - |
 | T466 | Audit remaining shared pictures and frames | DESIGN ARCH | T465 | todo | - |
 | T459 | Audit game pictures from auction through gems | DESIGN ARCH | T466 | todo | - |
@@ -93,7 +94,7 @@
 | hwalgo | 2 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-13T13:53:32.778Z | [history](work/hwalgo.json) |
 
 ## next
-- gusta-implement-task T464
+- gusta-implement-task T467
 - gusta-update-ssot ARCH GAMES PLAY for the remaining word-association engines, room choice and ratings after the open questions are settled
 - gusta-implement-task T405
 - inspect work board for remaining tasks
