@@ -1,0 +1,17 @@
+/* The emblem of the room's mode beside the lobby title, at the size the room form shows it. */
+.screen-heading > .lobby-emblem {
+  --sprite-size: 56px;
+  flex: none;
+  align-self: center;
+}
+
+/* A phone gives the whole row to the title. */
+@media (width < 480px) {
+  .screen-heading > .lobby-emblem {
+    display: none;
+  }
+}
+
+:root[data-image-free] .screen-heading > .lobby-emblem {
+  display: none;
+}

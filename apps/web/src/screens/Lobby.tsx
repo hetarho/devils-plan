@@ -6,6 +6,7 @@ import { useRef, useState } from 'react';
 import type { Session } from '../net/session.ts';
 import {
   AI_GROUP_LABEL,
+  MODE_BY_ID,
   inviteLink,
   isHost,
   lobbyTexts,
@@ -15,7 +16,9 @@ import {
   startOpensPicker,
 } from './screen-logic.ts';
 import type { SeatModel } from './screen-logic.ts';
+import { Sprite } from './Sprite.tsx';
 import { useScreenEntry } from './useScreenEntry.ts';
+import './lobby-emblem.css';
 
 const NOT_CONNECTED = '연결이 끊겼어요. 연결이 돌아오면 다시 시도해 주세요.';
 
@@ -37,6 +40,7 @@ export function Lobby({
 }) {
   const host = isHost(view);
   const texts = lobbyTexts(view);
+  const mode = MODE_BY_ID.get(view.mode);
   const self = view.players.find((player) => player.id === view.selfId);
   const pieces = pieceSummary(view, self, PIECE_BONUS);
   useScreenEntry('lobby-heading');
@@ -63,6 +67,7 @@ export function Lobby({
           </h1>
           <p className="subtle intro">{texts.intro}</p>
         </div>
+        {mode && <Sprite frame={mode.icon} className="lobby-emblem" />}
       </header>
       <div className="frame panel form-panel">
         <RoomInvite key={view.code} code={view.code} />

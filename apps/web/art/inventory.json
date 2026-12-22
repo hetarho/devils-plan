@@ -9198,6 +9198,26 @@
       },
       {
         "frame": "gold-trophy-cup",
+        "location": "Lobby .lobby-emblem (56px)",
+        "kind": "whole",
+        "source": {
+          "width": 362,
+          "height": 387
+        },
+        "largest": {
+          "width": 39.6,
+          "height": 42.3
+        },
+        "smallest": {
+          "width": 39.6,
+          "height": 42.3
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "gold-trophy-cup",
         "location": ".fx-banner-icon clamp(64px,13vw,112px): gradation final banner",
         "kind": "whole",
         "source": {
@@ -9398,6 +9418,26 @@
       },
       {
         "frame": "brass-key",
+        "location": "Lobby .lobby-emblem (56px)",
+        "kind": "whole",
+        "source": {
+          "width": 333,
+          "height": 361
+        },
+        "largest": {
+          "width": 36.4,
+          "height": 39.5
+        },
+        "smallest": {
+          "width": 36.4,
+          "height": 39.5
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "brass-key",
         "location": ".fx-banner-icon clamp(64px,13vw,112px): tournament trial and alliance token banners",
         "kind": "whole",
         "source": {
@@ -9499,6 +9539,26 @@
       {
         "frame": "lodge-emblem",
         "location": "Rooms .mode-note .sprite (56px)",
+        "kind": "whole",
+        "source": {
+          "width": 377,
+          "height": 382
+        },
+        "largest": {
+          "width": 41.2,
+          "height": 41.8
+        },
+        "smallest": {
+          "width": 41.2,
+          "height": 41.8
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "lodge-emblem",
+        "location": "Lobby .lobby-emblem (56px)",
         "kind": "whole",
         "source": {
           "width": 377,
