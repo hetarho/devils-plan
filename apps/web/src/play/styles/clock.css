@@ -1,0 +1,34 @@
+/* The last five seconds of the clock. It draws over the clock's own box and never changes it, so the status line keeps
+   its height. The ring is steady: it still marks the clock with motion reduced, in a quiet theme and without colour. */
+#answer-clock[data-urgent] {
+  color: #ffb4a8;
+  background: #ff6a5533;
+  outline: 2px solid #ff6a55;
+  outline-offset: 2px;
+  /* Fills the gap between the text's box and the ring. */
+  box-shadow: 0 0 0 2px #ff6a5533;
+  /* Only here: a stronger selector would outrank the quiet themes' `animation: none`. The glow replaces the scaling
+     pulse, which would push the ring of a panel-wide clock past the panel's clipped edge. */
+  animation: clock-urgent .5s ease-in-out infinite alternate;
+}
+@keyframes clock-urgent { to { text-shadow: 0 0 14px #ff6a55; } }
+
+/* The one-line status: the public turn's calm bar and tint in play.css turn urgent. The ring sits against the box here,
+   within the line's gaps. */
+@media (max-width: 1179px), (max-height: 599px) {
+  #game .table-layout > .answer-panel > #answer-clock[data-public-turn][data-urgent] {
+    border-inline-start-color: #ff6a55;
+    background: #ff6a5533;
+    color: #ffb4a8;
+    outline-offset: 0;
+  }
+}
+
+/* Without colour to turn to, the clock inverts. It outranks the ink rule of monochrome.css and the status line above. */
+:root[data-workspace-monochrome] #game .answer-panel > #answer-clock.observation-clock[data-urgent] {
+  border-color: var(--workspace-ink);
+  background: var(--workspace-ink);
+  color: var(--workspace-canvas);
+  outline-color: var(--workspace-ink);
+  box-shadow: 0 0 0 2px var(--workspace-ink);
+}
