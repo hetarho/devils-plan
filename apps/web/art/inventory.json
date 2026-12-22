@@ -5968,7 +5968,7 @@
     "file": "assets/legend/frame.webp",
     "uses": [
       {
-        "location": "Picker.tsx GameChoice .inductee-choice border-image: 26px source corners at 8px CSS; edges stretch with card content; no sliced kit; T448",
+        "location": "Picker.tsx GameChoice .inductee-choice border-image (only use; no named atlas frames): 320x320 source cut 26px on each side; four 26x26 corners draw at 8x8 CSS px at both 320px and 1440px viewport widths. The 268x26 and 26x268 edges stretch to the content-dependent card border lengths with 8px thickness; center is not drawn (no fill). No sliced kit; 8px panel corners fall below 12px minimum; T448.",
         "kind": "sliced",
         "source": {
           "width": 26,
