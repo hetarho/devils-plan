@@ -42,24 +42,6 @@
     "value": "13px"
   },
   {
-    "file": "play/styles/play.css",
-    "selector": "#game .roulette-token",
-    "kind": "size",
-    "value": "clamp(14px, 5.4cqw, 26px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .roulette-hub",
-    "kind": "size",
-    "value": "clamp(14px, 4.6cqw, 20px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .roulette-token-mark",
-    "kind": "size",
-    "value": "clamp(10px, 3.6cqw, 17px)"
-  },
-  {
     "file": "styles/effects.css",
     "selector": ".fx-banner span",
     "kind": "size",
@@ -204,102 +186,6 @@
     "value": "13px"
   },
   {
-    "file": "styles/style.css",
-    "selector": ".roulette-hub",
-    "kind": "size",
-    "value": "650 12px/1.15 var(--font-display)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-hub-count",
-    "kind": "size",
-    "value": "1.55em"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-hub-end",
-    "kind": "size",
-    "value": "max(12px, .8em)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-token-mark",
-    "kind": "size",
-    "value": "11px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-plate",
-    "kind": "size",
-    "value": "clamp(12px, 4.4cqw, 17px)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-order",
-    "kind": "size",
-    "value": "max(12px, .8em)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-chip.is-fresh",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-hub-result",
-    "kind": "size",
-    "value": "2em"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-tool-name",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-cost",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-coin",
-    "kind": "size",
-    "value": "14px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-credits",
-    "kind": "size",
-    "value": "650 15px/1.2 var(--font-display)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-foot > .primary",
-    "kind": "size",
-    "value": "15px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-left",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-hint",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-waiting span",
-    "kind": "size",
-    "value": "15px"
-  },
-  {
     "file": "themes/image-free.css",
     "selector": ":root[data-image-free] .match-picture[data-image-token]",
     "kind": "size",
@@ -310,23 +196,5 @@
     "selector": ":root[data-image-free] .sprite[data-art-fallback]",
     "kind": "size",
     "value": "700 clamp(12px, 2.7vh, 24px) / 1 var(--font-text)"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-plate",
-    "kind": "padding",
-    "value": "roulette-plate: 0 .75em 0 .5em"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-tool[data-tool='swap']:enabled",
-    "kind": "padding",
-    "value": "roulette-voucher: not described"
-  },
-  {
-    "file": "styles/style.css",
-    "selector": ".roulette-chip.is-fresh[data-tool='swap']",
-    "kind": "padding",
-    "value": "roulette-voucher: not described"
   }
 ]

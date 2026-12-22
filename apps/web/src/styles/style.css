@@ -339,6 +339,7 @@ legend { margin-bottom: var(--space-2); }
 .roulette-seats li:nth-child(6) { grid-row: 2; grid-column: 1; }
 .roulette-seats li[aria-current="true"] { border-color: var(--focus); background-image: var(--surface-action-active); }
 .roulette-seats small, .roulette-credits { color: var(--ink-amber); }
+.roulette-seats small { font-size: var(--type-note); }
 .roulette-tools label { display: grid; gap: var(--space-1); }
 .roulette-rules p { margin-top: var(--space-2); color: var(--ink-muted); }
 .roulette-history {
@@ -552,12 +553,12 @@ legend { margin-bottom: var(--space-2); }
   text-align: center;
   text-wrap: balance;
   line-height: 1.15;
-  font: 650 12px/1.15 var(--font-display);
+  font: 650 var(--type-note)/1.15 var(--font-display);
   text-shadow: 0 1px 2px #000, 0 0 6px #000a;
   pointer-events: none;
 }
 /* Each flat cross represents a penalty tile; the count and the ending condition are also written. */
-.roulette-hub-count { display: flex; align-items: center; gap: .12em; font-size: 1.55em; line-height: 1; }
+.roulette-hub-count { display: flex; align-items: center; gap: .12em; font-size: clamp(var(--type-body), 7cqw, var(--type-title)); line-height: 1; }
 .roulette-hub-count b { font-weight: 650; margin-left: .12em; }
 .roulette-hub-tile {
   display: grid;
@@ -570,7 +571,7 @@ legend { margin-bottom: var(--space-2); }
   background: #49241d;
   font-weight: 800;
 }
-.roulette-hub-end { font-size: max(12px, .8em); color: #f3dca2; word-break: keep-all; }
+.roulette-hub-end { color: #f3dca2; word-break: keep-all; }
 .roulette-hub-word {
   position: absolute;
   width: 1px;
@@ -628,7 +629,7 @@ legend { margin-bottom: var(--space-2); }
   border: 1.5px solid #e7d7ad;
   background: #141a15;
   color: #f8f1df;
-  font-size: 11px;
+  font-size: var(--type-tight);
   font-weight: 800;
   line-height: 1;
   text-shadow: none;
@@ -668,13 +669,15 @@ legend { margin-bottom: var(--space-2); }
   display: flex;
   align-items: center;
   gap: .3em;
-  max-width: max(34cqw, 9.3em);
+  /* At most 40% of the ring, so the two lower plates of a five-seat ring stay apart. */
+  max-width: min(max(34cqw, 7.75em), 40cqw);
   height: max(24px, 2.05em);
-  padding: 0 .75em 0 .5em;
+  /* The sides pass the plate's corner studs, which reach further in than its rim. */
+  padding: var(--inset-roulette-plate-top) 9px var(--inset-roulette-plate-bottom) 8px;
   border: 0;
   border-image: var(--kit-roulette-plate);
   color: #f8eedb;
-  font-size: clamp(12px, 4.4cqw, 17px);
+  font-size: clamp(var(--type-note), 5.7cqw, var(--type-body));
   font-weight: 750;
   line-height: 1;
   white-space: nowrap;
@@ -689,10 +692,10 @@ legend { margin-bottom: var(--space-2); }
 .roulette-seat.is-above.is-east .roulette-plate { translate: -44% 0; }
 .roulette-seat.is-above.is-west .roulette-plate { translate: -56% 0; }
 @container (max-width: 280px) {
-  .roulette-seat.is-east .roulette-plate { translate: calc(var(--tile-size) / -2) 0; }
-  .roulette-seat.is-west .roulette-plate { translate: calc(-100% + var(--tile-size) / 2) 0; }
-  .roulette-seat.is-above.is-east .roulette-plate { translate: calc(var(--tile-size) / -4) 0; }
-  .roulette-seat.is-above.is-west .roulette-plate { translate: calc(-100% + var(--tile-size) / 4) 0; }
+  .roulette-plate { max-width: 108px; }
+  .roulette-seat:is(.is-east, .is-west) .roulette-plate { max-width: 96px; }
+  .roulette-seat.is-east .roulette-plate, .roulette-seat.is-above.is-east .roulette-plate { translate: calc(var(--tile-size) / -2) 0; }
+  .roulette-seat.is-west .roulette-plate, .roulette-seat.is-above.is-west .roulette-plate { translate: calc(-100% + var(--tile-size) / 2) 0; }
 }
 
 .roulette-plate-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-block: .15em; }
@@ -706,7 +709,7 @@ legend { margin-bottom: var(--space-2); }
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #f6dc98, #b98a3e 60%, #6f4f20);
   color: #22180c;
-  font-size: max(12px, .8em);
+  font-size: var(--type-note);
   font-weight: 850;
   text-shadow: none;
   box-shadow: 0 1px 2px #000a;
@@ -736,14 +739,14 @@ legend { margin-bottom: var(--space-2); }
 .roulette-chip:not(.is-fresh) {
   position: absolute;
   right: -.45em;
-  bottom: -.6em;
+  bottom: -4px;
   padding: 2px;
   border: 1px solid #d8b36a;
   border-radius: 50%;
   background: radial-gradient(circle at 40% 35%, #3a2f22, #15100b);
   box-shadow: 0 1px 3px #000c;
 }
-.roulette-seat.is-above .roulette-chip:not(.is-fresh) { bottom: auto; top: -.6em; }
+.roulette-seat.is-above .roulette-chip:not(.is-fresh) { bottom: auto; top: -4px; }
 /* The plate keeps room at its end for that badge, so the badge never covers the name. */
 .roulette-plate:has(> .roulette-chip:not(.is-fresh)) { padding-right: 1.15em; }
 .roulette-chip-art { flex: none; width: 1.15em; height: 1.15em; color: #f3dca2; }
@@ -755,12 +758,12 @@ legend { margin-bottom: var(--space-2); }
   top: 50%;
   translate: -50% -50%;
   z-index: 4;
-  padding: 4px 10px 4px 5px;
+  padding: 6px 10px 6px 6px;
   border: 1.5px solid #d8b36a;
   border-radius: 999px;
   background: linear-gradient(#2c241b, #17120d);
   box-shadow: 0 4px 14px #000c, 0 0 10px #f0cd8f66;
-  font-size: 14px;
+  font-size: var(--type-note);
   color: #fff2d6;
   animation: roulette-chip-pop .35s cubic-bezier(.2, 1.5, .4, 1) both;
 }
@@ -769,6 +772,16 @@ legend { margin-bottom: var(--space-2); }
 .roulette-chip.was-fresh { animation: roulette-chip-settle .3s ease-out; }
 @keyframes roulette-chip-pop { from { scale: .3; opacity: 0; } }
 @keyframes roulette-chip-settle { from { scale: 1.8; } }
+/* On a small ring the badge and the fresh chip's sign are smaller. */
+@container (max-width: 280px) {
+  .roulette-chip:not(.is-fresh) { right: -.55em; padding: 1px; }
+  .roulette-chip:not(.is-fresh) .roulette-chip-art { width: 1em; height: 1em; }
+  .roulette-plate:has(> .roulette-chip:not(.is-fresh)) { padding-right: 11px; }
+  .roulette-chip.is-fresh .roulette-chip-art { width: 20px; height: 20px; }
+}
+/* The fresh chip of a side seat grows inward from its plate's end, so it stays on the screen. */
+.roulette-seat.is-east .roulette-chip.is-fresh { left: auto; right: 0; translate: 0 -50%; }
+.roulette-seat.is-west .roulette-chip.is-fresh { left: 0; translate: 0 -50%; }
 /* At the end each seat is stamped as its tile opens: a laurel round a passing tile, prison bars over a caught one. */
 .roulette-stamp { position: absolute; left: 0; top: 0; translate: -50% -50%; filter: drop-shadow(0 3px 4px #000c); }
 .roulette-stamp.is-pass { --sprite-size: calc(var(--tile-size) * 1.55); }
@@ -782,7 +795,7 @@ legend { margin-bottom: var(--space-2); }
 .roulette-arrows marker path, .roulette-arrow-start { fill: #f6dc98; }
 @keyframes roulette-flow { to { stroke-dashoffset: -3.8; } }
 /* The hub at the end: my own result in the display face. */
-.roulette-hub-result { font-size: 2em; line-height: 1; font-weight: 650; white-space: nowrap; }
+.roulette-hub-result { font-size: clamp(var(--type-heading), 10cqw, var(--type-title)); line-height: 1; font-weight: 650; white-space: nowrap; }
 .roulette-hub.is-result { gap: 6%; }
 .roulette-opening .roulette-hub.is-result > * { animation: fx-rise .35s ease-out both; animation-delay: calc(var(--order, 0) * var(--open-step) + var(--open-start) + 230ms); }
 @media (prefers-reduced-motion: reduce) {
@@ -806,13 +819,14 @@ legend { margin-bottom: var(--space-2); }
   align-items: center;
   align-content: center;
   text-align: left;
-  padding: 3px 7px 3px 4px;
+  /* Every tool keeps the voucher's inset, so enabling the exchange moves nothing. */
+  padding: var(--inset-roulette-voucher-top) var(--inset-roulette-voucher-right) var(--inset-roulette-voucher-bottom) var(--inset-roulette-voucher-left);
 }
 .roulette-tool-icon { width: 26px; height: 26px; grid-column: 1; grid-row: 1 / span 2; color: #ffdf94; }
-.roulette-tool[data-tool="swap"]:enabled,
-.roulette-chip.is-fresh[data-tool="swap"] { border-image: var(--kit-roulette-voucher); }
-.roulette-tool-name { font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
-.roulette-cost { display: flex; align-items: center; gap: 3px; font-size: 13px; line-height: 1.2; color: #f3dca2; white-space: nowrap; }
+.roulette-tool[data-tool="swap"]:enabled { border-image: var(--kit-roulette-voucher); padding: var(--inset-roulette-voucher-top) var(--inset-roulette-voucher-right) var(--inset-roulette-voucher-bottom) var(--inset-roulette-voucher-left); }
+.roulette-chip.is-fresh[data-tool="swap"] { border-image: var(--kit-roulette-voucher); padding: 6px 10px 6px 6px; }
+.roulette-tool-name { font-size: var(--type-body); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.roulette-cost { display: flex; align-items: center; gap: 3px; font-size: var(--type-note); line-height: 1.2; color: #f3dca2; white-space: nowrap; }
 .roulette-cost-coins { display: flex; }
 .roulette-cost-coin {
   display: block;
@@ -841,7 +855,7 @@ legend { margin-bottom: var(--space-2); }
   border: 2px solid #c29a56;
   border-radius: 50%;
   background: #283f3b;
-  font-size: 14px;
+  font-size: var(--type-body);
   font-weight: 800;
   text-shadow: 0 1px 2px #000, 0 0 5px #000c;
 }
@@ -851,7 +865,7 @@ legend { margin-bottom: var(--space-2); }
   box-shadow: 0 0 0 2px #f6dc9c, 0 0 10px 2px #f0cd8f99;
 }
 /* My credits in the display face beside the credit stack. */
-.roulette-credits { display: flex; align-items: center; gap: 6px; margin: 0; font: 650 15px/1.2 var(--font-display); }
+.roulette-credits { display: flex; align-items: center; flex: none; gap: 6px; margin: 0; font: 650 var(--type-body)/1.2 var(--font-display); white-space: nowrap; }
 .roulette-credits b { font-size: 24px; font-weight: 650; color: #fff1d0; text-shadow: 0 1px 3px #000; }
 .roulette-credits-art { flex: none; width: 34px; height: 34px; margin-block: -4px; }
 :root[data-image-free] :is(.roulette-hub-tile, .roulette-cost-coin, .roulette-coin) {
@@ -864,13 +878,16 @@ legend { margin-bottom: var(--space-2); }
 
 /* The hint, or the coins with a short note; off my turn, whose move the table waits for. Then my purse and the move,
    whose button says what the purse keeps. */
-.roulette-act { display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.roulette-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; }
-.roulette-foot > .primary { display: grid; justify-items: center; min-width: 112px; line-height: 1.2; font-size: 15px; }
-.roulette-left { font-size: 12px; font-weight: 700; color: #f3dca2; }
-.roulette-hint { margin: 0; color: #f0e7d4; font-size: 13px; line-height: 1.35; word-break: keep-all; }
+/* Three lines of the hint beside the coins keep their room, so choosing the exchange moves nothing. */
+.roulette-act { display: flex; align-items: center; gap: 8px; min-height: calc(var(--type-body) * 3.75); }
+.roulette-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 58px; }
+.roulette-foot > .primary { display: grid; justify-items: center; min-width: 112px; line-height: 1.2; }
+.roulette-left { font-size: var(--type-note); font-weight: 700; color: #f3dca2; }
+.roulette-hint { margin: 0; color: #f0e7d4; font-size: var(--type-body); line-height: 1.25; word-break: keep-all; }
 .roulette-waiting { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; font: 650 18px/1.3 var(--font-display); color: #fff1d0; }
-.roulette-waiting span { font-size: 15px; color: #f3dca2; }
+/* A long name is cut rather than pushing the line down. */
+.roulette-waiting b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.roulette-waiting span { font-size: var(--type-body); color: #f3dca2; }
 
 /* A bot's menu takes the seat's second row: beside the name it would leave the name no room. */
 .lobby-seats .seat-bot-actions { display: contents; }

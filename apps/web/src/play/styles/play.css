@@ -381,12 +381,35 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game #variant-board:has(.roulette-table) { grid-template-rows: minmax(0, 1fr); gap: 8px; padding: clamp(10px, 1.5vw, 20px); }
 /* The ring is pinned to the top and the tool area under it always keeps its room, so nothing moves the ring between turns. */
 #game .roulette-table { align-content: start; }
-#game .roulette-ring { width: min(100%, 340px, max(220px, calc(100cqh - 258px))); container-type: inline-size; }
+#game .roulette-ring { width: min(100%, 340px, max(220px, calc(100cqh - 348px))); container-type: inline-size; }
 /* The tiles are cut to the ring they sit on, so a small ring keeps them apart and a large one is not left bare. */
 #game .roulette-ring { --tile: clamp(30px, 15cqw, 78px); }
-#game .roulette-token { width: var(--tile); font-size: clamp(14px, 5.4cqw, 26px); }
-#game .roulette-hub { font-size: clamp(14px, 4.6cqw, 20px); }
-#game .roulette-token-mark { font-size: clamp(10px, 3.6cqw, 17px); }
+#game .roulette-token { width: var(--tile); font-size: clamp(var(--type-body), 5.4cqw, 26px); }
+#game .roulette-hub { font-size: clamp(var(--type-tight), 5cqw, var(--type-body)); }
+#game .roulette-token-mark { font-size: clamp(var(--type-tight), 3.6cqw, 17px); }
+/* A small ring gives its hub a wider face for the same words. */
+@container (max-width: 280px) { #game .roulette-hub { inset: 29%; } }
+/* A short narrow stage: the tools stand in words with one coin before the price, two rows of them, and the spacing closes. */
+@container stage (max-width: 759px) and (max-height: 639px) {
+  #game #variant-board:has(.roulette-table) { padding-block: 8px; }
+  #game .roulette-table { padding-block: 4px; }
+  #game .roulette-ring { width: min(100%, 340px, max(220px, calc(100cqh - 272px))); }
+  #game .roulette-tools { gap: 4px; padding-bottom: 4px; }
+  #game .roulette-tool { grid-template-columns: auto; }
+  #game .roulette-tool-icon, #game .roulette-cost-coin + .roulette-cost-coin { display: none; }
+  #game .roulette-cost { grid-column: 1; gap: 2px; }
+  #game .roulette-cost em { margin: 0; padding-inline: 3px; }
+  #game .roulette-tool-name { grid-column: 1; }
+}
+/* The tightest width: body words take the note step. */
+@container stage (max-width: 359px) {
+  #game .roulette-tool { grid-template-columns: auto; }
+  #game .roulette-tool-icon, #game .roulette-cost-coin + .roulette-cost-coin, #game .roulette-credits-art { display: none; }
+  #game .roulette-cost { grid-column: 1; gap: 2px; }
+  #game .roulette-cost em { margin: 0; padding-inline: 3px; }
+  #game .roulette-tool-name { grid-column: 1; font-size: var(--type-note); }
+  #game .roulette-hint, #game .roulette-credits, #game .roulette-foot > .primary { font-size: var(--type-note); }
+}
 
 /* My move stands beside the table when the stage has room for it there (match-view.js decides). */
 #game .match-panel[data-arrange="side"] { grid-template: "head dock" auto "table dock" minmax(96px, 1fr) / minmax(0, 1fr) var(--dock-column, clamp(240px, 36cqw, 400px)); }
@@ -433,6 +456,9 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 
   #game .roulette-table { grid-template-columns: minmax(0, 1fr) minmax(230px, 36%); align-content: stretch; align-items: center; justify-items: center; }
   #game .roulette-ring { width: min(100%, 520px, calc(100cqh - 80px)); }
+  /* The column beside the ring is too narrow for the coins and the hint on one line: the hint stands under them. */
+  #game .roulette-tools { padding-inline: 4px; }
+  #game .roulette-act { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; min-height: calc(var(--type-body) * 5.5); }
 
   /* Auction Bingo: the lots and my purse and bid on one side, the shared card and the seats on the other. */
   #game .auc:has(> .auc-floor) { grid-template-columns: minmax(0, 1.9fr) minmax(220px, 1fr); align-items: start; }
@@ -780,13 +806,20 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
     #game #variant-board:has(.roulette-table) { gap: 4px; padding: 6px 10px; }
     #game .roulette-table { padding: 2px 0; }
     #game .roulette-ring { width: min(100%, calc(100cqh - 40px)); }
-    /* Sideways the tools take two columns beside the ring: the tray, and the hint or coins over my purse and the move.
+    /* Sideways the tools stand beside the ring in words, two rows of them over the hint and my purse.
        The ring's column keeps room on both sides for the plates that hang outward from the tiles on its slopes. */
     #game .roulette-table { grid-template-columns: minmax(0, 1fr) minmax(0, 55%); }
-    #game .roulette-tools { grid-template: "tray act" auto "tray foot" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; padding: 0 4px 4px; align-content: center; }
-    #game .roulette-tool-tray { grid-area: tray; align-content: start; }
-    #game .roulette-act { grid-area: act; flex-wrap: wrap; }
-    #game .roulette-foot { grid-area: foot; flex-wrap: wrap; }
+    #game .roulette-tools { gap: 4px; padding: 0 4px 4px; align-content: center; }
+    #game .roulette-tool { grid-template-columns: auto; }
+    #game .roulette-tool-icon, #game .roulette-cost-coin + .roulette-cost-coin { display: none; }
+    #game .roulette-cost { grid-column: 1; gap: 2px; }
+    #game .roulette-cost em { margin: 0; padding-inline: 3px; }
+    #game .roulette-tool-name { grid-column: 1; }
+    /* A short stage has no height for the taller column: the coins and the hint share their line again. */
+    #game .roulette-act { flex-direction: row; align-items: center; gap: 8px; min-height: calc(var(--type-body) * 3.75); }
+    @container stage (max-width: 599px) {
+      #game .roulette-tool-name, #game .roulette-hint { font-size: var(--type-note); }
+    }
     #game .heavy-table { grid-template: "turn turn" auto "racks seats" auto "racks tray" minmax(92px, 1fr) / minmax(0, 1fr) minmax(0, 1.2fr); gap: 2px 14px; padding: 4px 12px; height: 100cqh; }
     #game .heavy-table > :first-child { grid-area: turn; margin: 0; }
     #game .heavy-racks { grid-area: racks; margin: 0; align-self: center; }

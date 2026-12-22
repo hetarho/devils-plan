@@ -15489,7 +15489,7 @@
       },
       {
         "frame": "dial-hub",
-        "location": "style.css .roulette-hub: whole dial face, inset 31% of the 220–340px play ring",
+        "location": "style.css .roulette-hub: whole dial face, inset 31% of the 220–340px play ring (29% on a ring of 280px or less)",
         "kind": "whole",
         "source": {
           "width": 333,
@@ -16537,7 +16537,7 @@
     "file": "assets/ui/roulette-plate.webp",
     "uses": [
       {
-        "location": "style.css .roulette-plate: same box in every state, 24.6–34.85px high, width capped by max(34cqw, 9.3em); fixed 12px corners",
+        "location": "style.css .roulette-plate: same box in every state, 28.7–32.8px high, width capped by max(34cqw, 7.75em) and 40cqw; on a ring of 280px or less 108px, 96px for side seats; fixed 12px corners",
         "kind": "sliced",
         "source": {
           "width": 36,
@@ -16592,7 +16592,7 @@
         "task": "T453"
       },
       {
-        "location": "style.css .roulette-chip.is-fresh[data-tool=swap]: fresh voucher above a seat, 39px high; fixed 8px corners",
+        "location": "style.css .roulette-chip.is-fresh[data-tool=swap]: fresh voucher above a seat, 35–43px high; fixed 8px corners",
         "kind": "sliced",
         "source": {
           "width": 24,
