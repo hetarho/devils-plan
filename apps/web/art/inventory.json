@@ -13953,5 +13953,3283 @@
         "task": "T452"
       }
     ]
+  },
+  {
+    "file": "assets/matches/gradation-atlas.webp",
+    "uses": [
+      {
+        "frame": "cup-ink-down",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-ink-down",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-ink-up",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a up cup behind a screen and the drag ghost; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "cup-ink-up",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a up cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "cup-ink-used",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 392x342 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-dark-down",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-dark-down",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-dark-up",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a up cup behind a screen and the drag ghost; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "cup-dark-up",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a up cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "cup-dark-used",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 392x342 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-light-down",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-light-down",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-light-up",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a up cup behind a screen and the drag ghost; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "cup-light-up",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a up cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "cup-light-used",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 392x342 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-white-down",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a down cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-white-down",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a down cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 335x376 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-white-up",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a up cup behind a screen and the drag ghost; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "cup-white-up",
+        "location": "GradationGame.tsx .grad-stand-cup .grad-cup-art: a up cup on the stand; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 254x438 of the 512px cell; fix: object 18.36px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "cup-white-used",
+        "location": "GradationGame.tsx .grad-cup .grad-cup-art: a used cup behind a screen; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 392x342 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-place",
+        "location": ".grad-cup: empty cup place while arranging; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 390x369 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cup-place",
+        "location": ".grad-stand-drop .grad-cup-art: where my cup lands; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 390x369 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cube",
+        "location": ".grad-cube .grad-cube-art: a cube I can place; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 299x354 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cube",
+        "location": ".grad-ghost: a dragged cube, at the cup size; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 299x354 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 88,
+          "height": 88
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "cube-spent",
+        "location": ".grad-cube:disabled .grad-cube-art: no copy left; container maxima: cup 88px and stand cup 110px (gradation-model.ts FIT; a 1440x900 stage draws about 75 and 93), 320px about 37px for both (widthCaps); visible object 317x354 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 110
+        },
+        "smallest": {
+          "width": 37,
+          "height": 37
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "stand",
+        "location": ".grad-stand .grad-stand-art: the whole cell stretched over the stand column (inset 0, 400% sheet); 1440px up to about 286x154, 320px about 96x50 (min-width 2.6 stand cups; height is a row estimate); visible object 462x221 of the 512px cell; fix: whole cell stretched out of its own proportions over a surface that grows with the cups, under 2 source px per CSS px at the largest",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 286,
+          "height": 154
+        },
+        "smallest": {
+          "width": 96,
+          "height": 50
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T453"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/gradation-table-atlas.webp",
+    "unused": ["cup-rail", "queue-tag", "point-pip", "point-pip-lit", "win-ribbon"],
+    "uses": [
+      {
+        "frame": "screen-panel",
+        "location": ".grad-screen .grad-screen-art: the whole cell stretched over a seat screen (inset 0); 1440px about 642x150 (seven 88px cups), 320px about 285x90 (row estimate); visible object 408x334 of the 512px cell; fix: stretched out of its own proportions over a growing surface, under 2 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 642,
+          "height": 150
+        },
+        "smallest": {
+          "width": 285,
+          "height": 90
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "seat-plate",
+        "location": ".grad-plate .grad-plate-art: waiting seat; the plate crop stretched to the seat's text box; 1440px about 170x44, 320px about 60x42 (text-metric estimate); fix: a growing plate drawn as one stretched picture, rivets included (DESIGN-19), under 3 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 444,
+          "height": 169
+        },
+        "largest": {
+          "width": 170,
+          "height": 44
+        },
+        "smallest": {
+          "width": 60,
+          "height": 42
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "seat-plate-lit",
+        "location": ".grad-plate .grad-plate-art: in the duel seat; the plate crop stretched to the seat's text box; 1440px about 170x44, 320px about 60x42 (text-metric estimate); fix: a growing plate drawn as one stretched picture, rivets included (DESIGN-19), under 3 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 439,
+          "height": 167
+        },
+        "largest": {
+          "width": 170,
+          "height": 44
+        },
+        "smallest": {
+          "width": 60,
+          "height": 42
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "seat-plate-dim",
+        "location": ".grad-plate .grad-plate-art: away seat; the plate crop stretched to the seat's text box; 1440px about 170x44, 320px about 60x42 (text-metric estimate); fix: a growing plate drawn as one stretched picture, rivets included (DESIGN-19), under 3 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 436,
+          "height": 168
+        },
+        "largest": {
+          "width": 170,
+          "height": 44
+        },
+        "smallest": {
+          "width": 60,
+          "height": 42
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "lead-token",
+        "location": ".grad-lead .sprite: the leading duel seat, 20px at every width; visible object 320x331 of the 512px cell; fix: object 12.5px at the largest, under 24px, object 12.5px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 20,
+          "height": 20
+        },
+        "smallest": {
+          "width": 20,
+          "height": 20
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "streak-mark",
+        "location": ".grad-streak > span: one win of the streak goal on a seat plate, 12px at every width; visible object 356x190 of the 512px cell; fix: object 4.45px at the largest, under 24px, object 4.45px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "streak-mark-lit",
+        "location": ".grad-streak > span: one win of the streak goal on a seat plate, 12px at every width; visible object 356x190 of the 512px cell; fix: object 4.45px at the largest, under 24px, object 4.45px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 12,
+          "height": 12
+        },
+        "smallest": {
+          "width": 12,
+          "height": 12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "duel-plaque",
+        "location": ".grad-plaque-score .grad-plaque-art: the object crop stretched behind the two names and score; max-width 460px (300px in the landscape layout), about 35px high; 320px about 200x33 (text-metric estimate); fix: a growing plaque drawn as one stretched picture, under 2 source px per CSS px at the largest",
+        "kind": "whole",
+        "source": {
+          "width": 455,
+          "height": 239
+        },
+        "largest": {
+          "width": 460,
+          "height": 35
+        },
+        "smallest": {
+          "width": 200,
+          "height": 33
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "round-track",
+        "location": ".grad-track .grad-track-art: the whole cell squeezed into the round counter box; about 110x38 at both 1440px and 320px (round label over seven 14px pips, estimate); visible object 468x139 of the 512px cell; fix: stretched out of its own proportions (the 468x139 track is drawn about 100x10), a growing surface without pieces",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 110,
+          "height": 38
+        },
+        "smallest": {
+          "width": 110,
+          "height": 36
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "round-pip",
+        "location": ".grad-pips li: one round of the duel, 14px at every width; visible object 277x300 of the 512px cell; fix: object 7.57px at the largest, under 24px, object 7.57px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 14,
+          "height": 14
+        },
+        "smallest": {
+          "width": 14,
+          "height": 14
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      },
+      {
+        "frame": "round-pip-lit",
+        "location": ".grad-pips li: one round of the duel, 14px at every width; visible object 277x300 of the 512px cell; fix: object 7.57px at the largest, under 24px, object 7.57px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 14,
+          "height": 14
+        },
+        "smallest": {
+          "width": 14,
+          "height": 14
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T453"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/heavy-atlas.webp",
+    "uses": [
+      {
+        "frame": "rock-0",
+        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: a rock on a stand pile; square sprite as wide as --pile: up to 150px, 320px about 70px (estimate), clipped to the slab; visible object 236x110 of the 512px cell; fix: object 15.04px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 70,
+          "height": 70
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-0",
+        "location": ".heavy-bet > .heavy-rock: a seat's bet rock and its flying copy; 42px, 30px on a stage up to 600px high; visible object 236x110 of the 512px cell; fix: object 9.02px at the largest, under 24px, object 6.45px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 42,
+          "height": 42
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-0",
+        "location": ".heavy-pieces > .heavy-rock and .heavy-lift: my hand (tile up to 72px, 320px about 40px) and the rock I lift (116px); visible object 236x110 of the 512px cell; fix: object 8.59px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 116,
+          "height": 116
+        },
+        "smallest": {
+          "width": 40,
+          "height": 40
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-1",
+        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: a rock on a stand pile; square sprite as wide as --pile: up to 150px, 320px about 70px (estimate), clipped to the slab; visible object 272x125 of the 512px cell; fix: object 17.09px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 70,
+          "height": 70
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-1",
+        "location": ".heavy-bet > .heavy-rock: a seat's bet rock and its flying copy; 42px, 30px on a stage up to 600px high; visible object 272x125 of the 512px cell; fix: object 10.25px at the largest, under 24px, object 7.32px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 42,
+          "height": 42
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-1",
+        "location": ".heavy-pieces > .heavy-rock and .heavy-lift: my hand (tile up to 72px, 320px about 40px) and the rock I lift (116px); visible object 272x125 of the 512px cell; fix: object 9.77px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 116,
+          "height": 116
+        },
+        "smallest": {
+          "width": 40,
+          "height": 40
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-2",
+        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: a rock on a stand pile; square sprite as wide as --pile: up to 150px, 320px about 70px (estimate), clipped to the slab; visible object 307x140 of the 512px cell; fix: object 19.14px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 70,
+          "height": 70
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-2",
+        "location": ".heavy-bet > .heavy-rock: a seat's bet rock and its flying copy; 42px, 30px on a stage up to 600px high; visible object 307x140 of the 512px cell; fix: object 11.48px at the largest, under 24px, object 8.2px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 42,
+          "height": 42
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-2",
+        "location": ".heavy-pieces > .heavy-rock and .heavy-lift: my hand (tile up to 72px, 320px about 40px) and the rock I lift (116px); visible object 307x140 of the 512px cell; fix: object 10.94px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 116,
+          "height": 116
+        },
+        "smallest": {
+          "width": 40,
+          "height": 40
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-3",
+        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: a rock on a stand pile; square sprite as wide as --pile: up to 150px, 320px about 70px (estimate), clipped to the slab; visible object 342x155 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 70,
+          "height": 70
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "rock-3",
+        "location": ".heavy-bet > .heavy-rock: a seat's bet rock and its flying copy; 42px, 30px on a stage up to 600px high; visible object 342x155 of the 512px cell; fix: object 12.71px at the largest, under 24px, object 9.08px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 42,
+          "height": 42
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-3",
+        "location": ".heavy-pieces > .heavy-rock and .heavy-lift: my hand (tile up to 72px, 320px about 40px) and the rock I lift (116px); visible object 342x155 of the 512px cell; fix: object 12.11px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 116,
+          "height": 116
+        },
+        "smallest": {
+          "width": 40,
+          "height": 40
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-4",
+        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: a rock on a stand pile; square sprite as wide as --pile: up to 150px, 320px about 70px (estimate), clipped to the slab; visible object 378x171 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 70,
+          "height": 70
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "rock-4",
+        "location": ".heavy-bet > .heavy-rock: a seat's bet rock and its flying copy; 42px, 30px on a stage up to 600px high; visible object 378x171 of the 512px cell; fix: object 14.03px at the largest, under 24px, object 10.02px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 42,
+          "height": 42
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-4",
+        "location": ".heavy-pieces > .heavy-rock and .heavy-lift: my hand (tile up to 72px, 320px about 40px) and the rock I lift (116px); visible object 378x171 of the 512px cell; fix: object 13.36px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 116,
+          "height": 116
+        },
+        "smallest": {
+          "width": 40,
+          "height": 40
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-5",
+        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: a rock on a stand pile; square sprite as wide as --pile: up to 150px, 320px about 70px (estimate), clipped to the slab; visible object 412x185 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 70,
+          "height": 70
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "rock-5",
+        "location": ".heavy-bet > .heavy-rock: a seat's bet rock and its flying copy; 42px, 30px on a stage up to 600px high; visible object 412x185 of the 512px cell; fix: object 15.18px at the largest, under 24px, object 10.84px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 42,
+          "height": 42
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-5",
+        "location": ".heavy-pieces > .heavy-rock and .heavy-lift: my hand (tile up to 72px, 320px about 40px) and the rock I lift (116px); visible object 412x185 of the 512px cell; fix: object 14.45px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 116,
+          "height": 116
+        },
+        "smallest": {
+          "width": 40,
+          "height": 40
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-6",
+        "location": "ShelfGame.tsx .heavy-block-stack .heavy-rock: a rock on a stand pile; square sprite as wide as --pile: up to 150px, 320px about 70px (estimate), clipped to the slab; visible object 447x200 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 150,
+          "height": 150
+        },
+        "smallest": {
+          "width": 70,
+          "height": 70
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "rock-6",
+        "location": ".heavy-bet > .heavy-rock: a seat's bet rock and its flying copy; 42px, 30px on a stage up to 600px high; visible object 447x200 of the 512px cell; fix: object 16.41px at the largest, under 24px, object 11.72px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 42,
+          "height": 42
+        },
+        "smallest": {
+          "width": 30,
+          "height": 30
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-6",
+        "location": ".heavy-pieces > .heavy-rock and .heavy-lift: my hand (tile up to 72px, 320px about 40px) and the rock I lift (116px); visible object 447x200 of the 512px cell; fix: object 15.63px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 116,
+          "height": 116
+        },
+        "smallest": {
+          "width": 40,
+          "height": 40
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "stand-red",
+        "location": ".heavy-plinth > .sprite: the stand under a pile, carrying its total; square sprite 116% of the stand (up to 170px, so 197px), 320px about 93px (estimate); visible object 446x178 of the 512px cell; fix: a stand that grows with its column is one whole picture; T454 draws it as a kit or capped piece (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 197.2,
+          "height": 197.2
+        },
+        "smallest": {
+          "width": 93,
+          "height": 93
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "stand-green",
+        "location": ".heavy-plinth > .sprite: the stand under a pile, carrying its total; square sprite 116% of the stand (up to 170px, so 197px), 320px about 93px (estimate); visible object 446x178 of the 512px cell; fix: a stand that grows with its column is one whole picture; T454 draws it as a kit or capped piece (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 197.2,
+          "height": 197.2
+        },
+        "smallest": {
+          "width": 93,
+          "height": 93
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "stand-blue",
+        "location": ".heavy-plinth > .sprite: the stand under a pile, carrying its total; square sprite 116% of the stand (up to 170px, so 197px), 320px about 93px (estimate); visible object 446x178 of the 512px cell; fix: a stand that grows with its column is one whole picture; T454 draws it as a kit or capped piece (DESIGN-19)",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 197.2,
+          "height": 197.2
+        },
+        "smallest": {
+          "width": 93,
+          "height": 93
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "chip-red",
+        "location": ".heavy-bet > .heavy-chip: a seat's bet chip; 22px, 16px on a stage up to 600px high; visible object 435x437 of the 512px cell; fix: object 18.69px at the largest, under 24px, object 13.59px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "chip-red",
+        "location": "button.heavy-chip: my chips in the tray with their count, 44px; visible object 435x437 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "chip-green",
+        "location": ".heavy-bet > .heavy-chip: a seat's bet chip; 22px, 16px on a stage up to 600px high; visible object 435x437 of the 512px cell; fix: object 18.69px at the largest, under 24px, object 13.59px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "chip-green",
+        "location": "button.heavy-chip: my chips in the tray with their count, 44px; visible object 435x437 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "chip-blue",
+        "location": ".heavy-bet > .heavy-chip: a seat's bet chip; 22px, 16px on a stage up to 600px high; visible object 435x437 of the 512px cell; fix: object 18.69px at the largest, under 24px, object 13.59px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "chip-blue",
+        "location": "button.heavy-chip: my chips in the tray with their count, 44px; visible object 435x437 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "chip-rainbow",
+        "location": ".heavy-bet > .heavy-chip: a seat's bet chip; 22px, 16px on a stage up to 600px high; visible object 435x437 of the 512px cell; fix: object 18.69px at the largest, under 24px, object 13.59px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "chip-rainbow",
+        "location": "button.heavy-chip: my chips in the tray with their count, 44px; visible object 435x437 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "first-player-marker",
+        "location": ".heavy-first: first-player mark on a seat slot; 24px, 18px on a stage up to 600px high; visible object 328x331 of the 512px cell; fix: object 15.38px at the largest, under 24px, object 11.53px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T454"
+      },
+      {
+        "frame": "rock-card-back",
+        "location": ".heavy-bet > .heavy-card: a face-down rock card; 46px, 32px on a stage up to 600px high; visible object 415x416 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 46,
+          "height": 46
+        },
+        "smallest": {
+          "width": 32,
+          "height": 32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hi-lo-atlas.webp",
+    "uses": [
+      {
+        "frame": "gold",
+        "location": "match.css .hi-lo-card .hi-lo-art: a number card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), 320px number cards narrowed to about 20x26 (estimate); object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 20px at 320px: object about 18.8px wide, under 20px (estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 59.84,
+          "height": 64.96
+        },
+        "smallest": {
+          "width": 27.2,
+          "height": 29.12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "gold",
+        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "smallest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "silver",
+        "location": "match.css .hi-lo-card .hi-lo-art: a number card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), 320px number cards narrowed to about 20x26 (estimate); object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 20px at 320px: object about 18.8px wide, under 20px (estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 59.84,
+          "height": 64.96
+        },
+        "smallest": {
+          "width": 27.2,
+          "height": 29.12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "silver",
+        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "smallest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "bronze",
+        "location": "match.css .hi-lo-card .hi-lo-art: a number card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), 320px number cards narrowed to about 20x26 (estimate); object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 20px at 320px: object about 18.8px wide, under 20px (estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 59.84,
+          "height": 64.96
+        },
+        "smallest": {
+          "width": 27.2,
+          "height": 29.12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "bronze",
+        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "smallest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "black",
+        "location": "match.css .hi-lo-card .hi-lo-art: a number card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), 320px number cards narrowed to about 20x26 (estimate); object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 20px at 320px: object about 18.8px wide, under 20px (estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 59.84,
+          "height": 64.96
+        },
+        "smallest": {
+          "width": 27.2,
+          "height": 29.12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "black",
+        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "smallest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "root",
+        "location": "match.css .hi-lo-card .hi-lo-art: an operator card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), narrowed down to the 11px min-width in a crowded seat; object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 11px: object about 10px wide, under 20px and out of its proportions",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 59.84,
+          "height": 64.96
+        },
+        "smallest": {
+          "width": 14.96,
+          "height": 29.12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "root",
+        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "smallest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "multiply",
+        "location": "match.css .hi-lo-card .hi-lo-art: an operator card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), narrowed down to the 11px min-width in a crowded seat; object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 11px: object about 10px wide, under 20px and out of its proportions",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 59.84,
+          "height": 64.96
+        },
+        "smallest": {
+          "width": 14.96,
+          "height": 29.12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "multiply",
+        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "smallest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "plus",
+        "location": "match.css .hi-lo-card .hi-lo-art: an operator card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), narrowed down to the 11px min-width in a crowded seat; object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 11px: object about 10px wide, under 20px and out of its proportions",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 59.84,
+          "height": 64.96
+        },
+        "smallest": {
+          "width": 14.96,
+          "height": 29.12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "plus",
+        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "smallest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "minus",
+        "location": "match.css .hi-lo-card .hi-lo-art: an operator card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), narrowed down to the 11px min-width in a crowded seat; object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 11px: object about 10px wide, under 20px and out of its proportions",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 59.84,
+          "height": 64.96
+        },
+        "smallest": {
+          "width": 14.96,
+          "height": 29.12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "minus",
+        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "smallest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "divide",
+        "location": "match.css .hi-lo-card .hi-lo-art: an operator card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), narrowed down to the 11px min-width in a crowded seat; object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 11px: object about 10px wide, under 20px and out of its proportions",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 59.84,
+          "height": 64.96
+        },
+        "smallest": {
+          "width": 14.96,
+          "height": 29.12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "divide",
+        "location": ".hi-lo-card-button .hi-lo-card: my hand, a fixed 30x36 card at every width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "smallest": {
+          "width": 40.8,
+          "height": 40.32
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "back",
+        "location": "match.css .hi-lo-card .hi-lo-art: a hidden card on a seat, in my equation or a discard control; art box 59.84x64.96 on a 44x58 card (from 1000x700), 320px about 20x26 (estimate); object 133x174 of the 192px cell, drawn about 41x59 at the largest; fix: under 3 source px per CSS px where the card is drawn under 64px (2.95), card narrowed to 20px at 320px: object about 18.8px wide, under 20px (estimate)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 59.84,
+          "height": 64.96
+        },
+        "smallest": {
+          "width": 27.2,
+          "height": 29.12
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "chip",
+        "location": ".hi-lo-chips .hi-lo-art: chip counts on seats and facts; 17px, 14px at density 2; visible object 157x158 of the 192px cell; fix: object 13.9px at the largest, under 24px, object 11.45px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 17,
+          "height": 17
+        },
+        "smallest": {
+          "width": 14,
+          "height": 14
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "pot",
+        "location": ".hi-lo-chips .hi-lo-art: the pot in the facts strip; 17px, 14px at density 2; visible object 138x158 of the 192px cell; fix: object 12.22px at the largest, under 24px, object 10.06px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 17,
+          "height": 17
+        },
+        "smallest": {
+          "width": 14,
+          "height": 14
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "high",
+        "location": ".hi-lo-marker .hi-lo-art: the whole cell stretched over my marker button (inset 0); 1440px up to about 104x44, smallest about 57x44 beside the table (estimate); visible object 172x122 of the 192px cell; fix: whole cell stretched out of its own proportions over a button that grows with the dock, under 2 source px per CSS px in width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 104,
+          "height": 44
+        },
+        "smallest": {
+          "width": 57,
+          "height": 44
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "low",
+        "location": ".hi-lo-marker .hi-lo-art: the whole cell stretched over my marker button (inset 0); 1440px up to about 104x44, smallest about 57x44 beside the table (estimate); visible object 172x121 of the 192px cell; fix: whole cell stretched out of its own proportions over a button that grows with the dock, under 2 source px per CSS px in width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 104,
+          "height": 44
+        },
+        "smallest": {
+          "width": 57,
+          "height": 44
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "swing",
+        "location": ".hi-lo-marker .hi-lo-art: the whole cell stretched over my marker button (inset 0); 1440px up to about 104x44, smallest about 57x44 beside the table (estimate); visible object 172x122 of the 192px cell; fix: whole cell stretched out of its own proportions over a button that grows with the dock, under 2 source px per CSS px in width",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 104,
+          "height": 44
+        },
+        "smallest": {
+          "width": 57,
+          "height": 44
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T455"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hold-bid-atlas.webp",
+    "uses": [
+      {
+        "frame": "blue",
+        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour (also a spectator); width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 186,
+          "height": 186
+        },
+        "smallest": {
+          "width": 96,
+          "height": 96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "gold",
+        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour; width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 186,
+          "height": 186
+        },
+        "smallest": {
+          "width": 96,
+          "height": 96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "red",
+        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour; width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 186,
+          "height": 186
+        },
+        "smallest": {
+          "width": 96,
+          "height": 96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "green",
+        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour; width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 186,
+          "height": 186
+        },
+        "smallest": {
+          "width": 96,
+          "height": 96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "purple",
+        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour; width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 186,
+          "height": 186
+        },
+        "smallest": {
+          "width": 96,
+          "height": 96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "teal",
+        "location": "HoldBidGame.tsx .hold-bid-button > .sprite: the press button in my seat colour; width clamp(96px, 25cqh, 186px); fix: under 2 source px per CSS px at the largest (192px cell on 186px)",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 186,
+          "height": 186
+        },
+        "smallest": {
+          "width": 96,
+          "height": 96
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "board",
+        "location": ".hold-bid-clock > .sprite: the clock board, the whole cell stretched to 100% x 100%; 1440px 352x112 (22rem, clamp(64px,19cqh,112px)), 320px about 280x64; fix: stretched out of its own proportions over a surface that grows with the window, under 2 source px per CSS px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 191
+        },
+        "largest": {
+          "width": 352,
+          "height": 112
+        },
+        "smallest": {
+          "width": 280,
+          "height": 64
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "marker",
+        "location": ".hold-bid-markers .sprite: win markers on a seat, 17px at every width; visible object 191x191 of the 192px cell; fix: object 16.91px at the largest, under 24px, object 16.91px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 17,
+          "height": 17
+        },
+        "smallest": {
+          "width": 17,
+          "height": 17
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/hit-atlas.webp",
+    "uses": [
+      {
+        "frame": "seat-plate",
+        "location": "match-art.ts seatArt plate -> .match-seat-plate: a seat, the PLATE_BOX crop stretched to the seat; 1440px up to about 300x80, 320px about 137x48 (estimate); fix: a growing nameplate drawn as one stretched crop, under 2 source px per CSS px in width",
+        "kind": "whole",
+        "source": {
+          "width": 440.32,
+          "height": 175.1
+        },
+        "largest": {
+          "width": 300,
+          "height": 80
+        },
+        "smallest": {
+          "width": 137,
+          "height": 48
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "seat-plate",
+        "location": ".match-seat-plate::before and ::after: a seat, the two unstretched ends (aspect .5 of the plate height); 40x80 down to 24x48; fix: sliced piece under 3 source px per CSS px, cut by CSS rather than a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 87.55,
+          "height": 175.1
+        },
+        "largest": {
+          "width": 40,
+          "height": 80
+        },
+        "smallest": {
+          "width": 24,
+          "height": 48
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "seat-plate-lit",
+        "location": "match-art.ts seatArt plate -> .match-seat-plate: the seat to act, the PLATE_BOX crop stretched to the seat; 1440px up to about 300x80, 320px about 137x48 (estimate); fix: a growing nameplate drawn as one stretched crop, under 2 source px per CSS px in width",
+        "kind": "whole",
+        "source": {
+          "width": 440.32,
+          "height": 175.1
+        },
+        "largest": {
+          "width": 300,
+          "height": 80
+        },
+        "smallest": {
+          "width": 137,
+          "height": 48
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "seat-plate-lit",
+        "location": ".match-seat-plate::before and ::after: the seat to act, the two unstretched ends (aspect .5 of the plate height); 40x80 down to 24x48; fix: sliced piece under 3 source px per CSS px, cut by CSS rather than a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 87.55,
+          "height": 175.1
+        },
+        "largest": {
+          "width": 40,
+          "height": 80
+        },
+        "smallest": {
+          "width": 24,
+          "height": 48
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "seat-plate-dim",
+        "location": "match-art.ts seatArt plate -> .match-seat-plate: a folded or gone seat, the PLATE_BOX crop stretched to the seat; 1440px up to about 300x80, 320px about 137x48 (estimate); fix: a growing nameplate drawn as one stretched crop, under 2 source px per CSS px in width",
+        "kind": "whole",
+        "source": {
+          "width": 440.32,
+          "height": 175.1
+        },
+        "largest": {
+          "width": 300,
+          "height": 80
+        },
+        "smallest": {
+          "width": 137,
+          "height": 48
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "seat-plate-dim",
+        "location": ".match-seat-plate::before and ::after: a folded or gone seat, the two unstretched ends (aspect .5 of the plate height); 40x80 down to 24x48; fix: sliced piece under 3 source px per CSS px, cut by CSS rather than a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 87.55,
+          "height": 175.1
+        },
+        "largest": {
+          "width": 40,
+          "height": 80
+        },
+        "smallest": {
+          "width": 24,
+          "height": 48
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "dealer-marker",
+        "location": ".match-seat-dealer: the dealer mark under its letter; 24px from 900px, 21px below, 18px at density 2; visible object 407x409 of the 512px cell; fix: object 19.08px at the largest, under 24px, object 14.31px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "limit-plaque",
+        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 66px below, 58px at density 1 and 2; visible object 436x438 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 90,
+          "height": 90
+        },
+        "smallest": {
+          "width": 58,
+          "height": 58
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "limit-plaque-exact",
+        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 66px below, 58px at density 1 and 2; visible object 444x444 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 90,
+          "height": 90
+        },
+        "smallest": {
+          "width": 58,
+          "height": 58
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "limit-plaque-over",
+        "location": "draw-limit-art.ts -> .match-cell[data-role=\"limit\"] > .match-picture: the limit medallion; 90px from 900px, 66px below, 58px at density 1 and 2; visible object 442x443 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 90,
+          "height": 90
+        },
+        "smallest": {
+          "width": 58,
+          "height": 58
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "pot-tray",
+        "location": "draw-limit-art.ts -> [data-role=\"pot\"] > .match-picture, empty pot: the pot or deck tray on the gauge strip; 54px from 900px, 38px at density 1 and 2; visible object 442x242 of the 512px cell; fix: object 17.96px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 54,
+          "height": 54
+        },
+        "smallest": {
+          "width": 38,
+          "height": 38
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "pot-pile-small",
+        "location": "[data-role=\"pot\"] > .match-picture, under 12 chips: the pot or deck tray on the gauge strip; 54px from 900px, 38px at density 1 and 2; visible object 316x318 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 54,
+          "height": 54
+        },
+        "smallest": {
+          "width": 38,
+          "height": 38
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "pot-pile-large",
+        "location": "[data-role=\"pot\"] > .match-picture, 12 chips or more: the pot or deck tray on the gauge strip; 54px from 900px, 38px at density 1 and 2; visible object 442x373 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 54,
+          "height": 54
+        },
+        "smallest": {
+          "width": 38,
+          "height": 38
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "stay-plaque",
+        "location": ".match-prop-stay-plaque > .match-picture: my stay button; 100px, 52px at density 1 and 2; visible object 437x276 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 100,
+          "height": 100
+        },
+        "smallest": {
+          "width": 52,
+          "height": 52
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "stay-plaque-lit",
+        "location": ".match-prop-stay-plaque hover and press frame; 100px, 52px at density 1 and 2; visible object 444x284 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 100,
+          "height": 100
+        },
+        "smallest": {
+          "width": 52,
+          "height": 52
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "stay-token",
+        "location": ".match-seat-icon: a seat that stayed; 22px from 900px, 18px below, 19px at density 2; visible object 370x379 of the 512px cell; fix: object 15.9px at the largest, under 24px, object 13.01px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "fold-pile",
+        "location": ".match-seat-icon: a seat that folded; 22px from 900px, 18px below, 19px at density 2; visible object 446x341 of the 512px cell; fix: object 14.65px at the largest, under 24px, object 11.99px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 22,
+          "height": 22
+        },
+        "smallest": {
+          "width": 18,
+          "height": 18
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      },
+      {
+        "frame": "card-face-private",
+        "location": "draw-limit-art.ts -> card-board .match-prop-card-face-private: my hidden card and its drag ghost; at most its 62px cell, 44px at density 2; visible object 317x444 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 62,
+          "height": 62
+        },
+        "smallest": {
+          "width": 44,
+          "height": 44
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "deck-empty",
+        "location": "[data-role=\"deck\"] > .match-picture, deck run out: the pot or deck tray on the gauge strip; 54px from 900px, 38px at density 1 and 2; visible object 396x238 of the 512px cell; fix: object 17.66px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 54,
+          "height": 54
+        },
+        "smallest": {
+          "width": 38,
+          "height": 38
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T449"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/janggi-kings.webp",
+    "uses": [
+      {
+        "frame": "red",
+        "location": "match.css :root[data-theme]:not([data-image-free]) .match-janggi-royal .match-token-label: a 440px crop, 78% of a board square (square sizes from the boards-atlas soldier uses); 1440px about 70px, 320px about 41px",
+        "kind": "whole",
+        "source": {
+          "width": 440,
+          "height": 440
+        },
+        "largest": {
+          "width": 70,
+          "height": 70
+        },
+        "smallest": {
+          "width": 41,
+          "height": 41
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "blue",
+        "location": "match.css :root[data-theme]:not([data-image-free]) .match-janggi-royal .match-token-label: a 440px crop, 78% of a board square (square sizes from the boards-atlas soldier uses); 1440px about 70px, 320px about 41px",
+        "kind": "whole",
+        "source": {
+          "width": 440,
+          "height": 440
+        },
+        "largest": {
+          "width": 70,
+          "height": 70
+        },
+        "smallest": {
+          "width": 41,
+          "height": 41
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/lone-number-atlas.webp",
+    "unused": ["neutral"],
+    "uses": [
+      {
+        "frame": "red",
+        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "red",
+        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "blue",
+        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "blue",
+        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "amber",
+        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "amber",
+        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "green",
+        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "green",
+        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "purple",
+        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "purple",
+        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "teal",
+        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "teal",
+        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "rose",
+        "location": ".lone-number-card .lone-number-art: seat slots, my hand, the waiting card and the drag ghost; card height 44px from 1000x700, 32px default, 26px at density 2; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "rose",
+        "location": ".lone-number-used .lone-number-card: used cards of a seat; 24px from 1000x700, 18px default, 16px at density 2; visible object 140x180 of the 192px cell; fix: object 17.5px at the largest, under 24px, object 11.67px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 16,
+          "height": 16
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "back",
+        "location": ".lone-number-slots .lone-number-art: a concealed card; 44px to 26px; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "slot",
+        "location": ".lone-number-slots and .lone-number-waiting: an empty place; 44px to 26px; visible object 140x180 of the 192px cell; fix: object 18.96px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 26,
+          "height": 26
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      },
+      {
+        "frame": "marker",
+        "location": ".lone-number-markers .lone-number-art: win markers on a seat, 15px at every width; visible object 176x176 of the 192px cell; fix: object 13.75px at the largest, under 24px, object 13.75px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 192,
+          "height": 192
+        },
+        "largest": {
+          "width": 15,
+          "height": 15
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T455"
+      }
+    ]
+  },
+  {
+    "file": "assets/matches/market-atlas.webp",
+    "unused": ["spare:14", "spare:15"],
+    "uses": [
+      {
+        "frame": "stock-plaque",
+        "location": "match.css market .match-prop-stock-plaque > .match-picture: a stock tile plain, two half plaques over a stretched 32px middle; 1440px about 174x80, 320px about 74x64 (estimate); visible object 447x138 of the 512px cell; fix: sliced pieces under 3 source px per CSS px, cut by CSS rather than a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 444,
+          "height": 127
+        },
+        "largest": {
+          "width": 174,
+          "height": 80
+        },
+        "smallest": {
+          "width": 74,
+          "height": 64
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "stock-plaque-up",
+        "location": "match.css market .match-prop-stock-plaque-up > .match-picture: a stock tile after a rise, two half plaques over a stretched 32px middle; 1440px about 174x80, 320px about 74x64 (estimate); visible object 447x138 of the 512px cell; fix: sliced pieces under 3 source px per CSS px, cut by CSS rather than a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 444,
+          "height": 127
+        },
+        "largest": {
+          "width": 174,
+          "height": 80
+        },
+        "smallest": {
+          "width": 74,
+          "height": 64
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "stock-plaque-down",
+        "location": "match.css market .match-prop-stock-plaque-down > .match-picture: a stock tile after a fall, two half plaques over a stretched 32px middle; 1440px about 174x80, 320px about 74x64 (estimate); visible object 447x138 of the 512px cell; fix: sliced pieces under 3 source px per CSS px, cut by CSS rather than a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 444,
+          "height": 127
+        },
+        "largest": {
+          "width": 174,
+          "height": 80
+        },
+        "smallest": {
+          "width": 74,
+          "height": 64
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "stock-plaque-sealed",
+        "location": "match.css market .match-prop-stock-plaque-sealed > .match-picture: a stock tile sealed, two half plaques over a stretched 32px middle; 1440px about 174x80, 320px about 74x64 (estimate); visible object 447x138 of the 512px cell; fix: sliced pieces under 3 source px per CSS px, cut by CSS rather than a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 444,
+          "height": 127
+        },
+        "largest": {
+          "width": 174,
+          "height": 80
+        },
+        "smallest": {
+          "width": 74,
+          "height": 64
+        },
+        "informative": true,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "arrow-up",
+        "location": ".match-token-detail::after: last move after the price, 18x20, only from 1000px wide; visible object 288x327 of the 512px cell; fix: object 17.31px at the largest, under 24px, object 17.31px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 299.5,
+          "height": 337.9
+        },
+        "largest": {
+          "width": 18,
+          "height": 20
+        },
+        "smallest": {
+          "width": 18,
+          "height": 20
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "arrow-down",
+        "location": ".match-token-detail::after: last move after the price, 18x20, only from 1000px wide; visible object 288x327 of the 512px cell; fix: object 17.31px at the largest, under 24px, object 17.31px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 299.5,
+          "height": 337.9
+        },
+        "largest": {
+          "width": 18,
+          "height": 20
+        },
+        "smallest": {
+          "width": 18,
+          "height": 20
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "cash-tray",
+        "location": "market-account .match-prop > .match-picture: tray beside my cash; 42x28 from 1000px, 38x26 below; visible object 432x289 of the 512px cell",
+        "kind": "whole",
+        "source": {
+          "width": 440.32,
+          "height": 299.52
+        },
+        "largest": {
+          "width": 42,
+          "height": 28
+        },
+        "smallest": {
+          "width": 38,
+          "height": 26
+        },
+        "informative": false,
+        "growing": false,
+        "verdict": "ok"
+      },
+      {
+        "frame": "share-certificate",
+        "location": ".match-badge::before: my holding on a stock tile, 14x10; visible object 416x280 of the 512px cell; fix: object 9.63px at the largest, under 24px, object 9.63px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 424.96,
+          "height": 290.82
+        },
+        "largest": {
+          "width": 14,
+          "height": 10
+        },
+        "smallest": {
+          "width": 14,
+          "height": 10
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "buy-stamp",
+        "location": "match-dock .match-prop > .match-picture: on a desk or order button; 24px from 1000px, 21px below, 18px under 520px, 15px on a phone held sideways; visible object 214x369 of the 512px cell; fix: object 13.65px at the largest, under 24px, object 8.53px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 376.3,
+          "height": 378.88
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "sell-stamp",
+        "location": "match-dock .match-prop > .match-picture: on a desk or order button; 24px from 1000px, 21px below, 18px under 520px, 15px on a phone held sideways; visible object 214x369 of the 512px cell; fix: object 13.65px at the largest, under 24px, object 8.53px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 376.3,
+          "height": 378.88
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "market-bell",
+        "location": "match-dock .match-prop > .match-picture: on a desk or order button; 24px from 1000px, 21px below, 18px under 520px, 15px on a phone held sideways; visible object 352x378 of the 512px cell; fix: object 23.24px at the largest, under 24px, object 14.53px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 363.5,
+          "height": 386.56
+        },
+        "largest": {
+          "width": 24,
+          "height": 24
+        },
+        "smallest": {
+          "width": 15,
+          "height": 15
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "rule-ledger",
+        "location": "market-rule .match-prop-rule-ledger > .match-picture: the rule page, a stretched middle and two ends .8 as wide as high; 1440px about 690x60, 320px about 288x40, about 288x75 on a short phone (estimate); visible object 448x178 of the 512px cell; fix: sliced pieces under 3 source px per CSS px, the middle stretched, cut by CSS rather than a kit",
+        "kind": "sliced",
+        "source": {
+          "width": 448,
+          "height": 168
+        },
+        "largest": {
+          "width": 690,
+          "height": 75
+        },
+        "smallest": {
+          "width": 288,
+          "height": 40
+        },
+        "informative": false,
+        "growing": true,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "disclosure-lock",
+        "location": ".match-prop-disclosure-lock > .match-picture: before the rule facts, 12x17; visible object 225x327 of the 512px cell; fix: object 11.46px at the largest, under 24px, object 11.46px at the smallest, under 20px",
+        "kind": "whole",
+        "source": {
+          "width": 235.52,
+          "height": 337.92
+        },
+        "largest": {
+          "width": 12,
+          "height": 17
+        },
+        "smallest": {
+          "width": 12,
+          "height": 17
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "prize-token",
+        "location": "market-rule facts .match-token-label::after and the short-screen detail ::after, 14x15; visible object 373x406 of the 512px cell; fix: object 13.6px at the largest, under 24px, object 13.6px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 384,
+          "height": 416.26
+        },
+        "largest": {
+          "width": 14,
+          "height": 15
+        },
+        "smallest": {
+          "width": 14,
+          "height": 15
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      },
+      {
+        "frame": "prize-token",
+        "location": "vault-art.ts vaultCell -> .match-inset-prize-token: the amber reward cell of the 1x3 vault scene; 1440px 44px, 320px 25.7px (as the tower cell, estimate); visible object 373x406 of the 512px cell; fix: object 18.72px at the smallest, under 20px, detailed render drawn at 32px or less, no silhouette made for that size",
+        "kind": "whole",
+        "source": {
+          "width": 512,
+          "height": 512
+        },
+        "largest": {
+          "width": 44,
+          "height": 44
+        },
+        "smallest": {
+          "width": 25.7,
+          "height": 25.7
+        },
+        "informative": true,
+        "growing": false,
+        "verdict": "fix",
+        "task": "T450"
+      }
+    ]
   }
 ]
