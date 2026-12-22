@@ -5887,5 +5887,34 @@
         "verdict": "ok"
       }
     ]
+  },
+  {
+    "file": "assets/legend/frame.webp",
+    "uses": [
+      {
+        "location": "Picker.tsx GameChoice .inductee-choice border-image: 26px source corners at 8px CSS; edges stretch with card content; no sliced kit; T448",
+        "kind": "sliced",
+        "source": {
+          "width": 26,
+          "height": 26
+        },
+        "largest": {
+          "width": 8,
+          "height": 8
+        },
+        "smallest": {
+          "width": 8,
+          "height": 8
+        },
+        "informative": false,
+        "growing": true,
+        "corner": {
+          "size": 8,
+          "surface": "panel"
+        },
+        "verdict": "fix",
+        "task": "T448"
+      }
+    ]
   }
 ]
