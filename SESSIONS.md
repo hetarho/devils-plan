@@ -293,6 +293,7 @@
 - 261222 decided T480: DESIGN-7 T480: what gives way when the 14px status line does not fit a phone → the filler title (경기 현황) leaves the line, 게임 정보 is always there and reads 정보 up to 400px, and the line may stand on two kept rows for a score or roulette (alt: a shorter clock like 1:30 | the score only in the sheet)
 - 261222 decided T481: DESIGN-21/DESIGN-7: 글자가 커져 좁아진 화면을 어떻게 배치하나 → 좁은 방 목록은 머리글을 접고 인원·상태를 제목 아래에, 로비 자리는 240px 두 칸이 안 되면 한 줄에 하나(봇 메뉴는 둘째 줄), 로비 시작 버튼은 화면 아래에 고정 (대안: 글자를 줄여 4열·2열 유지, 자리 조작을 시트로)
 - 261222 suggest T485: T483 left the phone Vault cell (container up to 429px) growing from 55 to about 88px when it carries an action, since the place and the action take two lines each at 14 and 12px. T485 should reserve one height for every row or show the action elsewhere, so the wall keeps one size.
+- 261222 decided T484: DESIGN-21: five queued Card Janggi cards under about 350px cannot hold a three-letter name at 14px → that name alone goes down to the 12px tight step, the hand card keeps the full size (alt: queue in two rows, which takes 60px from the board | a one-pixel gap)
 
 ## unlanded
 | id | tag | branch | commit | at |
