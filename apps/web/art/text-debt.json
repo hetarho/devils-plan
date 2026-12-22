@@ -258,53 +258,10 @@
     "value": "13px"
   },
   {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) .match-cell:is([data-puzzle='number'], [data-puzzle='peg'], [data-puzzle='route'], [data-puzzle='block']) > .match-token-label",
-    "kind": "size",
-    "value": "1.3em"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-match-style='paper'] .match-cell > .match-token-label",
-    "kind": "size",
-    "value": "1.3em"
-  },
-  { "file": "match/styles/match.css", "selector": ".match-help", "kind": "size", "value": "13px" },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-caption",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-cell",
-    "kind": "size",
-    "value": "clamp(10px, 1.5vw, 15px)"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-token-detail",
-    "kind": "size",
-    "value": ".74em"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-control",
-    "kind": "size",
-    "value": "13px"
-  },
-  {
     "file": "match/styles/match.css",
     "selector": ".match-janggi-card .match-token-detail",
     "kind": "size",
     "value": "11px"
-  },
-  {
-    "file": "match/styles/match.css",
-    "selector": ".match-card-caption",
-    "kind": "size",
-    "value": "10px"
   },
   {
     "file": "match/styles/match.css",
@@ -318,7 +275,6 @@
     "kind": "size",
     "value": "11px"
   },
-  { "file": "match/styles/match.css", "selector": ".match-badge", "kind": "size", "value": "10px" },
   {
     "file": "match/styles/match.css",
     "selector": "[data-match-style='janggi-queue'] .match-janggi-card .match-token-label",
@@ -1107,12 +1063,6 @@
   },
   {
     "file": "play/styles/play.css",
-    "selector": "#game .match-panel:is([data-density='1'], [data-density='2']) .match-caption",
-    "kind": "size",
-    "value": "12px"
-  },
-  {
-    "file": "play/styles/play.css",
     "selector": "#game .wall-turn",
     "kind": "size",
     "value": "clamp(15px, 4.7cqw, 19px)"
@@ -1274,13 +1224,6 @@
     "kind": "size",
     "value": "13px",
     "at": "@container stage (min-width: 640px) and (max-height: 340px)"
-  },
-  {
-    "file": "play/styles/play.css",
-    "selector": "#game .match-panel:not(:has(.match-table[hidden])) .match-controls:not(.match-rack):not([data-match-style^='janggi-']) > .match-caption",
-    "kind": "size",
-    "value": "12px",
-    "at": "@container stage (max-width: 559px)"
   },
   {
     "file": "play/styles/play.css",
@@ -2465,87 +2408,9 @@
   },
   {
     "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-match-style='paper'] .match-grid",
-    "kind": "padding",
-    "value": "puzzle-plinth: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-match-style='paper'] .match-cell",
-    "kind": "padding",
-    "value": "puzzle-paper: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-match-style='paper'] .match-cell.match-tone-hole",
-    "kind": "padding",
-    "value": "puzzle-cutout: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-match-style='fence'] .match-grid",
-    "kind": "padding",
-    "value": "puzzle-sand-board: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-match-style='fence'] :is(.match-tone-fence-h-on, .match-tone-fence-v-on)::before",
-    "kind": "padding",
-    "value": "puzzle-rail: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='socket']",
-    "kind": "padding",
-    "value": "puzzle-felt-socket: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='slot']",
-    "kind": "padding",
-    "value": "puzzle-slate-slot: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='number'].match-tone-amber",
-    "kind": "padding",
-    "value": "puzzle-brass: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
     "selector": ":root[data-theme]:not([data-image-free]) [data-match-style='eq-line'] .match-tone-amber",
     "kind": "padding",
     "value": "puzzle-brass: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='number'].match-tone-ivory",
-    "kind": "padding",
-    "value": "puzzle-ivory: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='tower'].match-tone-ivory",
-    "kind": "padding",
-    "value": "puzzle-ivory: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='tower'].match-tone-stone",
-    "kind": "padding",
-    "value": "puzzle-slate: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='tower'].match-tone-amber",
-    "kind": "padding",
-    "value": "puzzle-plinth-tile: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='tower'].match-tone-mint",
-    "kind": "padding",
-    "value": "puzzle-jade: not described"
   },
   {
     "file": "match/styles/board-art.css",
@@ -2570,30 +2435,6 @@
     "selector": ":root[data-theme]:not([data-image-free]) [data-match-style='eq-line'] .match-tone-paper:has(.match-token-label)",
     "kind": "padding",
     "value": "puzzle-ivory: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='block']::before",
-    "kind": "padding",
-    "value": "puzzle-neutral: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='peg']::before",
-    "kind": "padding",
-    "value": "puzzle-neutral: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) [data-puzzle='route']::before",
-    "kind": "padding",
-    "value": "puzzle-neutral: not described"
-  },
-  {
-    "file": "match/styles/board-art.css",
-    "selector": ":root[data-theme]:not([data-image-free]) .match-control:has(> .match-shape)::before",
-    "kind": "padding",
-    "value": "puzzle-neutral: not described"
   },
   {
     "file": "match/styles/board-art.css",

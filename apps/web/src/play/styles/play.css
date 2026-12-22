@@ -196,13 +196,14 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
 #game .match-rack > .match-control-list[data-rack]:not(:has(.match-shape, .match-picture)) {
   --rack-tile-min: 34px; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--rack-tile-min), 1fr)); gap: 5px;
 }
-#game .match-rack > .match-control-list[data-rack]:not(:has(.match-shape, .match-picture)) > * { min-width: 0; padding-inline: 2px; }
+#game .match-rack > .match-control-list[data-rack]:not(:has(.match-shape, .match-picture)) > * { min-width: 0; padding-inline: 4px; }
 
 /* Tighter faces, used only when the comfortable ones do not fit. */
 #game .match-panel:is([data-density="1"], [data-density="2"]) { gap: 6px; padding: 8px 10px; }
 #game .match-panel:is([data-density="1"], [data-density="2"]) .match-help { -webkit-line-clamp: 1; }
 #game .match-panel:is([data-density="1"], [data-density="2"]) :is(.match-surface, .match-controls):not([data-match-style="janggi-board"], [data-match-style="janggi-seats"]) { padding: 6px 8px; }
-#game .match-panel:is([data-density="1"], [data-density="2"]) .match-caption { margin-bottom: 4px; font-size: 12px; }
+#game .match-panel:is([data-density="1"], [data-density="2"]) .match-caption { margin-bottom: 4px; line-height: 1.2; }
+#game .match-panel[data-density="2"] .match-caption { font-size: var(--type-tight); }
 #game .match-panel:is([data-density="1"], [data-density="2"]) :is(.match-dock, .match-janggi-desk, .match-surfaces) { gap: 6px; }
 #game .match-panel[data-density="2"] .match-help { display: none; }
 #game .match-panel[data-density="2"] .match-help:not([hidden]) + .match-help-toggle { display: inline-flex; grid-row: 1; grid-column: 3; }
@@ -560,7 +561,8 @@ body:has(#game:not([hidden])) main.shell { flex: 1 1 auto; min-height: 0; width:
   #game .match-table .match-surface { padding: 7px 8px; }
   #game .match-table .match-caption { margin-bottom: 4px; }
   #game .match-panel:not(:has(.match-table[hidden])) .match-controls:not(.match-rack):not([data-match-style^="janggi-"]) { display: flex; align-items: center; gap: 8px; padding: 6px 8px; }
-  #game .match-panel:not(:has(.match-table[hidden])) .match-controls:not(.match-rack):not([data-match-style^="janggi-"]) > .match-caption { flex: none; max-width: 38%; margin: 0; font-size: 12px; }
+  #game .match-panel:not(:has(.match-table[hidden])) .match-controls:not(.match-rack):not([data-match-style^="janggi-"]) > .match-caption { flex: none; max-width: 38%; margin: 0; font-size: var(--type-note); line-height: 1.25; }
+  #game .match-panel:where([data-density="2"]):not(:has(.match-table[hidden])) .match-controls:not(.match-rack):not([data-match-style^="janggi-"]) > .match-caption { font-size: var(--type-tight); }
   #game .match-panel:not(:has(.match-table[hidden])) .match-controls:not(.match-rack):not([data-match-style^="janggi-"]) > .match-control-list { flex: 1 1 auto; min-width: 0; }
   #game .match-rack { padding: 7px 8px; }
   #game .match-rack .match-shape { grid-template: repeat(var(--piece-height), 8px) / repeat(var(--piece-width), 8px); margin: 3px 0; }

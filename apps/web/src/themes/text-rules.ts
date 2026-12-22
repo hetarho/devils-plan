@@ -64,6 +64,8 @@ export interface TextRules {
 const WORD = "[data-match-layout='word']";
 const WORD_CELL = `#game ${WORD} .match-cell.match-prop`;
 const GAUGE = "[data-match-style='word-gauge']";
+const ART = ':root[data-theme]:not([data-image-free])';
+const BOARD_ART = 'match/styles/board-art.css';
 
 /** The boxes of the site. A screen that is repaired adds its boxes here. */
 export const TEXT_RULES: TextRules = {
@@ -155,8 +157,69 @@ export const TEXT_RULES: TextRules = {
       // The label lies over the slip and is exactly as wide.
       padding: [`${WORD} .match-dock .match-prop-word-slip > .match-token-label`],
     },
+    // The tiles of the shared match renderer: every one is a cell, padded by the base rule.
+    {
+      draws: [
+        `${ART} [data-puzzle='number'].match-tone-amber`,
+        `${ART} [data-puzzle='number'].match-tone-ivory`,
+      ],
+      kits: ['puzzle-brass', 'puzzle-ivory'],
+      // A number tile also waits in a tray, whose rule narrows the sides.
+      padding: [
+        '.match-cell',
+        '#game .match-rack > .match-control-list[data-rack]:not(:has(.match-shape, .match-picture)) > *',
+      ],
+    },
+    {
+      draws: ['ivory', 'stone', 'amber', 'mint'].map(
+        (tone) => `${ART} [data-puzzle='tower'].match-tone-${tone}`,
+      ),
+      kits: ['puzzle-ivory', 'puzzle-slate', 'puzzle-plinth-tile', 'puzzle-jade'],
+      padding: ['.match-cell'],
+    },
+    {
+      draws: ['block', 'peg', 'route'].map((tile) => `${ART} [data-puzzle='${tile}']::before`),
+      kits: ['puzzle-neutral'],
+      padding: ['.match-cell'],
+    },
+    {
+      draws: [`${ART} .match-control:has(> .match-shape)::before`],
+      kits: ['puzzle-neutral'],
+      padding: ['.match-control', '.match-control:has(> .match-shape)'],
+    },
+    {
+      draws: [`${ART} [data-match-style='paper'] .match-cell`],
+      kits: ['puzzle-paper'],
+      padding: ['.match-cell', "[data-match-style='paper'] .match-cell"],
+    },
+    {
+      draws: [`${ART} [data-match-style='fence'] .match-grid`],
+      kits: ['puzzle-sand-board'],
+      padding: ["[data-match-style='fence'] .match-grid"],
+    },
   ],
-  wordless: [],
+  wordless: [
+    {
+      file: BOARD_ART,
+      selector: `${ART} [data-match-style='paper'] .match-cell.match-tone-hole`,
+      reason: 'A hole cut out of the board has no number.',
+    },
+    {
+      file: BOARD_ART,
+      selector: `${ART} [data-match-style='fence'] :is(.match-tone-fence-h-on, .match-tone-fence-v-on)::before`,
+      reason: 'A rail between two posts.',
+    },
+    {
+      file: BOARD_ART,
+      selector: `${ART} [data-puzzle='socket']`,
+      reason: 'An empty place of the assembly board.',
+    },
+    {
+      file: BOARD_ART,
+      selector: `${ART} [data-puzzle='slot']`,
+      reason: 'A free cell of the link board; a letter turns it into a peg or a route.',
+    },
+  ],
   unread: [
     {
       file: 'play/styles/tabletop.css',

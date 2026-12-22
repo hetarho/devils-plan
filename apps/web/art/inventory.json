@@ -7495,7 +7495,7 @@
     "uses": [
       {
         "frame": "bed",
-        "location": "match.css vault .match-inset-bed: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-bed: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7506,8 +7506,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 31,
+          "height": 31
         },
         "informative": false,
         "growing": false,
@@ -7516,7 +7516,7 @@
       },
       {
         "frame": "vanity",
-        "location": "match.css vault .match-inset-vanity: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-vanity: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7527,8 +7527,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,
@@ -7537,7 +7537,7 @@
       },
       {
         "frame": "sofa",
-        "location": "match.css vault .match-inset-sofa: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-sofa: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7548,8 +7548,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 31,
+          "height": 31
         },
         "informative": false,
         "growing": false,
@@ -7558,7 +7558,7 @@
       },
       {
         "frame": "gym",
-        "location": "match.css vault .match-inset-gym: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-gym: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7569,8 +7569,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 31,
+          "height": 31
         },
         "informative": false,
         "growing": false,
@@ -7579,7 +7579,7 @@
       },
       {
         "frame": "dress",
-        "location": "match.css vault .match-inset-dress: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-dress: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7590,8 +7590,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 31,
+          "height": 31
         },
         "informative": false,
         "growing": false,
@@ -7600,7 +7600,7 @@
       },
       {
         "frame": "wall",
-        "location": "match.css vault .match-inset-wall: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-wall: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7611,8 +7611,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,
@@ -7621,7 +7621,7 @@
       },
       {
         "frame": "wall",
-        "location": "match.css vault .match-inset-marked-wall: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-marked-wall: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7632,8 +7632,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 14.2,
-          "height": 14.2
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,
@@ -7642,7 +7642,7 @@
       },
       {
         "frame": "snack",
-        "location": "match.css vault .match-inset-snack: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-snack: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7653,8 +7653,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 31,
+          "height": 31
         },
         "informative": false,
         "growing": false,
@@ -7663,7 +7663,7 @@
       },
       {
         "frame": "glass",
-        "location": "match.css vault .match-inset-glass: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-glass: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7674,8 +7674,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 31,
+          "height": 31
         },
         "informative": false,
         "growing": false,
@@ -7684,7 +7684,7 @@
       },
       {
         "frame": "board",
-        "location": "match.css vault .match-inset-board: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-board: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7695,8 +7695,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 35.5,
-          "height": 35.5
+          "width": 31,
+          "height": 31
         },
         "informative": false,
         "growing": false,
@@ -7705,7 +7705,7 @@
       },
       {
         "frame": "outlet",
-        "location": "match.css vault .match-inset-outlet: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-outlet: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7716,8 +7716,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 25.7,
-          "height": 25.7
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,
@@ -7726,7 +7726,7 @@
       },
       {
         "frame": "socket",
-        "location": "match.css vault .match-inset-socket: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-socket: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7737,8 +7737,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 25.7,
-          "height": 25.7
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,
@@ -7747,7 +7747,7 @@
       },
       {
         "frame": "keyed",
-        "location": "match.css vault .match-inset-keyed: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-keyed: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7758,8 +7758,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 24,
-          "height": 24
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,
@@ -7768,7 +7768,7 @@
       },
       {
         "frame": "tower",
-        "location": "match.css vault .match-inset-tower: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-tower: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7779,8 +7779,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 25.7,
-          "height": 25.7
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,
@@ -7789,7 +7789,7 @@
       },
       {
         "frame": "fallen",
-        "location": "match.css vault .match-inset-fallen: flat sign in the stacked 55px cell at container widths up to 429px",
+        "location": "match.css vault .match-inset-fallen: flat sign over its words in a cell of at least 55px at container widths up to 429px",
         "kind": "whole",
         "source": {
           "width": 32,
@@ -7800,8 +7800,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 25.7,
-          "height": 25.7
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,
@@ -15166,8 +15166,8 @@
           "height": 44
         },
         "smallest": {
-          "width": 25.7,
-          "height": 25.7
+          "width": 20,
+          "height": 20
         },
         "informative": false,
         "growing": false,

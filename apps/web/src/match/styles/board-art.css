@@ -7,7 +7,12 @@
   --puzzle-stud: var(--puzzle-objects) 100% 66.667% / 400% 400% no-repeat;
 
   /* Empty paper counts as zero. A cutout does not belong to the board. */
-  [data-match-style="paper"] .match-grid { background: #725437; border: 0 solid; border-image: var(--kit-puzzle-plinth); }
+  [data-match-style="paper"] .match-grid {
+    padding: var(--inset-puzzle-plinth-top) var(--inset-puzzle-plinth-right) var(--inset-puzzle-plinth-bottom) var(--inset-puzzle-plinth-left);
+    background: #725437;
+    border: 0 solid;
+    border-image: var(--kit-puzzle-plinth);
+  }
   [data-match-style="paper"] .match-cell { background: #edd5b0; border-image: var(--kit-puzzle-paper); }
   [data-match-style="paper"] .match-cell.match-tone-hole { background: #342219; border-image: var(--kit-puzzle-cutout); }
 
@@ -100,12 +105,15 @@
   [data-puzzle="peg"].match-tone-paper { background-color: #eadaba; }
   [data-puzzle="peg"]::before { border-image: none; background: var(--puzzle-disc); }
   [data-puzzle="peg"].match-control::before { width: 28px; height: 28px; margin: auto; }
+  /* The letter stands on the disc and the count of pieces left under it. */
+  [data-puzzle="peg"].match-control:has(> .match-token-detail) { gap: 4px; }
+  [data-puzzle="peg"].match-control:has(> .match-token-detail)::before { margin: 1px auto auto; }
   [data-puzzle="route"]::before { mix-blend-mode: soft-light; }
 
   /* The printed values fill the centre of a tile clear of its bevel. */
   .match-cell:is([data-puzzle="number"], [data-puzzle="peg"], [data-puzzle="route"], [data-puzzle="block"]) > .match-token-label,
   [data-match-style="paper"] .match-cell > .match-token-label {
-    font-size: 1.3em;
+    font-size: clamp(var(--type-body), min(2vw, 2.4vh), var(--type-value));
     line-height: 1;
   }
 }
