@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-22T08:58:34.541Z",
-  "sourceCommit": "a3b009e396de910795190ba8d89a8f69ee0ec5ba",
+  "snapshotAt": "2026-12-22T08:59:58.922Z",
+  "sourceCommit": "5fb8130d240c11ed2d5e35561f9cd581f94f392b",
   "group": {
     "id": "standings",
     "branch": "yammy/dsnux5h1/1",
@@ -12,12 +12,31 @@
       "reviewers": 1,
       "maxPending": 8
     },
+    "ready": {
+      "commit": "5fb8130d240c11ed2d5e35561f9cd581f94f392b",
+      "at": "2026-12-22T08:59:45.763Z",
+      "verified": false,
+      "owner": {
+        "tag": "dsnux5h1",
+        "branch": "yammy/dsnux5h1/1"
+      },
+      "checks": [
+        "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
     "push": null,
     "review": "all",
     "taskScope": [
       "T502"
     ],
-    "runner": {
+    "lastRun": {
       "id": "4bd0a5a4-8d1f-4d80-aabe-2b95e6c8e44b",
       "adapter": "builtin",
       "providers": {
@@ -40,6 +59,10 @@
         }
       ],
       "startedAt": "2026-12-22T08:49:21.603Z",
+      "stoppedAt": "2026-12-22T08:59:47.763Z",
+      "dispatched": 4,
+      "outcome": "completed",
+      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -75,6 +98,9 @@
       "submittedBase": "a3b009e396de910795190ba8d89a8f69ee0ec5ba",
       "submissionId": "13a0da62-95c9-4feb-92ee-f1d8616cd6c6",
       "submittedAt": "2026-12-22T08:56:37.601Z",
+      "integratedCommit": "5fb8130d240c11ed2d5e35561f9cd581f94f392b",
+      "integratedAt": "2026-12-22T08:59:45.396Z",
+      "cleanedAt": "2026-12-22T08:59:47.756Z",
       "risk": null,
       "dispatch": {
         "id": "59d61fec-b8e2-4754-90dc-08926a318af1",
@@ -144,6 +170,13 @@
           "command": "pnpm run --if-present typecheck && pnpm exec vitest run --project web",
           "startedAt": "2026-12-22T08:56:21.878Z",
           "finishedAt": "2026-12-22T08:56:37.204Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web",
+          "startedAt": "2026-12-22T08:58:36.900Z",
+          "finishedAt": "2026-12-22T08:59:45.187Z"
         }
       ]
     }
@@ -843,6 +876,137 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 109,
+      "at": "2026-12-22T08:59:45.292Z",
+      "type": "attempt",
+      "group": "standings",
+      "attemptId": "0385433b-c242-4f2f-be3a-80cb6708f781",
+      "taskId": "T502",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web",
+            "startedAt": "2026-12-22T08:58:36.900Z",
+            "finishedAt": "2026-12-22T08:59:45.187Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 110,
+      "at": "2026-12-22T08:59:45.396Z",
+      "type": "attempt",
+      "group": "standings",
+      "attemptId": "0385433b-c242-4f2f-be3a-80cb6708f781",
+      "taskId": "T502",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "5fb8130d240c11ed2d5e35561f9cd581f94f392b",
+        "integratedAt": "2026-12-22T08:59:45.396Z"
+      }
+    },
+    {
+      "sequence": 111,
+      "at": "2026-12-22T08:59:45.766Z",
+      "type": "group",
+      "group": "standings",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "5fb8130d240c11ed2d5e35561f9cd581f94f392b",
+          "at": "2026-12-22T08:59:45.763Z",
+          "verified": false,
+          "owner": {
+            "tag": "dsnux5h1",
+            "branch": "yammy/dsnux5h1/1"
+          },
+          "checks": [
+            "pnpm run --if-present typecheck && pnpm exec eslint apps/web --no-warn-ignored && pnpm exec prettier --check apps/web && pnpm exec vitest run --project web"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 112,
+      "at": "2026-12-22T08:59:45.861Z",
+      "type": "attempt",
+      "group": "standings",
+      "attemptId": "0385433b-c242-4f2f-be3a-80cb6708f781",
+      "taskId": "T502",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 113,
+      "at": "2026-12-22T08:59:47.756Z",
+      "type": "attempt",
+      "group": "standings",
+      "attemptId": "0385433b-c242-4f2f-be3a-80cb6708f781",
+      "taskId": "T502",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-22T08:59:47.756Z"
+      }
+    },
+    {
+      "sequence": 114,
+      "at": "2026-12-22T08:59:47.763Z",
+      "type": "group",
+      "group": "standings",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "4bd0a5a4-8d1f-4d80-aabe-2b95e6c8e44b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T08:49:21.603Z",
+          "stoppedAt": "2026-12-22T08:59:47.763Z",
+          "dispatched": 4,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
